@@ -142,7 +142,10 @@ a.klein-knopf { display: inline-block; color: inherit; text-decoration: none; ma
 .ent-graph .sektor-name { pointer-events: auto; cursor: default; }
 
 /* prerequisites: white fill, solid thick border in the colour of their origin (set as --herkunft on the node) */
-.ent-graph .knoten.fremd .form { fill: #fff; stroke: var(--herkunft, #8a7f6e); stroke-width: 3.2; stroke-dasharray: none; }
+/* nodes of other areas: filled with a tint of the colour of their origin (6 November 2026: a white inside is kept for the
+   conjectures, "white = open"); a conjecture of another area stays white with the rim of its origin */
+.ent-graph .knoten.fremd .form { fill: color-mix(in srgb, var(--herkunft, #8a7f6e) 45%, white); stroke: var(--herkunft, #8a7f6e); stroke-width: 3.2; stroke-dasharray: none; }
+.ent-graph .knoten.fremd .form.umriss { fill: #fff; }
 /* marked prerequisites keep the colour of their origin; the border only becomes thicker (user, 2 November 2026) */
 .ent-graph .knoten.fremd.vorfahr .form, .ent-graph .knoten.fremd.nachfahr .form { stroke: var(--herkunft, #8a7f6e); stroke-width: 4; }
 .ent-graph .knoten.fremd.gewaehlt .form { stroke: var(--herkunft, #8a7f6e); stroke-width: 5; }
@@ -231,7 +234,6 @@ a.klein-knopf { display: inline-block; color: inherit; text-decoration: none; ma
 .ohne-praemissen { font-style: italic; color: var(--leise); }
 .ent-graph .kante.aussen { display: none !important; }
 /* definitions and theorems in one picture (B94, user, 4 November 2026) */
-.ent-graph .knoten .satz-rand { fill: none; stroke: #4b443b; stroke-width: 1; }
 .ent-graph .kante.aussage:not(.hell) { stroke: #5c8a4a; stroke-dasharray: 1.5 3; }
 .fokus-ansicht .fokus-kante.aussage { stroke: #5c8a4a; stroke-dasharray: 2 3; }
 .fokus-ansicht .fokus-knoten.satz rect { stroke-width: 2; }

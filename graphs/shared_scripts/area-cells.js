@@ -359,9 +359,11 @@
     const per = Math.max(minCells, Math.round(N0 / U));
     const aspect = opt.aspect || 1;
     // opt.grid (B101, 5 November 2026; optional, default: the disk or ellipse of hexDisk): a function N -> { cells, nb, R }
-    // that gives a grid of N cells of any shape, e.g. a hexagonal grid cut to a polygon (skizzen/zoom-layouts-core.js)
+    // that gives a grid of N cells of any shape, e.g. a hexagonal grid cut to a polygon (shared_scripts/area-interior-layouts.js)
     const grid = opt.grid ? opt.grid(per * U) : hexDisk(per * U, aspect), cells = grid.cells, nb = grid.nb, M = cells.length;
-    const quota = units.map(() => per);
+    // opt.weights (B101, 5 November 2026, inside of an area; optional): the numbers of cells in proportion to these weights
+    // (at least minCells), same total; without it every unit gets the same number
+    const quota = opt.weights ? quotas(opt.weights, per * U, minCells) : units.map(() => per);
     // groups as indices
     const groupKeys = [...new Set(units.map((u) => u.group))];
     const gOf = units.map((u) => groupKeys.indexOf(u.group)), Gn = groupKeys.length;
@@ -386,7 +388,13 @@
     const stage = opt.groupStage || "grow";
     // E′: the regions of the groups are given (convex cells of a power diagram, see convexGroups)
     const fixed = opt.fixedGroups ? opt.fixedGroups({ cells, R: grid.R, P, gUnits, gCap, Gn, pairs, gOf }) : null;
-    const t1 = fixed ? { cancelled: 0, assign: fixed.glab } : stage === "grow" ? { cancelled: 0, assign: grow(cells, nb, hubOf.map((h) => P[h]), gCap, (c, g) => Math.min(...gUnits[g].map((i) => d2(c, P[i]))), nearestCell, opt.compact || 0) } :
+    // opt.growCentre (7 November 2026, optional, 0 … 1, default 0): the cost of a cell for a group while growing is mixed
+    // with the squared distance to the centre of the start positions of the group (weighted by the cells), so that a group
+    // whose units lie scattered grows as a round region around its centre and not as a corridor along its units
+    const gc = opt.growCentre || 0;
+    const gCentre = gUnits.map((list) => { let w = 0, x = 0, y = 0; list.forEach((i) => { w += quota[i]; x += quota[i] * P[i].x; y += quota[i] * P[i].y; }); return { x: x / (w || 1), y: y / (w || 1) }; });
+    const growCost = gc ? (c, g) => (1 - gc) * Math.min(...gUnits[g].map((i) => d2(c, P[i]))) + gc * d2(c, gCentre[g]) : (c, g) => Math.min(...gUnits[g].map((i) => d2(c, P[i])));
+    const t1 = fixed ? { cancelled: 0, assign: fixed.glab } : stage === "grow" ? { cancelled: 0, assign: grow(cells, nb, (gc ? gCentre : hubOf.map((h) => P[h])), gCap, growCost, nearestCell, opt.compact || 0) } :
       U <= 80 ? transport(cells, U, quota, (c, i) => d2(c, P[i])) : transport(cells, Gn, gCap, (c, g) => Math.min(...gUnits[g].map((i) => d2(c, P[i]))));
     const glab = Int32Array.from(t1.assign, (t) => (!fixed && stage !== "grow" && U <= 80 ? gOf[t] : t));
     time.groups = Date.now() - time.start;
@@ -565,7 +573,7 @@
     const kMin = opt.kappaMin || 0;
     const gCells = Array.from({ length: Gn }, () => []), gSlot = new Int32Array(M);
     let kappaG = null, kOld = null, gHull = null;
-    const kappaPenalty = opt.kappaPenalty == null ? 1 : opt.kappaPenalty;
+    const kappaPenalty = opt.kappaPenalty == null ? 1 : opt.kappaPenalty, rhoPen = opt.rhoPenalty || 0;
     if (kMin) {
       for (let c = 0; c < M; c++) { gSlot[c] = gCells[G[c]].length; gCells[G[c]].push(c); }
       kappaG = (g, extra, skip) => kt.kappa(G, g, gCells[g], extra, skip);
@@ -579,13 +587,16 @@
       if (fixed && G[a] !== G[b]) return null; // E′: swaps only within a group
       if (!swapTest(a, b, lab, u, v)) return null;
       const gu = G[a], gv = G[b];
-      let mu = null, mv = null;
+      let mu = null, mv = null, rhoDE = 0;
       if (gu !== gv) {
         if (!swapTest(a, b, G, gu, gv)) return null;
         mu = { ...gm[gu] }; addM(mu, a, -1); addM(mu, b, 1);
         mv = { ...gm[gv] }; addM(mv, b, -1); addM(mv, a, 1);
         const ru = rhoOf(mu), rv = rhoOf(mv);
         if ((ru > rhoMax && ru > rhoOf(gm[gu]) + 1e-12) || (rv > rhoMax && rv > rhoOf(gm[gv]) + 1e-12)) return null;
+        // opt.rhoPenalty (7 November 2026, optional, default 0): the elongation of the two groups above 1 enters the energy,
+        // so that the annealing makes the regions rounder and not only keeps them below rhoMax
+        if (rhoPen) rhoDE = rhoPen * (Math.min(ru, 20) + Math.min(rv, 20) - Math.min(rhoOf(gm[gu]), 20) - Math.min(rhoOf(gm[gv]), 20));
       }
       let ku = 0, kv = 0;
       if (kMin && gu !== gv) {
@@ -599,7 +610,7 @@
       }
       const ax = cells[a].x, ay = cells[a].y, bx = cells[b].x, by = cells[b].y;
       const ux = (sx[u] - ax + bx) / n[u], uy = (sy[u] - ay + by) / n[u], vx = (sx[v] - bx + ax) / n[v], vy = (sy[v] - by + ay) / n[v];
-      let dE = pairTerm(u, ux, uy, v, vx, vy);
+      let dE = pairTerm(u, ux, uy, v, vx, vy) + rhoDE;
       // E2: a group below κmin pulls the annealing towards convexity (penalty on the shortfall)
       if (kMin && gu !== gv) { const sh = (k, g) => Math.max(0, (kMin * gm[g].n) / k - gm[g].n); dE += kappaPenalty * (sh(ku, gu) + sh(kv, gv) - sh(kOld[gu], gu) - sh(kOld[gv], gv)); }
       const before = border(a, b);
@@ -1027,7 +1038,8 @@
       const ul = labelLoops(res, res.lab, Math.max(...res.lab) + 1).map((ls) => ls.map((l) => chaikin(mids(l.map((p) => ({ x: p.x * scale, y: p.y * scale }))))));
       units = ul.map((ls) => ls.map((P) => "M" + P.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join("L") + "Z").join("")).join("");
     }
-    return { d: drawn.map((ls) => ls.map((P) => "M" + P.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join("L") + "Z").join("")), dist, units };
+    // pts: the drawn loops as points (the change of layout on areas.html morphs them into the arcs of the circle)
+    return { d: drawn.map((ls) => ls.map((P) => "M" + P.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join("L") + "Z").join("")), dist, units, pts: drawn };
   }
 
   const api = { forceStart, organicShapes, groupLoops, groupBorderSegments, layout, layoutConvex, convexGroups, powerCells, polyArea, kappaGrid, check, paths, covered, hexDisk, quotas, transport, rhoOf, simple, random };

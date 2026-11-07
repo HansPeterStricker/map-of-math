@@ -19,7 +19,7 @@ window.CONCEPT_PAGE = {
     "22E": "#2a9d8f"
   },
   "foreignArea": "basic",
-  "foreignLabel": "proved outside Lie theory: Lie groups, Lie algebras and nonassociative algebras",
+  "foreignLabel": "proved outside Lie theory",
   "hubs": [],
   "foreignOutside": true,
   "centre": [

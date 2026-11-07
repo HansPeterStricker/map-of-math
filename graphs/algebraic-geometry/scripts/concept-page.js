@@ -117,7 +117,7 @@ window.CONCEPT_PAGE = {
     "lie": {
       "data": "LIE_CONCEPTS",
       "page": "../lie-theory/concepts.html",
-      "title": "the concept graph of Lie theory: Lie groups, Lie algebras and nonassociative algebras"
+      "title": "the concept graph of Lie theory"
     },
     "ha": {
       "data": "HA_CONCEPTS",

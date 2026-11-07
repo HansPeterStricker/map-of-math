@@ -105,7 +105,7 @@ window.BIPARTITE_PAGE = {
     "lie": {
       "data": "LIE_CONCEPTS",
       "page": "../lie-theory/concepts.html",
-      "name": "Lie theory: Lie groups, Lie algebras and nonassociative algebras"
+      "name": "Lie theory"
     },
     "kt": {
       "data": "KT_CONCEPTS",

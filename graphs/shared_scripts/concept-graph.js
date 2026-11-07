@@ -5,7 +5,7 @@
 // Configuration in window.CONCEPT_PAGE (scripts/concept-page.js of the folder):
 //   data          name of the global object with the concepts (e.g. "ENT_CONCEPTS"; model in its header comment)
 //   colors        colour per key of `areas`
-//   foreignArea   area key of concepts defined in other areas (drawn with a white inside and a solid border in the colour of their origin), e.g. "basic"
+//   foreignArea   area key of concepts defined in other areas (drawn with a tint of the colour of their origin and a solid border in it; white is kept for conjectures), e.g. "basic"
 //   foreignLabel  legend text for it, e.g. "defined outside 11A"
 //   hubs          own concepts used by almost everything whose outgoing edges are hidden by default (group)
 //   centre        candidates for the middle of the picture (first one with level 1)
@@ -14,11 +14,10 @@
 //                 graphs/CLAUDE.md); the panel links to the concept in its home graph.
 //
 // The same code draws the theorem graphs (theorems.html, user, 3 November 2026): their data have `theorems` with
-// `premises` instead of `concepts` with `uses` (model in graphs/CLAUDE.md) and are read as concepts whose `uses` are
-// the premises. Further settings for them:
+// `proofs` instead of `concepts` with `uses` (model in graphs/CLAUDE.md) and are read as concepts whose `uses` are
+// the premises of the standard proof (the first entry of `proofs`). Further settings for them:
 //   words         texts that differ from the concept graph (keys in WORDS below)
-//   shapes        kind -> shape of the concept graph (objekt circle, konstruktion square, invariante diamond,
-//                 eigenschaft triangle, morphismus hexagon)
+//   shapes        no longer used since 6 November 2026: the shapes of all kinds come from node-shapes.js
 //   foreignOutside  true: results of other areas are not drawn as points on an inner circle; each of their arrows
 //                 comes from outside, from a small point next to the theorem it is used for, shown when that theorem
 //                 is marked or with the switch (user, 3 November 2026)
@@ -40,9 +39,11 @@
   "use strict";
   const CFG = window.CONCEPT_PAGE;
   const PAGES = window.CONCEPT_PAGES || {};
-  // Theorems: `premises` and `proof` are the standard proof (name in `proofName`), `alternativeProofs` further proofs
-  // ({ name, premises, idea, year, who }), as on the maps (user, 3 November 2026). The graph uses the standard proof.
-  const asGraph = (d) => (!d || d.concepts ? d : { ...d, concepts: d.theorems.map((t) => ({ ...t, uses: t.premises || [] })) });
+  // Theorems: `proofs` lists the proofs ({ id, name, premises, idea, year, who, fromDefinitions, foundation }), the
+  // first entry is the standard proof, as on the maps (user, 3 November 2026; objects with ids since 6 November 2026).
+  // The graph uses the standard proof; conjectures and axioms have no proofs.
+  const standardProof = (c) => (c.proofs || [])[0] || {};
+  const asGraph = (d) => (!d || d.concepts ? d : { ...d, concepts: d.theorems.map((t) => ({ ...t, uses: standardProof(t).premises || [] })) });
   // Concepts likewise (user, 3 November 2026): `uses` is the standard definition (name in `definitionName`),
   // `alternativeDefinitions` further equivalent definitions ({ name, uses, formula, text }).
   // In the combined picture the concepts of a theorem's statement (`stmt`) belong to every one of its proofs.
@@ -50,9 +51,7 @@
     if ((c.alternativeDefinitions || []).length || c.definitionName)
       return [{ name: c.definitionName || "Standard definition", premises: c.uses || [], idea: "" }]
         .concat((c.alternativeDefinitions || []).map((d) => ({ name: d.name, premises: d.uses || [], idea: d.text || "", formula: d.formula })));
-    return c.premises || c.proof || (c.alternativeProofs || []).length
-      ? [{ name: c.proofName || "Standard proof", premises: c.premises || [], idea: c.proof || "", year: c.proofYear, who: c.proofWho }].concat(c.alternativeProofs || [])
-      : [];
+    return c.proofs || [];
   };
   const PRIMARY = window[CFG.data] && window[CFG.data].theorems ? "theorems" : "concepts";
   const SECONDARY = PRIMARY === "concepts" ? "theorems" : "concepts";
@@ -135,7 +134,7 @@
     const P = part.cfg, OWN = part.own;
     const nodes = OWN.concepts.slice();
     const refs = new Set();
-    OWN.concepts.forEach((c) => (c.uses || []).concat(c.isA || [], ...(c.alternativeProofs || []).map((b) => b.premises || []), ...(c.alternativeDefinitions || []).map((d) => d.uses || [])).forEach((t) => { if (t.includes(":")) refs.add(t); }));
+    OWN.concepts.forEach((c) => (c.uses || []).concat(c.isA || [], ...(c.proofs || []).map((b) => b.premises || []), ...(c.alternativeDefinitions || []).map((d) => d.uses || [])).forEach((t) => { if (t.includes(":")) refs.add(t); }));
     // concepts of other areas in the statements of the theorems shown
     if (part === CP && TP) TP.own.concepts.forEach((t) => stmtRefs(t).forEach((r) => { if (r.includes(":")) refs.add(r); }));
     // a node of another folder by its prefixed id (null if that folder's data are not loaded)
@@ -154,7 +153,7 @@
     SHARED.forEach((s, ref) => {
       refs.add(ref);
       const hit = lookup(ref);
-      if (hit) (hit.c.uses || hit.c.premises || []).map((u) => withPrefix(hit.prefix, u)).filter((u) => !(P.prefix && u.startsWith(P.prefix + ":"))).forEach((u) => refs.add(u));
+      if (hit) (hit.c.uses || []).map((u) => withPrefix(hit.prefix, u)).filter((u) => !(P.prefix && u.startsWith(P.prefix + ":"))).forEach((u) => refs.add(u));
     });
     // Dependencies among the referenced concepts themselves are kept (ℕ → ℤ; user, 2 November 2026). Where the path in
     // the home graph runs through concepts that are not shown here (ideal → maximal ideal → local ring), it is followed
@@ -179,10 +178,13 @@
       const { c, prefix, source } = hit;
       const isA = (c.isA || []).map((t) => withPrefix(prefix, t)).filter((t) => refs.has(t));
       const shared = SHARED.get(ref);
-      // the alternative definitions and proofs refer to the nodes shown here as well
+      // the alternative definitions and proofs refer to the nodes shown here as well. The standard proof (first entry of
+      // `proofs`) keeps the premises of its home folder, as before the proofs became objects (6 November 2026): its
+      // premises are `uses` above, but the edges and the layout come from `proofs`, and they are to stay unchanged.
       const alt = (list, key) => list && list.map((b) => ({ ...b, [key]: reachedRefs(prefix, b[key]).filter((t) => t !== ref) }));
+      const altProofs = (list) => (list && list.length ? [list[0]].concat(alt(list.slice(1), "premises")) : list);
       nodes.push({ ...c, id: ref, uses: reachedRefs(prefix, c.uses).filter((t) => t !== ref), isA, area: shared ? shared.area : FOREIGN,
-        alternativeDefinitions: alt(c.alternativeDefinitions, "uses"), alternativeProofs: alt(c.alternativeProofs, "premises"),
+        alternativeDefinitions: alt(c.alternativeDefinitions, "uses"), proofs: altProofs(c.proofs),
         shared: !!shared, foreign: { home: source.page + "#mark=" + c.id, title: source.title, prefix } });
     });
     // nodes of a hidden kind are left out everywhere, also those of other areas; the prefix of the part keeps the ids of
@@ -190,8 +192,8 @@
     const ns = (list) => list && list.map((t) => part.ns + t);
     // (a kind that occurs only in other folders has no switch here and stays)
     return nodes.filter((c) => part.kinds.has(c.kind) || !KINDS[part.type].includes(c.kind)).map((c) => ({
-      ...c, id: part.ns + c.id, uses: ns(c.uses), isA: ns(c.isA), premises: ns(c.premises), part,
-      alternativeProofs: c.alternativeProofs && c.alternativeProofs.map((b) => ({ ...b, premises: ns(b.premises || []) })),
+      ...c, id: part.ns + c.id, uses: ns(c.uses), isA: ns(c.isA), part,
+      proofs: c.proofs && c.proofs.map((b) => ({ ...b, premises: ns(b.premises || []) })),
       alternativeDefinitions: c.alternativeDefinitions && c.alternativeDefinitions.map((d) => ({ ...d, uses: ns(d.uses || []) })),
       // concepts of the statement of an own theorem, when the concepts are shown as well
       stmt: part === TP && CP && !c.foreign ? stmtRefs(c).map((r) => CP.ns + r) : undefined,
@@ -199,12 +201,11 @@
   }
   // names of kinds that the data may use before their `kinds` list names them: a single, particular object (the Monster
   // group, the Leech lattice, π) as opposed to a class of objects (user, 4 November 2026); drawn as a five-pointed star
-  const KIND_NAMES = { einzelobjekt: "Individual object" };
+  const KIND_NAMES = { einzelobjekt: "Individual object", relation: "Relation", problem: "Problem" };
   const merge = (key) => Object.assign({}, ...PARTS.slice().reverse().map((p) => p.raw[key] || {}));
   const D = { title: PARTS[0].raw.title, areas: merge("areas"), kinds: Object.assign({}, ...PARTS.map((p) => Object.fromEntries([...p.kinds].map((k) => [k, (p.raw.kinds || {})[k] || KIND_NAMES[k] || k])))),
     concepts: PARTS.flatMap(loadPart) };
   const KIND_LABEL = D.kinds;
-  const SHAPES = Object.assign({}, ...PARTS.map((p) => p.cfg.shapes || {}));
   const wordsOf = (c) => c.part.words;
   const isTheorem = (c) => c.part.type === "theorems";
   const concepts = D.concepts;
@@ -701,20 +702,14 @@
     }));
   }));
 
-  const shape = (g, kind0, r, fill) => {
-    const s = { class: "form", fill }, kind = SHAPES[kind0] || kind0;
-    if (kind === "einzelobjekt") {
-      const pts = [...Array(10)].map((_, i) => { const a = -Math.PI / 2 + (Math.PI / 5) * i, q = (i % 2 ? 0.5 : 1.25) * r; return `${(q * Math.cos(a)).toFixed(2)},${(q * Math.sin(a)).toFixed(2)}`; });
-      return el("polygon", { ...s, points: pts.join(" ") }, g);
+  // shapes of the kinds: shared_scripts/node-shapes.js (concepts polygons, theorems stars; user, 6 November 2026)
+  const shape = (g, kind, r, fill) => {
+    const e = el("path", { class: "form" + (window.NODE_SHAPES.outlined(kind) ? " umriss" : ""), fill, d: window.NODE_SHAPES.path(kind, r) }, g);
+    // a conjecture is an outlined star: white inside, rim in its colour (not for prerequisites, already white)
+    if (window.NODE_SHAPES.outlined(kind) && fill && fill !== "#fff" && fill !== "none") {
+      e.setAttribute("fill", "#fff"); e.style.stroke = fill; e.style.strokeWidth = window.NODE_SHAPES.rimWidth(r) + "px";
     }
-    if (kind === "konstruktion") return el("rect", { ...s, x: -r * 0.88, y: -r * 0.88, width: r * 1.76, height: r * 1.76, rx: 2 }, g);
-    if (kind === "invariante") return el("path", { ...s, d: `M0,${-r * 1.2}L${r * 1.2},0L0,${r * 1.2}L${-r * 1.2},0Z` }, g);
-    if (kind === "eigenschaft") return el("path", { ...s, d: `M0,${-r * 1.2}L${r * 1.1},${r * 0.8}L${-r * 1.1},${r * 0.8}Z` }, g);
-    if (kind === "morphismus") {
-      const pts = [0, 1, 2, 3, 4, 5].map((i) => { const a = (Math.PI / 3) * i; return `${r * 1.05 * Math.cos(a)},${r * 1.05 * Math.sin(a)}`; });
-      return el("polygon", { ...s, points: pts.join(" ") }, g);
-    }
-    return el("circle", { ...s, r }, g);
+    return e;
   };
 
   const nodeEls = new Map();
@@ -730,9 +725,6 @@
   concepts.forEach((c) => {
     const p = pos.get(c.id);
     const g = el("g", { class: "knoten" + (c.area === FOREIGN ? " fremd" : "") + (COMBINED && isTheorem(c) ? " satz" : ""), "data-id": c.id }, gNodes);
-    // definitions and theorems together: a theorem has a second, outer outline, since the shapes of the kinds of
-    // theorems repeat those of the kinds of concepts (theorem and object both circles)
-    if (COMBINED && isTheorem(c)) shape(g, c.kind, p.r + 3.5, "none").setAttribute("class", "satz-rand");
     // prerequisites: light fill with a thick border in the colour of their origin, unlike the filled own concepts
     shape(g, c.kind, p.r, c.area === FOREIGN ? "#fff" : colorOf(c));
     if (c.area === FOREIGN) g.style.setProperty("--herkunft", colorOf(c));
@@ -740,7 +732,7 @@
     t.textContent = plainName(c.name);
     // tooltip of its own (appears at once), not the slow one of the browser (user, 3 November 2026)
     g.dataset.tip = plainName(c.name) + " — " + (KIND_LABEL[c.kind] || c.kind) + ", " + (c.msc5 || c.msc.join(", "))
-      + (c.fromDefinitions ? "; proof from the definitions alone" : c.foundation && !(c.uses || []).length ? "; foundation, proof outside these graphs" : "");
+      + (standardProof(c).fromDefinitions ? "; proof from the definitions alone" : (c.foundation || standardProof(c).foundation) && !(c.uses || []).length ? "; foundation, proof outside these graphs" : "");
     // pointing: the node is lit only after half a second; leaving it ends that at once (user, 3 November 2026)
     g.addEventListener("mouseenter", (ev) => { clearTimeout(hoverTimer); if (nodeDrag) return; showTip(g.dataset.tip, ev); hoverTimer = setTimeout(() => hover(c.id), 500); });
     g.addEventListener("mousemove", (ev) => moveTip(ev));
@@ -987,7 +979,7 @@
       ${c.formula && window.katex ? `<div class="formel">${tex(c.formula)}</div>` : ""}
       <p>${c.text || ""}</p>
       ${c.who || c.year ? `<p class="meta">${[c.who, c.year < 0 ? -c.year + " BC" : c.year].filter(Boolean).join(", ")}</p>` : ""}
-      ${c.proof && proofsOf(c).length <= 1 ? `<h3>Proof idea</h3><p>${c.proof}</p>` : ""}
+      ${proofsOf(c).length === 1 && proofsOf(c)[0].idea ? `<h3>Proof idea</h3><p>${proofsOf(c)[0].idea}</p>` : ""}
       ${statementConcepts(c)}
       ${focusView(c.id)}
       ${proofList(c)}
@@ -1003,19 +995,20 @@
     const ids = [...set], t = ids.filter((x) => isTheorem(byId.get(x))).length, k = ids.length - t;
     return `${k} ${k === 1 ? "concept" : "concepts"} and ${t} ${t === 1 ? "theorem" : "theorems"}`;
   }
-  // Why the standard proof has no premises (user, 3 November 2026): `fromDefinitions` (it works with the definitions
-  // only) or `foundation` (it rests on methods outside these graphs, named in the proof idea)
-  const noPremiseReason = (c) => c.fromDefinitions
+  // Why a proof has no premises (user, 3 November 2026): `fromDefinitions` (it works with the definitions only) or
+  // `foundation` (it rests on methods outside these graphs, named in the proof idea); flags of the proof b (default:
+  // the standard proof), for the standard proof also `foundation` of the theorem (a foundation of this graph)
+  const noPremiseReason = (c, b = standardProof(c)) => b.fromDefinitions
     ? `No premises: the ${wordsOf(c).proofWord.toLowerCase()} uses no other ${wordsOf(c).one}; it works directly with the definitions of the concepts in the statement.`
-    : c.foundation ? `No premises here: a foundation of this graph, whose ${wordsOf(c).proofWord.toLowerCase()} rests on methods outside these graphs (see the idea).` : "";
-  const noPremises = (c) => `<p class="ohne-praemissen">${noPremiseReason(c) || "—"}</p>`;
+    : b.foundation || (b === standardProof(c) && c.foundation) ? `No premises here: a foundation of this graph, whose ${wordsOf(c).proofWord.toLowerCase()} rests on methods outside these graphs (see the idea).` : "";
+  const noPremises = (c, b) => `<p class="ohne-praemissen">${noPremiseReason(c, b) || "—"}</p>`;
   function proofList(c) {
     const P = proofsOf(c);
     if (P.length <= 1) return `<h3>${wordsOf(c).usesHead}</h3>${(c.uses || []).filter((t) => byId.has(t)).length ? `<p>${c.uses.map(chip).join("")}</p>` : noPremises(c)}`;
     const k = proofChoice.get(c.id) || 0;
     return `<h3>${wordsOf(c).proofsHead} (${P.length})</h3>` + P.map((b, i) => `<div class="beweis${i === k ? " gezeigt" : ""}" data-proof="${i}">
       <div class="beweis-name">${b.name}${b.who || b.year ? ` <span class="meta">${[b.who, b.year].filter(Boolean).join(", ")}</span>` : ""}${i === k ? ' <span class="meta">(shown)</span>' : ""}</div>
-      ${b.formula && window.katex ? `<div class="formel">${tex(b.formula)}</div>` : ""}${b.idea ? `<p>${b.idea}</p>` : ""}${(b.premises || []).filter((t) => byId.has(t)).length ? `<p>${b.premises.filter((t) => byId.has(t)).map(chip).join("")}</p>` : i === 0 ? noPremises(c) : "<p>—</p>"}</div>`).join("");
+      ${b.formula && window.katex ? `<div class="formel">${tex(b.formula)}</div>` : ""}${b.idea ? `<p>${b.idea}</p>` : ""}${(b.premises || []).filter((t) => byId.has(t)).length ? `<p>${b.premises.filter((t) => byId.has(t)).map(chip).join("")}</p>` : i === 0 || noPremiseReason(c, b) ? noPremises(c, b) : "<p>—</p>"}</div>`).join("");
   }
   // concepts occurring in the statement of a theorem, as links into the concept graphs (field `concepts`)
   function statementConcepts(c) {
@@ -1478,7 +1471,7 @@
       if (cardMode === "back" && P.length && !premisesOf(id).length) {
         const note = document.createElement("div");
         note.className = "karte-hinweis";
-        note.innerHTML = ((pk === 0 && noPremiseReason(c)) || `This ${wordsOf(c).proofWord.toLowerCase()} uses no other ${wordsOf(c).one} of this graph.`) + (P[pk].idea ? ` <span>${P[pk].idea}</span>` : "");
+        note.innerHTML = (noPremiseReason(c, P[pk]) || `This ${wordsOf(c).proofWord.toLowerCase()} uses no other ${wordsOf(c).one} of this graph.`) + (P[pk].idea ? ` <span>${P[pk].idea}</span>` : "");
         card.appendChild(note);
       }
       cardIds = new Set(localIds(id, cardMode, Infinity));
@@ -1613,7 +1606,7 @@
   // ------------------------------------------------------------ legend and controls (sidebar, collapsible blocks)
   const kindSvg = (kind) => {
     const s = el("svg", { width: 18, height: 18, viewBox: "-9 -9 18 18", class: "form" });
-    shape(s, kind, 6, "#fbfaf6").setAttribute("style", "stroke:#4b443b;stroke-width:1");
+    shape(s, kind, 6, "#fbfaf6").setAttribute("style", window.NODE_SHAPES.outlined(kind) ? "stroke:#4b443b;stroke-width:1.8;fill:#fff" : "stroke:#4b443b;stroke-width:1");
     return s.outerHTML;
   };
   const levels = [...new Set(level.values())].sort((a, b) => a - b);
@@ -1626,12 +1619,12 @@
     block("Colour: MSC class", areaKeys.filter((k) => k !== FOREIGN).map((k) => `<span><i style="background:${COLORS[k]}"></i>${D.areas[k]}</span>`), { closed: true }) +
     block("Prerequisites: origin", [...new Set(concepts.filter((c) => c.area === FOREIGN).map(originOf))].map((o) => `<span><i style="background:#fff;border:3px solid ${ORIGIN_COLORS[o] || "#d9d4ca"}"></i>${originName(o)}</span>`), { closed: true }) +
     block("Shape: kind", Object.keys(D.kinds).map((k) => `<span>${kindSvg(k)}${D.kinds[k]}</span>`)
-      .concat(COMBINED ? [`<span class="hinweis">Theorems have a second outline.</span>`] : []), { cls: "zweispaltig", closed: true }) +
+      .concat(COMBINED ? [`<span class="hinweis">Concepts are polygons, theorems stars.</span>`] : []), { cls: "zweispaltig", closed: true }) +
     block("Lines and sizes", [
       `<span>${lineSvg('stroke="#a99e8c" stroke-width="1.3" marker-end="url(#pfeil)"')}${WORDS.arrow}</span>`,
       COMBINED ? `<span>${lineSvg('stroke="#5c8a4a" stroke-width="1.3" stroke-dasharray="1.5 3" marker-end="url(#pfeil)"')}the statement of theorem B uses concept A</span>` : "",
       isaEdges.length ? `<span>${lineSvg('stroke="#7a5aa0" stroke-width="1.3" stroke-dasharray="5 4"')}B is a special case of A</span>` : "",
-      `<span><svg width="26" height="14" class="form"><circle cx="13" cy="7" r="5" fill="#fff" stroke="#8a7f6e" stroke-width="2.6"/></svg>${PARTS.map((p) => p.cfg.foreignLabel).join("; ")}</span>`,
+      `<span><svg width="26" height="14" class="form"><circle cx="13" cy="7" r="5" fill="color-mix(in srgb, #8a7f6e 45%, white)" stroke="#8a7f6e" stroke-width="2.6"/></svg>${PARTS.map((p) => p.cfg.foreignLabel).join("; ")}</span>`,
       `<span><svg width="26" height="14" class="form"><circle cx="6" cy="7" r="2.5" fill="#ccc" stroke="#4b443b"/><circle cx="18" cy="7" r="5.5" fill="#ccc" stroke="#4b443b"/></svg>size: ${WORDS.many} depending on it</span>`,
       `<span class="hinweis">Hidden unless selected or switched on: “is a”, indirect dependencies (A → C when C uses B and B depends on A), edges only of other ${WORDS.proofWord.toLowerCase()}s (dashed), arrows from other areas${Object.keys(HUBS).filter((h) => byId.has(h)).map((h) => " and from " + byId.get(h).name).join("")}.</span>`,
     ], { closed: true });

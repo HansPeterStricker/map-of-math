@@ -18,7 +18,7 @@
 //   folder, prefix, name   folder, prefix of references to it ("ent"), name of the area in running text
 //   concepts, theorems     global names of the concept data and of the theorem data
 //   colors                 colour per key of `areas` (classes of concepts and theorems)
-//   shapes                 kind of theorem -> shape of the concept graph (as in theorem-page.js)
+//   shapes                 no longer used since 6 November 2026 (shapes from node-shapes.js)
 //   foreignArea            area key of concepts without a home folder yet ("basic")
 //   foreignLabel           text for them ("defined outside 11A")
 //   sources                prefix -> { data, page, name }: concept data of the other folders
@@ -203,14 +203,14 @@
   svg.classList.add("bip-graph");
   const gBands = el("g", { class: "baender" }, svg), gEdges = el("g", {}, svg), gNodes = el("g", {}, svg);
   const radius = (n) => Math.min(8.5, 3.5 + Math.sqrt(n.partners.length));
+  // shapes of the kinds: shared_scripts/node-shapes.js (concepts polygons, theorems stars; user, 6 November 2026)
   const shape = (g, n, r) => {
-    const kind = n.side === "R" ? (CFG.shapes || {})[n.d.kind] || "objekt" : n.d.kind;
-    const s = { class: "form", fill: n.area ? colorOf(n) : "#fff" };
-    if (kind === "konstruktion") return el("rect", { ...s, x: -r * 0.88, y: -r * 0.88, width: r * 1.76, height: r * 1.76, rx: 2 }, g);
-    if (kind === "invariante") return el("path", { ...s, d: `M0,${-r * 1.2}L${r * 1.2},0L0,${r * 1.2}L${-r * 1.2},0Z` }, g);
-    if (kind === "eigenschaft") return el("path", { ...s, d: `M0,${-r * 1.2}L${r * 1.1},${r * 0.8}L${-r * 1.1},${r * 0.8}Z` }, g);
-    if (kind === "morphismus") return el("polygon", { ...s, points: [0, 1, 2, 3, 4, 5].map((i) => { const a = (Math.PI / 3) * i; return `${r * 1.05 * Math.cos(a)},${r * 1.05 * Math.sin(a)}`; }).join(" ") }, g);
-    return el("circle", { ...s, r }, g);
+    const kind = n.d.kind, fill = n.area ? colorOf(n) : "#fff";
+    const e = el("path", { class: "form" + (window.NODE_SHAPES.outlined(kind) ? " umriss" : ""), fill, d: window.NODE_SHAPES.path(kind, r) }, g);
+    if (window.NODE_SHAPES.outlined(kind) && fill !== "#fff") {
+      e.setAttribute("fill", "#fff"); e.style.stroke = fill; e.style.strokeWidth = window.NODE_SHAPES.rimWidth(r) + "px";
+    }
+    return e;
   };
   const MAXLEN = 44; // longer names are shortened in the picture; the tooltip has the full name
   const short = (s) => (s.length <= MAXLEN ? s : s.slice(0, MAXLEN - 1).replace(/\s+\S*$/, "") + " …");
@@ -409,7 +409,7 @@
   // ------------------------------------------------------------ legend and switches (sidebar, as in the circle graphs)
   const kindSvg = (kind) => {
     const s = el("svg", { width: 18, height: 18, viewBox: "-9 -9 18 18", class: "form" });
-    shape(s, { side: "L", d: { kind }, area: "x" }, 6).setAttribute("style", "stroke:#4b443b;stroke-width:1;fill:#fbfaf6");
+    shape(s, { side: "L", d: { kind }, area: "x" }, 6).setAttribute("style", window.NODE_SHAPES.outlined(kind) ? "stroke:#4b443b;stroke-width:1.8;fill:#fff" : "stroke:#4b443b;stroke-width:1;fill:#fbfaf6");
     return s.outerHTML;
   };
   const block = (title, items, o = {}) =>
@@ -422,7 +422,7 @@
     block("Colour: MSC class", usedClasses.map((k) => `<span><i style="background:${CFG.colors[k] || "#ccc"}"></i>${areaName(k)}</span>`), { closed: true }) +
     (usedOrigins.length ? block("Concepts of other areas", usedOrigins.map((o) => `<span><i style="background:#fff;border:2px solid ${originColor(o)}"></i>${originName(o)}</span>`), { closed: true }) : "") +
     block("Shape: kind", Object.keys(C.kinds).map((k) => `<span>${kindSvg(k)}${C.kinds[k]}</span>`)
-      .concat(theoremKinds.map((k) => `<span>${kindSvg((CFG.shapes || {})[k] || "objekt")}${T.kinds[k] || k}</span>`)), { cls: "zweispaltig", closed: true }) +
+      .concat(theoremKinds.map((k) => `<span>${kindSvg(k)}${T.kinds[k] || k}</span>`)), { cls: "zweispaltig", closed: true }) +
     block("Lines and sizes", [
       `<span class="hinweis">Left the concepts, right the theorems. A line joins a concept to a theorem whose statement uses it. Larger points have more lines.</span>`,
       `<span class="hinweis">A click on a point marks its lines and partners: for a theorem the concepts of its statement (brown), for a concept the theorems using it (blue). Escape or a click beside the points clears the marking.</span>`,

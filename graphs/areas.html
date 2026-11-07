@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Graph of the areas</title>
+<title>Landscape of Mathematics</title>
 <link rel="icon" href="../scripts/site-icon.svg" type="image/svg+xml">
 <link rel="icon" href="../scripts/site-icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../scripts/site-icon-180.png">
@@ -17,8 +17,9 @@
      for now (their code stays) -->
 <header class="leiste">
   <div class="leiste-kopf">
-  <h1>Graph of the areas <span class="info" tabindex="0" title="Each point is one of the areas of these graphs; at the second level (More ▾) each area splits into its MSC classes. A band leads from X to Y when Y uses X: in a definition, in the statement of a theorem, in a proof, or because a node of Y also carries an MSC class of X. A click on a point marks it with its neighbours, a click on a band marks that connection; Escape or a click beside the points clears the marking. The contents were compiled with the help of a language model and have not been checked by a specialist.">ⓘ</span></h1>
-    <a class="uebersicht" href="index.html" title="Overview of all graphs">⌂ Overview</a>
+  <h1>Landscape of Mathematics <span class="info" tabindex="0" title="Each point is one of the areas of these graphs. A click on the region of an area zooms into it. A band leads from X to Y when Y uses X: in a definition, in the statement of a theorem, in a proof, or because a node of Y also carries an MSC class of X. A click on a point marks it with its neighbours, a click on a band marks that connection; Escape or a click beside the points clears the marking. The contents were compiled with the help of a language model and have not been checked by a specialist.">ⓘ</span></h1>
+    <span id="local-home-slot"></span>
+    <a class="uebersicht" href="index.html" title="Overview of all graphs">⌂<span class="ov-text"> Overview</span></a>
   </div>
   <div id="controls"></div>
 </header>
@@ -29,7 +30,7 @@
 <div class="app">
   <aside id="side">
     <div class="kopf">
-      <h1>Graph of the areas</h1>
+      <h1>Landscape of Mathematics</h1>
       <div class="einleitung">
         <p>Each point is one of the areas of these graphs; at the second level each area splits into its MSC
           classes. A band leads from X to Y when Y uses X: in a definition, in the statement of a theorem, in a proof, or
@@ -42,12 +43,14 @@
     </div>
     <div id="legend"></div>
   </aside>
-  <div class="graph"><svg id="areas" role="img" aria-label="Graph of the areas"></svg></div>
+  <div class="graph"><svg id="areas" role="img" aria-label="Landscape of Mathematics"></svg></div>
   <aside id="panel"></aside>
 </div>
 
 <!-- data:start -->
+<script src="../scripts/local-home.js"></script>
 <script src="shared_scripts/areas.js"></script>
+<script src="shared_scripts/node-shapes.js"></script>
 <script>window.AREA_CFG = [];</script>
 <script src="logic/data/concepts.js"></script>
 <script src="logic/data/theorem-graph.js"></script>
@@ -178,8 +181,56 @@
 <script src="mathematical-biology/data/concepts.js"></script>
 <script src="mathematical-biology/data/theorem-graph.js"></script>
 <script src="mathematical-biology/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="logic/data/methods.js"></script>
+<script src="model-theory/data/methods.js"></script>
+<script src="computability/data/methods.js"></script>
+<script src="set-theory/data/methods.js"></script>
+<script src="general-algebra/data/methods.js"></script>
+<script src="category-theory/data/methods.js"></script>
+<script src="elementary-number-theory/data/methods.js"></script>
+<script src="diophantine-number-theory/data/methods.js"></script>
+<script src="algebraic-number-theory/data/methods.js"></script>
+<script src="arithmetic-geometry/data/methods.js"></script>
+<script src="further-number-theory/data/methods.js"></script>
+<script src="field-theory/data/methods.js"></script>
+<script src="galois-theory/data/methods.js"></script>
+<script src="commutative-algebra/data/methods.js"></script>
+<script src="linear-algebra/data/methods.js"></script>
+<script src="associative-algebras/data/methods.js"></script>
+<script src="lie-theory/data/methods.js"></script>
+<script src="homological-algebra/data/methods.js"></script>
+<script src="k-theory/data/methods.js"></script>
+<script src="group-theory/data/methods.js"></script>
+<script src="representation-theory/data/methods.js"></script>
+<script src="algebraic-geometry/data/methods.js"></script>
+<script src="geometry/data/methods.js"></script>
+<script src="topology/data/methods.js"></script>
+<script src="global-analysis/data/methods.js"></script>
+<script src="analysis/data/methods.js"></script>
+<script src="functional-analysis/data/methods.js"></script>
+<script src="several-complex-variables/data/methods.js"></script>
+<script src="differential-equations/data/methods.js"></script>
+<script src="dynamical-systems/data/methods.js"></script>
+<script src="approximation-and-transforms/data/methods.js"></script>
+<script src="calculus-of-variations/data/methods.js"></script>
+<script src="combinatorics/data/methods.js"></script>
+<script src="graph-theory/data/methods.js"></script>
+<script src="numerical-analysis/data/methods.js"></script>
+<script src="computer-science/data/methods.js"></script>
+<script src="optimization/data/methods.js"></script>
+<script src="game-theory/data/methods.js"></script>
+<script src="information-theory/data/methods.js"></script>
+<script src="probability/data/methods.js"></script>
+<script src="statistics/data/methods.js"></script>
+<script src="mathematical-physics/data/methods.js"></script>
 <script src="shared_scripts/area-interiors.js"></script>
+<script>(function () { var m = /[#&]fields=(msc8|themes)\b/.exec(location.hash); document.write('<script src="shared_scripts/area-interiors-map-shape' + (m ? "-" + m[1] : "") + '.js"><\/script>'); })();</script>
+<script src="shared_scripts/area-interior-layouts.js"></script>
+<script src="shared_scripts/theorem-zoom.js"></script>
 <script src="shared_scripts/area-zoom.js"></script>
+<script src="shared_scripts/area-matrix.js"></script>
 <!-- data:end -->
 <script src="shared_scripts/area-nav.js"></script>
 <script src="shared_scripts/area-colours.js"></script>

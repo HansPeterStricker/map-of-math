@@ -3,7 +3,7 @@
 window.BIPARTITE_PAGE = {
   "folder": "lie-theory",
   "prefix": "lie",
-  "name": "Lie theory: Lie groups, Lie algebras and nonassociative algebras",
+  "name": "Lie theory",
   "concepts": "LIE_CONCEPTS",
   "theorems": "LIE_THEOREMS",
   "colors": {

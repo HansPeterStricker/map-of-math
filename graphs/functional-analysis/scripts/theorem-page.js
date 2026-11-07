@@ -101,7 +101,7 @@ window.CONCEPT_PAGE = {
     "lie": {
       "data": "LIE_THEOREMS",
       "page": "../lie-theory/theorems.html",
-      "title": "the theorem graph of Lie theory: Lie groups, Lie algebras and nonassociative algebras"
+      "title": "the theorem graph of Lie theory"
     },
     "ha": {
       "data": "HA_THEOREMS",
