@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
+//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,16 +18,16 @@
 window.FT_METHODS = {
   title: "Proof methods of field theory",
   methods: [
-    { id: "frobenius-argument", name: "Frobenius argument in characteristic p", size: "step", year: "1830/1910", yearNote: "The p-th power map in Galois (1830); systematic for fields of characteristic p with Steinitz (1910).", importance: 2, complexity: 3, subarea: "12E", field: [12], msc: ["12E"], msc5: "12E20",
+    { id: "frobenius-argument", name: "Frobenius argument in characteristic p", size: "step", importance: 2, area: "12E", field: [12], msc: ["12E"], msc5: "12E20",
       text: "Uses that x ↦ x<sup>p</sup> is a ring homomorphism in characteristic p and that its fixed points form the prime field. Proves the structure of finite fields, Fermat's little theorem in a field form and many congruences for binomial coefficients.",
       example: "ft:galois-group-of-finite-field",
       justifiedBy: ["ft:frobenius-endomorphism-homomorphism"],
       uses: ["ft:frobenius-endomorphism"] },
-    { id: "character-sums-finite-fields", name: "Character sums over finite fields", size: "tool", importance: 3, complexity: 3, subarea: "11T", field: [11, 12], msc: ["11T"], msc5: "11T24",
+    { id: "character-sums-finite-fields", name: "Character sums over finite fields", size: "tool", importance: 3, area: "11T", field: [11, 12], msc: ["11T"], msc5: "11T24",
       text: "Counts solutions of equations over a finite field by expanding indicator functions in additive and multiplicative characters, so that the count becomes a sum of Gauss and Jacobi sums whose absolute values are known. Proves Weil's formula for diagonal equations, the Hasse–Davenport relation and Ax's divisibility theorem.",
       example: "ft:weil-diagonal-equations",
       justifiedBy: ["ft:character-sum-orthogonality"],
-      year: 1801, yearNote: "Gauss sums in the Disquisitiones Arithmeticae (1801); Jacobi sums, Weil (1949). Jacobi and Weil (1949) developed the method further.",
-      people: ["carl-friedrich-gauss"] },
+      year: 1801,
+      who: "Gauss; Jacobi, Weil (1949)" },
   ],
 };

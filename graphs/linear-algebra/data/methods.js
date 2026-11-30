@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
+//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,28 +18,28 @@
 window.LA_METHODS = {
   title: "Proof methods of linear algebra",
   methods: [
-    { id: "row-reduction", name: "Gaussian elimination", size: "step", importance: 3, complexity: 2, subarea: "matrices", field: [15], msc: ["15A"], msc5: "15A06",
+    { id: "row-reduction", name: "Gaussian elimination", size: "step", importance: 3, area: "matrices", field: [15], msc: ["15A"], msc5: "15A06",
       text: "Transforms a matrix by elementary row operations into reduced row echelon form, which displays rank, kernel and solvability at once. Proves results on linear systems, rank and invertibility constructively; the same steps compute determinants.",
       example: "la:rouche-capelli",
       justifiedBy: ["la:gaussian-elimination"],
       uses: ["la:row-echelon-form"],
-      year: "-200/263", yearNote: "Nine Chapters on the Mathematical Art (compiled before AD 100, commentary by Liu Hui 263); Gauss (1809–10) for least squares.",
-      people: ["chinese-mathematicians"] },
-    { id: "dimension-count", name: "Dimension counting", size: "step", year: "1844/1930", yearNote: "Earliest source not determined.", importance: 3, complexity: 2, subarea: "spaces", field: [15], msc: ["15A"], msc5: "15A03",
+      year: 1810,
+      who: "Gauss; Chinese mathematics (Nine Chapters, before 100 AD)" },
+    { id: "dimension-count", name: "Dimension counting", size: "step", importance: 3, area: "spaces", field: [15], msc: ["15A"], msc5: "15A03",
       text: "Shows that a linear system has a non-zero solution, two subspaces intersect or a map is injective by comparing dimensions. More unknowns than equations, rank–nullity and Grassmann's formula are the usual forms.",
       example: "la:dimension-formula-subspaces",
       justifiedBy: ["la:rank-nullity"] },
-    { id: "normal-form-method", name: "Reduction to a normal form", size: "step", year: "1861/1870", yearNote: "Smith (1861), Weierstrass (1868), Jordan (1870).", importance: 3, complexity: 3, subarea: "spectral", field: [15], msc: ["15A"], msc5: "15A21",
+    { id: "normal-form-method", name: "Reduction to a normal form", size: "step", importance: 3, area: "spectral", field: [15], msc: ["15A"], msc5: "15A21",
       text: "Proves a statement about a matrix by choosing a basis in which it is diagonal, triangular or in Jordan form, where the statement is a calculation. Applies whenever the statement is invariant under conjugation.",
       example: "la:cayley-hamilton-theorem",
       justifiedBy: ["la:jordan-normal-form", "la:spectral-theorem"],
       uses: ["la:diagonalizable"] },
-    { id: "orthogonalization", name: "Orthogonalization", size: "step", importance: 2, complexity: 2, subarea: "forms", field: [15], msc: ["15A"], msc5: "15A63",
+    { id: "orthogonalization", name: "Orthogonalization", size: "step", importance: 2, area: "forms", field: [15], msc: ["15A"], msc5: "15A63",
       text: "Replaces a basis by an orthonormal one by subtracting projections step by step (Gram–Schmidt). Gives QR factorizations, orthogonal polynomials and orthonormal bases of inner product spaces.",
       example: "la:orthonormal-basis-existence",
       justifiedBy: ["la:gram-schmidt"],
       uses: ["la:orthonormal-family"],
       year: 1907,
-      people: ["jorgen-pedersen-gram", "erhard-schmidt"] },
+      who: "Gram, Schmidt" },
   ],
 };

@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
+//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,34 +18,34 @@
 window.OPT_METHODS = {
   title: "Proof methods of optimization and control",
   methods: [
-    { id: "duality-certificate", name: "Duality bound", size: "step", importance: 3, complexity: 2, subarea: "90C", field: [90], msc: ["90C"], msc5: "90C05",
+    { id: "duality-certificate", name: "Duality bound (dual certificate)", size: "step", importance: 3, area: "90C", field: [90], msc: ["90C"], msc5: "90C05",
       text: "Proves that a feasible solution is optimal, or bounds the optimum, by exhibiting a feasible solution of the dual problem with the same value. Behind min–max theorems in combinatorics (max-flow min-cut, Kőnig) and approximation algorithms.",
       example: "opt:max-flow-min-cut",
       justifiedBy: ["opt:weak-duality-lp", "opt:strong-duality-lp"],
-      year: 1947, yearNote: "Gale, Kuhn and Tucker (1951) used the bound systematically.",
-      people: ["john-von-neumann"] },
-    { id: "dynamic-programming", name: "Dynamic programming", size: "tool", importance: 3, complexity: 2, subarea: "90C", field: [90, 49], msc: ["90C", "49L"], msc5: "90C39",
+      year: 1947,
+      who: "von Neumann; Gale, Kuhn, Tucker" },
+    { id: "dynamic-programming", name: "Dynamic programming", size: "tool", importance: 3, area: "90C", field: [90, 49], msc: ["90C", "49L"], msc5: "90C39",
       text: "Solves an optimization over sequences of decisions by computing the value function backwards in time from Bellman's principle that tails of optimal policies are optimal. Gives the Hamilton–Jacobi–Bellman equation, algorithms for Markov decision processes and shortest paths.",
       example: "opt:value-iteration-convergence",
       justifiedBy: ["cv:bellman-principle", "opt:bellman-principle-of-optimality"],
       uses: ["opt:markov-decision-process"],
       year: 1957,
-      people: ["richard-bellman"] },
-    { id: "lp-relaxation-rounding", name: "Relaxation and rounding", size: "step", importance: 2, complexity: 3, subarea: "90C", field: [90, 68], msc: ["90C", "68W"], msc5: "90C27",
+      who: "Bellman" },
+    { id: "lp-relaxation-rounding", name: "Relaxation and rounding", size: "step", importance: 2, area: "90C", field: [90, 68], msc: ["90C", "68W"], msc5: "90C27",
       text: "Replaces an integer program by a linear or semidefinite relaxation, solves it and rounds the fractional solution, comparing its value with the relaxation. Gives approximation algorithms such as Goemans–Williamson for maximum cut.",
       example: "opt:goemans-williamson",
-      year: 1975, yearNote: "Goemans and Williamson (1995) extended it to semidefinite relaxations.",
-      people: ["laszlo-lovasz"] },
-    { id: "total-unimodularity-argument", name: "Integrality by total unimodularity", size: "step", importance: 2, complexity: 3, subarea: "90C", field: [90], msc: ["90C"], msc5: "90C10",
+      year: 1975,
+      who: "Lovász; Goemans, Williamson (1995)" },
+    { id: "total-unimodularity-argument", name: "Integrality by total unimodularity", size: "step", importance: 2, area: "90C", field: [90], msc: ["90C"], msc5: "90C10",
       text: "Shows that a linear program has an integral optimum by proving that its constraint matrix is totally unimodular, so that every vertex is integral. Turns combinatorial optimization problems on bipartite graphs and networks into linear programs.",
       example: "opt:integral-flow-theorem",
       justifiedBy: ["opt:tu-integral-polyhedron", "opt:incidence-matrices-tu"],
       year: 1956,
-      people: ["alan-j-hoffman", "joseph-kruskal"] },
-    { id: "pivotal-voter", name: "Pivotal voter argument", size: "step", importance: 2, complexity: 2, subarea: "91B", field: [91], msc: ["91B"], msc5: "91B14",
+      who: "Hoffman, Kruskal" },
+    { id: "pivotal-voter", name: "Pivotal voter argument", size: "step", importance: 2, area: "91B", field: [91], msc: ["91B"], msc5: "91B14",
       text: "Changes the preference profile one voter at a time and finds the voter at whose change the social outcome flips; independence of irrelevant alternatives then shows that this voter decides other comparisons as well, so she is a dictator. Short proofs of Arrow's and the Gibbard–Satterthwaite theorems.",
       example: "opt:arrow-impossibility",
-      year: 1980, yearNote: "Geanakoplos (2005) used it for short proofs of Arrow's theorem.",
-      people: ["salvador-barbera"] },
+      year: 1980,
+      who: "Barberá; Geanakoplos (2005)" },
   ],
 };

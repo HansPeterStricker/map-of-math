@@ -16,12 +16,7 @@
   // the seven main groups of the MSC (default), the same with number theory and discrete mathematics separate, or eight
   // groups by subject
   const fieldsAsked = (location.hash.match(/fields=(\w+)/) || [])[1];
-  // since 10 November 2026 the default is "By subject (8)" (user: "Ich lege mich jetzt mal auf die 8 subjects fest"); MSC (7)
-  // and MSC (8) stay reachable by the address (#fields=msc, #fields=msc8); the button of MSC (7) is greyed. MSC (8) is on hold
-  // since todo B573 (user, 20 November 2026: "Genaus Groups MSC(8)"): no button, only by the address and for the generator
-  // (tests/make-chrono-layout.js forms its groups from this list), resumed with todo B574
-  const DEFAULT_GROUPING = "themes";
-  const GROUPING = ["msc", "msc8", "themes"].includes(fieldsAsked) ? fieldsAsked : DEFAULT_GROUPING;
+  const GROUPING = ["msc8", "themes"].includes(fieldsAsked) ? fieldsAsked : "msc";
   const MSC7 = [
     { key: "foundations", name: "Logic and foundations (03)", hue: 30, sat: 22, from: 3, to: 4 },
     { key: "discrete", name: "Number theory and discrete mathematics (11, 05)", hue: 2, sat: 62, codes: [11, 5] },
@@ -42,9 +37,7 @@
     { key: "space", name: "Space", hue: 128, sat: 38, folders: ["geometry", "topology", "algebraic-geometry", "global-analysis"] },
     { key: "change", name: "Change", hue: 278, sat: 36, folders: ["analysis", "functional-analysis", "several-complex-variables", "differential-equations", "dynamical-systems", "approximation-and-transforms", "calculus-of-variations"] },
     { key: "chance", name: "Chance", hue: 42, sat: 70, folders: ["probability", "statistics"] },
-    // one word like the other groups (user, 30 November 2026: "Kürzeres Label für 'Discrete and Computation' Denke nach"; todo
-    // B821): six of its eight areas are about procedures and their limits; the key stays
-    { key: "discrete", name: "Computation", hue: 176, sat: 48, folders: ["combinatorics", "graph-theory", "computer-science", "computability", "game-theory", "information-theory", "numerical-analysis", "optimization"] },
+    { key: "discrete", name: "Discrete and computation", hue: 176, sat: 48, folders: ["combinatorics", "graph-theory", "computer-science", "computability", "game-theory", "information-theory", "numerical-analysis", "optimization"] },
     { key: "applications", name: "Applications", hue: 330, sat: 50, folders: ["mathematical-physics", "mathematical-biology"] },
   ];
   const GROUPS = GROUPING === "themes" ? THEMES : GROUPING === "msc8" ? MSC8 : MSC7;
@@ -113,9 +106,6 @@
     const t = sym || "";
     return `<text class="symbol" style="font-size:${(r * (t.length > 2 ? 0.8 : t.length > 1 ? 1.0 : 1.35)).toFixed(1)}px">${esc(t)}</text>`;
   }
-  // The point of an area as a small picture (todo B214, R3: one drawer for the points of both legends): an svg of the class
-  // cls with the circle of radius 10 and the symbol as on the map (symbolMarkup with the same ratio of symbol to radius)
-  const pointSvg = (folder, fill, cls) => `<svg class="${cls || "lg-sym"}" viewBox="-11 -11 22 22"><circle r="10" fill="${fill}"/>${symbolMarkup(SYMBOL[folder], 10, fill)}</svg>`;
   // one shape per area within its group, in the order of the group
   const SHAPES = ["circle", "square", "triangle", "diamond", "pentagon", "star", "hexagon", "triangle-down", "cross", "ring", "half", "bar"];
   const shapeOf = (folder) => { const F = groupOf.get(folder); return F ? SHAPES[F.folders.indexOf(folder) % SHAPES.length] : "circle"; };
@@ -156,27 +146,6 @@
     }
     return wx;
   }
-  // The same sum as crossings(list) for many calls with one list (the local search of circleSorted called crossings 1592
-  // times for the 43 areas, about 1.1 s of the loading of areas.html; todo B295, L1): the weights √(w·w′) of the pairs once in
-  // a table, the positions per call in typed arrays. The pairs are added in the order of crossings, so the sum is the same
-  // number.
-  function crossingCounter(list) {
-    const n = list.length, T = new Float64Array(n * n), A = new Float64Array(n), B = new Float64Array(n), C = new Float64Array(n), D = new Float64Array(n);
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) T[i * n + j] = Math.sqrt(list[i].w * list[j].w);
-    return () => {
-      for (let i = 0; i < n; i++) { const c = list[i].a.pos, d = list[i].b.pos; C[i] = c; D[i] = d; A[i] = Math.min(c, d); B[i] = Math.max(c, d); }
-      let wx = 0;
-      for (let i = 0; i < n; i++) {
-        const a = A[i], b = B[i], row = i * n;
-        for (let j = i + 1; j < n; j++) {
-          // without branches (they are not predictable here): 1 or 0 times the weight; adding 0 leaves the sum as it is
-          const c = C[j], d = D[j], shared = (c === a) | (c === b) | (d === a) | (d === b), cross = ((a < c) & (c < b)) ^ ((a < d) & (d < b));
-          wx += (cross & (shared ^ 1)) * T[row + j];
-        }
-      }
-      return wx;
-    };
-  }
   const arcLength = (pairs) => pairs.reduce((s, p) => s + p.w * angDist(p.a.angle, p.b.angle), 0);
   // local search: move one unit within its group, reverse a group, move whole groups; cost = arc length + mu ×
   // weighted crossings (pairs with at least 3 single edges), mu chosen so that both parts weigh the same at the start
@@ -184,9 +153,8 @@
     const groups = GROUPS.concat([GRAY]).map((F) => units.filter((u) => u.F === F).sort((a, b) => rank(a.folder ? a.folder.folder : "") - rank(b.folder ? b.folder.folder : "") || (a.code < b.code ? -1 : 1))).filter((g) => g.length);
     const cross = pairs.filter((p) => p.w >= 3);
     slots(groups, gap);
-    const crossed = crossingCounter(cross);
-    const L0 = arcLength(pairs), X0 = crossed(), mu = X0 ? L0 / X0 : 0;
-    const cost = () => { slots(groups, gap); return arcLength(pairs) + mu * crossed(); };
+    const L0 = arcLength(pairs), X0 = crossings(cross), mu = X0 ? L0 / X0 : 0;
+    const cost = () => { slots(groups, gap); return arcLength(pairs) + mu * crossings(cross); };
     let best = cost();
     const tryMove = (arr, i, j) => {
       const [x] = arr.splice(i, 1); arr.splice(j, 0, x);
@@ -358,9 +326,9 @@
   const areaPath = (pts, pad) => "M" + ringOf(pts, pad).map((q) => q.x.toFixed(1) + "," + q.y.toFixed(1)).join("L") + "Z";
 
   window.AREA_LAYOUT = {
-    GROUPS, GRAY, GROUPING, DEFAULT_GROUPING, GRADED,
+    GROUPS, GRAY, GROUPING, GRADED,
     groupOf: (folder) => groupOf.get(folder) || GRAY,
     shade: (folder) => shade.get(folder),
-    circleSorted, layoutC3, areaPath, hull, SYMBOL, SYMBOL_DRAW, symbolMarkup, pointSvg, shapeOf, shapePath,
+    circleSorted, layoutC3, areaPath, hull, SYMBOL, SYMBOL_DRAW, symbolMarkup, shapeOf, shapePath,
   };
 })();

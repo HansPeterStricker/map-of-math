@@ -2,10 +2,10 @@
 // accepted). Used by graphs/areas.html (shared_scripts/area-zoom.js: a click on a theorem inside a zoomed area) and by
 // the sketch itself; both give the same options, so data, levels, layout, drawing and animation exist only here.
 //   - A click on a theorem: the whole map moves and grows (moveMap of the page), the theorem fixed in it, until the
-//     theorem stands at its place at the right of the view (since 7 November 2026; before at the left); at the same time all other theorems of its proof tree glide on
+//     theorem stands at its place at the left of the view; at the same time all other theorems of its proof tree glide on
 //     straight lines from their points on the map to their places (never away from their targets), deeper levels a
 //     little slower; their points on the map are hidden (hideOnMap).
-//   - One proof per theorem (at first the standard proof), a tree from left to right (the theorem at the right; until 7 November 2026 from right to left); levels by the fewest steps (the
+//   - One proof per theorem (at first the standard proof), a tree from right to left (the theorem at the left); levels by the fewest steps (the
 //     direct premises in level 1). Form C of the proof nodes (user, 7 November 2026: "Ja, mit A und C umsetzen"): between
 //     every theorem and its premises stands a proof node ⊣ of the proof shown; the premises lead to the proof node, the
 //     proof node to the theorem (a hyperedge: all premises together). The other proofs of a theorem stand as pale proof
@@ -29,7 +29,6 @@
 //   hideOnMap(set|null)     hide the points of these keys on the map (null: show all)
 //   showTip(html, ev), moveTip(ev), hideTip()
 //   onChange()   after every change of the view (toolbar, address)
-//   frame()      optional: the free part of the picture { x0, y0, x1, y1 } the tree is fitted into (default the whole)
 //   levelRule    "short" (fewest steps, default) or "long" (longest path; only the sketch offers it)
 //   active       optional Map key -> index of the proof shown
 // Keys of theorems are "<folder>:<id>".
@@ -66,18 +65,6 @@
   // shapes of the kinds: shared_scripts/node-shapes.js (theorems are stars; user, 6 November 2026)
   function shapePath(kind, r) {
     return window.NODE_SHAPES.path(kind, r);
-  }
-  // In the proof tree circles instead of stars (user, 8 November 2026: "Im Beweisgraph statt Sterne Kreise, evtl. mit
-  // kleinen Ausbuchtungen"): a circle of radius r with one small bump per point of the star of the kind (theorem and
-  // conjecture 5; the kinds lemma, corollary and axiom are gone, todo B333), the first bump at the top
-  const BUMPS = { theorem: 5, conjecture: 5 };
-  function bumpPath(kind, r) {
-    const n = BUMPS[kind] || 5, N = 120, pts = [];
-    for (let i = 0; i < N; i++) {
-      const a = (2 * Math.PI * i) / N - Math.PI / 2, c = Math.cos(n * (a + Math.PI / 2)), q = r * (1 + 0.13 * Math.pow(Math.max(0, c), 6));
-      pts.push((q * Math.cos(a)).toFixed(2) + "," + (q * Math.sin(a)).toFixed(2));
-    }
-    return "M" + pts.join("L") + "Z";
   }
   const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -188,11 +175,11 @@
     v.level = lev;
     v.depth = Math.max(...lev.values());
   }
-  // Proofs lead from left to right to the theorem (user, 7 November 2026; from 6 November 2026 right to left, before top
-  // to bottom): the theorem at the right, one column per level to the left of it, ordered by the places on the map (from top to
+  // Proofs lead from right to left to the theorem (user, 6 November 2026; until then a tree from top to bottom): the
+  // theorem at the left, one column per level to the right of it, ordered by the places on the map (from top to
   // bottom), then by the mean place of the users at the left and of the premises at the right (six rounds); fitted into
   // the picture W × H, at most 1.4 times
-  function layout(v, W, H, mapPos, frame) {
+  function layout(v, W, H, mapPos) {
     const rows = [];
     for (const [k, l] of v.level) (rows[l] = rows[l] || []).push(k);
     for (let l = 0; l <= v.depth; l++) rows[l] = rows[l] || [];
@@ -203,7 +190,7 @@
     v.mode = "fan";
     // SX: distance of the columns (levels), SY: distance of the theorems within a column; x below is the place within the
     // column (drawn vertically)
-    const SX = 205, SY = 84;
+    const SX = 205, SY = 64;
     const x = new Map([[v.root, 0]]);
     const place = (row) => row.forEach((k, i) => x.set(k, (i - (row.length - 1) / 2) * SY));
     for (let l = 1; l <= v.depth; l++) { rows[l].sort((a, b) => start(a)[1] - start(b)[1]); place(rows[l]); }
@@ -215,18 +202,14 @@
       for (let l = 1; l <= v.depth; l++) { rows[l].sort((a, b) => bary(a, users(a).filter((u) => v.level.get(u) < l)) - bary(b, users(b).filter((u) => v.level.get(u) < l))); place(rows[l]); }
       for (let l = v.depth - 1; l >= 1; l--) { rows[l].sort((a, b) => bary(a, prems(a)) - bary(b, prems(b))); place(rows[l]); }
     }
-    // since 7 November 2026 (evening; user: "Und der Beweis geht von links nach rechts, sollte er immer schon!") the
-    // premises stand at the left, the theorem at the right: level l in column -l
-    for (const [k, l] of v.level) pos.set(k, [-l * SX, x.get(k)]);
+    for (const [k, l] of v.level) pos.set(k, [l * SX, x.get(k)]);
     const ps = [...pos.values()];
-    // room at the right for the name of the theorem below it (bold, up to 30 characters), at the left for the names of
+    // room at the left for the name of the theorem below it (bold, up to 30 characters), at the right for the names of
     // the last column
-    const x0 = Math.min(...ps.map((p) => p[0])) - 115, x1 = Math.max(...ps.map((p) => p[0])) + 140;
+    const x0 = Math.min(...ps.map((p) => p[0])) - 140, x1 = Math.max(...ps.map((p) => p[0])) + 115;
     const y0 = Math.min(...ps.map((p) => p[1])) - 34, y1 = Math.max(...ps.map((p) => p[1])) + 34;
-    // F: optional free part of the picture { x0, y0, x1, y1 } (areas.html: right of the legend, left of the card)
-    const F = frame && frame.x1 - frame.x0 > 200 && frame.y1 - frame.y0 > 150 ? frame : { x0: 0, y0: 0, x1: W, y1: H };
-    const s = Math.min((F.x1 - F.x0) / (x1 - x0), (F.y1 - F.y0) / (y1 - y0), 1.4);
-    for (const [k, p] of pos) pos.set(k, [(F.x0 + F.x1) / 2 + (p[0] - (x0 + x1) / 2) * s, (F.y0 + F.y1) / 2 + (p[1] - (y0 + y1) / 2) * s]);
+    const s = Math.min(W / (x1 - x0), H / (y1 - y0), 1.4);
+    for (const [k, p] of pos) pos.set(k, [W / 2 + (p[0] - (x0 + x1) / 2) * s, H / 2 + (p[1] - (y0 + y1) / 2) * s]);
     v.pos = pos;
   }
   // number of theorems below a theorem with the standard proofs (lists of the sketch)
@@ -276,9 +259,7 @@
     if (!p) return "";
     const name = p.name || (i === 0 ? "Standard proof" : "Proof " + (i + 1));
     let s = `<b>${richHtml(name)}</b>${ps.length > 1 ? ` <small>(proof ${i + 1} of ${ps.length})</small>` : ""}`;
-    // the persons of the proof (todo B360.7, PERSON_ROLES.proofByline)
-    const by = window.PERSON_ROLES ? window.PERSON_ROLES.proofByline(t, i) : "";
-    if (by || p.year) s += `<br>${esc(by)}${p.year ? (by ? " " : "") + "(" + esc(String(p.year)) + ")" : ""}`;
+    if (p.who || p.year) s += `<br>${richHtml(p.who || "")}${p.year ? (p.who ? " " : "") + "(" + esc(String(p.year)) + ")" : ""}`;
     const n = (p.premises || []).length;
     s += "<br>" + (n ? `${n} premise${n === 1 ? "" : "s"}` : p.fromDefinitions ? "No premises: uses only definitions and axioms of the area" : p.foundation || t.foundation ? "No premises in these graphs: rests on a theory outside them" : "No premises");
     return s;
@@ -337,12 +318,7 @@
     // "Entities"; the chosen theorem at least the radius of level 5
     // since 7 November 2026 (user: "in dem sofort die Knoten allesamt deutlich größer werden müssen, sodass man ihre Farbe
     // sieht") twice those radii, at least 6 px; the chosen theorem at least 16 px
-    // since 7 November 2026 (evening; user: "Im Beweisgraph alle Knoten gleich groß (so gross wie die größten zur Zeit, wir
-    // haben genug Platz) und gross genug, dass das Gebietssymbol im Stern Platz hat") one radius for all, 20 px times the
-    // slider; the symbol of the area of each theorem stands inside its star (radiusByImportance is the former rule)
-    const radius = (v, k) => 17 * (o.nodeScale ? o.nodeScale() : 1);
-    // eslint-disable-next-line no-unused-vars
-    const radiusByImportance = (v, k) => { const t = v.nodes.get(k).t, NS = window.NODE_SHAPES, f = o.nodeScale ? o.nodeScale() : 1, r = Math.max(6, 2 * NS.radius(t.importance || 2)) * f; return k === v.root ? Math.max(16 * f, r) : r; };
+    const radius = (v, k) => { const t = v.nodes.get(k).t, NS = window.NODE_SHAPES, f = o.nodeScale ? o.nodeScale() : 1, r = Math.max(6, 2 * NS.radius(t.importance || 2)) * f; return k === v.root ? Math.max(16 * f, r) : r; };
     function render(v, from) {
       clear();
       v.el = new Map();
@@ -352,10 +328,7 @@
         g.dataset.key = k;
         const big = k === v.root, rr = radius(v, k);
         // own theorems and theorems of other areas alike: full colour of the group of their area, white rim (7 November 2026)
-        const path = el("path", { d: bumpPath(n.t.kind, rr), stroke: "#fff", "stroke-width": 1.2 }, g);
-        // the symbol of its area inside the star (not for conjectures, whose inside is white)
-        const ALs = window.AREA_LAYOUT, fs = folderOf(k);
-        if (ALs && ALs.SYMBOL && ALs.SYMBOL[fs] && n.t.kind !== "conjecture") { const sg = el("g", { class: "tz-symbol-innen", "pointer-events": "none" }, g); sg.innerHTML = ALs.symbolMarkup(ALs.SYMBOL[fs], 0.75 * rr, o.groupColour(fs)); }
+        const path = el("path", { d: shapePath(n.t.kind, rr), stroke: "#fff", "stroke-width": 1.2 }, g);
         g.addEventListener("click", (ev) => { ev.stopPropagation(); clickNode(k); });
         hover(g, () => tipNode(k));
         v.el.set(k, { g, path });
@@ -363,8 +336,7 @@
         // areas after their unfolding)
         const np = (n.t.proofs || []).length;
         if (np && (!n.foreign || expanded.has(k))) {
-          // the arc mirrored: the proof nodes stand left of the theorem, towards its premises (proofs run left to right)
-          const arc = window.NODE_SHAPES.proofArc(np, rr).map((q) => Object.assign({}, q, { x: -q.x, angle: 180 - q.angle })), list = [];
+          const arc = window.NODE_SHAPES.proofArc(np, rr), list = [];
           const stem = el("line", { class: "tz-stamm tz-fade", "stroke-width": 1.2 }, edgeG);
           arc.forEach((q, i) => {
             const pg = el("g", { class: "tz-beweis tz-fade", style: "cursor:pointer" }, nodeG);
@@ -427,14 +399,12 @@
           p.setAttribute("stroke-width", shown ? 2 : 1.3);
         });
         P.stem.setAttribute("stroke", on ? "#4a453d" : "#cfc8bb");
-        // no arrow heads: the proof runs from left to right (user, 9 November 2026: "Im Beweisgraphen werden wir keine
-        // Pfeilspitzen mehr brauchen, links nach rechts gibt die Richtung vor")
-        P.stem.removeAttribute("marker-end");
+        P.stem.setAttribute("marker-end", `url(#tz-arr-${on ? "on" : "off"})`);
       }
       v.edges.forEach((e, i) => {
         const on = v.edgeOn(e), l = v.edgeEl[i];
         l.setAttribute("stroke", on ? "#4a453d" : "#cfc8bb");
-        l.removeAttribute("marker-end");
+        l.setAttribute("marker-end", `url(#tz-arr-${on ? "on" : "off"})`);
         l.dataset.on = on ? 1 : 0;
       });
       if (labelsDone) drawLabels(v);
@@ -506,7 +476,7 @@
       const total = out ? 900 : v.fromMap ? Math.max(MAP_MS, 850 + 90 * Math.max(0, v.depth - 1)) : 280 + 170 * Math.max(0, v.depth - 1) + 900;
       const t0 = performance.now();
       const tick = (now) => {
-        const t = Math.max(0, Math.min(total, now - t0));
+        const t = Math.min(total, now - t0);
         frame(v, out ? Math.max(0, 900 - t) : t, false);
         if (out) {
           // back: the nodes glide to their places on the map while the map returns
@@ -542,8 +512,7 @@
         const n = v.nodes.get(k), p = v.pos.get(k);
         const name = plain(n.t.name).length > 30 ? plain(n.t.name).slice(0, 29) + "…" : n.t.name;
         // theorems of other areas: the symbol of their area before the name (a small circle of 12 px)
-        // (until 7 November 2026; since then the symbol stands inside the star)
-        const sym = 0;
+        const sym = n.foreign ? 14 : 0;
         const w = plain(name).length * 6.1 + 4 + sym, h = 13, big = k === v.root;
         const r = radius(v, k);
         const below = [p[0] - w / 2, p[1] + r + 3], above = [p[0] - w / 2, p[1] - r - 3 - h], right = [p[0] + r + 4, p[1] - h / 2], left = [p[0] - r - 4 - w, p[1] - h / 2];
@@ -587,7 +556,7 @@
       const v = build(root, { home, act, expanded });
       highlight(v, act); levels(v, levelRule);
       const mp = mapPos();
-      layout(v, W, H, mp, o.frame && o.frame());
+      layout(v, W, H, mp);
       // new theorems fly in from where their point stands on the zoomed map (theorems of other areas from the theorem
       // that uses them); theorems no longer needed have already vanished, since render() rebuilds the view
       if (old) {

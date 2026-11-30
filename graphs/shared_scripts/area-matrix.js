@@ -2,7 +2,7 @@
 // layout "Matrix", shared_scripts/area-graph.js) and the sketch graphs/skizzen/area-matrix.html.
 //
 // Row X (the area used), column Y (the area using it), cell = number of single edges from X to Y, from the edges of
-// window.AREA_GRAPH_BUILD (area-graph.js) exactly as areas.html counts them: kinds def, stmt, proof and method, standard proofs
+// window.AREA_GRAPH_BUILD (area-graph.js) exactly as areas.html counts them: kinds def, stmt and proof, standard proofs
 // and definitions only (single edges minus the alternative ones); the kind "msc" is not shown, edges within an area are
 // not counted by AREA_GRAPH_BUILD (white diagonal, user 6 November 2026).
 // Cells (user, 6 November 2026): "In each matrix cell a number + colour, colour for the kind of relation, colour shaded
@@ -17,7 +17,7 @@
 //
 //   const M = AREA_MATRIX.create(G, AL)   G from AREA_GRAPH_BUILD, AL = window.AREA_LAYOUT
 //   const V = M.render(parentGroup)       draws the matrix with its top left corner at 0,0 (size M.geo.WIDTH × HEIGHT)
-//   V.paint({ kind, min, numbers })      kind: all | def | stmt | proof | method | none (areas.html: one kind or none, todo B152)
+//   V.paint({ kind, min, numbers })      kind: all | def | stmt | proof | none
 //   V.mark({ rows: [i], cols: [j], cell: [i, j] | null })
 // Elements for the events of the page: cells g.mx-zelle with data-r, data-c (indices in M.order); names and sums with
 // data-area (the key of the unit).
@@ -46,7 +46,7 @@
     const st = document.createElement("style");
     st.id = "area-matrix-style";
     st.textContent = `
-      .mx text { font-family: var(--bild-schrift); }
+      .mx text { font-family: "Source Serif 4", Georgia, serif; }
       .mx .mx-grund { fill: #fff; }
       .mx .mx-block { opacity: 0.07; }
       .mx .mx-diagonale { fill: #ffffff; }
@@ -100,10 +100,7 @@
       if (!n) return;
       count[e.kind].set(key, n);
       edge[e.kind].set(key, e);
-      // an undirected kind (the analogies, todo B377.7) fills both cells of the pair: the matrix is symmetric for it
-      if ((G.KINDS.find((k) => k.key === e.kind) || {}).undirected) { const back = e.to.key + ">" + e.from.key; count[e.kind].set(back, n); edge[e.kind].set(back, e); }
-      // "all" (the order of the rows) without the methods (todo B152), so that the order stays as before
-      if ((G.KINDS.find((k) => k.key === e.kind) || {}).weight) count.all.set(key, (count.all.get(key) || 0) + n);
+      count.all.set(key, (count.all.get(key) || 0) + n);
     });
 
     // ------------------------------------------------------------ order

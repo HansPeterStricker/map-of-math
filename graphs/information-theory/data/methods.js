@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
+//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,29 +18,29 @@
 window.IT_METHODS = {
   title: "Proof methods of information theory",
   methods: [
-    { id: "random-coding", name: "Random coding", size: "tool", importance: 3, complexity: 3, subarea: "channel", field: [94], msc: ["94A"], msc5: "94A24",
+    { id: "random-coding", name: "Random coding", size: "tool", importance: 3, area: "channel", field: [94], msc: ["94A"], msc5: "94A24",
       text: "Shows that good codes exist by choosing codewords at random and proving that the average error probability, over the choice of the code, tends to zero below capacity. Shannon's proof of the channel coding theorem; an early instance of the probabilistic method.",
       example: "it:channel-coding-theorem",
       justifiedBy: ["it:joint-aep"],
       year: 1948,
-      people: ["claude-shannon"] },
-    { id: "typical-sets", name: "Typical sets", size: "step", importance: 2, complexity: 3, subarea: "source", field: [94], msc: ["94A"], msc5: "94A15",
+      who: "Shannon" },
+    { id: "typical-sets", name: "Typical sets", size: "step", importance: 2, area: "source", field: [94], msc: ["94A"], msc5: "94A15",
       text: "Restricts attention to the sequences whose empirical entropy is close to the true entropy; they carry almost all probability and number about 2<sup>nH</sup>. Proves the source coding theorem and, jointly, the channel coding and Slepian–Wolf theorems.",
       example: "it:source-coding-theorem",
       justifiedBy: ["it:aep"],
-      year: 1948, yearNote: "McMillan (1953) made the argument rigorous for ergodic sources.",
-      people: ["claude-shannon"] },
-    { id: "entropy-method", name: "Entropy method", size: "tool", importance: 2, complexity: 3, subarea: "entropy", field: [94, 5], msc: ["94A", "05D"], msc5: "94A17",
+      year: 1948,
+      who: "Shannon; McMillan (1953)" },
+    { id: "entropy-method", name: "Entropy method", size: "tool", importance: 2, area: "entropy", field: [94, 5], msc: ["94A", "05D"], msc5: "94A17",
       text: "Bounds the number of objects by the entropy of a uniformly random one and estimates that entropy with the chain rule and subadditivity (Shearer's lemma). Proves Brégman's theorem, bounds on independent sets and projections.",
       example: "it:shearer-lemma",
       justifiedBy: ["it:entropy-chain-rule", "it:entropy-subadditivity"],
       year: 1986,
-      people: ["fan-chung", "ronald-graham", "peter-frankl", "james-b-shearer"] },
-    { id: "sphere-packing-count", name: "Ball counting in Hamming space", size: "step", importance: 2, complexity: 2, subarea: "codes", field: [94], msc: ["94B"], msc5: "94B65",
+      who: "Chung, Graham, Frankl, Shearer" },
+    { id: "sphere-packing-count", name: "Ball counting in Hamming space", size: "step", importance: 2, area: "codes", field: [94], msc: ["94B"], msc5: "94B65",
       text: "Bounds the size of a code from above by packing disjoint Hamming balls around the codewords, and from below by greedily choosing codewords outside the balls already covered. Gives the Hamming and Gilbert–Varshamov bounds.",
       example: "it:hamming-bound",
       justifiedBy: ["it:hamming-ball-volume"],
-      year: 1950, yearNote: "Gilbert (1952) used the count for the lower bound.",
-      people: ["richard-hamming"] },
+      year: 1950,
+      who: "Hamming; Gilbert (1952)" },
   ],
 };

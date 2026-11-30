@@ -73,13 +73,6 @@
         const c = cById.get(n.id);
         if (!c) return; // shared node of another folder (e.g. ent:integer in set theory): its definition lives there
         [].concat(c.uses || [], c.isA || []).forEach((u) => { if (index.has(u)) { add(u, n.id, "def"); used.get(n.id).push(u); } });
-        // the theorems that make the definition well-defined (field wellDefinedBy, todo B377.7, plan task 9) count as used in
-        // the view "both", in the folder itself; a theorem that names the concept in its statement is left out (it speaks of
-        // its object; graphs/DATENMODELL.md 2.1)
-        if (view === "both") (Array.isArray(c.wellDefinedBy) ? c.wellDefinedBy : []).forEach((w) => {
-          const t = w && typeof w.theorem === "string" && !w.theorem.includes(":") ? tById.get(w.theorem) : null;
-          if (t && index.has("t." + w.theorem) && !(t.concepts || []).includes(c.id)) { add("t." + w.theorem, n.id, "def"); used.get(n.id).push("t." + w.theorem); }
-        });
       }
     });
     // logical depth inside the view: 1 + the largest depth of the own nodes used (1 if none); cycles cut
@@ -426,7 +419,7 @@
     return measures(V, pos, res.frame, cells.kappaGrid(res.cells.map((c) => ({ x: c.x, y: c.y })), res.group), P.ms);
   }
 
-  const api = { ASPECT, MIN_CLASS, CELL_OPTIONS, START_OPTIONS, importance, freeNodes, sectorsOf, sectorIndex, buildView, ellipse, polygonGrid, gridOf, inside, rayDist, layoutA, layoutB, pack, unpack, measures, measuresA, measuresB, crossings, pearson };
+  const api = { ASPECT, MIN_CLASS, CELL_OPTIONS, START_OPTIONS, importance, freeNodes, buildView, ellipse, polygonGrid, gridOf, inside, rayDist, layoutA, layoutB, pack, unpack, measures, measuresA, measuresB, crossings, pearson };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ZOOM_LAYOUTS = api;
 })(typeof window !== "undefined" ? window : this);
