@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
+//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,7 +18,7 @@
 window.AA_METHODS = {
   title: "Proof methods of associative rings and algebras",
   methods: [
-    { id: "radical-reduction", name: "Reduction modulo the Jacobson radical", size: "step", importance: 2, area: "16N", field: [16], msc: ["16N"], msc5: "16N20",
+    { id: "radical-reduction", name: "Reduction modulo the Jacobson radical", size: "step", year: "1907/1945", yearNote: "Wedderburn (1907); Jacobson (1945).", importance: 2, complexity: 3, subarea: "16N", field: [16], msc: ["16N"], msc5: "16N20",
       text: "Proves a statement about an artinian ring by proving it for the semisimple quotient by the radical, where Artin–Wedderburn applies, and lifting idempotents or generators back. Used for projective covers, blocks and Wedderburn's principal theorem.",
       example: "aa:wedderburn-principal-theorem",
       justifiedBy: ["aa:lifting-idempotents", "aa:artin-wedderburn"],

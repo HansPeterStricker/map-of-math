@@ -1,0 +1,42 @@
+// Theories and programs with their home in elementary-number-theory/ (todo B305; skill .claude/skills/15-adding-theories). Written once by
+// graphs/tests/migrate-theories.js from reports/B305 2026-11-13 Theorien/sammlung.json and ordnung-*.json; edited by hand since.
+// A theory is a body of own concepts and theorems around at least one proved central theorem that a proof can presuppose as a
+// whole; a formal system (formal: true) is an axiom system, a logic or a calculus; a program is a body of guiding conjectures or
+// ideas whose goal is not or only partly reached (GLOSSAR.md). Model: reports/B305 2026-11-13 Theorien/datenmodell.md; check:
+// node graphs/tests/check-theories.js elementary-number-theory.
+//
+// Fields of an entry:
+//   id, name        identifier (unique among the theories of this file) and English name
+//   kind            "theory" or "program"
+//   formal          true at a formal system (optional)
+//   state           only programs: "open" | "partly-realized" | "realized" | "abandoned"
+//   aliases         further names (optional; rules of graphs/CLAUDE.md 2.1)
+//   importance      1 to 5 (skill 20); complexity 1 to 5 (skill 50: of the central statements, at a program of its goal)
+//   subarea, field, msc, msc5   classification as for theorems; the first class of msc gives the home folder
+//   year, who       origin (optional)
+//   goal            only programs, required: the goal in one or two sentences
+//   formula         only formal systems: the axioms in short form
+//   text            what the theory describes and what its central statements achieve
+//   concepts        concepts in which the theory is formulated without belonging to it (optional)
+//   isA             concepts of which the theory is a case (optional; formal systems)
+//   uses            theories this one builds on (optional)
+//   partOf          theories or programs this one is a part of (optional)
+//   central         the central theorems of a theory or the guiding conjectures of a program; a subset of members.theorems
+//                   (with the members of the parts)
+//   missingCentral  names of central theorems that are not nodes yet; step 5 of todo B305 replaces them by ids in central
+//   members         { concepts, theorems, methods }: the nodes that belong to the theory
+//   refs            standard works: { work, loc? }, work a key of shared_scripts/references.js (optional)
+// References without prefix are nodes of this folder; "<prefix>:<id>" are nodes of other folders.
+window.ENT_THEORIES = {
+  title: "Theories and programs of elementary number theory",
+  theories: [
+    { id: "continued-fraction-theory", name: "Theory of continued fractions", kind: "theory", year: "1730/1750", yearNote: "Euler, De fractionibus continuis dissertatio (presented 1737, printed 1744); precursors Bombelli, Cataldi and Wallis (1655). Lagrange completed the theory (about 1770).", importance: 3, complexity: 2, subarea: "11A", field: [11], msc: ["11A", "11J"], msc5: "11A55", people: ["leonhard-euler"],
+      text: "Studies the expansion of a real number into a simple continued fraction and the convergents p<sub>n</sub>/q<sub>n</sub> it produces. The convergents satisfy a linear recurrence, converge to the number and are its best rational approximations. The expansion is finite exactly for rational numbers and eventually periodic exactly for quadratic irrationals (Euler and Lagrange).",
+      central: ["lagrange-periodic-cf", "best-approximation", "cf-convergence"],
+      members: {
+        concepts: ["continued-fraction", "convergent", "periodic-continued-fraction"],
+        theorems: ["cf-convergence", "best-approximation", "lagrange-periodic-cf", "euler-periodic-quadratic", "finite-cf-rational", "convergent-recurrence", "convergent-determinant", "dio:legendre-convergent-criterion", "dio:badly-approximable-bounded-quotients", "dio:hurwitz-approximation", "dio:pell-solvability", "dio:negative-pell-period"],
+        methods: [],
+      } },
+  ],
+};

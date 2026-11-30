@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landscape of Mathematics</title>
+<title>The world of mathematics</title>
 <link rel="icon" href="../scripts/site-icon.svg" type="image/svg+xml">
 <link rel="icon" href="../scripts/site-icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../scripts/site-icon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="vendor/source-serif-4/source-serif-4.css" rel="stylesheet">
+<link href="vendor/source-sans-3/source-sans-3.css" rel="stylesheet">
 <link rel="stylesheet" href="shared_scripts/style.css">
 <link rel="stylesheet" href="shared_scripts/concept-graph.css">
 <link rel="stylesheet" href="shared_scripts/area-graph.css">
+<link rel="stylesheet" href="shared_scripts/area-explore.css">
+<link rel="stylesheet" href="shared_scripts/area-roadmap.css">
+<link rel="stylesheet" href="shared_scripts/area-timeline.css">
+<script src="shared_scripts/progress-wheel.js"></script>
 </head>
 <body class="vollbild">
 <!-- toolbar (user, 5 November 2026): all controls in one bar at the top; the columns at the left and right are hidden
      for now (their code stays) -->
 <header class="leiste">
   <div class="leiste-kopf">
-  <h1>Landscape of Mathematics <span class="info" tabindex="0" title="Each point is one of the areas of these graphs. A click on the region of an area zooms into it. A band leads from X to Y when Y uses X: in a definition, in the statement of a theorem, in a proof, or because a node of Y also carries an MSC class of X. A click on a point marks it with its neighbours, a click on a band marks that connection; Escape or a click beside the points clears the marking. The contents were compiled with the help of a language model and have not been checked by a specialist.">ⓘ</span></h1>
-    <span id="local-home-slot"></span>
-    <a class="uebersicht" href="index.html" title="Overview of all graphs">⌂<span class="ov-text"> Overview</span></a>
+  <h1>The world of mathematics <span class="info" tabindex="0" title="Each point is one of the areas of these graphs. A band leads from X to Y when Y uses X: in a definition, in the statement of a theorem, in a proof, or because a node of Y also carries an MSC class of X. The contents were compiled with the help of a language model and have not been checked by a specialist.">ⓘ</span></h1>
   </div>
   <div id="controls"></div>
 </header>
@@ -30,11 +33,11 @@
 <div class="app">
   <aside id="side">
     <div class="kopf">
-      <h1>Landscape of Mathematics</h1>
+      <h1>The world of mathematics</h1>
       <div class="einleitung">
         <p>Each point is one of the areas of these graphs; at the second level each area splits into its MSC
           classes. A band leads from X to Y when Y uses X: in a definition, in the statement of a theorem, in a proof, or
-          because a node of Y also carries an MSC class of X. Grey points are MSC classes without a folder yet. </p>
+          because a node of Y also carries an MSC class of X. Grey points are MSC classes without a folder yet.</p>
       </div>
     </div>
     <div class="suche">
@@ -43,146 +46,22 @@
     </div>
     <div id="legend"></div>
   </aside>
-  <div class="graph"><svg id="areas" role="img" aria-label="Landscape of Mathematics"></svg></div>
+  <div class="graph"><svg id="areas" role="img" aria-label="The world of mathematics"></svg></div>
   <aside id="panel"></aside>
 </div>
+<script>
+  // the progress wheel of the start of the page (todo B687): "Loading data" while the scripts below are loaded and run
+  window.PAGE_WHEEL = window.PROGRESS_WHEEL.create(document.querySelector(".app > .graph"), { title: "Loading the map", phase: "Loading data" });
+</script>
 
 <!-- data:start -->
-<script src="../scripts/local-home.js"></script>
+<!-- <script src="../scripts/local-home.js"></script> -->
 <script src="shared_scripts/areas.js"></script>
 <script src="shared_scripts/node-shapes.js"></script>
-<script>window.AREA_CFG = [];</script>
-<script src="logic/data/concepts.js"></script>
-<script src="logic/data/theorem-graph.js"></script>
-<script src="logic/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="model-theory/data/concepts.js"></script>
-<script src="model-theory/data/theorem-graph.js"></script>
-<script src="model-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="computability/data/concepts.js"></script>
-<script src="computability/data/theorem-graph.js"></script>
-<script src="computability/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="set-theory/data/concepts.js"></script>
-<script src="set-theory/data/theorem-graph.js"></script>
-<script src="set-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="general-algebra/data/concepts.js"></script>
-<script src="general-algebra/data/theorem-graph.js"></script>
-<script src="general-algebra/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="category-theory/data/concepts.js"></script>
-<script src="category-theory/data/theorem-graph.js"></script>
-<script src="category-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="elementary-number-theory/data/concepts.js"></script>
-<script src="elementary-number-theory/data/theorem-graph.js"></script>
-<script src="elementary-number-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="diophantine-number-theory/data/concepts.js"></script>
-<script src="diophantine-number-theory/data/theorem-graph.js"></script>
-<script src="diophantine-number-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="algebraic-number-theory/data/concepts.js"></script>
-<script src="algebraic-number-theory/data/theorem-graph.js"></script>
-<script src="algebraic-number-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="arithmetic-geometry/data/concept-graph.js"></script>
-<script src="arithmetic-geometry/data/theorem-graph.js"></script>
-<script src="arithmetic-geometry/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="further-number-theory/data/concepts.js"></script>
-<script src="further-number-theory/data/theorem-graph.js"></script>
-<script src="further-number-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="field-theory/data/concepts.js"></script>
-<script src="field-theory/data/theorem-graph.js"></script>
-<script src="field-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="galois-theory/data/concepts.js"></script>
-<script src="galois-theory/data/theorem-graph.js"></script>
-<script src="galois-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="commutative-algebra/data/concepts.js"></script>
-<script src="commutative-algebra/data/theorem-graph.js"></script>
-<script src="commutative-algebra/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="linear-algebra/data/concepts.js"></script>
-<script src="linear-algebra/data/theorem-graph.js"></script>
-<script src="linear-algebra/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="associative-algebras/data/concepts.js"></script>
-<script src="associative-algebras/data/theorem-graph.js"></script>
-<script src="associative-algebras/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="lie-theory/data/concepts.js"></script>
-<script src="lie-theory/data/theorem-graph.js"></script>
-<script src="lie-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="homological-algebra/data/concepts.js"></script>
-<script src="homological-algebra/data/theorem-graph.js"></script>
-<script src="homological-algebra/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="k-theory/data/concepts.js"></script>
-<script src="k-theory/data/theorem-graph.js"></script>
-<script src="k-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="group-theory/data/concepts.js"></script>
-<script src="group-theory/data/theorem-graph.js"></script>
-<script src="group-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="representation-theory/data/concepts.js"></script>
-<script src="representation-theory/data/theorem-graph.js"></script>
-<script src="representation-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="algebraic-geometry/data/concept-graph.js"></script>
-<script src="algebraic-geometry/data/theorem-graph.js"></script>
-<script src="algebraic-geometry/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="geometry/data/concepts.js"></script>
-<script src="geometry/data/theorem-graph.js"></script>
-<script src="geometry/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="topology/data/concepts.js"></script>
-<script src="topology/data/theorem-graph.js"></script>
-<script src="topology/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="global-analysis/data/concepts.js"></script>
-<script src="global-analysis/data/theorem-graph.js"></script>
-<script src="global-analysis/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="analysis/data/concepts.js"></script>
-<script src="analysis/data/theorem-graph.js"></script>
-<script src="analysis/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="functional-analysis/data/concepts.js"></script>
-<script src="functional-analysis/data/theorem-graph.js"></script>
-<script src="functional-analysis/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="several-complex-variables/data/concepts.js"></script>
-<script src="several-complex-variables/data/theorem-graph.js"></script>
-<script src="several-complex-variables/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="differential-equations/data/concepts.js"></script>
-<script src="differential-equations/data/theorem-graph.js"></script>
-<script src="differential-equations/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="dynamical-systems/data/concepts.js"></script>
-<script src="dynamical-systems/data/theorem-graph.js"></script>
-<script src="dynamical-systems/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="approximation-and-transforms/data/concepts.js"></script>
-<script src="approximation-and-transforms/data/theorem-graph.js"></script>
-<script src="approximation-and-transforms/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="calculus-of-variations/data/concepts.js"></script>
-<script src="calculus-of-variations/data/theorem-graph.js"></script>
-<script src="calculus-of-variations/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="combinatorics/data/concepts.js"></script>
-<script src="combinatorics/data/theorem-graph.js"></script>
-<script src="combinatorics/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="graph-theory/data/concepts.js"></script>
-<script src="graph-theory/data/theorem-graph.js"></script>
-<script src="graph-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="numerical-analysis/data/concepts.js"></script>
-<script src="numerical-analysis/data/theorem-graph.js"></script>
-<script src="numerical-analysis/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="computer-science/data/concepts.js"></script>
-<script src="computer-science/data/theorem-graph.js"></script>
-<script src="computer-science/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="optimization/data/concepts.js"></script>
-<script src="optimization/data/theorem-graph.js"></script>
-<script src="optimization/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="game-theory/data/concepts.js"></script>
-<script src="game-theory/data/theorem-graph.js"></script>
-<script src="game-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="information-theory/data/concepts.js"></script>
-<script src="information-theory/data/theorem-graph.js"></script>
-<script src="information-theory/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="probability/data/concepts.js"></script>
-<script src="probability/data/theorem-graph.js"></script>
-<script src="probability/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="statistics/data/concepts.js"></script>
-<script src="statistics/data/theorem-graph.js"></script>
-<script src="statistics/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="mathematical-physics/data/concepts.js"></script>
-<script src="mathematical-physics/data/theorem-graph.js"></script>
-<script src="mathematical-physics/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<script src="mathematical-biology/data/concepts.js"></script>
-<script src="mathematical-biology/data/theorem-graph.js"></script>
-<script src="mathematical-biology/scripts/bipartite-page.js"></script><script>AREA_CFG.push(BIPARTITE_PAGE);</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="shared_scripts/area-entity-index.js"></script>
+<script src="shared_scripts/area-entity-load.js"></script>
+<link rel="stylesheet" href="vendor/katex-0.16.9/katex.min.css" media="print" onload="this.media='all'">
+<script defer src="vendor/katex-0.16.9/katex.min.js"></script>
 <script src="logic/data/methods.js"></script>
 <script src="model-theory/data/methods.js"></script>
 <script src="computability/data/methods.js"></script>
@@ -225,18 +104,357 @@
 <script src="probability/data/methods.js"></script>
 <script src="statistics/data/methods.js"></script>
 <script src="mathematical-physics/data/methods.js"></script>
+<script src="logic/data/theories.js"></script>
+<script src="model-theory/data/theories.js"></script>
+<script src="computability/data/theories.js"></script>
+<script src="set-theory/data/theories.js"></script>
+<script src="general-algebra/data/theories.js"></script>
+<script src="category-theory/data/theories.js"></script>
+<script src="elementary-number-theory/data/theories.js"></script>
+<script src="diophantine-number-theory/data/theories.js"></script>
+<script src="algebraic-number-theory/data/theories.js"></script>
+<script src="arithmetic-geometry/data/theories.js"></script>
+<script src="further-number-theory/data/theories.js"></script>
+<script src="field-theory/data/theories.js"></script>
+<script src="galois-theory/data/theories.js"></script>
+<script src="commutative-algebra/data/theories.js"></script>
+<script src="linear-algebra/data/theories.js"></script>
+<script src="associative-algebras/data/theories.js"></script>
+<script src="lie-theory/data/theories.js"></script>
+<script src="homological-algebra/data/theories.js"></script>
+<script src="k-theory/data/theories.js"></script>
+<script src="group-theory/data/theories.js"></script>
+<script src="representation-theory/data/theories.js"></script>
+<script src="algebraic-geometry/data/theories.js"></script>
+<script src="geometry/data/theories.js"></script>
+<script src="topology/data/theories.js"></script>
+<script src="global-analysis/data/theories.js"></script>
+<script src="analysis/data/theories.js"></script>
+<script src="functional-analysis/data/theories.js"></script>
+<script src="several-complex-variables/data/theories.js"></script>
+<script src="differential-equations/data/theories.js"></script>
+<script src="dynamical-systems/data/theories.js"></script>
+<script src="approximation-and-transforms/data/theories.js"></script>
+<script src="calculus-of-variations/data/theories.js"></script>
+<script src="combinatorics/data/theories.js"></script>
+<script src="graph-theory/data/theories.js"></script>
+<script src="numerical-analysis/data/theories.js"></script>
+<script src="computer-science/data/theories.js"></script>
+<script src="optimization/data/theories.js"></script>
+<script src="game-theory/data/theories.js"></script>
+<script src="information-theory/data/theories.js"></script>
+<script src="probability/data/theories.js"></script>
+<script src="statistics/data/theories.js"></script>
+<script src="mathematical-physics/data/theories.js"></script>
+<script src="mathematical-biology/data/theories.js"></script>
+<script src="shared_scripts/relation-kinds.js"></script>
+<script src="logic/data/relations.js"></script>
+<script src="model-theory/data/relations.js"></script>
+<script src="computability/data/relations.js"></script>
+<script src="set-theory/data/relations.js"></script>
+<script src="general-algebra/data/relations.js"></script>
+<script src="elementary-number-theory/data/relations.js"></script>
+<script src="diophantine-number-theory/data/relations.js"></script>
+<script src="algebraic-number-theory/data/relations.js"></script>
+<script src="arithmetic-geometry/data/relations.js"></script>
+<script src="further-number-theory/data/relations.js"></script>
+<script src="galois-theory/data/relations.js"></script>
+<script src="commutative-algebra/data/relations.js"></script>
+<script src="linear-algebra/data/relations.js"></script>
+<script src="associative-algebras/data/relations.js"></script>
+<script src="lie-theory/data/relations.js"></script>
+<script src="k-theory/data/relations.js"></script>
+<script src="representation-theory/data/relations.js"></script>
+<script src="algebraic-geometry/data/relations.js"></script>
+<script src="geometry/data/relations.js"></script>
+<script src="topology/data/relations.js"></script>
+<script src="global-analysis/data/relations.js"></script>
+<script src="analysis/data/relations.js"></script>
+<script src="functional-analysis/data/relations.js"></script>
+<script src="differential-equations/data/relations.js"></script>
+<script src="dynamical-systems/data/relations.js"></script>
+<script src="approximation-and-transforms/data/relations.js"></script>
+<script src="combinatorics/data/relations.js"></script>
+<script src="graph-theory/data/relations.js"></script>
+<script src="computer-science/data/relations.js"></script>
+<script src="optimization/data/relations.js"></script>
+<script src="game-theory/data/relations.js"></script>
+<script src="information-theory/data/relations.js"></script>
+<script src="probability/data/relations.js"></script>
+<script src="mathematical-physics/data/relations.js"></script>
+<script src="shared_scripts/proof-variants.js"></script>
+<script src="shared_scripts/area-proof-index.js"></script>
+<script src="shared_scripts/area-proof-load.js"></script>
+<template id="on-demand-data-assets">
+<script src="shared_scripts/area-entity-search.js"></script>
+<script src="logic/data/concepts.js"></script>
+<script src="logic/data/theorem-graph.js"></script>
+<script src="model-theory/data/concepts.js"></script>
+<script src="model-theory/data/theorem-graph.js"></script>
+<script src="computability/data/concepts.js"></script>
+<script src="computability/data/theorem-graph.js"></script>
+<script src="set-theory/data/concepts.js"></script>
+<script src="set-theory/data/theorem-graph.js"></script>
+<script src="general-algebra/data/concepts.js"></script>
+<script src="general-algebra/data/theorem-graph.js"></script>
+<script src="category-theory/data/concepts.js"></script>
+<script src="category-theory/data/theorem-graph.js"></script>
+<script src="elementary-number-theory/data/concepts.js"></script>
+<script src="elementary-number-theory/data/theorem-graph.js"></script>
+<script src="diophantine-number-theory/data/concepts.js"></script>
+<script src="diophantine-number-theory/data/theorem-graph.js"></script>
+<script src="algebraic-number-theory/data/concepts.js"></script>
+<script src="algebraic-number-theory/data/theorem-graph.js"></script>
+<script src="arithmetic-geometry/data/concept-graph.js"></script>
+<script src="arithmetic-geometry/data/theorem-graph.js"></script>
+<script src="further-number-theory/data/concepts.js"></script>
+<script src="further-number-theory/data/theorem-graph.js"></script>
+<script src="field-theory/data/concepts.js"></script>
+<script src="field-theory/data/theorem-graph.js"></script>
+<script src="galois-theory/data/concepts.js"></script>
+<script src="galois-theory/data/theorem-graph.js"></script>
+<script src="commutative-algebra/data/concepts.js"></script>
+<script src="commutative-algebra/data/theorem-graph.js"></script>
+<script src="linear-algebra/data/concepts.js"></script>
+<script src="linear-algebra/data/theorem-graph.js"></script>
+<script src="associative-algebras/data/concepts.js"></script>
+<script src="associative-algebras/data/theorem-graph.js"></script>
+<script src="lie-theory/data/concepts.js"></script>
+<script src="lie-theory/data/theorem-graph.js"></script>
+<script src="homological-algebra/data/concepts.js"></script>
+<script src="homological-algebra/data/theorem-graph.js"></script>
+<script src="k-theory/data/concepts.js"></script>
+<script src="k-theory/data/theorem-graph.js"></script>
+<script src="group-theory/data/concepts.js"></script>
+<script src="group-theory/data/theorem-graph.js"></script>
+<script src="representation-theory/data/concepts.js"></script>
+<script src="representation-theory/data/theorem-graph.js"></script>
+<script src="algebraic-geometry/data/concept-graph.js"></script>
+<script src="algebraic-geometry/data/theorem-graph.js"></script>
+<script src="geometry/data/concepts.js"></script>
+<script src="geometry/data/theorem-graph.js"></script>
+<script src="topology/data/concepts.js"></script>
+<script src="topology/data/theorem-graph.js"></script>
+<script src="global-analysis/data/concepts.js"></script>
+<script src="global-analysis/data/theorem-graph.js"></script>
+<script src="analysis/data/concepts.js"></script>
+<script src="analysis/data/theorem-graph.js"></script>
+<script src="functional-analysis/data/concepts.js"></script>
+<script src="functional-analysis/data/theorem-graph.js"></script>
+<script src="several-complex-variables/data/concepts.js"></script>
+<script src="several-complex-variables/data/theorem-graph.js"></script>
+<script src="differential-equations/data/concepts.js"></script>
+<script src="differential-equations/data/theorem-graph.js"></script>
+<script src="dynamical-systems/data/concepts.js"></script>
+<script src="dynamical-systems/data/theorem-graph.js"></script>
+<script src="approximation-and-transforms/data/concepts.js"></script>
+<script src="approximation-and-transforms/data/theorem-graph.js"></script>
+<script src="calculus-of-variations/data/concepts.js"></script>
+<script src="calculus-of-variations/data/theorem-graph.js"></script>
+<script src="combinatorics/data/concepts.js"></script>
+<script src="combinatorics/data/theorem-graph.js"></script>
+<script src="graph-theory/data/concepts.js"></script>
+<script src="graph-theory/data/theorem-graph.js"></script>
+<script src="numerical-analysis/data/concepts.js"></script>
+<script src="numerical-analysis/data/theorem-graph.js"></script>
+<script src="computer-science/data/concepts.js"></script>
+<script src="computer-science/data/theorem-graph.js"></script>
+<script src="optimization/data/concepts.js"></script>
+<script src="optimization/data/theorem-graph.js"></script>
+<script src="game-theory/data/concepts.js"></script>
+<script src="game-theory/data/theorem-graph.js"></script>
+<script src="information-theory/data/concepts.js"></script>
+<script src="information-theory/data/theorem-graph.js"></script>
+<script src="probability/data/concepts.js"></script>
+<script src="probability/data/theorem-graph.js"></script>
+<script src="statistics/data/concepts.js"></script>
+<script src="statistics/data/theorem-graph.js"></script>
+<script src="mathematical-physics/data/concepts.js"></script>
+<script src="mathematical-physics/data/theorem-graph.js"></script>
+<script src="mathematical-biology/data/concepts.js"></script>
+<script src="mathematical-biology/data/theorem-graph.js"></script>
+<script src="logic/data/proof-variants.js"></script>
+<script src="model-theory/data/proof-variants.js"></script>
+<script src="computability/data/proof-variants.js"></script>
+<script src="set-theory/data/proof-variants.js"></script>
+<script src="general-algebra/data/proof-variants.js"></script>
+<script src="category-theory/data/proof-variants.js"></script>
+<script src="elementary-number-theory/data/proof-variants.js"></script>
+<script src="diophantine-number-theory/data/proof-variants.js"></script>
+<script src="algebraic-number-theory/data/proof-variants.js"></script>
+<script src="arithmetic-geometry/data/proof-variants.js"></script>
+<script src="further-number-theory/data/proof-variants.js"></script>
+<script src="field-theory/data/proof-variants.js"></script>
+<script src="galois-theory/data/proof-variants.js"></script>
+<script src="commutative-algebra/data/proof-variants.js"></script>
+<script src="linear-algebra/data/proof-variants.js"></script>
+<script src="associative-algebras/data/proof-variants.js"></script>
+<script src="lie-theory/data/proof-variants.js"></script>
+<script src="homological-algebra/data/proof-variants.js"></script>
+<script src="k-theory/data/proof-variants.js"></script>
+<script src="group-theory/data/proof-variants.js"></script>
+<script src="representation-theory/data/proof-variants.js"></script>
+<script src="algebraic-geometry/data/proof-variants.js"></script>
+<script src="geometry/data/proof-variants.js"></script>
+<script src="topology/data/proof-variants.js"></script>
+<script src="global-analysis/data/proof-variants.js"></script>
+<script src="analysis/data/proof-variants.js"></script>
+<script src="functional-analysis/data/proof-variants.js"></script>
+<script src="several-complex-variables/data/proof-variants.js"></script>
+<script src="differential-equations/data/proof-variants.js"></script>
+<script src="dynamical-systems/data/proof-variants.js"></script>
+<script src="approximation-and-transforms/data/proof-variants.js"></script>
+<script src="calculus-of-variations/data/proof-variants.js"></script>
+<script src="combinatorics/data/proof-variants.js"></script>
+<script src="graph-theory/data/proof-variants.js"></script>
+<script src="numerical-analysis/data/proof-variants.js"></script>
+<script src="computer-science/data/proof-variants.js"></script>
+<script src="optimization/data/proof-variants.js"></script>
+<script src="game-theory/data/proof-variants.js"></script>
+<script src="information-theory/data/proof-variants.js"></script>
+<script src="probability/data/proof-variants.js"></script>
+<script src="statistics/data/proof-variants.js"></script>
+<script src="mathematical-physics/data/proof-variants.js"></script>
+<script src="mathematical-biology/data/proof-variants.js"></script>
+</template>
+<script src="shared_scripts/proof-uses.js"></script>
+<script src="shared_scripts/area-sizes.js"></script>
 <script src="shared_scripts/area-interiors.js"></script>
-<script>(function () { var m = /[#&]fields=(msc8|themes)\b/.exec(location.hash); document.write('<script src="shared_scripts/area-interiors-map-shape' + (m ? "-" + m[1] : "") + '.js"><\/script>'); })();</script>
+<script>(function () { var m = /[#&]fields=(msc|msc8|themes)\b/.exec(location.hash), g = m ? m[1] : "themes"; document.write('<script src="shared_scripts/area-interiors-map-shape' + (g === "msc" ? "" : "-" + g) + '.js"><\/script>'); })();</script>
 <script src="shared_scripts/area-interior-layouts.js"></script>
 <script src="shared_scripts/theorem-zoom.js"></script>
+<script src="shared_scripts/idea-tex.js"></script>
+<script src="shared_scripts/proof-evidence.js"></script>
+<script src="shared_scripts/formal-ai.js"></script>
+<script src="shared_scripts/lean-blueprints.js"></script>
+<script src="shared_scripts/proof-graph-tree.js"></script>
+<script src="shared_scripts/proof-graph-sections.js"></script>
+<script src="shared_scripts/proof-cards.js"></script>
+<script src="shared_scripts/proof-cards-layout.js"></script>
+<script src="shared_scripts/proof-cards-draw.js"></script>
+<script src="shared_scripts/proof-tree.js"></script>
+<script src="shared_scripts/proof-tree-recon.js"></script>
+<script src="shared_scripts/proof-steps.js"></script>
+<script src="shared_scripts/proof-graph-legend.js"></script>
+<script src="shared_scripts/references.js"></script>
+<script src="shared_scripts/journal-abbreviations.js"></script>
+<script src="shared_scripts/proof-export.js"></script>
+<script src="shared_scripts/collections.js"></script>
+<script src="shared_scripts/collections-data.js"></script>
+<script src="shared_scripts/expositions.js"></script>
+<script src="shared_scripts/area-tip.js"></script>
+<script src="shared_scripts/area-show-rules.js"></script>
+<script src="shared_scripts/area-circle-rules.js"></script>
+<script src="shared_scripts/area-toolbar-rules.js"></script>
+<script src="shared_scripts/area-undo.js"></script>
+<script src="shared_scripts/area-selection.js"></script>
+<script src="shared_scripts/area-menu-rules.js"></script>
+<script src="shared_scripts/area-legend-view.js"></script>
+<script src="shared_scripts/area-legend-keys.js"></script>
+<script src="shared_scripts/area-legend.js"></script>
+<script src="shared_scripts/dating.js"></script>
+<script src="shared_scripts/area-timeline-rules.js"></script>
+<script src="shared_scripts/persons.js"></script>
+<script src="shared_scripts/person-roles.js"></script>
+<script src="shared_scripts/area-filters.js"></script>
+<script src="shared_scripts/area-settings.js"></script>
+<script src="shared_scripts/area-actions-data.js"></script>
+<script src="shared_scripts/area-actions.js"></script>
+<script src="shared_scripts/area-actions-run.js"></script>
+<script src="shared_scripts/area-toolbar-common.js"></script>
+<script src="shared_scripts/area-toolbar-map.js"></script>
+<script src="shared_scripts/area-toolbar-map-change.js"></script>
+<script src="shared_scripts/area-toolbar-map-input.js"></script>
+<script src="shared_scripts/area-toolbar-search.js"></script>
+<script src="shared_scripts/area-toolbar-zoom.js"></script>
+<script src="shared_scripts/area-toolbar-zoom-handlers.js"></script>
+<script src="shared_scripts/area-multi-rules.js"></script>
+<script src="shared_scripts/area-multi.js"></script>
+<script src="shared_scripts/written-proof-rules.js"></script>
+<script src="shared_scripts/written-proofs.js"></script>
+<script src="shared_scripts/area-infocard-relations.js"></script>
+<script src="shared_scripts/area-infocard-refs.js"></script>
+<script src="shared_scripts/area-infocard-sources.js"></script>
+<script src="shared_scripts/area-infocard-formal.js"></script>
+<script src="shared_scripts/area-infocard-analogy.js"></script>
+<script src="shared_scripts/proof-checks.js"></script>
+<script src="shared_scripts/proof-graph-status.js"></script>
+<script src="shared_scripts/proof-compare.js"></script>
+<script src="shared_scripts/area-infocard-proof.js"></script>
+<script src="shared_scripts/area-infocard.js"></script>
+<script src="shared_scripts/area-util.js"></script>
+<script src="shared_scripts/roadmap-rules.js"></script>
+<script src="shared_scripts/node-draw.js"></script>
+<script src="shared_scripts/area-data.js"></script>
+<script src="shared_scripts/area-geometry.js"></script>
+<script src="shared_scripts/area-model.js"></script>
+<script src="shared_scripts/area-nodes.js"></script>
+<script src="shared_scripts/area-view.js"></script>
+<script src="shared_scripts/area-stubs.js"></script>
+<script src="shared_scripts/area-edge-ends.js"></script>
+<script src="shared_scripts/area-roadmap.js"></script>
+<script src="shared_scripts/area-class-regions.js"></script>
+<script src="shared_scripts/area-interior.js"></script>
+<script src="shared_scripts/area-subareas.js"></script>
+<script src="shared_scripts/area-map-nodes.js"></script>
+<script src="shared_scripts/area-focus.js"></script>
+<script src="shared_scripts/area-pin.js"></script>
+<script src="shared_scripts/area-analogy.js"></script>
+<script src="shared_scripts/area-select.js"></script>
+<script src="shared_scripts/area-context-menu.js"></script>
+<script src="shared_scripts/area-tree-model.js"></script>
+<script src="shared_scripts/area-proof-window-rules.js"></script>
+<script src="shared_scripts/area-toolbar-inert.js"></script>
+<script src="shared_scripts/area-floating.js"></script>
+<script src="shared_scripts/area-compare-window.js"></script>
+<script src="shared_scripts/area-proof-window.js"></script>
+<script src="shared_scripts/area-tree-grid.js"></script>
+<script src="shared_scripts/area-proof-cards-view.js"></script>
+<script src="shared_scripts/area-tree-view.js"></script>
+<script src="shared_scripts/area-multi-layout.js"></script>
+<script src="shared_scripts/area-multi-areas.js"></script>
+<script src="shared_scripts/area-explore.js"></script>
+<script src="shared_scripts/area-timeline.js"></script>
+<script src="shared_scripts/area-node-count.js"></script>
+<script src="shared_scripts/area-arrange.js"></script>
 <script src="shared_scripts/area-zoom.js"></script>
 <script src="shared_scripts/area-matrix.js"></script>
 <!-- data:end -->
-<script src="shared_scripts/area-nav.js"></script>
 <script src="shared_scripts/area-colours.js"></script>
 <script src="shared_scripts/area-layout.js"></script>
+<script src="shared_scripts/area-cells-grid.js"></script>
+<script src="shared_scripts/area-cell-borders.js"></script>
 <script src="shared_scripts/area-cells.js"></script>
-<script src="shared_scripts/area-graph.js"></script>
+<script src="shared_scripts/area-map-cells.js"></script>
+<script src="shared_scripts/area-graph-build.js"></script>
+<script src="shared_scripts/area-circle-order-data.js"></script>
+<script src="shared_scripts/area-graph-layout.js"></script>
+<script src="shared_scripts/area-graph-draw.js"></script>
+<script src="shared_scripts/area-graph-view.js"></script>
+<script src="shared_scripts/area-graph-bands.js"></script>
+<script src="shared_scripts/area-graph-select.js"></script>
+<script src="shared_scripts/area-graph-switch.js"></script>
+<script src="shared_scripts/area-graph-address.js"></script>
+<script>
+  // the start of the map (todo B687): area-graph.js builds, lays out and draws the map in one long block (about 3 s); it runs
+  // after the browser has painted the wheel with this phase, and the wheel goes with the first frame of the drawn map
+  (function () {
+    const W = window.PAGE_WHEEL;
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      const s = document.createElement("script");
+      s.src = "shared_scripts/area-graph.js";
+      s.onload = s.onerror = () => { if (!W) return; let gone = false; const end = () => { if (!gone) { gone = true; W.remove(); window.PAGE_WHEEL = null; } }; requestAnimationFrame(end); setTimeout(end, 200); };
+      document.body.appendChild(s);
+    };
+    if (W) W.set({ phase: "Laying out and drawing the map" });
+    // after the next frame; without frames (a tab in the background) after 100 ms
+    requestAnimationFrame(() => setTimeout(start, 0));
+    setTimeout(start, 100);
+  })();
+</script>
 <a href="../index.html" title="Start page" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;font:14px/1.2 Georgia,serif;color:#3b3328;background:#fbf7eeee;border:1px solid #b9ad9a;border-radius:6px;padding:4px 9px;text-decoration:none;box-shadow:0 1px 3px #0002">&#8962; Home</a>
 </body>
 </html>

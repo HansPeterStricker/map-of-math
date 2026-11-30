@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
+//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,12 +18,12 @@
 window.FNT_METHODS = {
   title: "Proof methods of further number theory",
   methods: [
-    { id: "weyl-differencing", name: "Exponential sums and Weyl differencing", size: "tool", importance: 2, area: "11L", field: [11], msc: ["11L", "11K"], msc5: "11L15",
+    { id: "weyl-differencing", name: "Exponential sums and Weyl differencing", size: "tool", importance: 2, complexity: 3, subarea: "11L", field: [11], msc: ["11L", "11K"], msc5: "11L15",
       text: "Proves equidistribution or counts solutions by estimating exponential sums; squaring the sum and shifting the variable (Weyl differencing, van der Corput) lowers the degree of the phase step by step. Basis of Weyl's equidistribution theorem, Vinogradov's work and the circle method.",
       example: "fnt:weyl-polynomial-equidistribution",
       justifiedBy: ["fnt:weyl-criterion", "fnt:van-der-corput-inequality"],
       uses: ["fnt:weyl-sum"],
       year: 1916,
-      who: "Weyl" },
+      people: ["hermann-weyl"] },
   ],
 };

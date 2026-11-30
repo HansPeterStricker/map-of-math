@@ -1,14 +1,28 @@
 /* Styling of the graph of the areas (graphs/areas.html, shared_scripts/area-graph.js). Loaded after style.css and
    concept-graph.css, whose sidebar, panel, switches, tooltip and column of areas it uses. */
+/* the levels of the styleguide (graphs/STYLEGUIDE.md, todo B643): font sizes, colours of text and grey lines, the one step of
+   indentation of the info card. New and changed rules use these; tests/test-styleguide.js checks the font sizes in the page */
+:root { --fs-mark: 11px; --fs-grey: 12px; --fs-entry: 13px; --fs-text: 14px; --fs-section: 15px; --fs-head: 16px; --fs-title: 18px;
+  --c-title: #26221d; --c-text: #2b2620; --c-control: #3d3a35; --c-sub: #5a5248; --c-meta: #6f665b; --c-grey-line: #7a7166;
+  --c-quiet: #9a9184; --c-link-node: #2f6fb3; --c-link-source: #2f5d8a; --c-on-fill: #ffffff; --c-accent: #b8541c;
+  --c-core: #c8372d; --c-ok: #2e8b3a; --c-warn: #b07a00; --c-bad: #c8372d; --c-mark: #b8860b;
+  --c-edge: #e3dccf; --c-rule: #ebe4d6; --c-control-edge: #d8cfc2; --c-line: #b9ad9a; --c-warn-edge: #d39b12;
+  --tri: 15px; --indent-step: var(--tri); --mini-b: 382px; }
+/* --tri: the width of the triangle of a summary of 14 px with its gap, as the browser draws it (14.8 px, measured by
+   tests/test-indent-i0.js); a sub-rubric stands this far in (STYLEGUIDE.md I0, todo B699.9), and the one step of I1 is the same */
+/* the colour tokens (todo B643.9): text, links and borders only from them (STYLEGUIDE.md, Farben; tests/test-styleguide.js S7) */
 /* the sea around the map: marine blue, the same in every state (map, circle, matrix, zoomed area, theorem zoom; user,
    6 November 2026: "Hintergrund in einem marinen Blau, auch nicht abgetönt, wenn Gebietskarte offen") */
 /* marine blue, toned like a middle one of the colours of the areas (user, 6 November 2026); a watercolour look was tried
    and taken out again (todo B124) */
-.app .graph { background: #c5d3e6; }
+/* the surface of the map in light beige, the colour of the surfaces (todo B812; user, 30 November 2026: "Hintergrund von Weltkarte
+   und Beweisgraph (auch der Part-Kästen) helles beige"); the former blue stays a choice of the panel Display (bg=blue) */
+.app .graph { background: var(--grund-hell); }
+.app .graph.bg-blue { background: #c5d3e6; }
 #areas { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; touch-action: none; }
 #side .einleitung { font-size: 12.5px; line-height: 1.35; color: var(--tinte); margin: 4px 0 6px; }
 #side .einleitung p { margin: 0 0 5px; }
-.knoten-tip.mehrzeilig { white-space: pre; }
+.knoten-tip.mehrzeilig { z-index: 70; white-space: pre; background: var(--karte-grund); }
 
 /* level switch */
 .stufen { display: flex; gap: 0; margin: 0 0 4px; }
@@ -21,8 +35,8 @@
 .schwelle input { width: 90px; }
 
 /* nodes and bands */
-.area-graph .band { fill-opacity: .38; stroke: none; cursor: pointer; }
-.area-graph .band:hover { fill-opacity: .8; }
+.area-graph .band { fill-opacity: .6; stroke: none; cursor: pointer; } /* stronger (todo B186, user, 11 November 2026: "Bänder sind zu blass/transparent. Kräftiger machen") */
+.area-graph .band:hover { fill-opacity: .9; }
 .area-graph .knoten { cursor: pointer; }
 .area-graph .knoten .form { stroke: #4b443b; stroke-width: 1; }
 /* grey points (MSC main class without a folder) and points without data: solid border in their colour (--edge, set in
@@ -40,7 +54,7 @@
 /* selection and pointing, as in the circle graphs */
 .area-graph.fokus .knoten, .area-graph.fokus .band { opacity: .14; }
 .area-graph.fokus .knoten.hell, .area-graph.fokus .band.hell { opacity: 1; }
-.area-graph.fokus .band.hell { fill-opacity: .75; }
+.area-graph.fokus .band.hell { fill-opacity: .85; }
 /* the land stays opaque when other parts are made pale, so that the sea does not shine through (6 November 2026) */
 .area-graph.fokus .sektoren > :not(.land) { opacity: .5; }
 .area-graph .knoten.gewaehlt .form { stroke: var(--tinte); stroke-width: 3.5; }
@@ -64,7 +78,7 @@
 #panel ul.einzel a:hover { text-decoration: underline; }
 #panel .chip i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border: 1.5px solid #6d655a; vertical-align: 0; }
 .matrix-box { overflow-x: auto; }
-table.matrix { border-collapse: collapse; font-size: 10.5px; font-family: system-ui, sans-serif; }
+table.matrix { border-collapse: collapse; font-size: 11px; font-family: var(--bild-schrift); }
 table.matrix th, table.matrix td { border: 1px solid #e3dccf; padding: 0; width: 15px; height: 15px; text-align: center; }
 table.matrix td[data-from] { cursor: pointer; }
 table.matrix td[data-from]:hover { outline: 2px solid var(--tinte); }
@@ -81,14 +95,20 @@ table.matrix tbody th { text-align: right; padding: 0 3px; width: auto; }
    children of the point): the symbols in the points are texts as well and stay visible during every zoom and pan (todo B136,
    user, 7 November 2026: "Nach wie vor verschwinden vor einem Zoom oder Schwenk die Symbole auf den Gebietsknoten.") */
 .area-graph.unterwegs .knoten > text:not(.symbol) { opacity: var(--namen, 0); }
+/* the leaders of the names on the circle of the areas (todo B163), faded in with the names */
+.area-graph .knoten > path.kreis-fuehrung { fill: none; stroke: #9a9285; stroke-width: calc(0.8px * var(--px, 1.9)); pointer-events: none; }
+.area-graph.unterwegs .knoten > path.kreis-fuehrung { opacity: var(--namen, 0); }
 .area-graph.unterwegs .knoten .symbol-mark text { opacity: 1; }
 /* names keep their size on the screen while zooming (4 November 2026) */
-/* names of the areas about 11 px on the screen at every zoom (user, 7 November 2026; --px: units per pixel) */
-.area-graph .knoten text { font-size: calc(11px * var(--px, 1.9)); }
+/* names of the areas 11 px on the screen on the whole map, growing with the zoom by A(z) (--zaf, zoomGrowth in area-nodes.js;
+   todo B572, user, 20 November 2026, S191: "Auf jeden Fall nicht konstante Größe"; --px: units per pixel) */
+.area-graph .knoten text { font-size: calc(11px * var(--px, 1.9) * var(--zaf, 1)); }
 .area-graph.klassen .knoten text { font-size: calc(11.5px * var(--zf, 1)); }
 .area-graph text.gruppe-name { font-size: calc(15px * var(--zf, 1)); }
 /* marks of the areas (4 November 2026) */
-.area-graph text.symbol { fill: #fff; stroke: none; font-weight: 600; text-anchor: middle; dominant-baseline: central; font-family: "Cambria Math", "Segoe UI Symbol", serif; pointer-events: none; }
+/* one rule for the symbols of the areas wherever a point is drawn: map, overlay of the proof tree, both legends, search (todo
+   B214, R3: in the font of the page the symbols of the legends were up to 30 % larger than on the map) */
+.area-graph text.symbol, .tz-overlay text.symbol, .graph .legende-gruppen .lg-sym text.symbol, .infokarte .ik-sym text.symbol, header.leiste h1 .suche .sw-sym text.symbol { fill: #fff; stroke: none; font-weight: 600; text-anchor: middle; dominant-baseline: central; font-family: "Cambria Math", "Segoe UI Symbol", serif; pointer-events: none; }
 .area-graph .knoten path.form { stroke: #fff; stroke-width: 1; }
 #controls .stufen.marken { margin-top: 6px; }
 #legend .gruppe-legende { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
@@ -105,10 +125,10 @@ body.marken-symbols #legend svg.mini .m-symbols { display: inline; }
    overview in the first row, all controls side by side in the second, separated by thin vertical lines; green for the
    active buttons, sliders and switches; it wraps only in narrow windows. The columns at the left (areas, search,
    legend) and right (panel) have width 0 for now */
-header.leiste { position: sticky; top: 0; z-index: 20; max-width: none; margin: 0; padding: 6px 14px 7px; background: #fbfaf6; border-bottom: 1px solid #e3ddd1; font-size: 13px; }
+header.leiste { position: sticky; top: 0; z-index: 20; max-width: none; margin: 0; padding: 6px 14px 7px; background: #fbfaf6; border-bottom: 1px solid var(--c-edge); font-size: 13px; }
 header.leiste .leiste-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 header.leiste h1 { font-size: 18px; margin: 0; font-weight: 600; white-space: nowrap; }
-header.leiste h1 .info { font-size: 14px; font-weight: 400; color: #8a8076; cursor: help; margin-left: 3px; }
+header.leiste h1 .info { font-size: 14px; font-weight: 400; color: var(--c-grey-line); cursor: help; margin-left: 3px; }
 header.leiste #controls { display: flex; flex-direction: column; align-items: stretch; row-gap: 5px; }
 /* two rows of controls below the title (user, 5 November 2026): row 2 layout, grouping, bands (zoomed: layout of the
    inside, kinds of nodes), row 3 the display (zoomed: also the edges and the size of the nodes) */
@@ -126,12 +146,15 @@ header.leiste .stufen button.an { background: #6b8f5e; border-color: #6b8f5e; co
 header.leiste .toggle { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; margin: 0; }
 header.leiste .schwelle input[type=range] { width: 80px; }
 header.leiste input[type=range], header.leiste input[type=checkbox] { accent-color: #6b8f5e; }
-header.leiste .leiste-titel { font-size: 12px; font-weight: 600; color: #8a8076; }
+header.leiste .leiste-titel { font-size: 12px; font-weight: 600; color: var(--c-grey-line); }
 header.leiste a.uebersicht { white-space: nowrap; text-decoration: none; color: inherit; padding: 2px 8px; border: 1px solid var(--linie); border-radius: 4px; background: #fff; font-size: 13px; }
-body.vollbild .app, body.vollbild .app.mit-gebieten { grid-template-columns: minmax(0, 1fr); height: calc(100vh - var(--leiste-h, 48px)); }
-body.vollbild .app > nav.gebiete, body.vollbild .app > #side, body.vollbild .app > #panel { display: none; }
+body.vollbild .app { grid-template-columns: minmax(0, 1fr); height: calc(100vh - var(--leiste-h, 48px)); }
+body.vollbild .app > #side, body.vollbild .app > #panel { display: none; }
 .area-graph .zell-grenze { fill: none; stroke: #a89a86; stroke-width: .5; }
 .area-graph .gruppe-rand { fill: none; stroke: #7d6e5c; stroke-width: 1.2; stroke-opacity: .6; }
+/* the coast: the outline of the whole land, always, thin and muted; on black lighter than the sea (todo B433) */
+.area-graph .kueste { fill: none; stroke: #4f5a66; stroke-width: 1px; stroke-opacity: .55; vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; }
+.graph.bg-black .area-graph .kueste { stroke: #d8d2c6; stroke-opacity: .5; }
 header.leiste .toggle i.farbe { width: 12px; height: 6px; border-radius: 3px; }
 
 /* zoom into an area (todo B101 step 1, shared_scripts/area-zoom.js; 5 November 2026) */
@@ -144,30 +167,26 @@ header.leiste .toggle i.farbe { width: 12px; height: 6px; border-radius: 3px; }
 .area-graph .knoten-alle, .area-graph g.sektoren, .area-graph g.zoom-regionen, .area-graph .knoten.zoom-eigen, .area-graph text.gruppe-name, .area-graph .gruppe-linie, .area-graph .knoten > text { transition: opacity 1.1s ease-in-out; }
 /* todo B107: while zoomed (class zoom-blass, removed at the start of zooming out so that the fading runs backwards) the
    bands fade out, the points of the other areas stay pale and without names, the own point fades out */
-/* the bands come back only at the end of zooming out (class zoom-baender-aus), else they would be huge in the view */
-.area-graph.zoom-baender-aus .kanten { opacity: 0; pointer-events: none; }
 .area-graph.zoom-blass .knoten-alle { opacity: .35; pointer-events: none; }
 .area-graph.zoom-blass .knoten.zoom-eigen, .area-graph.zoom-blass .knoten > text { opacity: 0; }
 .area-graph.gezoomt .zell-grenze, .area-graph.gezoomt .gruppe-rand { vector-effect: non-scaling-stroke; }
 .area-graph .zoom-umriss-gebiet { fill: #fffdf8; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+/* the area in focus without its subareas (todo B510, setSubareas of area-focus.js): no regions, outlines and names of the
+   subareas; the area is filled lightly in its colour and takes the clicks (a double click shows the subareas) */
+.area-graph.ohne-teilgebiete > g.zoom-ebene :is(g.zoom-klassen-ebene, .zoom-sektor, .zklasse-name, g.zoom-klassennamen) { display: none; }
+.area-graph.ohne-teilgebiete .zoom-morph .zoom-umriss-gebiet { fill: color-mix(in srgb, var(--gc) 16%, #fffdf8); }
 /* names inside and the legend only after the change (todo B107) */
 .area-graph .zname, .area-graph .zklasse-name { transition: opacity .35s ease-out; }
 .area-graph.zoom-wechsel .zname, .area-graph.zoom-wechsel .zklasse-name { opacity: 0; transition: none; }
-.graph .zoom-legende { animation: zoom-legende .5s ease-out; }
-@keyframes zoom-legende { from { opacity: 0; } to { opacity: 1; } }
 .area-graph .zoom-sektor { fill-opacity: .42; stroke: none; }
 .area-graph .zoom-kante { stroke: #a99e8c; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .area-graph .zoom-aussen-kante { stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-opacity: .2; pointer-events: none; }
 .area-graph .zknoten { cursor: pointer; }
 .area-graph .zknoten .form { stroke: #4b443b; stroke-width: .8px; vector-effect: non-scaling-stroke; }
 .area-graph .zname { fill: var(--tinte); paint-order: stroke; stroke: #fffdf8; stroke-width: 3px; stroke-linejoin: round; cursor: pointer; }
-.area-graph .zoom-ebene.fokus .zknoten:not(.zhell) { opacity: .18; }
-.area-graph .zoom-ebene.fokus .zoom-kante:not(.zhell) { opacity: .12; }
 .area-graph .zoom-ebene.fokus .zoom-aussen-kante:not(.zhell) { opacity: .1; }
-.area-graph .zoom-kante.zhell { stroke: #b5541f; stroke-width: 1.6px; }
 .area-graph .zoom-aussen-kante.zhell { stroke-opacity: .85; stroke-width: 1.6px; }
 .area-graph .zoom-aussen.fokus .zoom-aussen-kante:not(.zhell) { stroke-opacity: .06; }
-.area-graph .zknoten.zwahl .form { stroke-width: 2.4px; }
 .area-graph .zmarke { cursor: pointer; }
 .area-graph .zkreis-form { stroke: #4b443b; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .area-graph .zmarke:hover .zkreis-form { stroke: #1f1a14; stroke-width: 2.5px; }
@@ -196,15 +215,23 @@ header.leiste .toggle i.farbe { width: 12px; height: 6px; border-radius: 3px; }
 /* slider "Font size" (user, 6 November 2026): all names of the map and the circle (groups, areas, important theorems)
    stretched from their centres alike, their places computed for size 1. The property scale, not transform, keeps the
    rotation of the names in the circle (transform attribute) */
-.area-graph text.gruppe-name, .area-graph .knoten > text:not(.symbol), .area-graph .mk-name, .area-graph .mk-klassenname, .area-graph .zname, .area-graph .zklasse-name { transform-box: fill-box; transform-origin: center; scale: var(--gnf, 1); }
+.area-graph text.gruppe-name, .area-graph .knoten > text:not(.symbol), .area-graph .mk-name, .area-graph .tg-name, .area-graph .mk-klassenname, .area-graph .zname, .area-graph .zklasse-name { transform-box: fill-box; transform-origin: center; scale: var(--gnf, 1); }
 /* zoomed (user, 5 November 2026): the neighbouring regions pale, without points and names; every neighbour is a circle
    on the ring around the area */
 .area-graph.zoom-blass g.sektoren > :not(.land), .area-graph.zoom-blass g.zoom-regionen { opacity: .45; }
 /* the path in the heading while zoomed (user, 5 November 2026): same font as the title; the title a link back */
-header.leiste h1 .zoom-titel-link { color: inherit; text-decoration: none; cursor: default; }
-header.leiste h1 .zoom-titel-link.aktiv { cursor: pointer; }
-header.leiste h1 .zoom-titel-link.aktiv:hover { text-decoration: underline; }
-header.leiste h1 .zoom-titel-pfad .zoom-gebiet { font-weight: inherit; }
+/* the path of the click rule (todo B193): steps as buttons in the font of the title, the first the title itself */
+header.leiste h1 .pfad { display: inline-flex; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; }
+header.leiste h1 .pfad-stufe { font: inherit; background: none; border: 0; padding: 0 2px; margin: 0; color: inherit; cursor: pointer; border-radius: 3px; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+header.leiste h1 .pfad-stufe:hover { text-decoration: underline; background: rgba(0, 0, 0, .04); }
+header.leiste h1 .pfad-stufe:not(.pfad-landscape) { font-weight: 400; font-size: 15px; }
+header.leiste h1 .pfad-landscape { flex: none; }
+header.leiste h1 .pfad-trenner { color: var(--c-grey-line); padding: 0 .25em; font-weight: 400; flex: none; }
+header.leiste h1 .pfad-zu { font: 600 13px/1 system-ui, sans-serif; width: 18px; height: 18px; margin: 0 2px 0 3px; padding: 0; border: 1px solid #b9c2c2; border-radius: 50%; background: #fff; color: #5a5048; cursor: pointer; flex: none; }
+header.leiste h1 .pfad-zu:hover { background: #f1e9dc; }
+/* the areas side by side in the path (todo B463): their names as text, each followed by its × */
+header.leiste h1 .pfad-multi { padding: 0 2px; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+header.leiste h1 .pfad-satz { font-weight: 400; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
 /* announcement of the zoom into an area by the wheel (from 2 times the whole view) */
 .area-graph .zoom-region.ankuendigung .zoom-umriss { opacity: 1; stroke-width: 4px; }
 .area-graph .zoom-region.ankuendigung .zoom-flaeche { fill-opacity: .1; }
@@ -219,11 +246,6 @@ header.leiste h1 .zoom-titel-pfad .zoom-gebiet { font-weight: inherit; }
 .area-graph .zoom-kante.def { stroke: #b49a72; }
 .area-graph .zoom-kante.proof { stroke: #a8737b; }
 .area-graph .zoom-kante.statement { stroke: #6a9a5a; }
-.graph .zoom-legende { position: absolute; left: 12px; bottom: 10px; background: rgba(255, 253, 248, .9); border: 1px solid #e3ddd1; border-radius: 5px; padding: 4px 8px 5px; font-size: 11px; color: #5a5248; pointer-events: none; max-width: 260px; }
-.graph .zoom-legende .zl-titel { font-weight: 600; }
-.graph .zoom-legende svg text { font-size: 10px; fill: #5a5248; }
-.graph .zoom-legende .zl-formen { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 2px; }
-.graph .zoom-legende .zl-formen span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 header.leiste .zoom-auswahl { gap: 3px 6px; font-size: 12px; flex-wrap: wrap; white-space: normal; flex: 0 1 auto !important; min-width: 0; }
 header.leiste .zoom-auswahl-teil { flex-wrap: wrap; row-gap: 2px; }
 header.leiste .zoom-auswahl-teil { display: inline-flex; align-items: center; gap: 5px; }
@@ -240,13 +262,13 @@ header.leiste .zoom-layout-wahl { margin-left: 0; }
 /* labels (user, 5 November 2026): "areas" also the names of the classes and of the neighbours inside a zoomed area,
    "nodes" the names of the nodes there */
 .area-graph.ohne-namen .zmarke-name, .area-graph.ohne-namen .zmarke-halo, .area-graph.ohne-namen .insel-name { display: none; }
-.area-graph.ohne-klassennamen .zklasse-name, .area-graph.ohne-klassennamen .mk-klassenname { display: none !important; }
+.area-graph.ohne-klassennamen .zklasse-name, .area-graph.ohne-klassennamen .mk-klassenname, .area-graph.ohne-klassennamen .tg-name { display: none !important; }
 .area-graph.ohne-knotennamen .zname, .area-graph.ohne-knotennamen .mk-name { display: none; }
-header.leiste .zoom-auswahl .zahl { color: #8a8076; font-size: 11px; }
+header.leiste .zoom-auswahl .zahl { color: var(--c-grey-line); font-size: 11px; }
 header.leiste .zoom-knotengruppe { gap: 5px; }
-header.leiste .zoom-knotengruppe + .zoom-knotengruppe { border-left: 1px solid #e3ddd1; padding-left: 8px; }
+header.leiste .zoom-knotengruppe + .zoom-knotengruppe { border-left: 1px solid var(--c-edge); padding-left: 8px; }
 header.leiste .zoom-auswahl .zwahl-gruppe { font-weight: 600; }
-header.leiste .zoom-knotenwahl { font-size: 11.5px; gap: 3px 5px; }
+header.leiste .zoom-knotenwahl { font-size: 12px; gap: 3px 5px; }
 header.leiste .zoom-knotenwahl .zoom-auswahl-teil { gap: 4px; }
 
 /* row 3 (display: labels, edges) stays one line at 1280 px (user, 5 November 2026) */
@@ -256,8 +278,6 @@ header.leiste .leiste-zeile.z3 input[type="range"] { width: 64px; }
 /* toolbar, second arrangement (user, 5 November 2026): "Circle | Map" and the grouping in the title row behind the ⓘ
    (hidden while zoomed); the groups with a title (Edges used in, Nodes, Display, Labels) lightly framed, their titles in
    small capitals; the sizes of the map and of a zoomed area share one place (the larger of both) */
-header.leiste h1 .kopf-wahl { display: inline-flex; gap: 8px; margin-left: 14px; vertical-align: 2px; font-weight: 400; }
-header.leiste h1 .kopf-wahl .stufen button { font-size: 12.5px; padding: 1px 8px; }
 header.leiste .leiste-zeile > .leiste-gruppe.mit-titel { background: #f5f1e8; border: 1px solid #e4dccd; border-radius: 6px; padding: 1px 9px 1px 8px; margin-right: 7px; }
 header.leiste .leiste-zeile > .leiste-gruppe.mit-titel + .leiste-gruppe { border-left: 1px solid #e4dccd; }
 header.leiste .mit-titel > .leiste-titel { font-size: 13px; font-weight: 600; color: #5a4a36; margin-right: 2px; }
@@ -269,7 +289,7 @@ header.leiste .leiste-zeile.z2 .kanten-wahl { flex: none !important; }
 header.leiste .leiste-zeile.z2 .zoom-knotenwahl, header.leiste .leiste-zeile.z2 .zoom-knotenwahl .zoom-auswahl-teil { flex-wrap: nowrap !important; }
 header.leiste .leiste-zeile.z2 .zoom-knotenwahl { margin-right: 0; gap: 3px 4px; }
 header.leiste .leiste-zeile.z2 .zoom-knotenwahl .zoom-auswahl-teil { gap: 3px; }
-header.leiste .leiste-zeile.z2 .zoom-knotenwahl { font-size: 11.5px; }
+header.leiste .leiste-zeile.z2 .zoom-knotenwahl { font-size: 12px; }
 /* compact enough that row 1 stays one line at 1280 px also with the nodes of the largest areas */
 header.leiste .leiste-zeile > .leiste-gruppe.mit-titel { padding: 1px 6px; margin-right: 5px; gap: 3px 5px; }
 header.leiste .mit-titel > .leiste-titel { font-size: 13px; letter-spacing: .04em; }
@@ -285,14 +305,43 @@ header.leiste .leiste-zeile.z2 .zoom-knotenwahl { font-size: 11px; }
 .area-graph text.gruppe-name.kreis { stroke: none; paint-order: normal; letter-spacing: .03em; font-weight: 600; }
 .area-graph .kreis-namen { pointer-events: none; }
 
-/* zoom into a theorem (todo B115, 6 November 2026; shared_scripts/theorem-zoom.js, area-zoom.js): the view in an svg of
-   its own over the picture of the area, which moves, grows and fades as a whole and takes no clicks meanwhile; styles
-   as in the sketch skizzen/theorem-zoom.html */
-/* the names in the font of the page (svg text in style.css), not in the system font of the sketch */
-.graph .tz-overlay { position: absolute; display: none; overflow: visible; }
-.graph .tz-overlay.an { display: block; }
-.graph .tz-overlay.zu { pointer-events: none; }
-.area-graph.tz-aktiv { pointer-events: none; }
+/* the floating window of the proof graph (todo B584, area-proof-window.js): a card over the map with a head to move it by, a
+   body with the paper of the tree or the grid and a foot; its size changes at the lower right corner (resize). Above the map,
+   the legend and the small world map; below the card and the panels, unless it was touched last (class vorn). */
+.graph .beweis-fenster { position: absolute; z-index: 30; display: flex; flex-direction: column; box-sizing: border-box; min-width: 320px; min-height: 220px; max-width: calc(100% - 8px); padding: 0; overflow: hidden; resize: both; }
+.graph .beweis-fenster.vorn { z-index: 36; }
+.graph .beweis-fenster[hidden] { display: none; }
+.graph .beweis-fenster .bf-kopf { flex: none; display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px 6px; cursor: move; user-select: none; border-bottom: 1px solid var(--c-edge); }
+.graph .beweis-fenster .bf-titel { flex: 1 1 auto; min-width: 0; }
+/* the picture is moved by a drag and zoomed by the wheel, no scroll bars (todo B699.10) */
+.graph .beweis-fenster .bf-koerper { position: relative; }
+.graph .beweis-fenster .bf-titel h3 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: #26221d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.graph .beweis-fenster .bf-unter { font-size: 12px; line-height: 1.3; margin-top: 1px; }
+/* the lines under the title as on the info card (user, 23 November 2026): the name of the proof in the size of the body text of
+   the card, the persons and the reference in its grey small lines */
+.graph .beweis-fenster .bf-unter .bf-beweis { font-size: 14px; line-height: 1.45; color: #2b2620; }
+.graph .beweis-fenster .bf-unter .bf-meta { font-size: 12px; font-weight: 400; color: #7a7166; margin-top: 1px; }
+.graph .beweis-fenster .bf-unter[hidden] { display: none; }
+/* the text read at B as a link in the line under the title (todo B633), as under "► Reference" on the card */
+.graph .beweis-fenster .bf-unter a.ik-ref-titel { color: #2f5d8a; text-decoration: none; }
+.graph .beweis-fenster .bf-unter a.ik-ref-titel:hover { text-decoration: underline; }
+.graph .beweis-fenster .bf-unter .ik-extern-zeichen { display: inline-block; margin-left: 3px; vertical-align: -1px; color: #8a7a64; }
+.graph .beweis-fenster .bf-kopf button { flex: none; cursor: pointer; }
+.graph .beweis-fenster .bf-zurueck { font: 600 16px/1 system-ui, sans-serif; color: var(--c-control); background: none; border: 1px solid var(--c-control-edge); border-radius: 6px; padding: 2px 8px; }
+.graph .beweis-fenster .bf-zurueck[hidden] { display: none; }
+.graph .beweis-fenster .bf-zurueck:hover { background: #f3eee5; border-color: var(--c-grey-line); }
+/* the four buttons of the levels of a tree (todo B559.7): below the lines of the title, small, a button without effect pale */
+.graph .beweis-fenster .bf-ebenen { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; cursor: default; }
+.graph .beweis-fenster .bf-ebenen[hidden] { display: none; }
+/* a pressed button (a level, a switch on); the line between the levels and the switches (todo B699.2) */
+.graph .beweis-fenster .bf-ebenen button.an { background: #e9e2d5; border-color: var(--c-line); }
+.graph .beweis-fenster .bf-ebenen button { font: 12px/1.2 system-ui, sans-serif; color: var(--c-control); background: rgba(255, 253, 248, .95); border: 1px solid var(--c-control-edge); border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+.graph .beweis-fenster .bf-ebenen button:hover:not(:disabled) { background: #f3eee5; border-color: var(--c-grey-line); }
+.graph .beweis-fenster .bf-ebenen button:disabled { color: var(--c-quiet); border-color: var(--c-edge); cursor: default; }
+.graph .beweis-fenster .bf-koerper { flex: 1 1 auto; min-height: 0; position: relative; background: var(--grund-hell); }
+.graph .beweis-fenster .bf-koerper > svg.tz-overlay { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; cursor: grab; }
+.graph .beweis-fenster .bf-koerper > svg.tz-overlay.pt-zieht { cursor: grabbing; }
+/* the older zoom into a theorem (todo B115; shared_scripts/theorem-zoom.js): styles as in the sketch skizzen/theorem-zoom.html */
 .tz-overlay .tz-node { cursor: pointer; }
 .tz-overlay .tz-label { font-size: 11px; cursor: pointer; paint-order: stroke; stroke: #fbfaf6; stroke-width: 3px; stroke-linejoin: round; }
 .tz-overlay .tz-fade { transition: opacity .45s; }
@@ -303,8 +352,6 @@ header.leiste .tz-leiste .stufen button { max-width: 210px; overflow: hidden; te
 header.leiste .tz-leiste .tz-stat, header.leiste .tz-leiste .tz-stufe { color: #7a7266; }
 header.leiste .tz-leiste .tz-schritt { font: inherit; font-size: 13px; padding: 0 7px; border: 1px solid var(--linie); border-radius: 4px; background: #fff; cursor: pointer; }
 header.leiste .tz-leiste .tz-schritt:disabled { opacity: .4; cursor: default; }
-header.leiste h1 .zoom-titel-pfad .zoom-gebiet-link { color: inherit; text-decoration: none; }
-header.leiste h1 .zoom-titel-pfad .zoom-gebiet-link:hover { text-decoration: underline; }
 
 /* symbols of the neighbouring regions in a zoomed area (todo B118, 6 November 2026; placeNeighbours in area-zoom.js):
    pale as the points of the other areas, the point itself hidden while its symbol is shown */
@@ -315,42 +362,33 @@ header.leiste h1 .zoom-titel-pfad .zoom-gebiet-link:hover { text-decoration: und
 /* ---------------- toolbar "B+C" (todo B123, user, 6 November 2026; sketch skizzen/toolbar-mockups.html) ----------------
    replaces the styles of the three rows above where they differ: one row on the map (title, view, chips, Display ⚙,
    ⌂ Overview); inside an area the title row and below it the chips and the nodes; the panel "Display" at the right */
-header.leiste { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 6px; padding: 7px 14px; font-size: 14px; }
+header.leiste { display: flex; flex-wrap: nowrap; align-items: center; column-gap: 14px; row-gap: 6px; padding: 7px 14px; font-size: 14px; }
 header.leiste .leiste-kopf { display: contents; }
 header.leiste h1 { order: 0; }
-header.leiste #controls { order: 1; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; row-gap: 6px; }
+header.leiste #controls { order: 1; flex: none; display: flex; flex-direction: row; align-items: center; }
 header.leiste a.uebersicht { order: 2; font-size: 14px; padding: 4px 10px; border-radius: 5px; }
-header.leiste.leiste-zoom .info-rechts { margin-left: auto; }
 /* the ⓘ and the link "versions" of scripts/local-home.js at the right, before "⌂ Overview" (user, 6 November 2026) */
-header.leiste .info-rechts { order: 2; font-size: 17px; color: #8a8076; cursor: help; }
+header.leiste .info-rechts { order: 2; font-size: 17px; color: var(--c-grey-line); cursor: help; }
 header.leiste #local-home-slot { order: 2; display: inline-flex; align-items: center; }
 header.leiste #local-home-slot:empty { display: none; }
-header.leiste.leiste-zoom #controls { order: 3; flex-basis: 100%; }
-header.leiste h1 .kopf-wahl { margin-left: 12px; }
-header.leiste h1 .kopf-wahl .stufen button { font-size: 14px; padding: 3px 11px; }
 header.leiste .leiste-zeile { display: flex; align-items: center; gap: 8px; min-height: 32px; white-space: nowrap; flex-wrap: nowrap; }
 header.leiste .leiste-zeile > * + * { border-left: 0; }
 header.leiste .rechts { margin-left: auto; }
-header.leiste .leise { color: #7a7066; font-size: 13.5px; }
-header.leiste .knopf { font: inherit; font-size: 14px; height: 30px; padding: 0 12px; border: 1px solid var(--linie); background: #fff; border-radius: 5px; cursor: pointer; }
+header.leiste .leise { color: #7a7166; font-size: 13px; }
+header.leiste .knopf { font: inherit; font-size: 14px; height: 30px; padding: 0 12px; border: 1px solid var(--linie); background: #fff; color: var(--c-control); border-radius: 5px; cursor: pointer; }
 header.leiste .knopf.an { background: #e8efe3; border-color: #6b8f5e; }
 header.leiste .knopf:disabled { opacity: .4; cursor: default; }
+/* a control without effect while the proof window covers the map (todo B694, area-toolbar-inert.js; STYLEGUIDE.md L5): greyed
+   like a disabled button, no mouse over, no tooltip; a row of a panel greys with its label */
+header.leiste [data-inert="proof"]:not(label > *), header.leiste label:has(> [data-inert="proof"]) { opacity: .4; cursor: default; pointer-events: none; }
 header.leiste .knopf.schritt { padding: 0 9px; }
-/* chips of the kinds of edges: a sample line in the colour of the kind, an arrow for the direction */
-header.leiste .chip { font: inherit; font-size: 14px; height: 30px; padding: 0 10px 0 8px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--linie); border-radius: 15px; background: #fff; cursor: pointer; color: var(--tinte); }
-header.leiste .chip .probe { width: 22px; height: 4px; border-radius: 2px; background: var(--c); position: relative; }
-header.leiste .chip .probe::after { content: ""; position: absolute; right: -4px; top: -3px; border: 5px solid transparent; border-left-color: var(--c); border-right: 0; }
-header.leiste .chip:not(.an) { color: #9a9086; background: #f6f3ee; border-style: dashed; }
-header.leiste .chip:not(.an) .probe { background: #d6cfc4; }
-header.leiste .chip:not(.an) .probe::after { border-left-color: #d6cfc4; }
-header.leiste .chip.an { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
 /* the nodes inside an area: one row per group, a chip per kind with its shape and number */
 header.leiste .zoom-knotenwahl { display: flex; flex-direction: column; row-gap: 6px; }
 header.leiste .knoten-zeile { gap: 5px; }
 header.leiste .gruppen-knopf { font: inherit; font-size: 14px; font-weight: 600; height: 30px; padding: 0 8px; border: 1px solid var(--linie); border-radius: 5px; background: #fff; cursor: pointer; min-width: 112px; text-align: left; }
 header.leiste .gruppen-knopf.an { background: #e8efe3; border-color: #6b8f5e; }
 header.leiste .gruppen-knopf.teils { background: linear-gradient(90deg, #e8efe3 50%, #fff 50%); border-color: #6b8f5e; }
-header.leiste .gruppen-knopf.aus { color: #9a9086; border-style: dashed; }
+header.leiste .gruppen-knopf.aus { color: var(--c-quiet); border-style: dashed; }
 header.leiste .kchip { font: inherit; font-size: 14px; height: 30px; padding: 0 9px 0 5px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--linie); border-radius: 15px; background: #fff; cursor: pointer; color: var(--tinte); }
 header.leiste .kchip.an { border-color: #5fb0b4; box-shadow: inset 0 0 0 1px #5fb0b4; }
 header.leiste .kchip:not(.an) { color: #9a9086; background: #f6f3ee; border-style: dashed; }
@@ -362,45 +400,34 @@ header.leiste .beweiswahl, header.leiste .stufenwahl { display: inline-flex; ali
 header.leiste .beweiswahl select { font: inherit; font-size: 14px; height: 30px; max-width: 360px; border: 1px solid var(--linie); border-radius: 5px; background: #fff; padding: 0 6px; }
 header.leiste .stufenwahl { margin-left: 18px; }
 header.leiste .stufenwahl .stufe { min-width: 86px; text-align: center; }
-header.leiste label.kasten { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-header.leiste label.kasten input { width: 16px; height: 16px; accent-color: #6b8f5e; margin: 0; }
 /* the panel "Display" */
-header.leiste .display-panel { position: absolute; top: calc(100% + 12px); right: 12px; width: 310px; max-height: calc(100vh - var(--leiste-h, 50px) - 24px); overflow-y: auto; padding: 10px 14px 14px; z-index: 30; font-size: 14px; white-space: normal; }
+/* the frame of the panels "Display" and "Filters" (todo B409, R3: one CSS for both): padding, head .pkopf, sections with h4 and
+   their separators */
+header.leiste .display-panel, header.leiste .filter-panel { overflow-y: auto; z-index: 30; white-space: normal; }
+header.leiste .display-panel { font-size: 13px; }
 header.leiste .display-panel:not(.offen) { display: none !important; }
-header.leiste .display-panel .pkopf { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
-header.leiste .display-panel .pkopf button { font: inherit; border: 0; background: none; font-size: 20px; cursor: pointer; color: #7a7066; }
-header.leiste .display-panel .pkopf-rechts { display: inline-flex; align-items: center; gap: 10px; }
-header.leiste .display-panel .pkopf button.reset { font-size: 13px; font-weight: 600; padding: 3px 10px; border: 1px solid var(--linie, #cfc6b6); border-radius: 5px; color: #5a5248; }
-header.leiste .display-panel .pkopf button.reset:hover { background: #f3eee5; }
-header.leiste .display-panel section { border-top: 1px solid #ece6db; padding: 8px 0 6px; }
-header.leiste .display-panel h4 { margin: 0 0 3px; font-size: 15px; font-weight: 600; color: #6f665b; }
-header.leiste .display-panel .erkl { font-size: 12.5px; color: #7a7066; margin: 0 0 4px; line-height: 1.3; }
+header.leiste :is(.display-panel, .filter-panel) section { border-top: 1px solid var(--c-rule); padding: 8px 0 6px; }
+header.leiste :is(.display-panel, .filter-panel) h4 { margin: 0 0 3px; font-size: 15px; font-weight: 600; color: #6f665b; }
+header.leiste .display-panel .erkl { font-size: 12px; color: #7a7166; margin: 0 0 4px; line-height: 1.3; }
 header.leiste .display-panel .zeile { display: flex; align-items: center; gap: 8px; min-height: 32px; flex-wrap: wrap; }
 header.leiste .display-panel .feld { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+header.leiste .display-panel .feld.feld-zweizeilig { flex-direction: column; align-items: flex-start; gap: 2px; }
+header.leiste .display-panel .feld-zeile { display: inline-flex; align-items: center; gap: 6px; }
 header.leiste .display-panel input[type=range] { width: 110px; }
 header.leiste .display-panel input[type=number] { width: 52px; height: 28px; font: inherit; font-weight: 600; text-align: center; border: 1px solid var(--linie); border-radius: 5px; }
 header.leiste .display-panel .stufen button { font-size: 14px; padding: 4px 11px; }
-/* the legend of the zoomed area explains the logical depth (user, 6 November 2026); its heading carries the definition */
-.graph .zoom-legende .zl-titel { pointer-events: auto; cursor: help; font-weight: 600; font-variant: normal; font-size: 12px; color: #4d463e; }
-.graph .zoom-legende .zl-titel.zl-zweit { cursor: default; margin-top: 4px; }
-.graph .zoom-legende .zl-i { font-weight: 400; color: #8a8076; }
-.graph .zoom-legende .zl-satz { font-size: 11px; color: #6f665b; margin: 1px 0 2px; max-width: 240px; line-height: 1.25; }
-.graph .zoom-legende .zl-enden { display: flex; justify-content: space-between; font-size: 10px; color: #8a8076; margin-top: -3px; min-width: 120px; }
 
 .area-graph .land { pointer-events: none; }
 
 /* one row on the map at 1400 px with the ⓘ and "versions" at the right (6 November 2026) */
 header.leiste { column-gap: 10px; }
-header.leiste .chip { font-size: 13px; padding: 0 9px 0 7px; gap: 6px; }
 header.leiste #local-home-slot a { font-size: 11px !important; }
-header.leiste:not(.leiste-zoom) #controls { flex-basis: 0; }
-header.leiste:not(.leiste-zoom) #controls { min-width: max-content; }
+header.leiste #controls { min-width: max-content; }
 /* the link "versions" (only local, scripts/local-home.js) gives way in narrow windows, so that the bar stays one row */
-@media (max-width: 1420px) { header.leiste:not(.leiste-zoom) #local-home-slot { display: none; } }
+@media (max-width: 1420px) { header.leiste #local-home-slot { display: none; } }
 @media (max-width: 1420px) {
-  header.leiste:not(.leiste-zoom) a.uebersicht .ov-text { display: none; }
+  header.leiste a.uebersicht .ov-text { display: none; }
   header.leiste { column-gap: 8px; }
-  header.leiste .chip { font-size: 12.5px; padding: 0 7px 0 6px; gap: 5px; }
 }
 
 /* islands around the zoomed area (user, 6 November 2026): the map underneath is hidden while an area is open, the sea
@@ -419,9 +446,33 @@ header.leiste:not(.leiste-zoom) #controls { min-width: max-content; }
 .area-graph .mk-knoten .form { stroke-width: .8px; vector-effect: non-scaling-stroke; }
 .area-graph .mk-form { stroke: #fff; stroke-width: .8px; }
 .area-graph .mk-knoten { cursor: pointer; }
-.area-graph .mk-name { font-size: 11px; fill: var(--tinte, #3a332b); paint-order: stroke; stroke: #fbfaf6; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+/* the names of the nodes of the map grow slowly with the zoom (--zgf, zoomGrowth in area-zoom.js) */
+.area-graph .mk-name, .area-graph .tg-name { font-size: calc(11px * var(--zgf, 1)); fill: var(--tinte, #3a332b); paint-order: stroke; stroke: #fbfaf6; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+/* the names of the nodes with one optical size: Chrome chooses the optical size of a variable font in SVG by a scale that
+   depends on the history of the zoom, so the same name was up to 11 % narrower or wider; the decision of the room measures
+   every name once (NODE_DRAW.nameMetrics, todo B260) */
+.area-graph .mk-name, .area-graph .tg-name, .area-graph .zname { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
 /* (until 7 November 2026 the points of the areas faded from 2.5 times the whole map: class karte-tief; removed, all points alike) */
-.area-graph.gezoomt .karten-knoten, .area-graph.gezoomt .karten-klassen { display: none; }
+/* in focus the nodes of the other areas stay pale and without names, and take no mouse (todo B819, showNeighbours) */
+.area-graph.gezoomt .karten-knoten { opacity: .45; pointer-events: none; }
+.area-graph.gezoomt .karten-knoten text { display: none; }
+.area-graph.gezoomt:not(.teilgebiete-an) .karten-klassen { display: none; }
+/* The regions of the subareas of all areas on the whole map (switch "Subareas" of the legend, class teilgebiete-an; todo B535,
+   area-subareas.js): one group g.tg-flaechen per area in g.karten-klassen, drawn by the drawer of the focus. Where they are
+   drawn the region of the area lets the mouse through to them; in focus on an area they stay toned down as the areas
+   themselves; not in the road map view. */
+.area-graph.teilgebiete-an:not(.roadmap) g.zoom-regionen .zoom-region.mit-teilflaechen { pointer-events: none; }
+.area-graph.roadmap g.karten-klassen > g.tg-flaechen { display: none; }
+/* the focus on a subarea (class teilgebiet-fokus, todo B535): the regions of the other subareas of the area toned down, the
+   subarea in focus with its outline */
+.area-graph.teilgebiet-fokus g.zoom-ebene .zoom-klasse:not(.im-fokus), .area-graph.teilgebiet-fokus > g.zoom-sektoren .zoom-klasse:not(.im-fokus) { fill-opacity: .2; }
+.area-graph .klasse-umriss.fokus { stroke-opacity: .8; stroke-width: 3px; }
+/* only the shades, no border lines (plan 5.3: the borders of 346 regions cost too much at every step of zooming); the
+   outline of the subarea under the mouse and of the one selected is drawn (klasse-umriss) */
+.area-graph g.karten-klassen > g.tg-flaechen .zoom-klasse { stroke: none; }
+.area-graph g.karten-klassen > g.tg-flaechen { transition: opacity 1.1s ease-in-out; }
+.area-graph.zoom-blass g.karten-klassen > g.tg-flaechen { opacity: .72; }
+.graph .legende-gruppen .lg-werkzeuge .toggle.gesperrt { opacity: .45; cursor: default; }
 
 /* test switch "Show all nodes" (7 November 2026): the points and names of the areas hidden */
 .area-graph.alle-knoten:not(.gezoomt) > g.knoten-alle { display: none; }
@@ -431,7 +482,7 @@ header.leiste .display-panel h4 .erkl-i { font-variant: normal; text-transform: 
 /* buttons "Show theorems", "Show concepts", "Show edges" (step S1, 7 November 2026): actions, pressed = on, greyed while
    no chip of their group is chosen; before their group of chips (with #controls, above "#controls button" of
    concept-graph.css) */
-header.leiste #controls .show-knopf { font: inherit; font-size: 13px; font-weight: 600; height: 30px; padding: 0 10px; border: 1px solid #b8541c; border-radius: 5px; background: #fff; color: #b8541c; cursor: pointer; white-space: nowrap; }
+header.leiste #controls .show-knopf { font: inherit; font-size: 13px; font-weight: 600; height: 30px; padding: 0 10px; border: 1px solid var(--c-accent); border-radius: 5px; background: #fff; color: var(--c-accent); cursor: pointer; white-space: nowrap; }
 header.leiste #controls .show-knopf:hover:not(:disabled) { background: #fbefe7; }
 header.leiste #controls .show-knopf.an { background: #b8541c; color: #fff; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35); }
 header.leiste #controls .show-knopf:disabled { border-color: #d6cfc4; color: #b5aca0; background: #f6f3ee; cursor: default; box-shadow: none; }
@@ -442,19 +493,36 @@ header.leiste #controls .show-knopf { width: 124px; padding: 0 6px; flex: none; 
 header.leiste #controls .z1 > .show-knopf { margin-right: -3px; }
 /* entities first (7 November 2026): while concepts or theorems show on the map, the points of the areas with symbol and
    name are greyed and lie below them (area-zoom.js, updateMapNodes) */
-.area-graph.entitaeten-sichtbar:not(.gezoomt) g.knoten-alle { opacity: .35; filter: grayscale(.8); }
+.area-graph.entitaeten-sichtbar:not(.gezoomt) g.knoten-alle, .area-graph.fokus-knoten g.knoten-alle { opacity: .35; filter: grayscale(.8); }
+/* nodes shown in the area in focus: the subareas keep their shades, borders and names; only the subarea nodes and the button
+   Subareas are off (user, 10 November 2026: "Hintergrundfarben der Teilgebiete sind verschwunden!") */
 
 /* steps S2 and S3 (7 November 2026): selection without darkening, sub-areas, zoom buttons, cursors */
 .area-graph .zoom-region.gewaehlt .zoom-umriss { opacity: 1; stroke-width: 3.5px; }
 .area-graph .band.aus { display: none; }
 /* (the lit outline of a class is drawn by classOutlines in area-zoom.js since 7 November 2026) */
 .area-graph .zmarke.gewaehlt .insel-kueste, .area-graph .zmarke.gewaehlt .zkreis-form { stroke: #2b2620; stroke-width: 2.5px; stroke-opacity: 1; }
-/* arrow over regions and sea (S2; .app .graph of concept-graph.css has "grab"), grabbing while dragging */
-.graph svg.area-graph { cursor: default; }
+/* arrow over regions and sea (S2), grabbing only while dragging. The open hand never shows (todo B425; user, 16 November 2026:
+   "Die Grab-Hand sollte eigentlich nie auftauchen, insbesondere nicht über den Rubriken der Legende: immer der Link-Finger, wenn
+   man klicken kann"): the "grab" of .app .graph in concept-graph.css is overridden for the whole page, so that legend, cards and
+   panels inside .graph show the arrow, and everything one can click shows the pointing finger */
+.app .graph, .graph svg.area-graph { cursor: default; }
+.graph button:not(:disabled), .graph summary, .graph a[href], .graph label, .graph select, .graph [data-lg],
+.graph .lg-gebiet, .graph .lg-gruppe, .graph .lg-klasse, .graph .lg-auf, .graph .lg-falten { cursor: pointer; }
 .graph.dragging, .graph.dragging * { cursor: grabbing !important; }
-.graph .zoom-knoepfe { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
-.graph .zoom-knoepfe button { width: 32px; height: 32px; font: 600 18px/1 system-ui, sans-serif; color: #3d3a35; background: rgba(255, 253, 248, .95); border: 1px solid #cfc6b6; border-radius: 6px; cursor: pointer; padding: 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
-.graph .zoom-knoepfe button:hover { background: #f3eee5; border-color: #8a8076; }
+.graph .zoom-knoepfe { position: absolute; right: 12px; bottom: calc(12px + var(--zl-h, 0px)); display: flex; flex-direction: row; gap: 4px; z-index: 5; }
+.graph .zoom-knoepfe button { width: 32px; height: 32px; font: 600 18px/1 system-ui, sans-serif; color: var(--c-control); background: rgba(255, 253, 248, .95); border: 1px solid var(--c-control-edge); border-radius: 6px; cursor: pointer; padding: 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.graph .zoom-knoepfe button:hover { background: #f3eee5; border-color: var(--c-grey-line); }
+/* the icons of the whole map and of the goal, and the goal greyed without a selection (todo B225) */
+.graph .zoom-knoepfe button svg { display: block; margin: auto; }
+.graph .zoom-knoepfe button[aria-disabled="true"] { color: #b8b0a4; cursor: default; }
+/* the switch of the road map view pressed (todo B490.7) */
+/* the zoom buttons in one row at the lower right; card and panel "Display" end above them (todos B232, B300, B306):
+   --uk-rechts is the room of the zoom buttons at the lower right; --zl-h the height of the timeline with its gap while it is shown (area-timeline.js,
+   todo B470), by which the elements at the lower border move up */
+:root { --uk-rechts: calc(12px + var(--zl-h, 0px)); }
+html:has(.graph :is(.zoom-knoepfe, .arrange-knoepfe):not([style*="display: none"])) { --uk-rechts: calc(52px + var(--zl-h, 0px)); }
+.graph .zoom-knoepfe button[aria-disabled="true"]:hover { background: rgba(255, 253, 248, .95); border-color: var(--c-control-edge); }
 /* the group chips "All edges", "All concepts", "All theorems": on, partly, off (with #controls, above "#controls button" of
    concept-graph.css, which had hidden these states) */
 header.leiste #controls .gruppen-knopf { height: 30px; font-size: 13px; font-weight: 600; border-radius: 5px; }
@@ -463,9 +531,9 @@ header.leiste #controls .gruppen-knopf.teils { background: linear-gradient(90deg
 header.leiste #controls .gruppen-knopf.aus { color: #9a9086; border-style: dashed; background: #f6f3ee; }
 
 /* the bands of a selected point (S4, 7 November 2026): strong; all others hidden */
-.area-graph .band.kraeftig { fill-opacity: .75; }
+.area-graph .band.kraeftig { fill-opacity: .85; }
 /* the bands of a selection at least 3 px wide on the screen (user, 7 November 2026) */
-.area-graph .band.kraeftig { stroke: var(--bc); stroke-width: 3px; stroke-opacity: .75; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.area-graph .band.kraeftig { stroke: var(--bc); stroke-width: 3px; stroke-opacity: .85; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 
 /* background white or black (user, 7 November 2026); on black the names without a halo (groups, circle, matrix) are light,
    the halos of the other names stay light around dark letters */
@@ -477,19 +545,19 @@ header.leiste #controls .gruppen-knopf.aus { color: #9a9086; border-style: dashe
 
 /* legend of the groups at the top left of the picture (user, 7 November 2026); the names of the groups are no longer in the
    picture; in the matrix at the top right */
-.graph .legende-gruppen { position: absolute; left: 12px; top: 12px; z-index: 4; padding: 5px 8px 6px 4px; font-size: 13px; color: #3d3a35; max-height: calc(100% - 24px); overflow-y: auto; }
+.graph .legende-gruppen { position: absolute; left: 12px; top: 12px; z-index: 4; box-sizing: border-box; width: var(--mini-b, 306px); max-width: calc(100% - 24px); font-size: 13px; color: var(--c-control); max-height: calc(100% - 24px); overflow-y: auto; }
 .graph .legende-gruppen[hidden] { display: none; }
-.graph .legende-gruppen.rechts { left: auto; right: 12px; }
+.graph .legende-gruppen.rechts { left: auto; right: 12px; top: calc(12px + var(--wahl-h)); }
 .graph .legende-gruppen .lg-gruppe { display: flex; align-items: center; gap: 5px; padding: 0; cursor: pointer; font-weight: 600; white-space: nowrap; }
 .graph .legende-gruppen .lg-gruppe i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; }
 /* the triangle larger, with a click area of at least 24 × 24 px (user, 7 November 2026) */
 .graph .legende-gruppen .lg-auf { border: 0; background: none; padding: 0; width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; color: #6f665b; cursor: pointer; border-radius: 4px; }
 .graph .legende-gruppen .lg-auf:hover { background: #e9e2d5; }
 .graph .legende-gruppen .lg-gebiete { padding: 1px 0 3px 30px; }
-.graph .legende-gruppen .lg-gebiet { display: flex; align-items: center; gap: 5px; padding: 1px 4px 1px 0; cursor: pointer; white-space: nowrap; font-size: 12.5px; border-radius: 3px; }
-.graph .legende-gruppen .lg-gebiet:hover, .graph .legende-gruppen .lg-gruppe:hover { background: #f1ece2; }
+.graph .legende-gruppen .lg-gebiet { display: flex; align-items: center; gap: 5px; padding: 1px 4px 1px 0; cursor: pointer; white-space: nowrap; font-size: 12px; border-radius: 3px; }
+.graph .legende-gruppen .lg-gebiet:hover, .graph .legende-gruppen .lg-gruppe:hover, .graph .legende-gruppen .lg-gebiet.maus, .graph .legende-gruppen .lg-gruppe.maus { background: #f1ece2; }
 .graph .legende-gruppen .lg-sym { width: 16px; height: 16px; flex: none; }
-.graph .legende-gruppen .lg-sym text.symbol { fill: #fff; text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.graph .legende-gruppen .lg-ton { width: 12px; height: 12px; flex: none; }
 /* the outline of a group lit from the legend */
 .area-graph .gruppe-flaeche.zeige { stroke: #3d3a35; stroke-width: 2.5px; stroke-opacity: .8; vector-effect: non-scaling-stroke; }
 /* no names of the groups over the columns and beside the rows of the matrix (the stripes of colour stay) */
@@ -499,18 +567,20 @@ header.leiste #controls .gruppen-knopf.aus { color: #9a9086; border-style: dashe
 .area-graph .gruppe-flaeche.gewaehlt { stroke: #2b2620; stroke-width: 3px; stroke-opacity: .9; vector-effect: non-scaling-stroke; }
 
 /* edges between the entities on the map (S4, S6): a selected node strong, all others thin */
-.area-graph .karten-kanten line.kk { stroke-width: 1.2px; stroke-opacity: .55; vector-effect: non-scaling-stroke; pointer-events: none; }
-.area-graph .karten-kanten.auswahl line.kk { stroke-width: 2.2px; stroke-opacity: .9; }
-.area-graph .mk-knoten.gewaehlt .form { stroke: #2b2620 !important; stroke-width: 2.5px; }
-.area-graph .mk-name { pointer-events: auto; cursor: pointer; }
-/* the zoom buttons stay free: left of the open panel "Display" (user, 7 November 2026, screenshot 28) */
-body:has(#c-panel.offen:not([style*="display: none"])) .graph .zoom-knoepfe { right: 344px; }
+.area-graph .karten-kanten .kk { stroke-width: 1.2px; stroke-opacity: .55; vector-effect: non-scaling-stroke; pointer-events: none; }
+/* Names take no mouse, all of them in one rule (todo B275; user, 13 November 2026: "Label sollen doch nicht mehr maussensitiv
+   sein … Ein ausreichend großer Hof um die Knoten genügt"; "Auch Namen der Gebeite durchlässig -> einheitlich!"): names of
+   nodes, areas, subareas and groups on the map, in focus, side by side, in the neighbourhood, in the proof tree and in the grid
+   of trees. A node takes the mouse through its hit area (path.treffer of node-draw.js), an area through its region and its
+   point, a subarea through its region and its hexagon; the legend is HTML and stays as it is. */
+.area-graph text, .tz-overlay text { pointer-events: none !important; }
+/* the names of the nodes take clicks (todo B454, wire of node-draw.js), but no mouse over; a name in the layer of names
+   (todo B636, nodeName of node-draw.js) stands in copies of the groups of its node, with the classes prefixed "of-" */
+.area-graph .nd-maus text:not(.symbol), .tz-overlay .nd-maus text:not(.symbol),
+.area-graph .of-nd-maus text:not(.symbol), .tz-overlay .of-nd-maus text:not(.symbol) { pointer-events: auto !important; cursor: pointer; }
 /* names of the areas give way to the names of the entities (user, 7 November 2026: "Wenn entity namen angezeigt werden,
    werden gebietsnamen automatisch ausgeblendet"); the points stay, greyed */
 .area-graph.entitaeten-sichtbar:not(.ohne-knotennamen) .knoten-alle .knoten > text:not(.symbol) { display: none; }
-/* bands from the open area to its neighbours (S6, 7 November 2026); the legend of the depth only with nodes shown */
-.area-graph .zoom-band { stroke-opacity: .55; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.graph.ohne-tiefenlegende .zoom-legende { display: none; }
 
 /* an area in focus (7 November 2026): the other areas lightly toned, all their details hidden except their points, which
    stay clickable (a double click puts that area in focus) */
@@ -522,8 +592,6 @@ body:has(#c-panel.offen:not([style*="display: none"])) .graph .zoom-knoepfe { ri
 .area-graph .klasse-umriss { fill: none; stroke: #2b2620; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .area-graph .klasse-umriss.zeige { stroke-opacity: .75; stroke-width: 4px; }
 .area-graph .klasse-umriss.gewaehlt { stroke-opacity: .9; stroke-width: 6px; }
-/* the area in focus in the legend */
-.graph .legende-gruppen .lg-gebiet.fokus { font-weight: 700; }
 /* borders always as thin lines, constant on the screen (user, 7 November 2026: "Auch ohne Mouseover: Grenze zwischen Gruppen,
    Gebieten und Teilgebieten als dünne Linie, mit Mouseover wird sie nur dick"): groups strongest, areas middle, classes
    faintest; hovering or selecting makes the outline thick (rules above) */
@@ -536,41 +604,74 @@ body:has(#c-panel.offen:not([style*="display: none"])) .graph .zoom-knoepfe { ri
 
 /* a selected entity (user, 7 November 2026: "deutliche Verbindungen zu anderen Entitäten zeigen"): its edges strong and on top,
    its partners and itself at full strength, all other entities and their names at about 25 % */
-.area-graph .karten-kanten.auswahl line.kk { stroke-width: 2.4px; stroke-opacity: 1; }
-.area-graph.knoten-auswahl .mk-knoten:not(.partner):not(.gewaehlt) { opacity: .25; }
-.area-graph .mk-knoten.gewaehlt .mk-name, .area-graph .mk-knoten.partner .mk-name { font-weight: 600; }
 .area-graph .zoom-ebene.fokus .zoom-kante.zhell { stroke-width: 2.4px; stroke-opacity: 1; vector-effect: non-scaling-stroke; }
-.area-graph .zoom-ebene.fokus .zknoten:not(.zhell) { opacity: .25; }
-/* the legend of the groups ends above the legend "Logical depth" when that one is shown (7 November 2026); it scrolls */
-.graph:has(.zoom-legende):not(.ohne-tiefenlegende) .legende-gruppen { max-height: calc(100% - 24px - 120px); }
+.area-graph .zoom-ebene.fokus .zknoten:not(.zhell), .area-graph .zoom-ebene.fokus .of-zknoten:not(.of-zhell) { opacity: .25; }
 
 /* the card of a selected entity (7 November 2026): a column at the right of the picture with sections */
 /* the card with the same distances from the border as the legend at the left (user, 7 November 2026: "Die eingeblendete Karte
    rechts mit gleichen Abständen zum Rand wie die Legendenkarte links"): 12 px, height by its contents, rim all round */
-.graph .infokarte { position: absolute; right: 12px; top: 12px; max-height: calc(100% - 24px); width: 360px; overflow-y: auto; z-index: 7; padding: 8px 14px 16px; font-size: 14px; line-height: 1.45; color: #2b2620; }
+/* The place at the right below the toolbar (todo B401; user, 16 November 2026: "Die Filter sollten nicht breiter als die
+   Info-Karte und das Display-Panel sein und genau dort erscheinen"): the info card, the panel "Display" and the panel "Filters"
+   stand there with one width, 12 px from the right edge and from the toolbar, and take turns (only one is shown). The one rule
+   of their width and place; the card lies in the picture, the two panels in the toolbar, fixed at the same place. */
+:root { --rechts-b: 360px; --wahl-h: 42px; }
+.graph .infokarte, header.leiste .display-panel, header.leiste .filter-panel { right: 12px; width: var(--rechts-b); }
+/* below the tabs of the choice of content (--wahl-h, todo B772.1.3) */
+.graph .infokarte { position: absolute; top: calc(12px + var(--wahl-h)); }
+header.leiste .display-panel, header.leiste .filter-panel { position: fixed; top: calc(var(--leiste-h, 50px) + 12px + var(--wahl-h)); max-height: calc(100vh - var(--leiste-h, 50px) - 12px - var(--wahl-h) - var(--uk-rechts)); }
+.graph .infokarte { max-height: calc(100% - 24px); overflow-y: auto; z-index: 7; font-size: 14px; line-height: 1.45; color: #2b2620; }
 .graph .infokarte[hidden] { display: none; }
-.graph .infokarte .ik-kopf { display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
-/* one close button for the card and the panel "Display" (user, 7 November 2026: "Einheitliches Schließen x wie in der
-   Info-Karte"): class zu-knopf, at the right of the head */
-.graph .infokarte .zu-knopf, #controls .display-panel .pkopf button.zu-knopf { margin-left: auto; border: 0; background: none; font: inherit; font-size: 22px; font-weight: 400; line-height: 1; padding: 0 2px; cursor: pointer; color: #6f665b; }
-.graph .infokarte .zu-knopf:hover, #controls .display-panel .pkopf button.zu-knopf:hover { color: #2b2620; }
-.graph .infokarte .ik-zurueck { border: 1px solid #d8cfc2; background: #fff; border-radius: 4px; cursor: pointer; padding: 1px 8px; }
-.graph .infokarte h3 { margin: 2px 0 4px; font-size: 18px; text-transform: none; font-variant: normal; letter-spacing: 0; }
+/* the head: trail, title and line of the kind; × at its upper right corner (todo B206: no empty band above the title) */
+/* the head stays at the top while the card is scrolled (todo B258, user, 12 November 2026: "Scrollen soll Kopf der Karte
+   festhalten, mindestens Name + Type in, evt. auch Importance"): all its rows (trail, name, kind, ratings), sticky over the
+   padding of the card with the background of the card; a fine line below it once the card is scrolled (class gerollt) */
+.graph .infokarte .ik-kopf { position: sticky; top: calc(-1 * var(--karte-py)); z-index: 2; margin: calc(-1 * var(--karte-py)) calc(-1 * var(--karte-px)) -4px; padding: var(--karte-py) var(--karte-px) 4px; background: var(--karte-grund); }
+.graph .infokarte.gerollt .ik-kopf { box-shadow: 0 1px 0 #ebe4d6; }
+/* the × at the place of the × of the other cards: right in the first row of 24 px (todo B475) */
+.graph .infokarte .ik-kopf > .ik-zu { position: absolute; top: calc(var(--karte-py) + 2px); right: var(--karte-px); margin: 0; }
+.graph .infokarte .ik-kopf > :first-child { padding-right: 28px; }
+.graph .infokarte .ik-kopf > .ik-spur { margin-bottom: 4px; }
+.graph .infokarte h3 { margin: 0 0 4px; line-height: 24px; font-size: var(--fs-title); color: var(--c-title); text-transform: none; font-variant: normal; letter-spacing: 0; }
 .graph .infokarte .ik-meta { color: #6f665b; font-size: 13px; margin: 2px 0; }
 .graph .infokarte .ik-sterne { color: #b8860b; letter-spacing: 1px; }
-.graph .infokarte .ik-abschnitt { border-top: 1px solid #ebe4d6; margin-top: 8px; padding-top: 4px; }
+/* the line of the ratings under the line of the kind: stars and circles, each with a small grey word (todo B239) */
+.graph .infokarte .ik-wertung { margin: 0 0 6px; font-size: 13px; line-height: 1.3; white-space: nowrap; }
+.graph .infokarte .ik-wertung .ik-schwierig { color: #b8860b; font-size: 11px; letter-spacing: 1px; }
+.graph .infokarte .ik-wertung .ik-wort { color: var(--c-grey-line); font-size: 12px; }
+.graph .infokarte .ik-abschnitt { border-top: 1px solid var(--c-rule); margin-top: 8px; padding-top: 4px; }
 .graph .infokarte .ik-abschnitt > summary { font-weight: 600; cursor: pointer; padding: 3px 0; }
+.math-content { box-sizing: border-box; border: 1px solid var(--c-edge); border-radius: 5px; padding: 4px 8px; background: #fff; overflow-wrap: anywhere; }
+.math-content > p:first-child { margin-top: 0; }
+.math-content > p:last-child { margin-bottom: 0; }
+.knoten-tip .math-content { margin-top: 4px; }
+/* the note of an area in a tooltip ("without …") in the grey of the tokens (STYLEGUIDE.md S2, S7; found with todo B772.1.3) */
+.knoten-tip .note { font-size: var(--fs-grey); color: var(--c-grey-line); }
+.knoten-tip .tip-formula { margin-top: 3px; white-space: normal; overflow-wrap: anywhere; }
+.graph path[data-edge-description],
+.area-graph .karten-kanten path[data-edge-description],
+.area-graph g.em-kanten path[data-edge-description] { pointer-events: stroke; }
 .graph .infokarte .ik-zeile { margin: 4px 0; }
-.graph .infokarte .ik-leise { color: #8a8076; }
-.graph .infokarte .ik-gebiet { color: #8a8076; font-size: 12px; }
+.graph .infokarte .ik-leise { color: var(--c-grey-line); }
 .graph .infokarte a { color: #2f6fb3; text-decoration: none; }
 .graph .infokarte a:hover { text-decoration: underline; }
-.graph .infokarte .ik-beweiswahl button { border: 1px solid #d8cfc2; background: #fff; border-radius: 4px; cursor: pointer; padding: 0 6px; }
+.graph .infokarte .ik-beweiswahl button { border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; cursor: pointer; padding: 0 6px; }
 .graph .infokarte .ik-idee > summary { cursor: pointer; color: #6f665b; }
 .graph .infokarte .ik-formel { margin: 6px 0; }
-.graph .infokarte .ik-teil { margin: 3px 0; overflow: hidden; text-align: left; }
+.graph .infokarte .ik-teil { margin: 3px 0; overflow: hidden; text-align: center; }
+/* the lists of the card: one entry per line, without bullets, as the blocks of the proofs (todo B197) */
+.graph .infokarte .ik-liste { display: flex; flex-direction: column; gap: 3px; margin: 2px 0; }
+.graph .infokarte .ik-zeile .ik-liste { margin-top: 3px; }
+/* the trail of the cards visited before (click rule, R3 of the matrix of the card) */
+.graph .infokarte .ik-spur { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 3px; flex: 1; min-width: 0; font-size: 12px; }
+.graph .infokarte .ik-spur button { border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; cursor: pointer; padding: 0 6px; font-size: 12px; color: var(--c-control); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.graph .infokarte .ik-spur button:hover { background: #f3eee6; }
+.graph .infokarte .ik-spur-pfeil { color: #a59a8c; }
+.graph .infokarte .ik-msc { font-weight: 400; font-size: 13px; color: #6f665c; }
 .graph .infokarte .ik-teil .katex { white-space: normal; }
-.graph:has(.infokarte:not([hidden])) .zoom-knoepfe { right: 414px; }
+/* formulas inside the text of an idea (IDEA_TEX.html, todo B638): inline, close to the size of the text */
+.graph .infokarte p .katex, .knoten-tip .tip-zeile .katex { font-size: 1.05em; }
+/* the card ends above the zoom buttons, so that they stay where they are when it opens (todo B164: a click changes nothing
+   on the picture but the card and the legend); until 10 November 2026 the buttons moved left of the card */
 /* all borders and outlines in the colour of their group, a little darker (on black a little lighter); no black or dark grey
    (user, 7 November 2026: "Ränder nicht schwarz, sondern in der Grundfarbe der Gruppe") */
 .area-graph .zoom-klasse { stroke: color-mix(in srgb, var(--gc, #7a6f64) 70%, #000); stroke-opacity: .45; }
@@ -578,17 +679,21 @@ body:has(#c-panel.offen:not([style*="display: none"])) .graph .zoom-knoepfe { ri
 .area-graph .gruppe-flaeche.zeige, .area-graph .gruppe-flaeche.gewaehlt { stroke: color-mix(in srgb, var(--gc, #7a6f64) 80%, #000); }
 .graph.bg-black .area-graph .zoom-klasse, .graph.bg-black .area-graph .klasse-umriss, .graph.bg-black .area-graph .gruppe-flaeche.zeige, .graph.bg-black .area-graph .gruppe-flaeche.gewaehlt { stroke: color-mix(in srgb, var(--gc, #b5aca0) 70%, #fff); }
 
-/* the legend with sub-areas and the buttons "Expand all", "Collapse all" (7 November 2026) */
-.graph .legende-gruppen .lg-kopf { display: flex; gap: 6px; padding: 0 0 4px 4px; }
-.graph .legende-gruppen .lg-kopf button { font: inherit; font-size: 12px; border: 1px solid #d8cfc2; background: #fff; border-radius: 4px; padding: 1px 7px; cursor: pointer; color: #5a5248; }
+/* the legend with sub-areas (7 November 2026); its head with the fold and the three tabs (todo B374) */
+.graph .legende-gruppen .lg-kopf { gap: 6px; }
+.graph .legende-gruppen .lg-kopf button { font: inherit; font-size: 12px; border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; padding: 1px 7px; cursor: pointer; color: #5a5248; }
 .graph .legende-gruppen .lg-kopf button:hover { background: #f3eee5; }
+.graph .legende-gruppen .lg-kopf .lg-falten { display: inline-flex; align-items: center; gap: 3px; border-color: transparent; background: none; padding-left: 0; font-weight: 600; color: #26221d; font-size: 16px; } /* the title as large as those of the panels (16 px, 600; user, 16 November 2026: "Legend hat immer noch kleineren Titel als die anderen") */
+.graph .legende-gruppen .lg-kopf .lg-falten svg { width: 12px; height: 12px; }
+.graph .legende-gruppen.zu > :not(.lg-kopf), .graph .legende-gruppen.zu .lg-kopf button:not(.lg-falten) { display: none; }
+.graph .legende-gruppen.zu .lg-kopf { margin-bottom: 0; }
 .graph .legende-gruppen .lg-gebiete { padding-left: 14px; }
 .graph .legende-gruppen .lg-gebiet .lg-auf { width: 20px; height: 20px; }
 .graph .legende-gruppen .lg-leer { display: inline-block; width: 20px; flex: none; }
 .graph .legende-gruppen .lg-klassen { padding: 0 0 2px 46px; }
 .graph .legende-gruppen .lg-klasse { display: flex; align-items: center; gap: 5px; padding: 1px 4px 1px 0; cursor: pointer; white-space: nowrap; font-size: 12px; border-radius: 3px; color: #4a443c; }
 .graph .legende-gruppen .lg-klasse i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
-.graph .legende-gruppen .lg-klasse:hover { background: #f1ece2; }
+.graph .legende-gruppen .lg-klasse:hover, .graph .legende-gruppen .lg-klasse.maus { background: #f1ece2; }
 .graph .legende-gruppen .lg-klasse.gewaehlt { font-weight: 700; background: #ebe4d6; }
 /* a selected or hovered group on the map: thick outer outline in its colour (the thin border rule above must not win;
    user, 7 November 2026: "Klick auf Gruppe in Legende soll Grenze zeichnen") */
@@ -609,10 +714,10 @@ body:has(#c-panel.offen:not([style*="display: none"])) .graph .zoom-knoepfe { ri
 .area-graph .gruppe-umriss.gewaehlt { stroke-width: 3.5px; stroke-opacity: 1; }
 /* search in the title row (7 November 2026) */
 header.leiste h1 .suche { position: relative; display: inline-flex; align-items: center; margin-left: 12px; vertical-align: middle; font-weight: 400; }
-header.leiste h1 .suche .sw-lupe { position: absolute; left: 8px; color: #8a8076; font-size: 15px; pointer-events: none; }
-header.leiste h1 .suche input { width: 260px; font: inherit; font-size: 13px; padding: 4px 8px 4px 26px; border: 1px solid #d8cfc2; border-radius: 15px; background: #fff; }
-header.leiste h1 .suche input:focus { outline: none; border-color: #8a8076; box-shadow: 0 0 0 2px rgba(138, 128, 118, .2); }
-header.leiste h1 .suche .sw-liste { position: absolute; top: 100%; left: 0; margin-top: 4px; width: 420px; max-height: 70vh; overflow-y: auto; background: #fffdf9; border: 1px solid #d8cfc2; border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, .14); z-index: 40; font-size: 13px; white-space: normal; padding: 4px 0; }
+header.leiste h1 .suche .sw-lupe { position: absolute; left: 8px; color: var(--c-grey-line); font-size: 15px; pointer-events: none; }
+header.leiste h1 .suche input { width: 260px; font: inherit; font-size: 13px; padding: 4px 8px 4px 26px; border: 1px solid var(--c-control-edge); border-radius: 15px; background: #fff; }
+header.leiste h1 .suche input:focus { outline: none; border-color: var(--c-grey-line); box-shadow: 0 0 0 2px rgba(138, 128, 118, .2); }
+header.leiste h1 .suche .sw-liste { position: absolute; top: 100%; left: 0; margin-top: 4px; width: 420px; max-height: 70vh; overflow-y: auto; background: #fffdf9; border: 1px solid var(--c-control-edge); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, .14); z-index: 40; font-size: 13px; white-space: normal; padding: 4px 0; }
 header.leiste h1 .suche .sw-liste[hidden] { display: none; }
 header.leiste h1 .suche .sw-kopf { font-weight: 600; color: #6f665b; padding: 6px 10px 2px; font-size: 12px; }
 header.leiste h1 .suche .sw-zeile { display: flex; align-items: center; gap: 6px; padding: 3px 10px; cursor: pointer; }
@@ -620,124 +725,996 @@ header.leiste h1 .suche .sw-zeile.aktiv { background: #efe8da; }
 header.leiste h1 .suche .sw-name { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 header.leiste h1 .suche .sw-name mark { background: #f6e3a1; color: inherit; padding: 0; }
 header.leiste h1 .suche .sw-sterne { color: #b8860b; font-size: 10px; flex: none; }
-header.leiste h1 .suche .sw-in { color: #8a8076; font-size: 11px; font-style: italic; margin-left: auto; padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+header.leiste h1 .suche .sw-in { color: var(--c-grey-line); font-size: 11px; font-style: italic; margin-left: auto; padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
 header.leiste h1 .suche .sw-farbe { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; }
 header.leiste h1 .suche .sw-sym { width: 16px; height: 16px; flex: none; }
 header.leiste h1 .suche .sw-sym text.symbol { fill: #fff; text-anchor: middle; dominant-baseline: central; }
 header.leiste h1 .suche .sw-mehr { padding: 2px 10px 4px 32px; color: #2f6fb3; cursor: pointer; font-size: 12px; }
-header.leiste h1 .suche .sw-leer { padding: 6px 10px; color: #8a8076; }
+header.leiste h1 .suche .sw-leer { padding: 6px 10px; color: var(--c-grey-line); }
 /* the title row stays one line with the search: the field is low, the path in focus is cut with "…" where needed */
 header.leiste h1 { display: flex; align-items: center; min-width: 0; flex: 0 1 auto; }
-header.leiste h1 .zoom-titel-pfad { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-header.leiste h1 .suche, header.leiste h1 .kopf-wahl, header.leiste h1 .zoom-titel-link { flex: none; }
+header.leiste h1 .suche { flex: none; }
 header.leiste h1 .suche input { height: 26px; box-sizing: border-box; padding-top: 2px; padding-bottom: 2px; }
-header.leiste h1 { height: 34px; max-width: calc(100% - 230px); }
-header.leiste h1 .zoom-titel-pfad { padding-left: .3em; }
+/* the search at the right end of the title row, flush with "Reset" below (todo B427; user, 16 November 2026: "Die Suche kann
+   nach ganz rechts ganz oben wandern"); its list of hits opens to the left */
+header.leiste h1 { height: 34px; flex: 1 1 auto; max-width: none; }
+header.leiste h1 .suche { margin-left: auto; }
+header.leiste h1 .suche .sw-liste { left: auto; right: 0; }
 /* the area or subarea of a selected entity in the legend: italics with a dot (weaker than a direct selection) */
 .graph .legende-gruppen .lg-gebiet.verwandt > span:last-child, .graph .legende-gruppen .lg-klasse.verwandt > span { font-style: italic; }
 .graph .legende-gruppen .lg-gebiet.verwandt > span:last-child::after, .graph .legende-gruppen .lg-klasse.verwandt > span::after { content: " •"; color: #b5541f; }
+/* the selected group (click rule, todo B189): as a selected area or subarea, in italics with a dot */
+.graph .legende-gruppen .lg-gruppe.verwandt > span { font-style: italic; }
+.graph .legende-gruppen .lg-gruppe.verwandt > span::after { content: " •"; color: #b5541f; }
 /* arrow heads of the bands of a selected point, and the sentence that explains them (7 November 2026) */
 .area-graph .band-spitze { stroke: none; fill-opacity: .9; pointer-events: none; }
 .area-graph .band-spitze.aus { display: none; }
-.graph .band-satz { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: min(760px, calc(100% - 32px)); padding: 6px 14px; border-radius: 6px; background: rgba(255, 253, 248, .82); color: #3a332b; font-size: 14px; line-height: 1.35; text-align: center; pointer-events: none; z-index: 5; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
-.graph .band-satz[hidden] { display: none; }
-.graph .band-satz .leise { color: #7a7067; }
 /* in focus the bands of a selected point show (class punkt-baender, 7 November 2026), and a copy of the own point above
    the inside of the area takes its clicks */
-.area-graph.zoom-baender-aus.punkt-baender .kanten { opacity: 1; pointer-events: auto; }
 .area-graph .knoten.eigen-kopie { cursor: pointer; opacity: 1; }
 .area-graph.unterwegs .knoten.eigen-kopie { opacity: 0; }
-/* Proof nodes beside the selected theorem (form A) and the areas of a proof (7 November 2026, spec
-   reports/2026-11-07 Beweisknoten/spec.md); the group is scaled so that 1 unit is 1 pixel on the screen */
-.area-graph g.beweis-knoten .bk { cursor: pointer; }
-.area-graph g.beweis-knoten .bk-grund { fill: rgba(255, 255, 255, .01); stroke: none; }
-.area-graph g.beweis-knoten .bk.an .bk-grund { fill: #fff; fill-opacity: .9; stroke: none; }
-.area-graph g.beweis-knoten .bk-zeichen { fill: none; stroke: #7d7468; stroke-width: 1.5px; stroke-linecap: round; }
-.area-graph g.beweis-knoten .bk.an .bk-zeichen, .area-graph g.beweis-knoten .bk:hover .bk-zeichen { stroke: #2b2925; stroke-width: 2.2px; }
-.area-graph g.beweis-knoten .bk-stamm { stroke: #2b2925; stroke-width: 1.4px; }
-.area-graph .beweis-gebiete { pointer-events: none; }
-.area-graph .beweis-gebiete .bg-schleier { fill: #f6f3ec; fill-opacity: .72; }
-.graph.bg-black .area-graph .beweis-gebiete .bg-schleier { fill: #111; }
-.area-graph .beweis-gebiete .bg-umriss { fill: none; stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.area-graph .beweis-marken .bs rect { fill: #2b2925; stroke: #fff; stroke-width: 1px; }
-.area-graph .beweis-marken .bs text { fill: #fff; font-size: 11px; font-weight: 600; text-anchor: middle; }
-.area-graph .beweis-marken .bs-rand { cursor: pointer; }
-.area-graph .beweis-marken .bs-rand-form { stroke: #fff; stroke-width: 1.5px; }
-.graph .infokarte .ik-gebiete { border: 1px solid #d8cfc2; background: #fff; border-radius: 4px; cursor: pointer; padding: 1px 8px; font: inherit; font-size: 13px; }
-.graph .infokarte .ik-gebiete.an { background: #2b2925; border-color: #2b2925; color: #fff; }
-.graph .infokarte .ik-alle-gebiete { border: 1px solid #d8cfc2; background: #fff; border-radius: 4px; cursor: pointer; padding: 1px 8px; font: inherit; font-size: 13px; }
-/* the areas of a proof in the card: a small table of bars, no link (7 November 2026) */
-.graph .infokarte .ik-balken { border-collapse: collapse; margin: 4px 0; font-size: 13px; width: 100%; }
-.graph .infokarte .ik-balken td { padding: 1px 0; vertical-align: middle; }
-.graph .infokarte .ik-balken .ikb-symbol { width: 18px; }
-.graph .infokarte .ik-balken .ikb-name { padding-right: 6px; white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
-.graph .infokarte .ik-balken .ikb-balken { width: 40%; }
-.graph .infokarte .ik-balken .ikb-bar { display: block; height: 9px; border-radius: 2px; opacity: .85; }
-.graph .infokarte .ik-balken .ikb-zahl { width: 2.5em; text-align: right; padding-left: 6px; font-variant-numeric: tabular-nums; color: #5a5148; }
-/* the bands of the proof tree lie above the veils, outlines and the inside of an area in focus and take no clicks except
-   for their tooltip */
-.area-graph g.beweis-baender .band { cursor: default; }
-/* the thin pale circle round the proof node on which the bands into the area of the theorem end (7 November 2026) */
-.area-graph g.beweis-baender .beweis-kreis { fill: none; stroke: #2b2925; stroke-opacity: .35; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 3 3; pointer-events: none; }
-.graph .infokarte .ik-symbol { vertical-align: -2px; }
 
-/* the three cards (legend, card of an entity, panel "Display"; 7 November 2026): one shape, 12 px from the border of the
-   picture, a border all round, rounded corners, the same shadow; height by their content. They can be moved at their head
-   (area-graph.js, DRAG_CARDS): the offset is held in CSS variables on the root element */
-.schwebe-karte { box-sizing: border-box; background: #fffdf9; border: 1px solid #e3ddd1; border-radius: 6px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
-.graph .legende-gruppen.schwebe-karte { background: rgba(255, 253, 248, .94); translate: var(--zieh-lg-x, 0) var(--zieh-lg-y, 0); max-height: calc(100% - 24px - var(--zieh-lg-y, 0px)); }
-.graph:has(.zoom-legende):not(.ohne-tiefenlegende) .legende-gruppen.schwebe-karte { max-height: calc(100% - 24px - 120px - var(--zieh-lg-y, 0px)); }
-.graph .infokarte.schwebe-karte { translate: var(--zieh-ik-x, 0) var(--zieh-ik-y, 0); max-height: calc(100% - 24px - var(--zieh-ik-y, 0px)); }
-header.leiste .display-panel.schwebe-karte { translate: var(--zieh-dp-x, 0) var(--zieh-dp-y, 0); max-height: calc(100vh - var(--leiste-h, 50px) - 24px - var(--zieh-dp-y, 0px)); }
-.graph .legende-gruppen .lg-kopf, .graph .infokarte .ik-kopf, header.leiste .display-panel .pkopf { cursor: move; user-select: none; }
-.graph .legende-gruppen .lg-kopf button, .graph .infokarte .ik-kopf button, header.leiste .display-panel .pkopf button { cursor: pointer; }
+/* One shape for every card and panel (todo B475; user, 17 November 2026: "Alle Karten sollen gleiche Form (runde Ecken),
+   gleiche Styles und gleiche Abstände haben. Einzige Ausnahme: Legende hat Klapp-Pfeil alle anderen Schließ-Kreuz"): legend,
+   info card, panels "Display", "Filters" and "Explore", small world map, count "Shown", the line on the steps of the proof tree,
+   and every card to come (the timeline of todo B470) take the class schwebe-karte: ground, border, rounded corners, shadow and
+   padding. Their head is .schwebe-kopf: the title at the left, the × (.zu-knopf) at the right in a row of 24 px; the legend has
+   the fold (▾ Legend) instead of the ×. The info card keeps its head of several rows (.ik-kopf: trail, name, kind), its × at
+   the place of the × of the others. Each card adds only its place, size, layer and the offset of dragging (DRAG_CARDS of
+   area-graph.js, CSS variables on the root element). */
+/* two beige tones (todo B812; user, 30 November 2026: "Der Infokarten, Beweisschrittkästen, Infokästen und andere Panels und
+   Part-Heads dunkleres beige, math. Texte weiss"): --grund-hell the surfaces (map, proof graph, frames of the sections),
+   --karte-grund the cards, panels, tooltips and head bands; mathematical text in the white box (.math-content) */
+:root { --karte-py: 8px; --karte-px: 12px; --karte-grund: #f1eadd; --grund-hell: #fbf8f2; }
+.schwebe-karte { box-sizing: border-box; background: var(--karte-grund); border: 1px solid var(--c-edge); border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); padding: var(--karte-py) var(--karte-px); }
+/* the context menu of the right click (todo B487, area-context-menu.js): the class of the cards (schwebe-karte) and only these
+   differences; fixed at the mouse, above the cards and panels */
+.kontextmenue { position: fixed; z-index: 80; min-width: 230px; max-width: 380px; max-height: calc(100vh - 8px); overflow-y: auto; padding: 4px 0; font-size: 14px; line-height: 1.45; color: #2b2620; box-shadow: 0 4px 16px rgba(0, 0, 0, .2); user-select: none; }
+.kontextmenue[hidden] { display: none; }
+.kontextmenue .km-abschnitt { padding: 4px var(--karte-px) 2px; font-weight: 600; color: #26221d; } /* as the headings of the sections of the cards (S, user 17 November 2026: "vom Stil her an andere Karten, Panels angepasst") */
+.kontextmenue .km-eintrag { display: flex; align-items: center; gap: 6px; padding: 3px var(--karte-px) 3px 6px; color: inherit; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.kontextmenue .km-eintrag.markiert { background: #efe9dd; }
+.kontextmenue .km-eintrag.km-aus { color: #9a9288; cursor: default; }
+.kontextmenue .km-haken { width: 12px; text-align: center; color: var(--c-control); }
+.kontextmenue .km-farbe { flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.kontextmenue .km-farbe.km-leer { background: transparent; }
+.kontextmenue .km-hinweis { padding: 4px var(--karte-px) 2px; border-top: 1px solid #eee6d8; margin-top: 4px; font-size: 13px; color: #8a8176; white-space: pre-line; }
+.kontextmenue .km-hinweis:empty { display: none; }
+.kontextmenue.km-knoten,
+.knoten-tip.mehrzeilig:has(.edge-tip) { font-family: inherit; font-size: 11px; line-height: 1.4; color: var(--c-text, #2b2620); background: var(--karte-grund); border: 1px solid var(--c-edge); border-radius: 8px; }
+.kontextmenue.km-knoten .km-titel,
+.knoten-tip .edge-tip > b { font-size: 12px; font-weight: 600; }
+.kontextmenue .km-titel { padding: 2px var(--karte-px) 4px; border-bottom: 1px solid var(--c-edge); }
+.kontextmenue .km-titel { cursor: grab; touch-action: none; }
+.kontextmenue .km-titel:active { cursor: grabbing; }
+.kontextmenue.km-knoten .km-abschnitt { padding-top: 3px; }
+.kontextmenue.km-knoten .km-eintrag { white-space: normal; padding-block: 2px; }
+.kontextmenue.km-knoten .km-haken { flex: 0 0 8px; }
+.kontextmenue.km-knoten .km-hinweis { display: none; }
+.kontextmenue .km-beweis { margin: 3px var(--karte-px) 0; padding-left: 5px; border-left: 2px solid var(--c-edge); font-weight: 600; }
+.kontextmenue .km-eintrag.km-eingerueckt { padding-left: var(--karte-px); }
+.knoten-tip.mehrzeilig:has(.edge-tip) { white-space: normal; max-width: 310px; padding: 6px var(--karte-px); }
+.knoten-tip .edge-tip .tip-grau { font-size: inherit; }
+.schwebe-kopf { display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 0 0 6px; padding: 0; font-size: 16px; font-weight: 600; line-height: 1.25; color: #26221d; cursor: move; user-select: none; }
+.schwebe-kopf button { cursor: pointer; }
+.schwebe-kopf > .zu-knopf { margin-left: auto; }
+/* the legend ends above the small world map (todos B300, B306) and scrolls; in the matrix (at the right) above the zoom buttons.
+   Card and panel "Display" end above the zoom buttons */
+.graph .legende-gruppen.schwebe-karte { translate: var(--zieh-lg-x, 0) var(--zieh-lg-y, 0); max-height: calc(100% - 24px - var(--zl-h, 0px) - var(--zieh-lg-y, 0px)); }
+.graph .legende-gruppen.rechts.schwebe-karte { max-height: calc(100% - 12px - var(--wahl-h) - var(--uk-rechts) - var(--zieh-lg-y, 0px)); }
+.graph .infokarte.schwebe-karte { translate: var(--zieh-ik-x, 0) var(--zieh-ik-y, 0); max-height: calc(100% - 12px - var(--wahl-h) - var(--uk-rechts) - var(--zieh-ik-y, 0px)); }
+header.leiste .filter-panel.schwebe-karte { translate: var(--zieh-fp-x, 0) var(--zieh-fp-y, 0); }
+/* the stack of the panels (todo B453, PANEL_UI.restack of area-filters.js): the one on top with a stronger shadow; one ground
+   for all (todo B475) */
+header.leiste :is(.display-panel, .filter-panel) { transition: transform .2s; }
+header.leiste :is(.display-panel, .filter-panel).vorn { box-shadow: 0 4px 16px rgba(0, 0, 0, .2); }
+header.leiste .display-panel.schwebe-karte { translate: var(--zieh-dp-x, 0) var(--zieh-dp-y, 0); max-height: calc(100vh - var(--leiste-h, 50px) - 12px - var(--wahl-h) - var(--uk-rechts) - var(--zieh-dp-y, 0px)); }
+.graph .infokarte .ik-kopf { cursor: move; user-select: none; }
+.graph .infokarte .ik-kopf button { cursor: pointer; }
 body.karte-ziehen, body.karte-ziehen * { cursor: move !important; user-select: none !important; }
-/* a card moved away from its border no longer takes the room of the zoom buttons */
-html.ik-frei .graph:has(.infokarte:not([hidden])) .zoom-knoepfe, html.dp-frei body:has(#c-panel.offen) .graph .zoom-knoepfe { right: 12px; }
-/* the stars of the importance right after the name (user, 7 November 2026: "Importance Sterne direkt hinter den Namen") */
-.graph .infokarte h3 .ik-sterne { font-size: 13px; font-weight: 400; white-space: nowrap; vertical-align: 1px; }
-.knoten-tip .tip-sterne { color: #b8860b; font-size: .85em; letter-spacing: 1px; }
-/* todo B137 (7 November 2026): the section "Proof" of the card of an entity, the card "Areas of this proof", the light of a
-   premise; the symbol of the area before the names of theorems of other areas in the proof tree */
+/* difficulty ●●○○○ after the stars (todo B144, B697) */
+/* name and type left, the groups of five right (user, 9 November 2026) */
+.knoten-tip .tip-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+/* a grey line of its own in a tooltip (the kind of an analogy, area-analogy.js) */
+.knoten-tip .tip-grau { color: #7a7166; font-size: 12px; margin-top: 2px; }
+/* the last word of the heading of the card and its stars do not break apart (todo B137) */
 .graph .infokarte .ik-nowrap { white-space: nowrap; }
-.graph .infokarte .ik-praemisse { cursor: default; border-bottom: 1px dotted #b5ab9d; }
-.graph .infokarte .ik-praemisse:hover { background: #f3ecd9; border-bottom-color: #6f665b; }
-.graph .infokarte .ik-baut-auf { margin-top: 8px; }
-.graph .infokarte .ik-alle-gebiete.an { background: #2b2925; border-color: #2b2925; color: #fff; }
-.area-graph .ik-hl .form { stroke: #1d1a16 !important; stroke-width: 2.5px !important; vector-effect: non-scaling-stroke; }
-.area-graph .ik-hl { opacity: 1 !important; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #1d1a16); }
-.area-graph line.ik-hl { stroke-width: 4.5px !important; stroke-opacity: 1 !important; opacity: 1 !important; display: inline !important; filter: none; }
-.graph .beweis-gebiete-karte { position: absolute; right: 458px; bottom: 12px; width: 360px; max-height: calc(100% - 24px - var(--zieh-gk-y, 0px)); overflow-y: auto; z-index: 7; padding: 6px 10px 8px; font-size: 13px; line-height: 1.35; color: #2b2620; translate: var(--zieh-gk-x, 0) var(--zieh-gk-y, 0); }
-.graph .beweis-gebiete-karte[hidden], .graph:has(svg.tz-aktiv) .beweis-gebiete-karte { display: none; }
-.graph .beweis-gebiete-karte .gk-kopf { display: flex; align-items: center; min-height: 24px; cursor: move; user-select: none; }
-.graph .beweis-gebiete-karte .gk-titel { font-weight: 600; font-size: 14px; }
-.graph .beweis-gebiete-karte .zu-knopf { margin-left: auto; border: 0; background: none; font: inherit; font-size: 22px; line-height: 1; padding: 0 2px; cursor: pointer; color: #6f665b; }
-.graph .beweis-gebiete-karte .zu-knopf:hover { color: #2b2620; }
-.graph .beweis-gebiete-karte .gk-satz { font-weight: 600; }
-.graph .beweis-gebiete-karte .gk-zeile { color: #5d554a; font-size: 12.5px; margin: 1px 0 4px; }
-.graph .beweis-gebiete-karte svg.gk-karte { display: block; overflow: hidden; background: #fbfaf6; border-radius: 4px; }
-.graph .beweis-gebiete-karte .gk-flaeche { stroke: none; }
-.graph .beweis-gebiete-karte .gk-umriss { fill: none; stroke-width: .8; vector-effect: non-scaling-stroke; stroke-opacity: .5; pointer-events: none; }
-.graph .beweis-gebiete-karte .gk-eigen-umriss { fill: none; stroke: #2b2620; stroke-width: 2.2; vector-effect: non-scaling-stroke; pointer-events: none; }
-.graph .beweis-gebiete-karte .gk-band { fill: #b03a48; fill-opacity: .45; }
-.graph .beweis-gebiete-karte .gk-band:hover { fill-opacity: .75; }
-.graph .beweis-gebiete-karte .gk-band.blass { fill-opacity: .1; }
-.graph .beweis-gebiete-karte .gk-band.betont { fill-opacity: .68; }
-.graph .beweis-gebiete-karte .gk-spitze { fill: #b03a48; fill-opacity: .85; pointer-events: none; }
-.graph .beweis-gebiete-karte .gk-spitze.blass { fill-opacity: .15; }
-.graph .beweis-gebiete-karte .gk-gebiet { cursor: default; }
-.graph .beweis-gebiete-karte .gk-gebiet.klappbar:hover .gk-punkt { stroke: #2b2620; }
-.graph .beweis-gebiete-karte text.symbol { fill: #fff; stroke: none; font-weight: 600; text-anchor: middle; dominant-baseline: central; font-family: "Cambria Math", "Segoe UI Symbol", serif; pointer-events: none; }
-.graph .beweis-gebiete-karte .gk-zahl { font-weight: 600; fill: #2b2620; paint-order: stroke; stroke: #fffdf9; stroke-linejoin: round; pointer-events: none; }
-.graph .beweis-gebiete-karte .gk-liste { margin-top: 5px; border-top: 2px solid var(--gc, #ccc); padding-top: 4px; font-size: 12px; }
-.graph .beweis-gebiete-karte .gk-liste-kopf { margin-bottom: 3px; }
-.graph .beweis-gebiete-karte .gk-leise { color: #7a7266; }
-.graph .beweis-gebiete-karte .gk-zeilen.zwei { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
-.graph .beweis-gebiete-karte .gk-zeile[data-key] { display: flex; align-items: center; gap: 4px; min-width: 0; line-height: 17px; margin: 0; color: inherit; font-size: 12px; }
-.graph .beweis-gebiete-karte .gk-zeile[data-key]:hover { background: #f3ecd9; }
-.graph .beweis-gebiete-karte .gk-zeile svg { flex: none; }
-.graph .beweis-gebiete-karte .gk-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.graph .beweis-gebiete-karte .gk-schritt { flex: none; color: #9a9184; font-size: 11px; }
-.graph.bg-black .beweis-gebiete-karte svg.gk-karte { background: #fbfaf6; }
 .tz-overlay .tz-symbol { cursor: pointer; }
-.tz-overlay text.symbol { fill: #fff; stroke: none; font-weight: 600; text-anchor: middle; dominant-baseline: central; font-family: "Cambria Math", "Segoe UI Symbol", serif; pointer-events: none; }
+/* the mouse over a theorem: arrows from its direct premises of all proofs (7 November 2026, evening) */
+.area-graph g.schwebe-praemissen { pointer-events: none; }
+.area-graph .hv-linie { stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.area-graph g.schwebe-praemissen .hv-linie, .area-graph g.karten-kanten .hv-linie.kk-zentral { stroke-linecap: round; opacity: .95; }
+/* the line of a relation takes the mouse along an invisible twin 10 px wide; its arrow head lies over the names (todo B505) */
+.area-graph g.schwebe-praemissen path.hv-treffer { fill: none; stroke: transparent; stroke-width: 10px; vector-effect: non-scaling-stroke; }
+.area-graph.hover-solo g.schwebe-praemissen path.hv-treffer { pointer-events: stroke; cursor: help; }
+.area-graph g.schwebe-praemissen g.hv-pfeile { pointer-events: none; }
+.knoten-tip .tip-satz { max-width: 360px; white-space: normal; }
+.graph .infokarte .ik-begriffe { margin-top: 4px; }
+/* the mouse over a theorem (8 November 2026): all other nodes, names and edges out; only the copies of the layer
+   g.schwebe-praemissen (opacity, not visibility, so that the theorem under the mouse keeps its events) */
+.graph svg.area-graph.hover-solo g.karten-knoten, .graph svg.area-graph.hover-solo g.knoten-alle, .area-graph.hover-solo g.zoom-knoten,
+.area-graph.hover-solo g.zoom-klassennamen, .area-graph.hover-solo g.karten-kanten,
+.area-graph.hover-solo g.kanten, .area-graph.hover-solo g.zoom-innen, .area-graph.hover-solo g.zoom-aussen,
+.area-graph.hover-solo g.zoom-beweis-kanten, .area-graph.hover-solo g.zoom-marken,
+.area-graph.hover-solo g.extra-knoten { opacity: 0 !important; transition: none !important; pointer-events: none !important; }
+/* what is hidden takes no mouse (user, 10 November 2026, screenshot 63): only the copies of the layer and the regions of the
+   areas and subareas; the copies pass their events on to their originals (copyEvents in area-zoom.js) */
+.area-graph.hover-solo :is(g.karten-knoten, g.knoten-alle, g.zoom-knoten, g.zoom-klassennamen, g.karten-kanten, g.kanten, g.zoom-innen,
+  g.zoom-aussen, g.zoom-beweis-kanten, g.zoom-marken, g.extra-knoten) * { pointer-events: none !important; }
+.area-graph.hover-solo g.schwebe-praemissen [data-key] { pointer-events: auto; cursor: pointer; }
+/* "Show all edges" between methods and statements (todo B166 part 2), as the edges between the nodes of the map */
+.area-graph g.em-kanten .em-kante { stroke-width: 1.2px; stroke-opacity: .55; vector-effect: non-scaling-stroke; pointer-events: none; }
+.area-graph g.schwebe-praemissen .hv-fuehrung { stroke: #6f665b; fill: none; stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.area-graph g.schwebe-praemissen .hv-name { fill: #2b2620; paint-order: stroke; stroke: #fffdf8; stroke-linejoin: round; font-weight: 500; }
+.area-graph g.schwebe-praemissen .hv-name.hv-wurzel { font-weight: 700; }
+
+/* The proof tree after the sketch skizzen/proof-view-fermat-tree2.html (9 November 2026; code shared_scripts/proof-tree.js,
+   view area-tree-view.js). The tree on paper in the window of the proof graph (todo B584); the styles of the sketch, limited to
+   its svg. */
+.tz-overlay.pt text { font-family: var(--bild-schrift); }
+.tz-overlay.pt .knoten { cursor: pointer; }
+.tz-overlay.pt .knoten text, .tz-overlay.pt .of-knoten text { font-size: 11px; fill: #2b2620; pointer-events: none; paint-order: stroke; stroke: #fbfaf6; stroke-width: 3px; stroke-linejoin: round; }
+.tz-overlay.pt .kante { fill: none; stroke: #9c6a62; stroke-width: 1.3; opacity: .65; }
+/* transitive edges (path.pt-mehr) look like every other edge, only their shape is an arc (todo B559.10; user, 23 November 2026:
+   "transitive Kanten nicht blass, sondern normal") */
+/* edges by their evidence (todos B290, B392; user, 15 November 2026: "Mir wäre fett statt einfach durchgezogen und einfach
+   durchgezogen statt gestrichelt lieber", and "ja" on drawing questionable and reconstructed alike): two kinds of lines,
+   documented bold solid (2.4 px) and not documented plain solid (questionable and reconstructed, 1.3 px, as .kante), arcs
+   pt-mehr alike; no dots, no dashes. Premise -> proof, proof node -> theorem (bold only when the whole proof is
+   documented), method or construction -> proof (never documented); the class comes from markOf in draw (proof-tree.js), the
+   same in the tree and the grid. !important because the strokes to the boxes carry EDGE_STYLE inline */
+.graph .legende-gruppen .lg-kanten { flex: 0 0 auto; border-top: 1px solid var(--c-edge); margin-top: 4px; padding: 4px 6px 2px; font-size: 12px; }
+.graph .legende-gruppen .lg-kanten-kopf { font-weight: 600; color: #6f665b; margin-bottom: 2px; }
+.graph .legende-gruppen .lg-kanten label { display: flex; align-items: center; gap: 4px; cursor: pointer; line-height: 18px; }
+.graph .legende-gruppen .lg-kanten input { margin: 0; }
+.tz-overlay.pt .gedimmt .knoten:not(.an), .tz-overlay.pt .gedimmt .of-knoten:not(.of-an) { opacity: .15; }
+.tz-overlay.pt .gedimmt .kante:not(.an) { opacity: .05; }
+.tz-overlay.pt .pt-grund { font-size: 11.5px; font-style: italic; fill: #7a7064; }
+/* the folded results of an intermediate result of a text (todo B540.7, E3) */
+.pt-mehr-ergebnisse { font-size: 10.5px; font-style: italic; fill: #8a8378; pointer-events: none; }
+/* the legend as a column in every view (todo B246, B160): head, "Select several", the list (only it scrolls, also in the
+   tree; todo B300); folded, the list and the small world map are hidden */
+.graph .legende-gruppen { display: flex; flex-direction: column; overflow: hidden; }
+.graph .legende-gruppen > .lg-kopf { flex: none; }
+/* The three tabs share the width of the legend. Only the selected tab sets its height and can scroll. */
+.graph .legende-gruppen > .lg-reiter-gitter { display: grid; grid-template-rows: minmax(0, 1fr); flex: 1 1 auto; min-height: 0; }
+.graph .legende-gruppen .lg-reiter { grid-area: 1 / 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.graph .legende-gruppen .lg-reiter:not(.aktiv) { visibility: hidden; height: 0; overflow: hidden; }
+.graph .legende-gruppen .lg-reiter > .lg-liste, .graph .legende-gruppen .lg-reiter > .lg-tafel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.graph .legende-gruppen .lg-kopf { align-items: center; }
+/* the tab bar of the legend and of the panel "Display" (todo B550, decision E11: one class reiter-leiste for both, R3); form A
+   of the sketch (user, 16 November 2026: "Form A"): a grey segment bar, the form "one of several" of the chips of the edges
+   (spec B175), in grey. With #controls in :is, above "#controls button" of concept-graph.css */
+:is(#controls, .graph .legende-gruppen) .reiter-leiste { display: inline-flex; flex: none; height: 22px; border: 1px solid var(--c-line); border-radius: 6px; overflow: hidden; }
+:is(#controls, .graph .legende-gruppen) .reiter-leiste button { font: inherit; font-size: 12px; height: 100%; padding: 0 8px; border: none; border-left: 1px solid var(--c-control-edge); border-radius: 0; margin: 0; align-self: auto; background: #efebe4; color: #5a5248; cursor: pointer; }
+:is(#controls, .graph .legende-gruppen) .reiter-leiste button:first-child { border-left: none; }
+:is(#controls, .graph .legende-gruppen) .reiter-leiste button:hover:not(.an) { background: #e2dcd2; border-left-color: var(--c-control-edge); }
+:is(#controls, .graph .legende-gruppen) .reiter-leiste button.an { background: #6f665b; color: #fff; cursor: default; }
+/* a tab of the panel "Display" without a row that acts in this view: greyed, not hidden (todo B550, decision E10) */
+:is(#controls, .graph .legende-gruppen) .reiter-leiste button.aus:not(.an) { color: #b3aa9c; }
+.graph .legende-gruppen .lg-kopf .reiter-leiste { margin-left: auto; }
+/* folded legend: no tab bar (S196: its empty frame stood as a line at the right). The rule above takes the specificity of
+   #controls through :is, so this one needs the id in :is too */
+:is(#controls, .graph .legende-gruppen.zu) .lg-kopf .reiter-leiste { display: none; }
+/* in the panel "Display" beside the title (user, 19 November 2026: "Neben Titel Reiter"); the three tabs in one cell of a grid
+   as in the legend, only the chosen one adds to the height */
+header.leiste .display-panel .pkopf .reiter-leiste { margin-left: 6px; }
+header.leiste .display-panel .d-reiter-gitter { display: grid; grid-template-columns: minmax(0, 1fr); }
+header.leiste .display-panel .d-reiter { grid-area: 1 / 1; min-width: 0; }
+header.leiste .display-panel .d-reiter:not(.aktiv) { visibility: hidden; height: 0; overflow: hidden; }
+/* the buttons of the tab Areas in one row: Expand, Collapse, Select several */
+.graph .legende-gruppen .lg-werkzeuge { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 0 4px 4px; }
+.graph .legende-gruppen .lg-werkzeuge button { font: inherit; font-size: 12px; border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; padding: 1px 7px; cursor: pointer; color: #5a5248; }
+.graph .legende-gruppen .lg-werkzeuge button:hover { background: #f3eee5; }
+.graph .legende-gruppen .lg-werkzeuge .mehrfach-schalter { float: none; margin: 0; border-radius: 10px; font-size: 11px; padding: 0 7px; }
+/* the switch "Subareas" right of "Select several" (todo B535): the small slider of the panel "Display" */
+/* as large as the switches of the panel "Display" (14 px, slider 24 × 13 px) and at the right border of the row (user, 18 November 2026: "Schalter größer und rechts ausrichten") */
+/* the label of the switch in the size of the buttons beside it, so that "Subarea regions" keeps the legend as wide as before (S189, todo B568) */
+.graph .legende-gruppen .lg-werkzeuge .toggle { font-size: 12px; gap: 4px; margin: 0 0 0 auto; padding-left: 4px; color: #5a5248; }
+.graph .legende-gruppen .lg-werkzeuge .mehrfach-schalter.an { background: #c98a2e; border-color: #b0761f; color: #fff; }
+/* the rows of the tabs Entities and Relations: no click, a tooltip */
+.graph .legende-gruppen .lg-tafel { display: flex; flex-direction: column; padding: 0 2px 2px 4px; }
+.graph .legende-gruppen .lg-zeile { display: flex; align-items: center; gap: 6px; padding: 1px 4px 1px 0; white-space: nowrap; font-size: 12px; cursor: default; border-radius: 3px; }
+.graph .legende-gruppen .lg-zeile:hover { background: #f1ece2; }
+/* the tab Entities: a thin line between the groups of shapes (quickfix, 23 November 2026) */
+.graph .legende-gruppen .lg-zeile.lg-gruppenanfang { border-top: 1px solid var(--c-rule); border-radius: 0; margin-top: 3px; padding-top: 3px; }
+.graph .legende-gruppen .lg-zeile svg { flex: none; overflow: visible; }
+.graph .legende-gruppen .lg-zeile .lg-kantenzeichen { display: inline-flex; }
+.graph .legende-gruppen .lg-zeile .kanten-symbol { display: block; }
+.graph .legende-gruppen :is(.lg-gruppe, .lg-gebiet, .lg-klasse, .lg-zeile) { white-space: normal; overflow-wrap: anywhere; }
+.graph .legende-gruppen .lg-werkzeuge { flex-wrap: wrap; }
+.graph .legende-gruppen .lg-zeile .lg-kantenzeichen { flex: none; }
+.graph .legende-gruppen .lg-abschnitt { font-weight: 600; color: #2b2620; font-size: 14px; margin: 6px 0 2px; padding-top: 4px; border-top: 1px solid var(--c-rule); }  /* as the sections of Explore, Display, Filters (todo B428) */
+.graph .legende-gruppen .lg-abschnitt:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+/* a text adds nothing to the width of the legend: it wraps at the width the rows and the other tabs give */
+.graph .legende-gruppen .lg-text { width: 0; min-width: 100%; box-sizing: border-box; white-space: normal; font-size: 12px; line-height: 1.35; color: #6f665b; padding: 2px 4px 2px 0; }
+.graph .legende-gruppen .lg-tafel > .lg-kanten { border-top: none; margin-top: 0; padding: 0 2px 2px 0; }
+/* Toolbar with buttons of the groups (todo B148, 9 November 2026; area-toolbar.js): row 2 one button per group with the
+   small sign of the group (Concepts, Statements, Conjectures, Methods, Theories, Subareas, Proofs), row 3 the four filters
+   (Concept type, Statement type, Importance, Complexity). The buttons look like "Show edges"; Methods and Subareas look
+   active but do nothing yet ("Coming soon"), Theories and Proofs are greyed ("No data yet"). */
+header.leiste #controls .knoten-knopf { width: auto; min-width: 0; padding: 0 9px 0 6px; display: inline-flex; align-items: center; gap: 5px; }
+header.leiste #controls .knoten-knopf .form-svg { flex: none; color: currentColor; }
+header.leiste #controls .knoten-knopf.bald { cursor: default; }
+header.leiste #controls .knoten-knopf.bald:hover { background: #fff; }
+header.leiste .typ-wahl { position: relative; display: inline-flex; }
+header.leiste .typ-knopf { font: inherit; font-size: 13px; height: 30px; padding: 0 9px; border: 1px solid var(--linie); border-radius: 5px; background: #fff; cursor: pointer; color: var(--tinte); white-space: nowrap; }
+header.leiste .typ-knopf:hover:not(:disabled) { background: #f3eee5; }
+header.leiste .typ-knopf b { font-weight: 600; }
+header.leiste .typ-liste { position: absolute; left: 0; top: 34px; z-index: 30; display: flex; flex-direction: column; gap: 2px; min-width: 210px; padding: 6px 10px; background: #fffdf8; border: 1px solid var(--c-control-edge); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, .14); font-size: 13px; }
+header.leiste .typ-liste[hidden] { display: none; }
+header.leiste .typ-liste label { display: flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+header.leiste .typ-alle { display: flex; gap: 6px; padding-bottom: 5px; margin-bottom: 3px; border-bottom: 1px solid var(--c-rule); }
+header.leiste .typ-alle-knopf { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid var(--linie); border-radius: 4px; background: #fff; cursor: pointer; color: var(--tinte); white-space: nowrap; }
+header.leiste .typ-alle-knopf:hover { background: #f3eee5; }
+header.leiste .typ-liste .n { margin-left: auto; padding-left: 10px; color: #9a9184; font-size: 12px; }
+/* nodes shown in the area in focus: the points of all areas recede, also the copy of its own point (user, 9 November 2026) */
+.area-graph.fokus-knoten g.knoten-alle .knoten, .area-graph.fokus-knoten .eigen-kopie { opacity: .35 !important; filter: grayscale(.8); }
+/* the block of the filters at the right of the toolbar (todo B343*): two lines placed by placeFilters in
+   area-toolbar-zoom.js at the heights of rows 1 and 2; in line 2 the chips of importance and difficulty side by side,
+   each group titled by its sign ★ or ● */
+header.leiste .fs-gruppe { display: inline-flex; align-items: center; gap: 3px; }
+header.leiste .fs-titel { display: inline-block; width: 14px; margin-right: 2px; text-align: center; color: #b8860b; font-size: 15px; line-height: 1; cursor: help; }
+header.leiste .fs-schwierig .fs-titel { font-size: 13px; }
+header.leiste .kchip.bald { cursor: default; }
+/* chips of importance and difficulty of the same size (user, 9 November 2026); the circle yellow like the stars */
+/* screenshot 45 (user, 10 November 2026: "ausrichten, gleich groß gold"): both rows of chips on the same columns, the same
+   width, star and circle gold and of the same size */
+header.leiste .impchip { width: 40px; display: inline-flex; justify-content: center; align-items: center; gap: 2px; padding: 0; }
+header.leiste .filter-zeichen { color: #b8860b; display: inline-block; width: 12px; text-align: center; font-size: 13px; line-height: 1; }
+header.leiste .impchip + .impchip { margin-left: 0; }
+header.leiste .fs-schwierig .filter-zeichen { font-size: 11px; } /* the circle looks larger than the star at the same size */
+/* subarea nodes (user, 10 November 2026): a hexagon without a sign at the centre of every subarea, fixed size on the screen */
+.area-graph :is(.teilgebiet-knoten, .of-teilgebiet-knoten) { display: none; }
+.area-graph.tg-knoten-an :is(.teilgebiet-knoten, .of-teilgebiet-knoten) { display: inline; }
+/* entities shown beside the subarea nodes (todo B184, rule 4): the hexagons are faint like the points of the areas; they lie below the nodes (first child of g.karten-knoten) */
+.area-graph.entitaeten-sichtbar .karte-teilgebiete .tg-knoten, .area-graph.entitaeten-sichtbar .of-karte-teilgebiete .of-tg-knoten { opacity: .35; filter: grayscale(.8); }
+.area-graph .tg-form { scale: calc(var(--px, 1) * var(--tgs, 1)); transform-box: fill-box; transform-origin: center; stroke-width: 1.2px; vector-effect: non-scaling-stroke; cursor: default; }
+.area-graph .tg-knoten:hover .tg-form { stroke-width: 2.2px; }
+/* the info sign at the top right is gone (user, 10 November 2026: "(i) oben rechts weg") */
+header.leiste .info, header.leiste .info-rechts { display: none !important; } /* also before the script moves it, from the first paint on */
+/* subarea nodes shown: the points of the areas recede as with any other nodes (user, 9 November 2026: "Wenn irgendwelche Knoten angezeigt werden, müssen die Gebietsknoten in den Hintergrund treten") */
+.area-graph.tg-knoten-an g.knoten-alle .knoten, .area-graph.tg-knoten-an .eigen-kopie { opacity: .35 !important; filter: grayscale(.8); }
+/* in the area in focus the subareas are shown as regions with their full names; no subarea nodes there (user, 10 November 2026: "Auf den Gebietskarten mit Teilgebieten verschwinden die Teilgebietsknoten … hier ist der volle Name besser", "Sie SOLLEN verschwinden") */
+.area-graph.gezoomt :is(.teilgebiet-knoten, .of-teilgebiet-knoten) { display: none !important; }
+/* subarea nodes selected (click: bands in, right click: bands out) and their partners */
+.area-graph .tg-knoten { cursor: pointer; }
+.area-graph .tg-knoten.gewaehlt .tg-form { stroke-width: 3px; }
+.area-graph .tg-knoten.partner .tg-form { stroke-width: 2px; }
+/* button Areas off: no points of the areas (user, 10 November 2026); the points at the ends of the bands drawn stay, without
+   their names (todo B233, basic rule 1: every edge shown has two ends shown; class band-end, set by area-graph-bands.js) */
+.area-graph.ohne-gebietsknoten g.knoten-alle > :not(.band-end), .area-graph.ohne-gebietsknoten .eigen-kopie:not(.band-end) { display: none; }
+.area-graph.ohne-gebietsknoten .knoten.band-end > text:not(.symbol) { display: none; }
+/* "Show nodes" off by the user on the map, while no kind of entities is shown and outside a focus (class gebietsnamen-ohne-knoten,
+   area-toolbar-zoom.js): the names of the areas stay and follow only "Show labels" (class ohne-namen; user, 19 November 2026,
+   screenshot 182: "Show symbols OFF -> Show labels OFF und lässt sich auch nicht anschalten") */
+.area-graph.gebietsnamen-ohne-knoten g.knoten-alle > :not(.band-end) { display: inline; }
+.area-graph.gebietsnamen-ohne-knoten g.knoten-alle > :not(.band-end) > :not(text:not(.symbol)) { display: none; }
+/* an edge whose end is not shown (todo B233; the one decision: area-edge-ends.js) */
+.edge-end-hidden { display: none !important; }
+/* room for the block of the filters at 1280 px since the button Areas: narrower buttons of the groups and filter chips */
+header.leiste #controls .knoten-zeile .knoten-knopf { padding: 0 7px 0 5px; gap: 4px; }
+header.leiste .impchip { width: 32px; }
+/* chosen filter chips clearly visible (user, 10 November 2026: "auswahl deutlicher machen"): chosen filled and bold, the others pale */
+header.leiste .impchip.an { background: #d9efef !important; border-color: #2f8f94; box-shadow: inset 0 0 0 1px #2f8f94; font-weight: 600; }
+header.leiste .impchip:not(.an) { opacity: .45; }
+/* proofs and methods as nodes (user, 10 November 2026) */
+.area-graph .em-methode { cursor: pointer; }
+/* the rim of a node is a style of node-draw.js (todo B204); the mouse over wins */
+.area-graph .em-methode:hover .form { stroke: #2b2925 !important; stroke-width: 1.6px; }
+.area-graph.extra-an:not(.gezoomt) g.knoten-alle .knoten { opacity: .35; filter: grayscale(.8); }
+/* head of the info card like the tooltips (user, 10 November 2026, screenshot 47) */
+.graph .infokarte .ik-titelzeile { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.graph .infokarte .ik-titelzeile h3 { margin: 0; }
+.graph .infokarte .ik-art { color: var(--c-meta); font-size: 13px; margin: 2px 0 2px; }
+/* button "‹ Whole map" in the path of an area in focus (user, 10 November 2026) */
+
+/* what the proof tree claims, and the source of its level of detail (10 November 2026) */
+.infokarte .ik-quelle { color: #6b665d; font-size: 12px; margin: 4px 0 0; }
+
+/* the list of the proofs in the card, the one shown highlighted (10 November 2026) */
+.infokarte .ik-beweisliste { margin: 2px 0 6px; padding-left: 20px; }
+.infokarte .ik-beweisliste li { margin: 1px 0; }
+.infokarte .ik-beweisliste button { font: inherit; font-size: 13px; text-align: left; border: 0; background: none; padding: 1px 4px; border-radius: 3px; cursor: pointer; color: var(--c-control); }
+.infokarte .ik-beweisliste button:hover { background: #f1ece3; }
+.infokarte .ik-beweisliste li.an button { background: #f3e2c4; font-weight: 600; cursor: default; }
+/* mouse over a button that is on: the same slight change as over one that is off, not the light background of the off state
+   (user, 10 November 2026: "Mouseover aktiver Knopf -> Knopf wird zu stark ausgegraut. Evt. besser genauso behandeln wie inaktive
+   Knöpfe?") */
+header.leiste #controls .show-knopf.an:hover:not(:disabled) { background: #a3491a; }
+/* the proofs of the card as even blocks: name, author and year, idea; all flush left, no bullets (screenshot 55) */
+.infokarte .ik-beweisliste { list-style: none; margin: 2px 0 4px; padding: 0; }
+.infokarte .ik-beweisliste li { margin: 0 0 6px; padding: 3px 6px 3px calc(var(--tri) - 3px); border-left: 3px solid transparent; border-radius: 3px; }
+.infokarte .ik-beweisliste li.an { background: #f7ecd9; border-left-color: #c98a2e; }
+.infokarte .ik-beweisliste .ik-beweisname { display: block; width: 100%; font: inherit; font-size: 14px; line-height: 1.3; text-align: left; border: 0; background: none; padding: 0; color: var(--c-text); cursor: pointer; }
+.infokarte .ik-beweisliste li.an .ik-beweisname { font-weight: 600; background: none; cursor: pointer; }
+.infokarte .ik-beweisliste li { display: flow-root; }
+/* the grey line under a name: author and year of a proof, source and length of a video (todo B390) */
+.infokarte .ik-beweisliste .ik-beweismeta, .infokarte .ik-unterzeile { display: block; font-size: 12px; color: #7a7166; margin-top: 1px; }
+/* the entries of "References" (todo B515, area-infocard-refs.js): title and place, below it author and year; a blank between entries */
+.infokarte .ik-refs { margin: 2px 0 8px; }
+.infokarte .ik-refs .ik-ref { position: relative; font-size: 13px; line-height: 1.35; }
+.infokarte .ik-refs .ik-ref + .ik-ref { margin-top: 5px; }
+/* the bullet of an entry: a small dot in the colour of the links, hanging left of the title (styleguide B643, S243) */
+.infokarte .ik-refs .ik-ref::before { content: ""; position: absolute; left: -10px; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: var(--c-link-source); opacity: .45; }
+/* the lists of a section start one step in (styleguide B643: at most one step of indentation in the info card) */
+/* every list of sources under a fold: its text aligned with the caption of the fold, its bullet under the fold's triangle
+   (user, 24 November 2026, S247: "Bullet points unter dem Aufklappdreieck, Text mit 'References' aligniert") */
+.infokarte .ik-abschnitt > .ik-inhalt > .ik-refs, .infokarte details > .ik-refs { margin-left: var(--indent-step); }
+/* an unfolded proof or formalization is held together by a light left edge instead of a further step (styleguide B643, variant B) */
+.infokarte .ik-beweisliste li:not(.an):has(> details.ik-beweis[open]), .infokarte .ik-formal-liste > details.ik-formal[open] { border-left-color: var(--c-edge); }
+.infokarte .ik-refs .ik-ref a { color: #2f5d8a; }
+/* the title of an entry is the link to its first address, every further address a link in a grey line below it; no symbol
+   (todo B622, 23 November 2026) */
+.infokarte .ik-refs a.ik-ref-titel, .infokarte .ik-refs .ik-unterzeile a { color: #2f5d8a; text-decoration: none; }
+.infokarte .ik-refs a.ik-ref-titel:hover, .infokarte .ik-refs .ik-unterzeile a:hover { text-decoration: underline; }
+/* a grey caption between groups of entries ("Encyclopedias", "Lecture notes and textbooks", "Surveys", "Videos"; todos B607.5, B607.6) */
+/* S237: a subheading is never smaller than the text below it (graphs/CLAUDE.md, Grundsatzentscheidungen; styleguide B643):
+   the entries of .ik-refs are 13px */
+.infokarte .ik-sub { color: var(--c-sub); font-size: var(--fs-text); margin-top: 10px; }
+.infokarte .ik-sub:first-child { margin-top: 0; }
+/* the groups of "See also" as folded sub-rubrics, folded at first (styleguide I3, todo B695): the caption at 0 in the size of the
+   text of the card and the colour of the sub-rubrics, never smaller than the entries (A1); the list one step in (I1) */
+.graph .infokarte .ik-abschnitt > .ik-inhalt > details.ik-gruppe { margin: 2px 0 0; }
+.graph .infokarte .ik-abschnitt > .ik-inhalt > details.ik-gruppe > summary { font-size: var(--fs-text); color: var(--c-sub); padding: 1px 0; }
+.infokarte .ik-abschnitt > .ik-inhalt > details.ik-gruppe > .ik-refs { margin-left: var(--indent-step); }
+/* the tick at a premise that the reconstruction from general knowledge also links (todo B607.5, O6) */
+/* the block of a proof (todo B540.7, todo B623, area-infocard-proof.js): last the button "Show proof graph", a bordered pill
+   with a small graph sign like the other buttons of the card; while the window shows the graph highlighted ("Hide proof graph") */
+.infokarte .ik-beweisliste details.ik-beweis > .ik-graph-zeile { margin: 6px 0 2px; }
+.infokarte a.ik-graph-link { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--c-control-edge); background: #fff; border-radius: 999px; padding: 1px 10px 1px 8px; font-size: 12px; line-height: 1.5; color: var(--c-control); text-decoration: none; cursor: pointer; }
+.infokarte a.ik-graph-link:hover { background: #f3eee6; }
+.infokarte a.ik-graph-link.an { background: #f3e2c4; border-color: #c98a2e; color: var(--c-text); }
+.infokarte a.ik-graph-link .ik-graph-zeichen { flex: none; color: #8a7a64; }
+/* the external-link sign after the external links of an entry of the card (todo B627) */
+.infokarte .ik-ref a .ik-extern-zeichen { display: inline-block; margin-left: 3px; vertical-align: -1px; color: #8a7a64; }
+/* S233: a space before the external-link sign everywhere (styleguide B643) */
+.ik-extern-zeichen { display: inline-block; margin-left: 0.3em; vertical-align: -1px; }
+/* the folds of "Formalized proofs" and "► Formalization" (todo B625, area-infocard-formal.js): spaced and indented like the
+   blocks of "Written proofs"; inside one labelled line per fact (label grey, value normal), last the button "Open in <site>",
+   the pill of "Show proof graph" with an external-link sign after its text */
+.infokarte .ik-formal-liste { margin: 2px 0 4px; }
+.infokarte .ik-formal-liste > details.ik-formal { margin: 0 0 6px; padding: 3px 6px 3px calc(var(--tri) - 3px); border-left: 3px solid transparent; }
+.infokarte .ik-formal-liste > details.ik-formal > summary { cursor: pointer; color: #6f665b; font-size: 14px; line-height: 1.3; }
+.infokarte details.ik-formal .ik-formal-name { color: var(--c-text); overflow-wrap: anywhere; }
+/* long names break only where <wbr> allows it, after "." and "/" (todo B645), never inside a word */
+.infokarte details.ik-formal > .ik-formal-zeile { margin: 1px 0 0; font-size: 13px; line-height: 1.35; color: var(--c-text); overflow-wrap: normal; }
+/* the note on the match, folded (todo B645) */
+.infokarte details.ik-formal > details.ik-formal-notiz { margin: 1px 0 0; font-size: 12px; line-height: 1.35; }
+.infokarte details.ik-formal > details.ik-formal-notiz > summary { cursor: pointer; color: #6f665b; }
+.infokarte .ik-formal-label[title] { cursor: help; }
+.infokarte details.ik-formal > summary + .ik-formal-zeile { margin-top: 3px; }
+.infokarte details.ik-formal > .ik-formal-zeile.ik-leise { color: var(--c-grey-line); font-size: 12px; }
+.infokarte details.ik-formal .ik-formal-label { color: #7a7166; }
+.infokarte details.ik-formal > .ik-formal-zeile a { color: #2f5d8a; text-decoration: none; }
+.infokarte details.ik-formal > .ik-formal-zeile a:hover { text-decoration: underline; }
+/* a grey line of the block of a proof (todo B692, addendum d; S243): its own row, indented and sized like the rows of the block */
+.infokarte .ik-beweisliste details.ik-beweis > .ik-leise { margin: 2px 0 0; font-size: 13px; }
+/* one indent step for every level below a heading; plain premises without the coloured symbol (user, 19 November 2026, S180);
+   the entries of "Premises" and "Methods" one step further in than the title of their fold, one per line (todo B623) */
+.infokarte .ik-beweisliste details.ik-praemissen > .ik-liste, .infokarte .ik-beweisliste details.ik-methoden > .ik-liste { padding-left: 0; }
+/* every proof folded on its own (todo B380): the triangle before the name, the name inline beside it */
+.infokarte .ik-beweisliste details.ik-beweis > summary { cursor: pointer; color: #6f665b; }
+.infokarte .ik-beweisliste details.ik-beweis > summary .ik-beweisname { display: inline-block; width: auto; max-width: calc(100% - 1.3em); vertical-align: top; }
+/* author and year of a proof indented like the name and the rows below it (user, 19 November 2026: "S179 Autor einrücken") */
+.infokarte .ik-beweisliste details.ik-beweis > summary .ik-beweismeta { margin-left: var(--tri); }
+/* the difficulty of each proof, right on its second line, smaller than in the head (todo B239) */
+.infokarte .ik-beweisliste .ik-beweis-schwierig { float: right; margin: 2px 0 0 8px; color: #b8860b; font-size: 9.5px; letter-spacing: 1px; line-height: 16px; white-space: nowrap; }
+.infokarte .ik-beweisliste .ik-idee { margin: 2px 0 0; font-size: 13px; }
+/* the titles of the folds of a proof (Reference, Idea, Premises, Methods …) in the size of the body text of the card (todo B623) */
+.infokarte .ik-beweisliste .ik-idee summary { font-size: 14px; color: #5a5248; }
+.infokarte .ik-beweisliste .ik-quelle, .infokarte .ik-beweisliste .ik-zeile { margin: 2px 0 0; font-size: 12px; }
+/* the symbol of the kind before each entry of a list of nodes (todo B252, B256, B282) and each proof of "Used in n proofs" */
+.infokarte .ik-sym { width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; overflow: visible; }
+/* an entry with a symbol: the symbol hangs left, name and wrapped lines align after it; the grey line of the subarea (in another
+   area "Area · Subarea") below the name, aligned with it (todo B270, B271, B282) */
+.infokarte .ik-eintrag:has(> .ik-sym) { position: relative; padding-left: 16px; }
+.infokarte .ik-eintrag > .ik-sym { position: absolute; left: 0; top: 4px; margin: 0; }
+/* a list of nodes with their symbols one step in, so that no symbol stands under the ► of the fold
+   (user, 23 November 2026: "Die Knotensymbole … müssen richtig eingerückt sein und nicht unter dem ► der Rubrik stehen") */
+.infokarte .ik-liste:has(> .ik-eintrag > .ik-sym):not(.ik-beweisliste .ik-liste) { margin-left: 14px; }
+.infokarte .ik-eintrag:has(> .ik-sym) > .ik-beweise-von { padding-left: 0; }
+/* the proofs of one theorem in "Used in n proofs" of a concept or method: indented below it, the square before each (B256) */
+.infokarte .ik-beweise-von { padding-left: 16px; margin-top: 1px; display: flex; flex-direction: column; gap: 1px; font-size: 13px; }
+/* circle and bipartite diagram of what "Show all edges" draws (todo B163, 10 November 2026) */
+/* row "Edges" and the groups "Map" and "Show" (todo B175, variant B of skizzen/toolbar-b175.html; area-toolbar.js) */
+header.leiste #controls .etikett { font-size: 12px; color: var(--c-meta); flex: none; }
+header.leiste #controls .z1 > .etikett { width: 38px; }
+/* "Nodes" and "Show all nodes" exactly below "Edges" and "Show all edges" (S135; todo B447): the same width of the label and
+   the same distance to the button (row 1 gap 8 px, row 2 gap 5 px) */
+header.leiste #controls .knoten-zeile > .etikett { width: 38px; margin-right: 3px; }
+/* buttons Circle and Bipartite (todo B163) in the row of the edges, behind the segments; greyed unless "Show all edges" draws */
+/* the buttons Circle and Bipartite at the lower right, left of the zoom buttons (212px wide) and drawn like them (todo B163; user, 18 November 2026) */
+.graph .arrange-knoepfe { position: absolute; right: 234px; bottom: calc(12px + var(--zl-h, 0px)); display: flex; flex-direction: row; gap: 4px; z-index: 5; }
+.graph .arrange-knoepfe button { width: 32px; height: 32px; color: var(--c-control); background: rgba(255, 253, 248, .95); border: 1px solid var(--c-control-edge); border-radius: 6px; cursor: pointer; padding: 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.graph .arrange-knoepfe button svg { display: block; margin: auto; width: 20px; height: 20px; }
+.graph .arrange-knoepfe button:hover:not(:disabled) { background: #f3eee5; border-color: var(--c-grey-line); }
+.graph .arrange-knoepfe button:disabled { color: #b8b0a4; cursor: default; }
+.graph .arrange-knoepfe button.an, .graph .arrange-knoepfe button.an:hover:not(:disabled) { background: #3d3a35; color: #fffdf8; border-color: var(--c-control); }
+/* the layer of the arrangements Circle and Bipartite over the faded map (todo B163, area-arrange.js) */
+.graph .arrange-ebene { position: absolute; z-index: 3; pointer-events: none; overflow: visible; }
+.graph .arrange-ebene.an { pointer-events: auto; }
+/* the map (sea, areas, nodes) is covered at once; the layer lies under the legend (user, 18 November 2026) */
+.graph .arrange-ebene .arr-grund { fill: #fbfaf6; }
+.graph .arrange-ebene.ohne-kanten .arr-kante:not(.an) { display: none; }
+/* zooming and the road map view have no effect while an arrangement stands: their buttons stay, greyed */
+.graph.arr-an .zoom-knoepfe button { color: #b8b0a4; pointer-events: none; }
+.graph .arrange-ebene .arr-kante { fill: none; opacity: .55; }
+.graph .arrange-ebene.arr-licht .arr-kante { opacity: .08; }
+.graph .arrange-ebene.arr-licht .arr-kante.an { opacity: .95; }
+.graph .arrange-ebene .arr-knoten { cursor: pointer; }
+.graph .arrange-ebene.arr-licht .arr-knoten:not(.an) { opacity: .3; }
+.graph .arrange-ebene .arr-knoten.gewaehlt .form { stroke: #3a332b; stroke-width: 2px; }
+.graph .arrange-ebene .arr-name { font-size: 11px; fill: #3a332b; paint-order: stroke; stroke: #fbfaf6; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; opacity: var(--arr-namen, 1); }
+.graph .arrange-ebene .arr-name.verborgen { display: none; }
+.graph .arrange-ebene .arr-name.verborgen.an { display: inline; }
+.graph .arrange-ebene.arr-licht .arr-name:not(.an) { opacity: calc(.35 * var(--arr-namen, 1)); }
+.graph .arrange-ebene .arr-fuehrung { fill: none; stroke: #9a9285; stroke-width: .8px; opacity: var(--arr-namen, 1); }
+.graph .arrange-ebene .arr-bogen { opacity: var(--arr-namen, 1); pointer-events: none; }
+.graph .arrange-ebene .arr-bogen .gruppe-name { font-weight: 600; }
+.graph .arrange-ebene .arr-region { stroke: none; pointer-events: none; }
+header.leiste #controls .kanten-segmente { display: inline-flex; flex: none; height: 30px; border: 1px solid var(--c-line); border-radius: 6px; overflow: hidden; }
+header.leiste #controls .seg { font: inherit; height: 100%; padding: 0 6px; display: inline-flex; align-items: center; border: none; border-left: 1px solid var(--c-control-edge); border-radius: 0; margin: 0; background: var(--f12); color: var(--f); cursor: pointer; }
+header.leiste #controls .seg:first-child { border-left: none; }
+header.leiste #controls .seg .kanten-symbol { display: block; color: currentColor; }
+header.leiste #controls .seg:hover:not(.an):not(:disabled) { background: color-mix(in srgb, var(--f) 24%, #fff); }
+header.leiste #controls .seg.an { background: var(--f); color: #fff; cursor: default; }
+header.leiste #controls .knoten-gruppe { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+header.leiste #controls .trenner { width: 1px; height: 26px; background: #a89f92; margin: 0 4px; flex: none; }
+header.leiste #controls .knoten-knopf.eckig { border-radius: 3px; }
+/* "Statements" and "Proofs" touch, one unit (todo B407; user, 16 November 2026: "Knöpfe für Statements und Proofs sollen sich
+   berühren, damit klar ist, dass sie eine Einheit bilden"): no gap, the borders overlap, the inner corners square */
+header.leiste #controls .knoten-knopf[data-show="statements"] { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+header.leiste #controls .knoten-knopf[data-show="proofs"] { margin-left: -6px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+header.leiste #controls .knoten-knopf[data-show="proofs"]:hover, header.leiste #controls .knoten-knopf[data-show="proofs"].an { position: relative; }
+header.leiste #controls .knoten-knopf.ebene { border-color: #8a8f96; color: #5b636c; font-weight: 400; background: #fff; }
+header.leiste #controls .knoten-knopf.ebene:hover:not(:disabled) { background: #f1f4f7; }
+header.leiste #controls .knoten-knopf.ebene.an { background: #dfe5ea; color: var(--tinte); border-color: #5b636c; box-shadow: none; }
+header.leiste #controls .knoten-knopf.ebene.an:hover:not(:disabled) { background: #d2dae1; }
+/* feedback of the coupling (todo B175, spec section 4): a button switched by a kind of edges pulses (a yellow ring twice),
+   the segment chosen is hatched while a group of nodes it needs is missing, new nodes and edges fade in */
+@keyframes puls { 0% { box-shadow: 0 0 0 0 rgba(255, 196, 0, .95); } 70% { box-shadow: 0 0 0 9px rgba(255, 196, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 196, 0, 0); } }
+header.leiste #controls .puls { animation: puls 1.1s ease-out 2; }
+header.leiste #controls .seg.an.schraffiert { background: repeating-linear-gradient(135deg, var(--f12) 0 6px, #fff 6px 12px); color: var(--f); box-shadow: inset 0 0 0 2px var(--f); }
+@keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }
+.area-graph .neu { animation: einblenden .3s ease-out; }
+/* the check box "external edges" in focus and its stubs (todo B143): the box drawn back while "Show all edges" is off; the stubs
+   like the edges inside, a little paler */
+header.leiste #controls .ext-kasten { flex: none; font-size: 12px; margin-left: -2px; }
+header.leiste #controls .ext-kasten.zurueck { color: var(--c-quiet); }
+/* the check box "Hide orphans" after the kinds of edges (todo B612) */
+header.leiste #controls .orphans-kasten { margin-left: 8px; white-space: nowrap; }
+/* Hide an orphan and its copied name group (B612, S312). */
+.area-graph :is(.waise, .of-waise) { display: none !important; }
+.area-graph .zoom-aussen-kante.stummel { stroke-opacity: .45; stroke-width: 1px; }
+/* the multiple selection "Select several" (todo B165, area-multi.js): the switch at the right of the head of a list, check boxes
+   before its entries only while the switch is on */
+.graph .mehrfach-schalter { float: right; font: inherit; font-size: 11px; font-weight: 400; line-height: 1.4; margin: 1px 0 0 8px; padding: 0 7px; border: 1px solid var(--c-control-edge); border-radius: 10px; background: #fff; color: #5d554b; cursor: pointer; }
+.graph .mehrfach-schalter:hover { background: #f1ece3; }
+.graph .mehrfach-schalter.an { background: #c98a2e; border-color: #b0761f; color: #fff; }
+/* the grid of proof trees (todo B165, area-tree-grid.js; in the window of the proof graph, todo B584): thin lines between the
+   cells, the head of each tree a link to it alone */
+.tz-overlay.pt-raster .pt-zelle-rand { fill: none; stroke: #e5ded0; stroke-width: 1; }
+.tz-overlay.pt-raster .pt-kopf { cursor: pointer; }
+.tz-overlay.pt-raster .pt-kopf-name { font-size: 12px; font-weight: 700; fill: #2b2620; }
+.tz-overlay.pt-raster .pt-kopf-wer { font-size: 11px; font-style: italic; fill: #6f665b; }
+.tz-overlay.pt-raster .pt-kopf:hover .pt-kopf-name { fill: #2f6fb3; text-decoration: underline; }
+.tz-overlay.pt-raster .knoten { cursor: default; }
+/* areas side by side (todo B102, area-multi-areas.js): behind the chosen areas the world map of the map (its regions, borders
+   and outlines of the groups, the same layers) toned down and without mouse (todo B277: "Hintergrund mehrerer Gebiete eine
+   abgetönte Weltkarte, nicht das Meer"); the points, names, nodes and edges of the map fade out and take no mouse; the switch
+   "Select several" in the head of the legend, a check box before each area while it is on; the name of each area shown above
+   its outline */
+#areas.multi-an > g.sektoren, #areas.multi-an > g.zoom-regionen, #areas.multi-an > g.gruppen-umrisse { opacity: .3 !important; pointer-events: none !important; transition: opacity .3s; }
+#areas.multi-an > g.sektoren *, #areas.multi-an > g.zoom-regionen *, #areas.multi-an > g.gruppen-umrisse * { pointer-events: none !important; }
+/* the points of the areas go at once, without fading: coming out of a focus they were hidden, and a fade would first show
+   them for a moment (todo B463; user, 18 November 2026: "Bei Ctrl-Klick erscheinen aus dem Nichts die Gebietsknoten") */
+#areas.multi-an > g.knoten-alle { transition: none !important; }
+#areas.multi-an > g.knoten-alle, #areas.multi-an > g.karten-knoten, #areas.multi-an > g.karten-klassen, #areas.multi-an > g.karten-kanten, #areas.multi-an > .eigen-kopie { opacity: 0 !important; pointer-events: none !important; transition: opacity .3s; }
+#areas .multi-grund .multi-flaeche { fill-opacity: .95; }
+#areas .multi-gebiet .multi-name { font-weight: 700; fill: #3d3a35; paint-order: stroke; stroke: #fffdf8; stroke-width: 4px; pointer-events: none; }
+.graph .legende-gruppen .lg-gebiet .mehrfach-kasten { margin: 0 2px 0 0; cursor: pointer; }
+.graph .legende-gruppen .lg-gebiet .mehrfach-kasten:disabled { cursor: not-allowed; }
+
+/* the panel "Filters" and the chips of the active filters (todo B334, area-filters.js) */
+/* "Timeline", "Explore", "Filters" and "Display" with the same distance of 6 px (S168, todo B519); line 2 has a gap of 12 px,
+   so "Display" right after the group moves 6 px back */
+header.leiste .filter-wahl { position: relative; display: inline-flex; gap: 6px; }
+/* pressed while the panel is open, as "Explore" and "Display"; the number of active filters (they have no chips) quietly in the
+   colour of the filters (area-explore.css) */
+header.leiste #c-filters.an { background: #e8efe3; border-color: #6b8f5e; }
+header.leiste #c-filters .filter-zahl { font-weight: 600; color: #b4532a; }
+/* the funnel instead of ▾ (todo B409), in the colour of the text */
+header.leiste #c-filters .trichter { margin-left: 4px; flex: none; vertical-align: middle; }
+/* the panel: width and place in the rule of the place at the right (todo B401, above), its frame in the rule of the panel
+   "Display" (todo B409, above); each facet with its name above its control, because the width does not suffice for both
+   side by side; the separators are those of the sections */
+header.leiste .filter-panel { overflow-x: hidden; font-size: 13px; }
+header.leiste .filter-panel[hidden] { display: none; }
+header.leiste .fp-facette { display: grid; grid-template-columns: 1fr; gap: 3px 12px; padding: 3px 0 5px; align-items: start; }
+header.leiste .fp-facette.aktiv .fp-name b { color: #b4532a; }
+header.leiste .fp-name b { font-weight: 600; margin-right: 6px; }
+header.leiste .fp-name span { color: #9a9184; font-size: 11px; line-height: 1.25; }
+header.leiste .fp-wert label { display: flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+header.leiste .fp-wert .n { margin-left: auto; padding-left: 10px; color: #9a9184; font-size: 12px; }
+header.leiste .fp-wert select, header.leiste .fp-wert input[type="number"] { font: inherit; font-size: 13px; border: 1px solid var(--linie); border-radius: 4px; background: #fff; padding: 1px 4px; }
+/* the field "Person" with its suggestions (todo B360.8), in the look of the search field of the header */
+header.leiste .fp-person { position: relative; display: flex; align-items: center; gap: 4px; }
+header.leiste .fp-person input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 3px 8px; border: 1px solid var(--c-control-edge); border-radius: 15px; background: #fff; }
+header.leiste .fp-person input:focus { outline: none; border-color: var(--c-grey-line); box-shadow: 0 0 0 2px rgba(138, 128, 118, .2); }
+header.leiste .fp-vorschlaege { position: absolute; top: 100%; left: 0; right: 24px; margin-top: 3px; max-height: 50vh; overflow-y: auto; background: #fffdf9; border: 1px solid var(--c-control-edge); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, .14); z-index: 5; padding: 3px 0; }
+header.leiste .fp-vorschlaege[hidden] { display: none; }
+header.leiste .fp-vorschlag { padding: 3px 10px; cursor: pointer; }
+header.leiste .fp-vorschlag small { display: block; color: #9a9184; font-size: 11px; }
+header.leiste .fp-vorschlag.aktiv, header.leiste .fp-vorschlag:hover { background: #efe8da; }
+header.leiste .fp-fuss { display: flex; gap: 6px; padding-top: 8px; border-top: 1px solid var(--c-rule); }
+header.leiste .fp-fuss[hidden] { display: none; }
+/* the chips in the one row of the toolbar before "Timeline" (todo B772.1.3; afterControls of area-toolbar-zoom.js);
+   area-filters.js (fit) folds what does not fit into "+ n more ▾", whose list .fc-liste unfolds below it (todo B408) */
+header.leiste .leiste-zeile.z0 .fs-chips { display: flex; justify-content: flex-end; align-items: center; }
+header.leiste .filter-chips { position: relative; flex: none; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+header.leiste .filter-chips .fc-liste { position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, .14); }
+header.leiste #controls .fc-mehr.an { background: #f3eee5; }
+header.leiste #controls .filter-chip { font: inherit; font-size: 13px; height: 26px; padding: 0 3px 0 9px; display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--linie); border-radius: 13px; background: #fff; color: var(--tinte); cursor: pointer; box-shadow: none; }
+header.leiste #controls .filter-chip b { font-weight: 600; color: #b4532a; }
+header.leiste #controls .filter-chip[hidden] { display: none; }
+header.leiste #controls .filter-chip .fc-weg { font: inherit; font-size: 15px; line-height: 1; height: auto; min-width: 0; border: none; background: none; box-shadow: none; cursor: pointer; padding: 0 5px; color: #7a7266; display: inline-flex; align-items: center; align-self: stretch; }
+header.leiste #controls .filter-chip .fc-weg:hover { color: #b4532a; }
+header.leiste #controls .fc-alle, header.leiste #controls .fc-mehr { padding: 0 9px; color: #5c554b; }
+
+/* data or settings of an area did not load (area-graph.js, todo B341): one line in the toolbar */
+header.leiste .lade-hinweis { margin: 4px 14px 6px; padding: 3px 9px; border: 1px solid #c0392b; border-radius: 5px; background: #fdecea; color: #7b1e14; font-size: 13px; }
+/* the symbols of Explore, Filters and Display (window.TOOLBAR_ICONS in area-filters.js; todo B427): grey, white on a chosen button */
+header.leiste .leisten-symbol { color: var(--c-grey-line); margin-left: 4px; flex: none; vertical-align: middle; }
+header.leiste .an .leisten-symbol { color: currentColor; }
+/* narrow windows: Explore, Filters and Display show only their symbol, the tooltip names them (todo B411, decision D10 A;
+   at 1280 px row 2 has 47 px free, Explore needs about 90 px) */
+@media (max-width: 1400px) { header.leiste .knopf-text { display: none; } header.leiste .leisten-symbol { margin-left: 0; } }
+/* todo B428: the sections of "Display" and "Filters" (window.PANEL_UI) look like those of "Explore": a line above, the triangle,
+   the title dark and bold 14.5 px; a grey line under the title in its own line */
+header.leiste :is(.display-panel, .filter-panel) details.p-abschnitt { border-top: 1px solid var(--c-rule); padding: 2px 0 4px; }
+header.leiste :is(.display-panel, .filter-panel) summary.p-skopf { display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; margin: 2px 0 1px; font-size: 15px; font-weight: 600; color: #2b2620; user-select: none; }
+header.leiste :is(.display-panel, .filter-panel) summary.p-skopf::-webkit-details-marker { display: none; }
+header.leiste :is(.display-panel, .filter-panel) summary.p-skopf::before { content: ""; width: 24px; height: 24px; flex: none; margin-right: -4px; background: no-repeat center / 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 1.5V12.5L11.5 7Z' fill='%236f665b'/%3E%3C/svg%3E"); }
+header.leiste :is(.display-panel, .filter-panel) details[open] > summary.p-skopf::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1.5 4H12.5L7 11.5Z' fill='%236f665b'/%3E%3C/svg%3E"); }
+header.leiste :is(.display-panel, .filter-panel) .p-inhalt { margin-left: 26px; }
+header.leiste .filter-panel details.p-abschnitt:has(.fp-facette.aktiv) > summary .p-titel { color: #b4532a; }
+/* a facet set for a group not shown: greyed like the buttons switched off, still usable (todo B501, F1 B) */
+header.leiste .filter-panel details.p-abschnitt.ohne-wirkung { opacity: .45; }
+header.leiste .filter-panel details.p-abschnitt[hidden] { display: none; }
+/* the rubrics of the panel "Filters" (todo B560): General and one rubric per kind of entity; its facets as subsections in a light box, a line between visible subsections */
+header.leiste .filter-panel details[data-fp-rubric] > .p-inhalt { margin: 2px 0 6px; padding: 0 8px 2px; background: #fbf8f2; border: 1px solid var(--c-rule); border-radius: 6px; }
+header.leiste .filter-panel details[data-fp-sub] { border-top: 0; padding: 1px 0 3px; }
+header.leiste .filter-panel details[data-fp-sub]:not([hidden]) ~ details[data-fp-sub]:not([hidden]) { border-top: 1px solid var(--c-rule); }
+header.leiste .filter-panel details[data-fp-sub] > summary.p-skopf { font-size: 14px; color: var(--c-sub); }
+header.leiste .filter-panel details[data-fp-sub] > .p-inhalt { margin-left: 22px; }
+/* a facet with control "switch" (todo B617): one row with the slider of the page (.toggle .regler, concept-graph.css) and the
+   name in the font of the titles of the subsections; red while on, a line above it like between the subsections */
+header.leiste .filter-panel .fp-schalter { display: block; padding: 4px 0 4px 4px; }
+header.leiste .filter-panel .fp-schalter[hidden] { display: none; }
+header.leiste .filter-panel [data-fp-sub]:not([hidden]) ~ .fp-schalter:not([hidden]) { border-top: 1px solid var(--c-rule); }
+header.leiste .filter-panel .fp-schalter .toggle { gap: 8px; }
+header.leiste .filter-panel .fp-schalter .p-titel { font-size: 14px; font-weight: 600; color: var(--c-sub); }
+header.leiste .filter-panel .fp-schalter.aktiv .p-titel { color: #b4532a; }
+header.leiste .filter-panel .fp-leer { margin: 8px 0; color: #6f665b; }
+header.leiste .filter-panel .fp-leer[hidden] { display: none; }
+header.leiste :is(.display-panel, .filter-panel) .p-skopf .erkl-i { font-weight: 400; font-size: 13px; color: #9a9083; cursor: help; }
+/* todo B423 (user, 16 November 2026: "Alle Schließ-Kreuze (x) einheitlich in einer Box … sauber zentriert. ÜBERALL"; S129): one
+   box with rounded corners, the cross as a drawing centred in it, independent of the font */
+:is(.zu-knopf, .ex-zu, .ik-zu, .pfad-zu, .fc-weg) { box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center; flex: none; width: 20px !important; height: 20px !important; padding: 0 !important; margin-left: 4px; border: 1px solid var(--c-control-edge) !important; border-radius: 5px !important; background: #fff no-repeat center / 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%237a7066' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important; font-size: 0 !important; line-height: 0 !important; color: transparent !important; cursor: pointer; vertical-align: middle; }
+:is(.zu-knopf, .ex-zu, .ik-zu, .pfad-zu, .fc-weg):hover { background-color: #efe8da !important; border-color: #b9ae9c !important; }
+.fc-weg { width: 15px !important; height: 15px !important; background-size: 7px !important; }
+/* in the pill of a list a round box with room to the edge of the pill (S150, 17 November 2026) */
+header.leiste #controls .filter-chip { padding-right: 5px; }
+header.leiste #controls .filter-chip .fc-weg { border-radius: 50% !important; margin-left: 6px; align-self: center; }
+/* During zoom, --zk (area-graph-view.js) converts the last drawn shapes to their current screen size (B715).
+   The entity labels keep their existing positions until the view settles. */
+svg.area-graph.zoom-unterwegs :is(g.hv-knoten, g.hv-auswahl, g.mk-knoten, g.of-mk-knoten) > *,
+svg.area-graph.zoom-unterwegs :is(g.zknoten, g.em-methode, g.of-zknoten, g.of-em-methode) > :not(text) { scale: var(--zk, 1); }
+/* the count of the nodes shown (todo B372, area-node-count.js): right of the small map, bottom-aligned */
+.graph .knoten-zahl { position: absolute; left: calc(12px + var(--mini-b, 306px) + 8px); bottom: calc(12px + var(--zl-h, 0px)); z-index: 6; box-sizing: border-box; max-width: 460px; display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.35; color: #5a5248; }
+.graph .knoten-zahl[hidden] { display: none; }
+.graph .knoten-zahl button:not(.zu-knopf) { font: inherit; font-size: 12px; border: 1px solid var(--c-control-edge); border-radius: 4px; background: #fff; padding: 1px 7px; cursor: pointer; color: #5a5248; white-space: nowrap; }
+.graph .knoten-zahl button.an { background: #e8efe3; border-color: #6b8f5e; }
+/* the info card in the stack of the panels (todo B453, PANEL_UI.restack of area-filters.js): moved like them, the one on top with the stronger shadow */
+.graph .infokarte { transition: transform .2s; }
+.graph .infokarte.vorn { box-shadow: 0 4px 16px rgba(0, 0, 0, .2); }
+/* The additional card stays above the main card and the proof window without rearranging their stack (B769.4.1). */
+.graph .infokarte.ik-zusatz {
+  --ik-zusatz-oben: clamp(12px, 22px + var(--zieh-ik-y, 0px), 100% - 56px);
+  top: var(--ik-zusatz-oben); right: clamp(12px, 26px - var(--zieh-ik-x, 0px), max(12px, 100% - var(--rechts-b) - 12px));
+  width: min(var(--rechts-b), calc(100% - 52px)); z-index: 61; translate: none;
+  max-height: calc(100% - var(--ik-zusatz-oben) - 12px); box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+}
+.graph:has(.beweis-fenster.bf-maximiert:not([hidden])) .infokarte.ik-zusatz { position: fixed; }
+/* The toolbar makes no stacking level of its own (todo B453; not sticky, which would make one), so that the info card and "Explore" in the picture and the panels
+   "Filters" and "Display" in the toolbar lie in one stack (PANEL_UI.restack: 35 on top, one less below); the list of the search
+   lies above all of them (user, 16 November 2026: "Neues Suchpanel legt sich auch über alle bereits offenen - soll") */
+header.leiste { position: relative; z-index: auto; } /* sticky would make a stacking level of its own; the page does not scroll */
+header.leiste h1 .suche .sw-liste { z-index: 60; }
+/* The analogies as objects of their own (todo B486; plan reports/B486 2026-11-17 Woerterbuecher/plan.md, P4 to P9): the wave of
+   a dictionary stronger than the wave of a single pair (P5), the invisible twin of every analogy wave that takes the mouse (P7),
+   the book in the middle, the hexagons at the ends of a dictionary shown although the button Subareas is off and in focus (P4),
+   the layer of the waves paler under every highlight (todo B495, rule R10: the selection lays its highlight over the picture,
+   below it nothing changes; user, 17 November 2026: "Wenn ich unter areas.html#level=areas&uses=analogy einen Knoten anklicke,
+   verschwindet das Buch"), the table of the card (P9) */
+.area-graph path.woerterbuch { stroke-width: 2.6px; stroke-opacity: .85; vector-effect: non-scaling-stroke; pointer-events: none; }
+.area-graph path.ana-treffer { fill: none; stroke: transparent; stroke-width: 10px; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; }
+.area-graph g.nd-dictionary { cursor: pointer; }
+.area-graph .teilgebiet-knoten.ana-enden, .area-graph .of-teilgebiet-knoten.of-ana-enden { display: inline !important; }
+.area-graph:not(.tg-knoten-an) .teilgebiet-knoten.ana-enden > .tg-knoten:not(.ana-ende),
+.area-graph.gezoomt .teilgebiet-knoten.ana-enden > .tg-knoten:not(.ana-ende),
+.area-graph:not(.tg-knoten-an) .of-teilgebiet-knoten.of-ana-enden > .of-tg-knoten:not(.of-ana-ende),
+.area-graph.gezoomt .of-teilgebiet-knoten.of-ana-enden > .of-tg-knoten:not(.of-ana-ende) { display: none; }
+.area-graph.entitaeten-sichtbar .karte-teilgebiete .tg-knoten.ana-ende, .area-graph.entitaeten-sichtbar .of-karte-teilgebiete .of-tg-knoten.of-ana-ende { opacity: 1; filter: none; }
+.area-graph.analogy-overview :is(.gruppe-name, .zmarke-name, .zmarke-halo, .insel-name, .mk-name, .mk-klassenname, .zklasse-name, .zname),
+.area-graph.analogy-overview .tg-knoten:not(.ana-ende, .analogy-band-end) .tg-name,
+.area-graph.analogy-overview .of-tg-knoten:not(.of-ana-ende, .of-analogy-band-end) .tg-name,
+.area-graph.analogy-overview .em-methode[data-key^="m|"] { display: none; }
+.area-graph.hover-solo g.ana-woerterbuecher { opacity: .35; transition: none !important; }
+/* an analogy highlighted alone (todos B521, B531): no other wave, book or end of a dictionary below it */
+.area-graph.hover-solo.ana-allein g.ana-woerterbuecher { display: none; }
+.area-graph g.ana-enden-kopien { display: none; pointer-events: none; }
+.area-graph.hover-solo g.ana-enden-kopien { display: inline; }
+.area-graph g.ana-enden-kopien * { pointer-events: none !important; }
+.area-graph.hover-solo .karten-kanten .ana-treffer { pointer-events: none !important; }
+.area-graph.hover-solo g.schwebe-praemissen :is([data-sub], [data-ana]) { pointer-events: auto; cursor: pointer; }
+.area-graph.hover-solo g.schwebe-praemissen path.ana-treffer { pointer-events: stroke; }
+#areas.multi-an > g.ana-woerterbuecher { opacity: 0 !important; pointer-events: none !important; }
+.graph .infokarte table.ik-woerterbuch { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 13px; }
+.graph .infokarte table.ik-woerterbuch th { text-align: left; font-weight: 600; border-bottom: 1px solid #d8cfc0; padding: 3px 4px; vertical-align: bottom; }
+.graph .infokarte table.ik-woerterbuch td { padding: 3px 4px; border-bottom: 1px solid #eee6d9; vertical-align: top; width: 50%; }
+.graph .infokarte table.ik-woerterbuch tr[data-pair] { cursor: pointer; }
+.graph .infokarte table.ik-woerterbuch tr[data-pair]:hover { background: #f4eee3; }
+.graph .infokarte table.ik-woerterbuch tr.gewaehlt { background: #ebe4d6; font-weight: 600; }
+.graph .infokarte table.ik-woerterbuch .ik-sym { vertical-align: -1px; margin-right: 3px; }
+/* Todo B536 (user, 18 November 2026: "Wenn alle Kanten angezeigt werden, wird die Karte abgetönt"; "Besser, so lassen, aber
+   auch, wenn Knoten eingeschaltet sind. Immer für Show all edges"): while the button "Show all edges" is on, the colours of
+   the map are faded, so that the edges stand out, on the map and in focus (there also the regions of the subareas), with any
+   nodes shown; not in the road map view. The state is read from the button (class an). The
+   regions of the subareas on the whole map (g.tg-flaechen, B535.4) too (todo B566.3; user, 20 November 2026: "Die
+   Kanten-Logik wird nicht für Subarea-Knoten angewendet"). */
+html:has(header.leiste button[data-show="edges"].an) .area-graph:not(.roadmap) g.sektoren > .gruppe-flaeche,
+html:has(header.leiste button[data-show="edges"].an) .area-graph:not(.roadmap) g.sektoren > g.gebiet-toene,
+html:has(header.leiste button[data-show="edges"].an) .area-graph:not(.roadmap) g.sektoren > path.gruppe-rand { opacity: .35; }
+html:has(header.leiste button[data-show="edges"].an) .area-graph:not(.roadmap) g.zoom-klassen-ebene,
+html:has(header.leiste button[data-show="edges"].an) .area-graph:not(.roadmap) g.karten-klassen > g.tg-flaechen { opacity: .45; }
+/* todo B549: grey explanation in its own line under a row of "Display" */
+.display-panel .exp-erkl { color: #7a7166; font-size: 12px; margin: 1px 0 6px; }
+/* todo B647.4: the status box of a proof graph (PROOF_GRAPH_STATUS.boxHtml, markHtml; sketch skizzen/B647 2026-11-23 1230 Statusbox.html):
+   in the head of the proof window, on the info card only mark and headline right of "Show proof graph" */
+.ps-box { --ps-red: #c8372d; --ps-yellow: #d39b12; --ps-green: #2e8b3a; --ps-grey: #9a948a; box-sizing: border-box; max-width: 460px; margin: 6px 0 2px; padding: 5px 10px; border: 1px solid var(--c-edge); border-left: 4px solid var(--ps-c); border-radius: 6px; background: #fffdf8; cursor: default; user-select: text; }
+.ps-c-red { --ps-c: #c8372d; } .ps-c-yellow { --ps-c: #d39b12; } .ps-c-green { --ps-c: #2e8b3a; } .ps-c-grey { --ps-c: #9a948a; }
+/* BP, generated mechanically from a Lean blueprint (todo B653.4) */
+.ps-c-blue { --ps-c: #2f6fb3; }
+.ps-top { display: inline-flex; align-items: center; gap: 7px; }
+/* the mark of the level: a vertical bar as high as one line (user, 24 November 2026: "Ich plädiere für senkrechten Balken von
+   der höhe einer zeile"; before a filled circle, which could be taken for a statement node); the one rule for the status box,
+   the info card and the comparison window */
+.ps-mark { flex: none; display: inline-block; width: 4px; height: 1.3em; border-radius: 2px; background: var(--ps-c); cursor: help; vertical-align: -0.25em; }
+.ps-head { font-size: 14px; font-weight: 400; line-height: 1.35; color: #2b2620; cursor: help; }
+.ps-line { font-size: 12px; font-weight: 400; line-height: 1.35; color: #7a7166; margin-left: 0; }
+.ps-foot { display: flex; align-items: flex-start; gap: 14px; margin: 3px 0 0 11px; font-size: 12px; line-height: 1.4; }
+.ps-foot details { flex: 1 1 auto; min-width: 0; }
+.ps-foot summary { cursor: pointer; color: var(--c-control); }
+.ps-foot dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 5px 0 2px; }
+.ps-foot dt { color: #7a7166; }
+.ps-foot dd { margin: 0; color: #2b2620; overflow-wrap: anywhere; }
+.ps-foot a { color: #2f5d8a; }
+.ps-sub { display: block; color: #7a7166; font-size: 12px; }
+.ps-cmp { flex: none; white-space: nowrap; color: #2f5d8a; }
+.ps-off { color: var(--c-quiet); cursor: default; }
+.infokarte .ik-graph-zeile { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.infokarte .ik-graph-zeile .ps-head { font-size: 13px; }
+.graph .beweis-fenster .bf-status[hidden] { display: none; }
+/* todo B559.12/27: the mark of the level after the name of a folded proof on the info card (markHtml with bare) */
+.infokarte .ik-beweis .ik-herkunft { margin-right: 7px; }
+/* S232: the mark over all lines of the name, from the top of the first line to the bottom of the last, not beyond */
+.infokarte .ik-beweisliste details.ik-beweis > summary .ik-beweisname.mit-marke { display: inline-flex; align-items: stretch; }
+.infokarte .ik-beweisname.mit-marke > .ik-herkunft { display: flex; align-self: stretch; padding: 0.28em 0 0.22em; box-sizing: border-box; }
+.infokarte .ik-beweisname.mit-marke > .ik-herkunft .ps-mark { height: auto; align-self: stretch; vertical-align: top; }
+.infokarte .ik-beweisname.mit-marke > .ik-beweistext { min-width: 0; }
+/* S228: the short status box below "Show proof graph" (headline only) */
+.infokarte .ps-box.ps-short { margin: 4px 0 2px; padding: 3px 8px; }
+.infokarte .ps-box.ps-short .ps-head { font-size: 13px; }
+/* the line of the check below the headline: very small on the info card (todo B692.1: "auf Infokarte tiny") */
+.infokarte .ps-box.ps-short .ps-line { font-size: 11px; line-height: 1.3; }
+/* todo B559.23: the button "Maximize" left of ×, and the maximized window over the whole picture below the toolbar (the place and
+   the size before stay inline and hold again when the class goes) */
+/* the symbols of the three states of the proof window as in Windows (todo B680.1): ▁ minimize, ☐ maximize, ❐ restore; 20 px
+   like the × (STYLEGUIDE.md, Beweisfenster) */
+.graph .beweis-fenster .bf-symbol { box-sizing: border-box; width: 20px; height: 20px; padding: 0; font-size: 0; color: transparent; background: #fff no-repeat center / 10px; border: 1px solid var(--c-control-edge); border-radius: 5px; }
+.graph .beweis-fenster .bf-symbol[data-sym="min"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8h7' stroke='%237a7066' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.graph .beweis-fenster .bf-symbol[data-sym="max"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1.5' y='1.5' width='7' height='7' fill='none' stroke='%237a7066' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.graph .beweis-fenster .bf-symbol[data-sym="restore"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1' y='3.2' width='5.8' height='5.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3Cpath d='M3.2 3.2V1h5.8v5.8H6.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3C/svg%3E"); }
+.graph .beweis-fenster .bf-min { margin-left: auto; }
+.graph .beweis-fenster .bf-max { margin-left: 4px; }
+.graph .beweis-fenster .bf-symbol:hover, .graph .beweis-fenster .bf-max.an { background-color: #efe8da; border-color: #b9ae9c; }
+.graph .beweis-fenster .bf-max + .zu-knopf { margin-left: 4px; }
+/* maximized: the whole page, the toolbar included (user, 26 November 2026: "Maximize überdecke auch die Toolbar!") */
+.graph .beweis-fenster.bf-maximiert { position: fixed; left: 0 !important; top: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none; resize: none; z-index: 60; border-radius: 0; }
+.graph .beweis-fenster.bf-maximiert .bf-kopf { cursor: default; }
+/* minimized: the mini head with the first two lines of the head (user, 25 November 2026: "sichtbar die ersten beiden Zeilen
+   (Theorem, Proof, Statusbox)"), moved by its head */
+.graph .beweis-fenster.bf-minimiert { width: auto !important; height: auto !important; min-height: 0; max-width: min(920px, calc(100% - 8px)); resize: none; }
+.graph .beweis-fenster.bf-minimiert .bf-kopf { border-bottom: 0; }
+.graph .beweis-fenster.bf-minimiert :is(.bf-koerper, .bf-ebenen, .bf-zurueck, .bf-unter .bf-meta) { display: none !important; }
+/* todo B647 (user, 23 November 2026: "Box etwas kleiner rechts neben Head platzieren, aufgeklappte Details dürfen Beweisgraph
+   nicht nach unten verschieben"; S219: "Statusbox breiter und nur noch dreizeilig"): in the proof window the status box stands
+   right of the title and the grey lines, in three lines (mark, headline, "Details" and "Comparison"; then the grey lines, each
+   on one line); its open "Details" lie over the graph instead of making the head taller */
+.graph .beweis-fenster .bf-kopf { position: relative; z-index: 3; }
+.graph .beweis-fenster .bf-titel { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, max-content); column-gap: 12px; }
+.graph .beweis-fenster .bf-titel > h3 { grid-column: 1; grid-row: 1; }
+.graph .beweis-fenster .bf-titel > .bf-unter { grid-column: 1; grid-row: 2; }
+.graph .beweis-fenster .bf-titel > .bf-status { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.graph .beweis-fenster .bf-titel > .bf-ebenen { grid-column: 1 / -1; grid-row: 3; }
+.graph .beweis-fenster .bf-status .ps-box { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; width: 460px; max-width: 100%; margin: 2px 0 0; padding: 3px 8px; }
+.graph .beweis-fenster .bf-status .ps-top { grid-column: 1; grid-row: 1; min-width: 0; }
+.graph .beweis-fenster .bf-status .ps-head { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.graph .beweis-fenster .bf-status .ps-line { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.graph .beweis-fenster .bf-status .ps-head { font-size: 13px; }
+.graph .beweis-fenster .bf-status .ps-line { font-size: 12px; }
+.graph .beweis-fenster .bf-status .ps-foot { grid-column: 2; grid-row: 1; align-self: center; font-size: 12px; margin: 0; }
+.graph .beweis-fenster .bf-status .ps-foot dl { position: absolute; top: calc(100% + 2px); left: -1px; right: -1px; z-index: 5; box-sizing: border-box; max-height: 360px; overflow: auto; margin: 0; padding: 6px 10px; background: #fffdf8; border: 1px solid var(--c-edge); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); cursor: text; }
+/* todo B647.4: the comparison window beside the proof window (area-compare-window.js) and the comparison matrix in it
+   (PROOF_COMPARE.introHtml, tableHtml; look of the sketch B647 and of todo B637) */
+.graph .vergleich-fenster { position: absolute; z-index: 30; display: flex; flex-direction: column; box-sizing: border-box; min-width: 300px; min-height: 160px; max-width: calc(100% - 8px); padding: 0; overflow: hidden; resize: both; }
+.graph .vergleich-fenster.vorn { z-index: 37; }
+.graph .vergleich-fenster[hidden] { display: none; }
+.graph .vergleich-fenster .vf-kopf { flex: none; display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px 6px; cursor: move; user-select: none; border-bottom: 1px solid var(--c-edge); }
+.graph .vergleich-fenster .vf-titel { flex: 1 1 auto; min-width: 0; }
+.graph .vergleich-fenster .vf-titel h3 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: #26221d; }
+.graph .vergleich-fenster .vf-unter { font-size: 12px; line-height: 1.35; color: #7a7166; margin-top: 1px; }
+.graph .vergleich-fenster .vf-unter .ps-head { font-size: 13px; }
+.graph .vergleich-fenster .vf-zu { flex: none; cursor: pointer; }
+.graph .vergleich-fenster .vf-koerper { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 4px 12px 12px; font-size: 13px; line-height: 1.4; color: #2b2620; background: rgba(251, 250, 246, .97); cursor: default; user-select: text; }
+.vf-koerper h4 { font-size: 14px; margin: 12px 0 4px; }
+.vf-koerper p { margin: 4px 0; }
+.vf-koerper .pc-count { font-weight: 600; font-size: 13px; }
+.vf-koerper .pc-grey { color: #7a7166; font-size: 12px; }
+.vf-koerper span.pc-grey { display: block; font-weight: normal; }
+.vf-koerper .pc-table { border-collapse: collapse; width: 100%; margin-bottom: 6px; }
+.vf-koerper .pc-table th, .vf-koerper .pc-table td { border-bottom: 1px solid var(--c-edge); padding: 4px 6px; vertical-align: top; }
+.vf-koerper .pc-table th { text-align: center; font-size: 12px; }
+.vf-koerper .pc-table th.pc-namehead { text-align: left; }
+.vf-koerper .pc-col { width: 72px; }
+.vf-koerper .pc-name { display: flex; gap: 6px; align-items: flex-start; }
+.vf-koerper .pc-name svg { flex: none; width: 13px; height: 13px; margin-top: 3px; }
+.vf-koerper .pc-label { display: block; }
+.vf-koerper .pc-cf { display: block; color: var(--c-warn); font-size: 12px; }
+.vf-koerper tr.pc-conflict td { background: #fff6dc; }
+.vf-koerper .pc-x { text-align: center; font-size: 16px; font-weight: 700; cursor: help; }
+.vf-koerper .pc-yes { color: var(--c-ok); } .vf-koerper .pc-no { color: var(--c-bad); } .vf-koerper .pc-na { color: #9a9a9a; }
+.vf-koerper .pc-vote { text-align: center; font-size: 12px; font-weight: 600; }
+.vf-koerper .pc-v-confirmed { color: var(--c-ok); } .vf-koerper .pc-v-doubtful { color: var(--c-warn); } .vf-koerper .pc-v-rejected { color: var(--c-bad); }
+
+/* the numbers of the steps, the highlight of a step and the legend of the proof window (todo B509.12.9,
+   B559.17, B559.25; plan reports/B509 2026-11-17 Pilot Praemissen neu zuordnen/plan-B509.12.9 Darstellung.md): the
+   number in HTML (PROOF_TREE.numberHtml: card, column, tooltips, legend) as in the graph since todo B699.2: white digits on
+   the grey of a square, its size written by numberHtml (PROOF_GRAPH_TREE.squareOf); a core step dark */
+svg.pt-nr { display: inline-block; vertical-align: -2px; flex: none; overflow: visible; } /* the square of a step, NODE_DRAW.stepHtml (todo B699.4) */
+/* the column of the steps right of the graph (todo B559.29; area-proof-window.js, PROOF_STEPS): its own scrolling, a grip at its
+   left edge; an entry under the mouse (vorschau) or of the node under the mouse light, the step held (an) as on the card */
+.graph .beweis-fenster .bf-schritte { position: absolute; top: 0; right: 0; bottom: 0; width: 340px; box-sizing: border-box; display: flex; border-left: 1px solid var(--c-edge); background: #fffdf8; z-index: 2; }
+.graph .beweis-fenster .bf-schritte[hidden] { display: none; }
+.graph .beweis-fenster .bf-schritte-griff { flex: none; width: 6px; margin-left: -3px; cursor: ew-resize; touch-action: none; }
+.graph .beweis-fenster .bf-schritte-griff:hover, .graph .beweis-fenster .bf-schritte.bf-zieht .bf-schritte-griff { background: #e9e2d5; }
+/* the column opened by a tab at the right edge of the picture and closed by its × (todo B699.4, F1 a) */
+.graph .beweis-fenster .bf-lasche { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 2; writing-mode: vertical-rl; font: 12px/1.2 system-ui, sans-serif; color: var(--c-control); background: rgba(255, 253, 248, .95); border: 1px solid var(--c-control-edge); border-right: 0; border-radius: 6px 0 0 6px; padding: 8px 3px; cursor: pointer; }
+.graph .beweis-fenster .bf-lasche:hover { background: #f3eee5; border-color: var(--c-grey-line); }
+.graph .beweis-fenster .bf-lasche[hidden] { display: none; }
+.graph .beweis-fenster .bf-schritte-zu { position: absolute; top: 4px; right: 6px; }
+.graph .beweis-fenster .bf-schritte .bs-leiste { margin-right: 26px; }
+.graph .beweis-fenster .bf-schritte-liste { flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 6px 8px 10px 4px; font-family: inherit; font-size: var(--fs-entry); line-height: 1.45; color: #2b2620; }
+.bs-liste .bs-eintrag { padding: 4px 6px 5px; margin: 0 0 4px; border-radius: 4px; border-left: 2px solid transparent; cursor: pointer; }
+.bs-liste .bs-eintrag.kern { border-left-color: var(--c-core); }
+.bs-liste .bs-eintrag:hover, .bs-liste .bs-eintrag.vorschau { background: #f3eee5; }
+.bs-liste .bs-eintrag.an { background: #f6e3dc; }
+.bs-liste .bs-aktiv { outline: 2px solid #b5523b; outline-offset: -2px; border-radius: 4px; }
+.bs-liste .bs-eintrag.fern { opacity: .55; cursor: default; }
+/* a step merged by "Simplify", indented under the step it is merged into (todo B673) */
+.bs-liste .bs-kopf { font-size: 13px; }
+.bs-liste .bs-leise { color: var(--c-grey-line); }
+.bs-liste .bs-idee .katex { font-size: 1.05em; }
+.bs-liste .bs-kern { font-weight: 700; color: var(--c-core); }
+.bs-liste .bs-zwischen { margin: 10px 6px 0; font-size: 13px; font-weight: 600; color: var(--c-control); }
+.bs-liste .bs-erklaert { margin: 0 6px 4px; }
+/* the parts in the column (todo B699.2): a heading per part opens it alone; its grey line */
+/* the sections in the column (todo B699.4, plan 3.5): the title as the summary of a group of the info card (14 px, --c-sub, the
+   triangle of the browser); without a fold (the whole graph, the card) the same heading without a triangle */
+.bs-liste details.bs-gruppe > summary, .bs-liste .bs-gruppe-kopf { margin: 10px 6px 0; font-size: var(--fs-text); font-weight: 600; color: var(--c-sub); }
+.bs-liste details.bs-gruppe > summary { cursor: pointer; }
+.bs-liste .bs-teil-sub { display: block; margin: 0 0 3px 14px; font-size: var(--fs-grey); font-weight: 400; color: var(--c-grey-line); }
+.bs-liste .bs-gruppe-kopf > .bs-teil-sub { margin-left: 0; }
+/* the text of a section below its range (todo B699.16, decision 7), the section of the window of a section highlighted */
+.bs-liste .bs-teil-text { margin: 2px 0 4px 14px; font-size: var(--fs-entry); font-weight: 400; color: var(--c-text); }
+.bs-liste .bs-gruppe-kopf > .bs-teil-text { margin-left: 0; }
+.bs-liste details.bs-gruppe.bs-aktuell > summary { color: var(--c-title); }
+.bs-liste details.bs-gruppe.bs-aktuell { border-left: 3px solid var(--c-line); padding-left: 2px; margin-left: -5px; }
+.bs-liste details.bs-gruppe > .bs-eintrag, .bs-liste .bs-gruppeninhalt > .bs-eintrag,
+.beweis-fenster .bs-liste > .bs-eintrag { margin-left: var(--tri); }
+/* the arrow of an entry and of "Why this is the core step" (F6 b): the same triangle of the browser */
+.bs-liste .bs-dreieck { display: list-item; list-style: disclosure-closed inside; font-size: var(--fs-text); line-height: 1; color: var(--c-sub); }
+.bs-liste [aria-expanded="true"] > .bs-dreieck { list-style-type: disclosure-open; }
+/* the folds inside an entry (todo B699.6; STYLEGUIDE.md B6): the head as a sub-heading of the info card (--c-sub), the text
+   one step in; "Why this is the core step" in the colour of the core step */
+.bs-liste .bs-falte-kopf { display: flex; align-items: baseline; width: 100%; border: 0; background: none; padding: 0; margin: 2px 0 0; font: inherit; color: var(--c-sub); cursor: pointer; text-align: left; }
+.bs-liste .bs-falte-kopf > .bs-dreieck { width: var(--tri); flex: none; }
+.bs-liste .bs-falte-name { flex: 1 1 auto; min-width: 0; }
+.bs-liste .bs-falte-kopf:hover { color: #b5523b; }
+.bs-liste .bs-falte.zu > .bs-falte-text { display: none; }
+.bs-liste .bs-falte-text { margin: 1px 0 2px var(--tri); }
+.bs-liste .bs-falte-text ul { margin: 0; padding: 0; list-style: none; }
+.bs-liste .bs-eingabe button { display: inline-flex; align-items: baseline; gap: 5px; padding: 0; color: inherit; font: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.bs-liste .bs-eingabe button:hover { text-decoration: underline; }
+.bs-liste .bs-eingabe .ik-sym { flex: none; width: 14px; height: 14px; align-self: start; }
+.bs-liste .bs-warum > .bs-falte-kopf { font-weight: 600; color: var(--c-core); }
+.bs-liste .bs-warum > .bs-falte-text { color: var(--c-sub); }
+/* the folds of the entries and the sub-tree of a step (todo B559.31): a folded entry shows only its head (arrow, number,
+   short name); the arrow and the button ↧ in the line of the head; an entry of the sub-tree highlighted with a red left edge */
+.bs-liste .bs-eintrag.zu .bs-rumpf { display: none; }
+.bs-liste .bs-kopf { display: flex; align-items: baseline; gap: 4px; }
+.bs-liste .bs-kopf > b { flex: 1 1 auto; min-width: 0; }
+.bs-liste .bs-pfeil, .bs-liste .bs-unter { flex: none; border: 0; background: none; padding: 0 2px; margin: 0; font: inherit; color: var(--c-grey-line); cursor: pointer; line-height: 1; }
+.bs-liste .bs-pfeil { width: calc(var(--tri) - 4px); padding: 0; }
+.bs-liste .bs-rumpf { margin-left: var(--tri); }
+.bs-liste .bs-unter { visibility: hidden; border-radius: 3px; }
+.bs-liste .bs-eintrag:hover .bs-unter, .bs-liste .bs-unter.an { visibility: visible; }
+.bs-liste .bs-pfeil:hover, .bs-liste .bs-unter:hover { color: #b5523b; }
+.bs-liste .bs-unter.an { color: #fff; background: #b5523b; }
+.bs-liste .bs-eintrag.teil { border-left-color: #b5523b; background: #fbf1ec; }
+.bs-liste .bs-eintrag.teil.an { background: #f6e3dc; }
+.bs-liste .bs-leiste { display: flex; justify-content: flex-end; margin: 0 2px 4px; }
+.bs-liste .bs-alle { border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; padding: 0 6px; font: inherit; font-size: var(--fs-grey); color: var(--c-sub); cursor: pointer; }
+.bs-liste .bs-alle:hover { background: #efe8da; }
+.tz-overlay.pt .kante-treffer { cursor: default; }
+/* the legend of the graph (todo B706): at the top left of the drawing area like the legend of the map (.legende-gruppen: left and top
+   12 px, the same fold head), folded to its head; a click on the head folds it, kept in the browser */
+.graph .beweis-fenster .bf-legende { position: absolute; left: 12px; top: 12px; z-index: 4; box-sizing: border-box; font-size: var(--fs-grey); color: var(--c-control); max-height: calc(100% - 24px); overflow-y: auto; background: var(--karte-grund); border: 1px solid var(--c-edge); border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); padding: var(--karte-py) var(--karte-px); }
+.graph .beweis-fenster .bf-legende[hidden] { display: none; }
+.graph .beweis-fenster .bf-lg-falten { display: inline-flex; align-items: center; gap: 3px; border: 0; background: none; padding: 0; font: inherit; font-size: var(--fs-head); font-weight: 600; color: var(--c-title); cursor: pointer; }
+.graph .beweis-fenster .bf-lg-falten svg { width: 12px; height: 12px; }
+.graph .beweis-fenster .bf-legende.zu .bf-lg-inhalt { display: none; }
+.graph .beweis-fenster .bf-legende-zeilen { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding-right: 4px; font-size: var(--fs-grey); line-height: 1.3; color: var(--c-sub); cursor: default; }
+.graph .beweis-fenster .bf-zeichen { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.graph .beweis-fenster .bf-zeichen .ik-sym { width: 14px; height: 14px; flex: none; overflow: visible; }
+.graph .beweis-fenster .bf-zeichen .pt-nr, .graph .beweis-fenster .bf-zeichen .bf-lg-karte { flex: none; }
+.graph .beweis-fenster .bf-legende-rubrik { font-weight: 600; }
+.graph .beweis-fenster .bf-legende-farben { margin: 3px 0 0; color: var(--c-grey-line); }
+/* The same continuous ring surrounds a tacitly assumed entity in the graph and in the legend. */
+.pt-still { fill: none; stroke: #8a8378; stroke-width: 1; pointer-events: none; }
+/* the small labels of an entry of "► References" of a proof (todo B692.9, RF.proofRefs) */
+.infokarte .ik-ref-marke { font-size: 11px; }
+
+/* progress wheel (todo B687; one drawer, progress-wheel.js): a card in the middle of its host, the ring turned by a CSS animation
+   of transform (it keeps turning while a long script holds the page), the share as an arc, title and phase beside it */
+.progress-wheel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 14px; background: rgba(251, 250, 246, .97); border: 1px solid var(--c-edge); border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); pointer-events: none; font: 14px/1.35 "Source Sans 3", system-ui, sans-serif; color: #26221d; white-space: nowrap; }
+.progress-wheel .pw-rad { position: relative; flex: none; width: 44px; height: 44px; }
+.progress-wheel .pw-rad svg { position: absolute; inset: 0; width: 44px; height: 44px; }
+.progress-wheel .pw-spur { fill: none; stroke: #e5ded0; stroke-width: 4; }
+.progress-wheel .pw-anteil { fill: none; stroke: #2f5d8a; stroke-width: 4; stroke-linecap: butt; }
+.progress-wheel .pw-dreh { position: absolute; inset: -3px; border-radius: 50%; border: 2px solid transparent; border-top-color: #b5523b; border-right-color: #b5523b; animation: pw-dreh 0.9s linear infinite; will-change: transform; }
+.progress-wheel .pw-zahl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--c-control); }
+.progress-wheel .pw-titel { font-weight: 600; }
+.progress-wheel .pw-phase { font-size: 12px; color: #7a7166; }
+.progress-wheel .pw-phase[hidden] { display: none; }
+@keyframes pw-dreh { to { transform: rotate(360deg); } }
+
+/* rule I0 (STYLEGUIDE.md; todo B699.9, finding 4; user, 25 November 2026, S273): a sub-rubric of the info card (a fold inside a
+   section or inside another fold) stands with its triangle under the first letter of the name of its parent, --tri in; its
+   content begins where its own name begins. A proof and a formalization stand --tri in by the padding of their block. The rule
+   comes before the older margins of single folds (!important); a fold with a summary of 12 px (the note on a formalization) has
+   a triangle of 12/14 of --tri. */
+.infokarte .ik-abschnitt details:not(.ik-beweis):not(.ik-formal) { margin-left: var(--tri) !important; }
+.infokarte .ik-abschnitt details > :not(summary):not(details) { margin-left: var(--tri) !important; }
+.infokarte .ik-abschnitt details.ik-formal-notiz > :not(summary) { margin-left: calc(var(--tri) * 12 / 14) !important; }
+/* I0, wrapped lines (todo B706, S282; user, 26 November 2026: "zweite Zeile muss auch eingerückt sein"): every heading with a
+   triangle, the sections of the column included, hangs by the width of the triangle, so that a second line stands under the first
+   word of the name; the children keep their own indent (text-indent is inherited) */
+.graph :is(.infokarte, .bs-liste) details > summary { padding-left: var(--tri) !important; text-indent: calc(-1 * var(--tri)); }
+.graph :is(.infokarte, .bs-liste) details > summary > * { text-indent: 0; }
+
+/* The proof graph as cards (todo B699.16; target picture graphs/skizzen/2026-11-30 1015 proof-mermaid-pfr-cards.html, bg=Y; code
+   shared_scripts/proof-cards*.js, area-proof-cards-view.js). Backgrounds of scheme Y (user, 30 November 2026: "mit Hintergrund Y
+   (bis auf weiteres)"; STYLEGUIDE.md, "Beweisfenster"): the surface of the graph, the frames of the sections and their head bands
+   on --karte-grund; the cards on --karte-grund with a border of 1 px --c-quiet; the mathematical text in the white box
+   (.math-content). The theorem has a dark border of 2 px, a card or box with a core step a red one (--c-core). */
+.graph .beweis-fenster.bf-karten .bf-koerper { background: var(--grund-hell); }
+.pk-fo, .pk-mess { font: 13px/1.35 var(--bild-schrift); color: var(--c-text); }
+.pk-fo { width: 100%; height: 100%; }
+.pk-messen { position: absolute; left: -20000px; top: 0; visibility: hidden; pointer-events: none; }
+.pk-karte { box-sizing: border-box; width: 100%; background: var(--karte-grund); border: 1px solid var(--c-quiet); border-radius: 6px; padding: 6px 10px 9px; text-align: left; overflow-wrap: anywhere; }
+.pk-karte.pk-satz { border: 2px solid var(--c-title); }
+.pk-karte.pk-kern { border: 2px solid var(--c-core); }
+/* the line below the head in the colour of the border of the card, as the sketch shows it (B699.16, comparison of 30 November 2026) */
+.pk-kopf { display: flow-root; margin: 0 -10px; padding: 0 10px 6px; border-bottom: 1px solid var(--c-quiet); }
+.pk-zeichen { float: right; display: flex; align-items: center; gap: 5px; height: 18px; margin: 0 0 2px 8px; }
+.pk-zeichen .ik-sym { width: 12px; height: 12px; }
+.pk-name { font-size: var(--fs-entry); font-weight: 600; line-height: 18px; color: var(--c-text); }
+.pk-titel { font-size: var(--fs-text); font-weight: 600; line-height: 18px; color: var(--c-sub); }
+.pk-unter { font-size: var(--fs-grey); line-height: 1.3; margin-top: 1px; color: var(--c-grey-line); }
+.pk-bereich { line-height: 20px; }
+.pk-bereich .pt-nr { vertical-align: -4px; margin: 0 2px; }
+.pk-aussage { margin-top: 8px; }
+.pk-aussage sub, .pk-aussage sup { line-height: 0; }
+.pk-mehr { font-size: var(--fs-grey); color: var(--c-grey-line); }
+.tz-overlay.pt .pk-knoten { cursor: pointer; }
+.tz-overlay.pt .pk-knoten:hover .pk-karte { box-shadow: 0 0 0 1px var(--c-grey-line); }
+.tz-overlay.pt .pk-knoten.pk-offen .pk-karte { box-shadow: 0 0 0 2px var(--c-link-node); }
+.tz-overlay.pt .pk-knoten.pk-bezug .pk-karte { box-shadow: 0 0 0 2px var(--c-link-node); }
+.tz-overlay.pt .pk-rahmen { fill: var(--grund-hell); stroke: var(--c-meta); stroke-width: 2; }
+.tz-overlay.pt .pk-kopfband { fill: var(--karte-grund); stroke: none; }
+.tz-overlay.pt .pk-kopflinie { stroke: var(--c-edge); stroke-width: 1; }
+.pk-gruppe-kopf { font: 600 14px/1.3 var(--bild-schrift); color: var(--c-sub); padding-top: 4px; white-space: nowrap; overflow: hidden; }
+.tz-overlay.pt .pk-linie { fill: none; stroke: var(--c-grey-line); stroke-width: 1.2; }
+.tz-overlay.pt .pk-pfeil { fill: var(--c-grey-line); stroke: none; }
+.tz-overlay.pt .pk-kante .kanten-treffer { fill: none; stroke: transparent; stroke-width: 9; pointer-events: stroke; }
+.tz-overlay.pt .pk-markierung { pointer-events: none; }
+.tz-overlay.pt .pk-linie-an { fill: none; stroke: #b5523b; stroke-width: 2.4; }
+.tz-overlay.pt .pk-pfeil-an { fill: #b5523b; }
+.tz-overlay.pt .pk-rand-an { fill: none; stroke: #b5523b; stroke-width: 2.6; }
+.tz-overlay.pt .pk-vorschau .pk-rand-an { stroke: var(--c-link-node); }
+.tz-overlay.pt .pk-gedimmt .pk-knoten:not(.an) { opacity: .25; }
+.tz-overlay.pt .pk-gedimmt .pk-kante { opacity: .15; }
+.bf-lg-karte { vertical-align: -3px; margin-right: 4px; }
+/* the number field of a step on a card and in the range of a section: 18 px as in the sketch */
+.pk-karte .pt-nr { width: 18px; height: 18px; display: block; }
+.pk-bereich .pt-nr { display: inline-block; }
+/* the window of a section (todo B699.12, B699.16) lies above the proof window, also above the maximized one */
+.graph .beweis-fenster.bf-abschnitt { z-index: 37; }
+.graph:has(.beweis-fenster.bf-maximiert:not(.bf-abschnitt):not([hidden])) .beweis-fenster.bf-abschnitt { z-index: 61; }
+.graph .beweis-fenster.bf-abschnitt.bf-maximiert { z-index: 62; }
+/* the number field on a card as in the sketch (handover, decision 2: "Ziffer nicht fett"): digits 11 px, weight 400, rim 1.5 px;
+   the same drawer NODE_DRAW.stepHtml, only its size on the card (the inline style of numberIn needs !important) */
+.pk-karte .pt-nr text { font-size: 6.3px !important; font-weight: 400 !important; }
+.pk-karte .pt-nr :is(path, rect, polygon) { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+.pk-karte.pk-satz .pk-kopf { border-bottom-color: var(--c-title); }
+.pk-karte.pk-kern .pk-kopf { border-bottom-color: var(--c-core); }
+/* a card without a statement (a method, a concept): only its head, no line and no empty strip below it */
+.pk-karte .pk-kopf:last-child { border-bottom: none; padding-bottom: 0; }
+/* the box of a section on the level of the sections like a frame of a section (todo B812): inside light beige, its head in the
+   darker beige from border to border */
+.pk-karte.pk-abschnitt { background: var(--grund-hell); }
+.pk-karte.pk-abschnitt .pk-kopf { background: var(--karte-grund); margin: -6px -10px 0; padding: 6px 10px 6px; border-radius: 5px 5px 0 0; }
+
+/* ---------------- one row of the toolbar and the choice of content (todo B772.1.3, after variant A "Atlas" of B772.1.1) -----
+   The toolbar: title, path and search, then the row z0 (chips of the list, Timeline, Explore, Filters, Display, Back, Reset)
+   with gaps of 6 px and no separators. The tabs "Areas · Nodes · Edges" float at the upper right of the map; the panel below
+   them holds the rows "Nodes" (with the filters ★ and ●) or "Edges", one at a time; nothing reserves room on the map. */
+header.leiste .leiste-zeile.z0 { gap: 6px; }
+header.leiste .leiste-zeile.z0 > * + * { border-left: 0; }
+header.leiste .inhalt-wahl { position: fixed; top: calc(var(--leiste-h, 50px) + 12px); right: 12px; z-index: 6; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: calc(100vw - 24px); }
+/* the tabs in the look of the tab bar of the legend and of "Display" (reiter-leiste, R3), larger; the open tab closes again */
+header.leiste .inhalt-reiter { height: 30px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+header.leiste .inhalt-reiter button { font-size: 14px; padding: 0 14px; }
+header.leiste .inhalt-reiter button.an { cursor: pointer; }
+header.leiste .inhalt-panel { display: none; flex-direction: column; gap: 6px; width: max-content; max-width: calc(100vw - 24px); }
+header.leiste .inhalt-panel.offen { display: flex; }
+header.leiste .inhalt-panel:not([data-zeigt="edges"]) > .z1, header.leiste .inhalt-panel:not([data-zeigt="nodes"]) > #c-nodes-slot, header.leiste .inhalt-panel:not([data-zeigt="areas"]) > .inhalt-gebiete, header.leiste .inhalt-panel:not([data-zeigt="nodes"]) > .inhalt-knoten-zeilen { display: none !important; }
+header.leiste .inhalt-knoten-zeilen { font-size: var(--fs-entry); }
+/* the pane "Areas" (todo B820): the rows of the switches as in the panel "Display" */
+header.leiste .inhalt-gebiete { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-entry); }
+header.leiste .inhalt-panel .leiste-zeile { flex-wrap: wrap; row-gap: 6px; }
+header.leiste .inhalt-panel .zoom-knotenwahl { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------------- the short legend (todo B817, area-legend.js isShort): the groups with colour and name, below them the signs
+   of the kinds of nodes shown, one under the other; no tabs, tools or triangles; as narrow as its content. "More" in the head
+   shows the whole legend. */
+.graph .legende-gruppen .lg-zeichen { display: none; }
+.graph .legende-gruppen.kurz { width: max-content; min-width: 0; }
+/* !important: the tab bar is shown by a rule with the id #controls in its :is() (higher specificity) */
+.graph .legende-gruppen.kurz .lg-kopf .reiter-leiste, .graph .legende-gruppen.kurz .lg-werkzeuge, .graph .legende-gruppen.kurz .lg-gruppe .lg-auf { display: none !important; }
+.graph .legende-gruppen.kurz .lg-gruppe { gap: 7px; padding: 1px 0; }
+.graph .legende-gruppen.kurz .lg-zeichen { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--c-rule); font-size: var(--fs-entry); color: var(--c-control); }
+.graph .legende-gruppen .lg-zeichen-zeile { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.graph .legende-gruppen .lg-zeichen-svg { flex: none; color: var(--c-meta); }
+.graph .legende-gruppen .lg-zeichen-groesse { font-size: var(--fs-grey); color: var(--c-grey-line); }
+.graph .legende-gruppen .lg-kopf .lg-mehr { margin-left: auto; }
+.graph .legende-gruppen .lg-kopf .lg-mehr[hidden] { display: none; }
+/* the panes Entities and Relations keep their width in the grid of the tabs; the short legend leaves them out */
+.graph .legende-gruppen.kurz .lg-reiter:not([data-tab="areas"]) { display: none !important; }
+/* the rubric "Importance and difficulty" at the top of the panel Filters (todo B816): one row per filter, its word left */
+header.leiste .fp-rang-zeile { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+header.leiste .fp-rang-name { width: 132px; flex: none; font-size: var(--fs-entry); color: var(--c-control); cursor: help; }
+header.leiste .filter-panel [data-psec="filter-proofdiff"] { display: none !important; }

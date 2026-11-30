@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
+//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,36 +18,36 @@
 window.CV_METHODS = {
   title: "Proof methods of the calculus of variations",
   methods: [
-    { id: "direct-method-method", name: "Direct method", size: "tool", importance: 3, area: "49J", field: [49], msc: ["49J"], msc5: "49J45",
+    { id: "direct-method-method", name: "Direct method", size: "tool", importance: 3, complexity: 3, subarea: "49J", field: [49], msc: ["49J"], msc5: "49J45",
       text: "Proves that a functional has a minimizer by taking a minimizing sequence, extracting a weakly convergent subsequence by compactness and passing to the limit by lower semicontinuity. Hilbert's answer to the objections against the Dirichlet principle; the basic existence method of the subject.",
       example: "cv:dirichlet-principle",
       justifiedBy: ["cv:direct-method", "fa:weak-compactness-reflexive", "cv:convex-weakly-lsc"],
-      year: 1900,
-      who: "Hilbert; Tonelli" },
-    { id: "first-variation", name: "First variation", size: "step", importance: 3, area: "49K", field: [49], msc: ["49K"], msc5: "49K05",
+      year: 1900, yearNote: "Tonelli developed the method systematically.",
+      people: ["david-hilbert"] },
+    { id: "first-variation", name: "First variation", size: "step", importance: 3, complexity: 2, subarea: "49K", field: [49], msc: ["49K"], msc5: "49K05",
       text: "Derives necessary conditions for a minimizer by perturbing it in a direction and setting the derivative with respect to the size of the perturbation to zero; the fundamental lemma turns the integral condition into a differential equation. Gives the Euler–Lagrange equations, geodesics and minimal surfaces.",
       example: "cv:euler-lagrange-equation-theorem",
       justifiedBy: ["cv:fundamental-lemma", "cv:first-variation-vanishes"],
       uses: ["cv:lagrangian"],
       year: 1755,
-      who: "Lagrange, Euler" },
-    { id: "lagrange-multipliers", name: "Lagrange multipliers", size: "step", importance: 3, area: "49K", field: [49, 90], msc: ["49K", "90C"], msc5: "49K21",
+      people: ["joseph-louis-lagrange", "leonhard-euler"] },
+    { id: "lagrange-multipliers", name: "Lagrange multipliers", size: "step", importance: 3, complexity: 2, subarea: "49K", field: [49, 90], msc: ["49K", "90C"], msc5: "49K21",
       text: "Finds extrema under constraints by looking for critical points of the function plus multiples of the constraints; at a regular extremum the gradients are linearly dependent. Used in mechanics, economics, geometry and optimization (Karush–Kuhn–Tucker).",
       example: "cv:isoperimetric-extremals-circles",
       justifiedBy: ["cv:euler-multiplier-rule", "ana:implicit-function-theorem"],
       uses: ["opt:lagrangian"],
       year: 1788,
-      who: "Lagrange" },
-    { id: "gamma-convergence-method", name: "Γ-convergence", size: "tool", importance: 2, area: "49J", field: [49], msc: ["49J"], msc5: "49J45",
+      people: ["joseph-louis-lagrange"] },
+    { id: "gamma-convergence-method", name: "Γ-convergence", size: "tool", importance: 2, complexity: 4, subarea: "49J", field: [49], msc: ["49J"], msc5: "49J45",
       text: "Describes the limit of a family of variational problems by a limit functional whose minimizers are the limits of the minimizers. Used for homogenization, phase transitions and thin structures.",
       example: "cv:modica-mortola",
       justifiedBy: ["cv:gamma-convergence-minimizers"],
       year: 1975,
-      who: "De Giorgi" },
-    { id: "needle-variations", name: "Needle variations", size: "step", importance: 2, area: "49K", field: [49, 93], msc: ["49K"], msc5: "49K15",
+      people: ["ennio-de-giorgi"] },
+    { id: "needle-variations", name: "Needle variations", size: "step", importance: 2, complexity: 3, subarea: "49K", field: [49, 93], msc: ["49K"], msc5: "49K15",
       text: "Changes an optimal curve or control only on a very short interval, to an arbitrary slope or value, and computes the first-order change of the cost; since the change is not small in the sup norm, it gives conditions that ordinary variations miss. Weierstrass's necessary condition and Pontryagin's maximum principle.",
       example: "cv:pontryagin-maximum-principle",
-      year: 1879,
-      who: "Weierstrass; McShane (1939), Pontryagin (1956)" },
+      year: 1879, yearNote: "McShane (1939) and Pontryagin (1956) used them in control theory.",
+      people: ["karl-weierstrass"] },
   ],
 };

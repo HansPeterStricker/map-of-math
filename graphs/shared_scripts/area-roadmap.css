@@ -1,0 +1,28 @@
+/* The road map view of areas.html (todo B490.7, B490.8; without roads since todo B667: user, 23 November 2026: "Die
+   Straßenkarte soll also keine Straßen enthalten und ansonsten genauso reagieren wie die andere Ansicht").
+   The layers of shared_scripts/area-roadmap.js (g.rm-root under the nodes) and what the ground replaces of the diagram. The
+   class roadmap of the svg follows roadmapActive (area-toolbar-rules.js). */
+
+/* the layers take no mouse (decision E9): clicks reach the regions of the areas below */
+.area-graph .rm-root { pointer-events: none; }
+.area-graph .rm-root path.rm-paper { stroke: none; }
+.area-graph path.rm-veil { opacity: .72; stroke: none; }
+
+/* what the ground replaces (section 5 of the plan of B490): the fills of the regions of groups, areas and subareas on the map
+   and in focus. The ground lies below all regions (area-roadmap.js, placeRoot); the regions keep their shapes and clicks but
+   no fill. Their borders are the borders of the diagram, with the same rules: "Show borders" shows them as in the diagram
+   (user, 23 November 2026: "Show borders soll dieselben Grenzen anzeigen wie in der anderen Ansicht - zur Kontrolle");
+   without it the road map shows no border, not even those of the groups and the coast. */
+.area-graph.roadmap g.sektoren > :not(.land):not(.gruppen-namen):not(.karte-gruppe):not(.gruppe-rand):not(.zell-grenze):not(.kueste) { opacity: 0 !important; }
+.area-graph.roadmap g.sektoren > path.land, .area-graph.roadmap g.sektoren > path.karte-gruppe,
+.area-graph.roadmap g.zoom-regionen path.zoom-flaeche, .area-graph.roadmap g.karten-klassen path,
+.area-graph.roadmap g.zoom-sektoren path { fill-opacity: 0 !important; }
+.area-graph.roadmap.ohne-grenzen g.sektoren > path.gruppe-rand, .area-graph.roadmap.ohne-grenzen g.sektoren > path.kueste { opacity: 0 !important; }
+.area-graph.roadmap g.zoom-morph { opacity: 0; }
+/* the borders of the subareas on the map with "Show borders" (user, 23 November 2026: "Show borders in Straßenkarte soll
+   (auch) die Teilgebietsgrenzen zeigen"): the layer of the subareas (area-subareas.js, drawn while lines is on) without fill,
+   its regions with the stroke of the subareas in focus */
+.area-graph.roadmap:not(.ohne-grenzen) g.karten-klassen, .area-graph.roadmap:not(.ohne-grenzen) g.karten-klassen > g.tg-flaechen { display: inline !important; }
+.area-graph.roadmap g.karten-klassen > g.tg-flaechen .zoom-klasse { stroke: color-mix(in srgb, var(--gc, #7a6f64) 70%, #000) !important; stroke-opacity: .45; stroke-width: .7px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+/* the names of the subareas in focus in the style of the map (section 5): green and italic */
+.area-graph.roadmap .zoom-klassennamen text { fill: #4d6b3a; font-style: italic; }

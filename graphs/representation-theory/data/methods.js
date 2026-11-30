@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
+//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,17 +18,17 @@
 window.RT_METHODS = {
   title: "Proof methods of representation theory",
   methods: [
-    { id: "averaging-over-group", name: "Averaging over a group", size: "step", importance: 2, area: "20C", field: [20], msc: ["20C"], msc5: "20C15",
+    { id: "averaging-over-group", name: "Averaging over a group", size: "step", importance: 2, complexity: 3, subarea: "20C", field: [20], msc: ["20C"], msc5: "20C15",
       text: "Turns an arbitrary linear map, inner product or projection into an invariant one by averaging it over a finite group (or integrating over a compact group with Haar measure; the Reynolds operator). Proves Maschke's theorem, the existence of invariant inner products and the finite generation of invariant rings.",
       example: "rt:maschke-theorem",
       justifiedBy: ["ana:haar-measure-existence"],
-      year: 1899,
-      who: "Maschke; Hurwitz (1897)" },
-    { id: "character-method", name: "Character-theoretic arguments", size: "tool", importance: 2, area: "20C", field: [20], msc: ["20C"], msc5: "20C15",
+      year: 1899, yearNote: "Hurwitz (1897) averaged over compact groups.",
+      people: ["heinrich-maschke"] },
+    { id: "character-method", name: "Character-theoretic arguments", size: "tool", importance: 2, complexity: 3, subarea: "20C", field: [20], msc: ["20C"], msc5: "20C15",
       text: "Proves statements about finite groups through the values and orthogonality of their irreducible characters, often with arithmetic of algebraic integers. Burnside's p<sup>a</sup>q<sup>b</sup> theorem and Frobenius's theorem on Frobenius groups have no early character-free proofs.",
       example: "gt:burnside-paqb",
       justifiedBy: ["rt:character-orthogonality", "rt:burnside-character-vanishing"],
       year: 1896,
-      who: "Frobenius" },
+      people: ["ferdinand-georg-frobenius"] },
   ],
 };

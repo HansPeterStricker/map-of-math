@@ -7,7 +7,7 @@
 //   id, name     identifier (unique in this file) and English name
 //   size         "tool" (a large tool that carries whole proofs or theories) or "step" (a small recurring step)
 //   importance   1 to 5, for the whole of mathematics (skill 20-rating-importance, section 2.4)
-//   area, field, msc, msc5   classification as for theorems (area: an area key of this folder)
+//   subarea, field, msc, msc5   classification as for theorems (subarea: a subarea key of this folder)
 //   text         what the method does and when it applies; synonyms
 //   example      a typical theorem proved with the method ("<prefix>:<id>")
 //   justifiedBy  theorems that prove that the method is correct (optional)
@@ -18,23 +18,23 @@
 window.APT_METHODS = {
   title: "Proof methods of approximation and transforms",
   methods: [
-    { id: "laplace-method", name: "Laplace's method and saddle points", size: "tool", importance: 3, area: "approximation", field: [41], msc: ["41A"], msc5: "41A60",
+    { id: "laplace-method", name: "Laplace's method and saddle points", size: "tool", importance: 3, complexity: 3, subarea: "approximation", field: [41], msc: ["41A"], msc5: "41A60",
       text: "Finds the asymptotics of an integral with a large parameter from the neighbourhood of the maximum of the exponent (or, in the complex plane, of a saddle point after moving the contour). Gives Stirling's formula and asymptotics of special functions and of coefficients of generating functions.",
       example: "ana:stirling-formula",
-      year: 1774,
-      who: "Laplace; Riemann, Debye (saddle point)" },
-    { id: "transform-method", name: "Integral transform method", size: "tool", importance: 3, area: "transforms", field: [44], msc: ["44A"], msc5: "44A10",
+      year: 1774, yearNote: "Riemann and Debye developed the saddle-point method.",
+      people: ["pierre-simon-laplace"] },
+    { id: "transform-method", name: "Integral transform method", size: "tool", importance: 3, complexity: 3, subarea: "transforms", field: [44], msc: ["44A"], msc5: "44A10",
       text: "Turns a differential, difference or convolution equation into an algebraic one by a Laplace, Mellin or Fourier transform, solves it and inverts the transform. Standard for linear equations with constant coefficients and for convolution identities.",
       example: "apt:laplace-transform-linear-ode",
       justifiedBy: ["apt:bromwich-inversion"],
-      year: 1782,
-      who: "Laplace; Heaviside, Doetsch" },
-    { id: "functional-equation-substitution", name: "Substitution in functional equations", size: "step", importance: 2, area: "difference-functional", field: [39], msc: ["39B"], msc5: "39B22",
+      year: 1782, yearNote: "Heaviside and Doetsch developed the operational use.",
+      people: ["pierre-simon-laplace"] },
+    { id: "functional-equation-substitution", name: "Substitution in functional equations", size: "step", importance: 2, complexity: 2, subarea: "difference-functional", field: [39], msc: ["39B"], msc5: "39B22",
       text: "Determines all solutions of a functional equation by substituting special values, deriving the values on the integers and the rationals, and extending with a regularity hypothesis (continuity, monotonicity, measurability). Cauchy's method for f(x + y) = f(x) + f(y).",
       example: "apt:cauchy-continuous-solutions",
       justifiedBy: ["apt:cauchy-additive-rational-linear"],
       uses: ["apt:cauchy-functional-equation"],
       year: 1821,
-      who: "Cauchy" },
+      people: ["augustin-louis-cauchy"] },
   ],
 };
