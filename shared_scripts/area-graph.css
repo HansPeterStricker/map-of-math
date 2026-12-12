@@ -1949,8 +1949,8 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
 /* a group, an area or a subarea selected (class dim-outside, todo B1122; user, 10 December 2026, decision 1 a): everything outside
    it recedes as the other areas in focus. A veil of the paper (opacity .55 as the veil of a highlight, todo B1106) lies over the
    picture outside the object (g.dim-veil of area-select-dim.js, below nodes, bands and lit outlines); the nodes, the points of the
-   areas and the names of the groups outside are pale (--blass) without names, the nodes take no mouse (a click reaches the region
-   below), the mountains outside are hidden; inside everything stays as it is */
+   areas and the names of the groups outside are pale (--blass) without names, the nodes show only their tooltip (a click reaches the region
+   below, todo B1187), the mountains outside are hidden; inside everything stays as it is */
 .area-graph g.dim-veil { pointer-events: none; }
 .area-graph g.dim-veil rect.dim-flaeche { fill: var(--grund-hell); opacity: .55; }
 .graph.bg-blue .area-graph g.dim-veil rect.dim-flaeche { fill: #c5d3e6; }
@@ -1959,7 +1959,7 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
 .area-graph.dim-outside :is(g.mk-knoten, g.zknoten, g.em-methode, g.knoten, g.tg-knoten).dim-out { opacity: var(--blass); }
 /* the nodes of the other areas in focus are pale already (.gezoomt .karten-knoten): not twice */
 .area-graph.gezoomt.dim-outside g.karten-knoten g.mk-knoten.dim-out { opacity: 1; }
-.area-graph.dim-outside :is(g.mk-knoten, g.zknoten, g.em-methode).dim-out, .area-graph.dim-outside :is(g.mk-knoten, g.zknoten, g.em-methode).dim-out * { pointer-events: none !important; }
+/* the nodes outside take the mouse for their tooltip only; a click goes to the region below (node-draw.js, wire; todo B1187) */
 .area-graph.dim-outside .dim-out > text:not(.symbol), .area-graph.dim-outside .of-dim-out text:not(.symbol), .area-graph.dim-outside text.gruppe-name.dim-out,
 .area-graph.dim-outside g.zoom-klassennamen > .dim-out,
 .area-graph.dim-outside g.berg.dim-out { display: none !important; }

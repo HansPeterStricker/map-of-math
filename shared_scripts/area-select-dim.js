@@ -7,7 +7,7 @@
 //     the drawn outlines of the object: the region of the group, the outline of the area, the region of the subarea, each
 //     with the transform from its place to the veil). It also tones the pictures of the surface under the <svg>.
 //   - the class dim-out at the nodes, the points of the areas, the mountains and the names of the groups outside the object:
-//     pale (--blass), without names, nodes without the mouse (area-graph.css); the class dim-outside at the <svg>.
+//     pale (--blass), without names, nodes with their tooltip only, a click going to the region below (node-draw.js, wire; todo B1187); the class dim-outside at the <svg>.
 // Nothing while the areas stand side by side (multiOpen) and nothing in a layout without the regions of the map.
 //   deps: svg, Z (the focus), G (the units), info (of area-select.js: areaOfNode, folderOfArea, folderOfSub, groupOfArea,
 //         areaOfFolder), multiOpen().

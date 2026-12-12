@@ -193,7 +193,7 @@
     // on (todo B184, rules 4 and 5); one predicate for the map (area-graph-bands.js), the subareas (area-map-nodes.js) and the
     // area in focus (area-interior.js); in focus the subareas are always shown, so their bands do not need the button Areas,
     // which entering an area switches off (todo B226)
-    const areaBandsAllowed = () => !entityGroupsShown() && (!state.areasOff || state.show.has("subareas") || !!Z.folder);
+    const areaBandsAllowed = () => !entityGroupsShown() && (window.AREA_SHOW_RULES.areaPointsShown(state) || state.show.has("subareas") || !!Z.folder);
     // exactly one kind of edges is always chosen (todo B175): whether it is switched on (todo B985) alone decides
     const edgesOn = () => state.show.has("edges");
     // Importance of the nodes inside (todo B120 and B121, user, 6 November 2026): theorems and concepts by their field

@@ -393,7 +393,7 @@ function map(deps) {
     // the switch "Subarea regions" of the legend (todo B535): the class of the svg, the address, then the regions of the subareas on
     // the map, the legend and the small world map (hooks.onSubregions of area-zoom.js)
     // and the hexagons of the subareas follow "Show subareas" (subareaNodesShown, syncShow; todo B1082)
-    subregions: () => { syncClasses(); writeHash(); if (hooks.onSubregions) hooks.onSubregions(); if (hooks.syncShow) hooks.syncShow(); const cb = controls.querySelector("#c-subregions"); if (cb) cb.checked = !!state.subregions; },
+    subregions: () => { syncClasses(); writeHash(); if (hooks.onSubregions) hooks.onSubregions(); if (hooks.syncShow) hooks.syncShow(); /* with "Areas or subareas" the switch chooses between the bands of the areas and of the subareas (todo B1185) */ refresh({ bands: true }); const cb = controls.querySelector("#c-subregions"); if (cb) cb.checked = !!state.subregions; },
     // the switch "Landscape" (todo B993): the class of the svg, the address, then the layers (hooks.onLandscape of area-zoom.js)
     landscape: () => { syncClasses(); writeHash(); if (hooks.onLandscape) hooks.onLandscape(); syncLandscape(); },
     // the watercolour washes and the mountains (todo B1063): the same layers as the landscape

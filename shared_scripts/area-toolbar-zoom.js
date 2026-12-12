@@ -163,7 +163,7 @@
         const groups = [
           // user, 10 November 2026: "Für alle Fälle: auch Knopf für Areas (kann meistens an sein, weil der Gebietsknoten abgetönt wird)"
           { key: "areas", name: "Areas", tip: MAP_TIPS.areas },
-          { key: "subareas", name: "Subareas", tip: MAP_TIPS.subareas },
+          { key: "subareas", name: "Areas/Subareas", tip: MAP_TIPS.subareas },
           { key: "concepts", name: "Concepts", tip: "Defined notions, in their home subarea" },
           { key: "statements", name: "Statements", tip: "Axioms, theorems, lemmas and corollaries" },
           // no button "Proofs" (todo B589; user, 21 November 2026: "Beweisknoten nur in landKarte weglassen", "ja" to dropping the
@@ -214,7 +214,7 @@
     const MAP_GROUPS = ["areas", "subareas"];
     const MAP_TIPS = {
       areas: "The point of every area with its sign and name",
-      subareas: "A small hexagon at the centre of every subarea",
+      subareas: "A hexagon for every area, or for every subarea while “Show subareas” is on, and the edges between them",
     };
     // the small sign of each group in its button (symbols of todo B145, 9 November 2026): concept diamond, statement circle,
     // conjecture empty circle, method triangle, theory pentagon, subarea small hexagon (filled); grey, drawn by the one drawer
@@ -287,7 +287,8 @@
       // rule areasFaint of the button above; todo B226), on the map beside entities faint through entitaeten-sichtbar
       // (area-map-nodes.js)
       const pic = document.querySelector("svg.area-graph");
-      if (pic) { pic.classList.toggle("ohne-gebietsknoten", !!state.areasOff); pic.classList.toggle("gebietsnamen-ohne-knoten", !!state.areasOff && !Z.folder); pic.classList.toggle("fokus-knoten", !!Z.folder && SHOW_RULES.areasFaint(state, Z.folder)); pic.classList.toggle("tg-knoten-an", window.AREA_SHOW_RULES.subareaNodesShown(state)); pic.classList.toggle("tg-nur-namen", window.AREA_SHOW_RULES.subareaNamesOnly(state) && !Z.folder); }
+      const pointsOff = !SHOW_RULES.areaPointsShown(state);
+      if (pic) { pic.classList.toggle("ohne-gebietsknoten", pointsOff); pic.classList.toggle("gebietsnamen-ohne-knoten", pointsOff && !Z.folder); pic.classList.toggle("fokus-knoten", !!Z.folder && SHOW_RULES.areasFaint(state, Z.folder)); pic.classList.toggle("tg-knoten-an", window.AREA_SHOW_RULES.subareaNodesShown(state)); pic.classList.toggle("tg-nur-namen", window.AREA_SHOW_RULES.subareaNamesOnly(state) && !Z.folder); }
       // the road map view (todo B490.8, B667): in the panel Experimental background, form of the borders, gap and cells have no
       // effect there, because the ground replaces them; "Show borders" draws the borders of the diagram on the ground;
       // everything else acts as in the diagram

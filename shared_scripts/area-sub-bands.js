@@ -115,7 +115,7 @@
       if (subShown && !areaBandsAllowed()) { subShown = null; MN.subSig = null; svg.querySelectorAll(".tg-knoten.gewaehlt, .tg-knoten.partner").forEach((x) => x.classList.remove("gewaehlt", "partner")); }
       // a selected subarea: its bands again when the scale changed (todo B146)
       if (subShown) { if (MN.subScale !== subScale()) drawSubBands(subShown); return; }
-      const on = state.show.has("edges") && state.show.has("subareas") && !Z.folder && areaBandsAllowed();
+      const on = state.show.has("edges") && window.AREA_SHOW_RULES.subareasChosen(state) && !Z.folder && areaBandsAllowed();
       const sig = on ? [...state.kinds].sort().join(",") + "|" + state.min.areas : "";
       // counted again only when kinds, threshold or buttons change; drawn again also when the scale changes (todo B146)
       if (MN.subSig === sig && (!on || MN.subScale === subScale())) return;

@@ -216,16 +216,23 @@
     if (state.grid && EL && layers.gNames) layers.gSectors.insertBefore(gridPath(EL), layers.gNames);
   }
   // the contents of the group of a point: its shape (and symbol) and its name
+  // the node of an area a large hexagon (todo B1185; user, 12 December 2026: "Die Symbole für Areas sollen jetzt große Hexagons
+  // sein, nicht mehr Kreise"): the shape of the kind "area" of NODE_SHAPES (node-draw.js, shapePoly), round the circle of radius r
+  const areaForm = (r, fill, g) => {
+    const p = window.NODE_DRAW.shapePoly("area", r * 1.15);
+    return el("path", { d: "M" + p.map(([x, y]) => x.toFixed(2) + "," + y.toFixed(2)).join("L") + "Z", class: "form", fill }, g);
+  };
   function fillNode(u) {
     const level = state.level, g = u.g, folder = u.folder && u.folder.folder;
     while (g.firstChild) g.removeChild(g.firstChild);
     if (level === "areas" && AL && !u.gray && state.marks === "shapes") el("path", { d: AL.shapePath(AL.shapeOf(folder), u.r), class: "form", fill: u.F.color }, g);
     else if (level === "areas" && AL && !u.gray && state.marks === "symbols") {
-      el("circle", { r: u.r, class: "form", fill: u.F.color }, g);
+      areaForm(u.r, u.F.color, g);
       // a text or a drawing (AL.symbolMarkup)
       const gs = el("g", { class: "symbol-mark" }, g);
       gs.innerHTML = AL.symbolMarkup(AL.SYMBOL[folder], u.r, u.F.color);
-    } else el("circle", { r: u.r, class: "form", fill: u.color }, g);
+    } else if (level === "areas") areaForm(u.r, u.color, g);
+    else el("circle", { r: u.r, class: "form", fill: u.color }, g);
     // grey points and points without data: solid border in their colour and a pale inside of it (area-graph.css, --edge)
     if (u.gray || !u.items.length) g.style.setProperty("--edge", level === "areas" && AL && !u.gray && (state.marks === "shapes" || state.marks === "symbols") ? u.F.color : u.color);
     // names point away from the middle: on the circle by the angle, in the force-directed layout by the position

@@ -73,7 +73,9 @@
     method: { form: "triangle", group: "methods" },
     proof: { form: "square", group: "proofs" },
     subarea: { form: "hexagon", group: "subareas" },
-    area: { form: "circle" },
+    // the node of an area a large hexagon (todo B1185; user, 12 December 2026: "Die Symbole für Areas sollen jetzt große
+    // Hexagons sein, nicht mehr Kreise")
+    area: { form: "hexagon" },
     // the sign of a dictionary in the middle of the wave of its analogy (todo B486, plan P6): an open book, white pages with
     // the rim in the colour of the analogies; no kind of the data, no row of the legend
     dictionary: { form: "book" },

@@ -120,7 +120,7 @@
   },
   {
    "id": "subareas-display",
-   "label": "Subareas on: regions and labels",
+   "label": "Areas/Subareas on: labels (Show subareas stays as it is; B1185)",
    "start": [
     {
      "name": "show:subareas",
@@ -137,14 +137,6 @@
    "where": [],
    "sets": [
     {
-     "name": "subregions",
-     "value": "on",
-     "alt": null,
-     "where": [
-      "not-roadmap"
-     ]
-    },
-    {
      "name": "classNames",
      "value": "on",
      "alt": null,
@@ -157,7 +149,7 @@
      "where": []
     }
    ],
-   "source": "B551, B552, B558 A4"
+   "source": "B551, B552, B558 A4, B1185"
   },
   {
    "id": "edges-def",

@@ -42,7 +42,14 @@
   // the hexagons of the subareas are shown with the kind "Subareas" of Entities, or with "Show nodes" and "Show subareas" of the
   // pane "Areas" both on while no kind is shown (todo B1082, S468; user, 9 December 2026: "show nodes und show subareas ON:
   // Knoten der Subareas anzeigen!")
-  const subareaNodesShown = (state) => state.show.has("subareas") || (!state.areasOff && !!state.subregions && !kindShown(state));
+  // The kind "Areas or subareas" of Entities (key "subareas"; todo B1185; user, 12 December 2026: "Je nachdem, ob Show subareas
+  // ON or off werden die Knoten für Gebiete oder Teilgebiete angezeigt und die Kanten zwischen ihnen"): with "Show subareas" on
+  // the hexagons of the subareas and the bands between them, off the hexagons of the areas and the bands between the areas.
+  const subareasChosen = (state) => state.show.has("subareas") && !!state.subregions;
+  const areasChosen = (state) => state.show.has("subareas") && !state.subregions;
+  // the nodes of the areas: the switch "Show nodes" of the pane Areas, or the kind "Areas or subareas" with "Show subareas" off
+  const areaPointsShown = (state) => !state.areasOff || areasChosen(state);
+  const subareaNodesShown = (state) => subareasChosen(state) || (!state.areasOff && !!state.subregions && !kindShown(state));
   // with "Show subareas" on and "Show nodes" off the map names the subareas, not the areas: the hexagons stay hidden, their names
   // are placed by the same decision of the map (todo B1112, S486: "Wenn show subareas ON müssen natürlich die Namen der Subareas
   // und nicht der Areas gezeigt werden")
@@ -188,7 +195,7 @@
     return out;
   }
 
-  const RULES = { normShow, normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareaNodesShown, subareaNamesOnly, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
+  const RULES = { normShow, normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
   if (typeof window !== "undefined") window.AREA_SHOW_RULES = RULES;
   if (typeof module !== "undefined") module.exports = RULES;
 })();

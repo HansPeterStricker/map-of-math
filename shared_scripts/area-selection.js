@@ -133,22 +133,25 @@
     if (t.kind === "group") return info.groupOfArea(info.areaOfFolder(focus)) !== t.key;
     return false;
   }
-  // The move that brings the box B of an object into the free picture F at the same zoom (decision 5 a), boxes { x0, y0, x1, y1 }
-  // in pixels: none (null) when at least half of B lies in F or B covers at least half of F; else the centre of B goes to the
-  // centre of F, on each axis only so far that the edge of the map M comes at most rim px into F (as the rule of a node, todo
-  // B929). Returns { dx, dy }, the shift of the picture in pixels, or null.
-  const REVEAL_RIM = 40;
-  function boxShift(B, F, M, rim = REVEAL_RIM) {
-    const size = (r) => Math.max(0, r.x1 - r.x0) * Math.max(0, r.y1 - r.y0);
-    const I = { x0: Math.max(B.x0, F.x0), y0: Math.max(B.y0, F.y0), x1: Math.min(B.x1, F.x1), y1: Math.min(B.y1, F.y1) };
-    const a = size(I), aB = size(B), aF = size(F);
-    if (!(aB > 0) || !(aF > 0) || a >= 0.5 * aB || a >= 0.5 * aF) return null;
-    let dx = (F.x0 + F.x1) / 2 - (B.x0 + B.x1) / 2, dy = (F.y0 + F.y1) / 2 - (B.y0 + B.y1) / 2;
-    const limit = (d, m0, m1, f0, f1) => (d > 0 ? Math.min(d, Math.max(0, f0 + rim - m0)) : Math.max(d, Math.min(0, f1 - rim - m1)));
-    if (M) { dx = limit(dx, M.x0, M.x1, F.x0, F.x1); dy = limit(dy, M.y0, M.y1, F.y0, F.y1); }
-    return Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 ? null : { dx, dy };
+  // The change of view that brings the box B of a selected group, area or subarea whole into the free picture F (todo B1188,
+  // S519; user, 12 December 2026: "markierte Gebiete müssen immer voll sichtbar sein (nicht notwendig ins Zentrum gerückt, aber
+  // soweit verrückt, dass sie voll sichtbar sind)"; replaces the move of decision 5 a of B1122 only when less than half was
+  // seen), boxes { x0, y0, x1, y1 } in pixels, c the point that stays under a change of zoom (the middle of the svg, the centre
+  // of the view): when B fits into F less pad px on each side, the picture moves only so far that it lies inside; when it does
+  // not fit, the view first zooms out about c by z, just so far that it fits, then moves as before. Returns { z, dx, dy } (z the
+  // factor of the width of the view, 1 the same zoom; the shift in pixels after the zoom), or null when B lies inside already.
+  const REVEAL_RIM = 40, FIT_PAD = 16;
+  function boxFit(B, F, c, pad = FIT_PAD) {
+    const w = B.x1 - B.x0, h = B.y1 - B.y0, fw = F.x1 - F.x0 - 2 * pad, fh = F.y1 - F.y0 - 2 * pad;
+    if (!(w > 0) || !(h > 0) || !(fw > 0) || !(fh > 0)) return null;
+    const z = Math.max(1, w / fw, h / fh);
+    const at = (p, o) => o + (p - o) / z;
+    const b = { x0: at(B.x0, c.x), x1: at(B.x1, c.x), y0: at(B.y0, c.y), y1: at(B.y1, c.y) };
+    const shift = (b0, b1, f0, f1) => (b0 < f0 + pad ? f0 + pad - b0 : b1 > f1 - pad ? f1 - pad - b1 : 0);
+    const dx = shift(b.x0, b.x1, F.x0, F.x1), dy = shift(b.y0, b.y1, F.y0, F.y1);
+    return z === 1 && Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 ? null : { z, dx, dy };
   }
-  const SEL = { DIM_KINDS, contains, endsFocus, boxShift, REVEAL_RIM, analogyTarget, FILL_SHARE, NODE_ZOOM, HOVER_DELAY, DOUBLE_WAIT, same, proofGraphTarget, proofOnMapShows, inFocusSub, viaOf, defaultDir, afterClick, toHash, fromHash, goal };
+  const SEL = { DIM_KINDS, contains, endsFocus, boxFit, FIT_PAD, REVEAL_RIM, analogyTarget, FILL_SHARE, NODE_ZOOM, HOVER_DELAY, DOUBLE_WAIT, same, proofGraphTarget, proofOnMapShows, inFocusSub, viaOf, defaultDir, afterClick, toHash, fromHash, goal };
   if (typeof window !== "undefined") window.AREA_SELECTION = SEL;
   if (typeof module !== "undefined") module.exports = SEL;
 })();

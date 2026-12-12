@@ -24,7 +24,7 @@
   const undirected = (key) => !!(KIND.has(key) && KIND.get(key).undirected);
   // the single edges of the standard proofs and definitions; those of alternative ones alone (e.alt) are not counted
   const strength = (e) => e.singles.length - e.alt;
-  const pointBandsOn = () => !(hooks.entityGroupsShown && hooks.entityGroupsShown()) && !state.areasOff;
+  const pointBandsOn = () => !(hooks.entityGroupsShown && hooks.entityGroupsShown()) && window.AREA_SHOW_RULES.areaPointsShown(state);
   // On the map (layout "Map") bands show only with "Show edges" and only while no entities are shown (step S1, user,
   // 7 November 2026: "Wenn Entitäten sichtbar sind, Show Edges nur zwischen diesen. Nur wenn keine Entitäten sichtbar sind,
   // Edges zwischen Gebieten."); in Circle and Matrix the chips act at once, as before
@@ -33,7 +33,7 @@
   // since todo B184 (rules 4 and 5): only while no entities are shown and the points of the areas (or the subareas) are on
   // (areaBandsAllowed of area-model.js)
   const allowed = () => !hooks.areaBandsAllowed || hooks.areaBandsAllowed();
-  const bandsOn = () => state.layout !== "e2" || (state.show.has("edges") && allowed() && !(state.show.has("subareas") && !(hooks.zoomed && hooks.zoomed())));
+  const bandsOn = () => state.layout !== "e2" || (state.show.has("edges") && allowed() && !(window.AREA_SHOW_RULES.subareasChosen(state) && !(hooks.zoomed && hooks.zoomed())));
   // An area selected or previewed (step S4, user, 7 November 2026: "Klick auf Gebietsknoten soll Edges zeigen, egal ob Show
   // edges an oder aus ist"; click rule, todo B189: region, point and legend alike): its bands into it (click) or out of it
   // (right click) show in any case; not while entities are shown (todo B184, rule 4): the selection still holds

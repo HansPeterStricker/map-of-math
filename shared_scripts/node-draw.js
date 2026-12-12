@@ -253,15 +253,36 @@
   // reagieren, aber trotzdem klickbar sein"): the name stands in the layer of names (nodeName, todo B636), outside the group
   // of its node, so the mouse over it reaches no node; its text takes the mouse (class of-nd-maus of its copy, area-graph.css),
   // and the layer gives a click on it to the node (forward).
+  // A node outside a selected group, area or subarea (class dim-out in svg.dim-outside, area-select-dim.js; todo B1122): its
+  // tooltip shows (todo B1187; user, 12 December 2026: "Wenn man in inaktivem Gebiet auf einen Knoten geht, sollte dessen
+  // Tooltip erscheinen, nicht der des Gebiets"), but it gives no preview, and a click, right click or double click goes to
+  // what lies below it (the region of its area, decision 1 a of B1122).
+  const dimmed = (g) => !!(g.classList.contains && g.classList.contains("dim-out") && g.closest && g.closest("svg.dim-outside"));
+  function passOn(g, ev) {
+    const old = g.style.pointerEvents;
+    g.style.pointerEvents = "none";
+    const below = document.elementFromPoint(ev.clientX, ev.clientY);
+    g.style.pointerEvents = old;
+    if (below && !g.contains(below)) below.dispatchEvent(new MouseEvent(ev.type, ev));
+  }
   function wire(g, h) {
     const host = h.host, hide = () => { if (host) host.hide(); }, dragged = () => !!(h.dragged && h.dragged());
     g.classList.add("nd-maus");
+    ["click", "contextmenu", "dblclick"].forEach((type) => g.addEventListener(type, (ev) => {
+      if (!dimmed(g)) return;
+      ev.stopImmediatePropagation(); ev.preventDefault(); hide(); passOn(g, ev);
+    }, true));
     // the tooltip of the node for its name in the layer of names (todo B1065, nameTip below): h.tip, or h.nameTip(ev) where the
     // caller shows the tooltip itself in h.enter
     if (host && (h.tip || h.nameTip)) g.__ndTip = { host, show: h.nameTip || ((ev) => host.show(h.tip(), ev)) };
-    g.addEventListener("mouseenter", (ev) => { if (host && h.tip) host.show(h.tip(), ev); if (h.enter) h.enter(ev); });
+    g.addEventListener("mouseenter", (ev) => {
+      if (host && h.tip) host.show(h.tip(), ev);
+      // outside a selection only the tooltip (the one of the name where the caller shows it in h.enter), no preview (todo B1187)
+      if (dimmed(g)) { if (!h.tip && h.nameTip) h.nameTip(ev); return; }
+      if (h.enter) h.enter(ev);
+    });
     g.addEventListener("mousemove", (ev) => { if (host) host.move(ev); if (h.move) h.move(ev); });
-    g.addEventListener("mouseleave", (ev) => { hide(); if (h.leave) h.leave(ev); });
+    g.addEventListener("mouseleave", (ev) => { hide(); if (h.leave && !dimmed(g)) h.leave(ev); });
     if (h.click) g.addEventListener("click", (ev) => { ev.stopPropagation(); if (dragged() || ev.detail > 1) return; hide(); h.click(ev); });
     if (h.right) g.addEventListener("contextmenu", (ev) => { ev.preventDefault(); ev.stopPropagation(); if (dragged()) return; hide(); h.right(ev); });
     if (h.dbl) g.addEventListener("dblclick", (ev) => { ev.stopPropagation(); if (dragged()) return; hide(); h.dbl(ev); });

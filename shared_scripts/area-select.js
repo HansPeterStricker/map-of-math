@@ -9,9 +9,9 @@
 //                analogy (wave, book) still has a preview after HOVER_DELAY ms
 //   click        select (connections in the direction of SEL.defaultDir: "in", without edges "in" of the kind chosen "out";
 //                todo B681.4) and mark: a node its neighbourhood, a group, an area or a subarea tones down everything outside
-//                it (the drawer area-select-dim.js). No card opens; a card open shows the new object (decision 6 a). The zoom
-//                never changes; the object comes into view by the rule of bringIntoView (a node: todo B929; a group, an area or
-//                a subarea: its box, SEL.boxShift, todo B1122). A click on an object outside the area in focus ends the focus
+//                it (the drawer area-select-dim.js). No card opens; a card open shows the new object (decision 6 a). The object
+//                comes into view by the rule of bringIntoView (a node: todo B929, the zoom stays; a group, an area or a subarea:
+//                whole, moved only as far as needed and zoomed out only when it does not fit, SEL.boxFit, todos B1122, B1188). A click on an object outside the area in focus ends the focus
 //                first (SEL.endsFocus)
 //   right click  the context menu (area-context-menu.js, todo B487): every kind of edges and relation with its direction; an
 //                entry selects with dir and via (the kind it shows), its mouse over is the preview of the same target
@@ -215,15 +215,16 @@
       const v = api.getView(), f = nodeForm(key), B = svg.getBoundingClientRect();
       return v && f ? revealOf(v, { x: f.left - B.left, y: f.top - B.top, w: f.width, h: f.height }) : null;
     }
-    // A group, an area or a subarea clicked (todo B1122; user, 10 December 2026, decision 5 a): its box (boxOf of its goal) in
-    // the free picture by SEL.boxShift at the zoom of the view: the view moved, or null when nothing moves
+    // A group, an area or a subarea selected (todos B1122, B1188): its box (boxOf of its goal) whole in the free picture by
+    // SEL.boxFit (moved only as far as needed, zoomed out only when it does not fit): the view changed, or null
     function boxView(t) {
-      const g = SEL.goal(t, info), B = g ? boxOf(g) : null, v = api.getView(), s = api.scale(), A = freeArea(), fr = api.frame();
-      if (!B || !v || !(s > 0) || !fr) return null;
+      const g = SEL.goal(t, info), B = g ? boxOf(g) : null, v = api.getView(), s = api.scale(), A = freeArea();
+      if (!B || !v || !(s > 0)) return null;
       const k = 1 / s, tx = A.cw / 2 - (v.x + v.w / 2) * k, ty = A.ch / 2 - (v.y + v.h / 2) * k;
-      const px = (b) => ({ x0: tx + b.x0 * k, y0: ty + b.y0 * k, x1: tx + b.x1 * k, y1: ty + b.y1 * k });
-      const d = SEL.boxShift(px(B), A, px({ x0: fr.x, y0: fr.y, x1: fr.x + fr.w, y1: fr.y + fr.h }));
-      return d ? { x: v.x - d.dx * s, y: v.y - d.dy * s, w: v.w, h: v.h } : null;
+      const d = SEL.boxFit({ x0: tx + B.x0 * k, y0: ty + B.y0 * k, x1: tx + B.x1 * k, y1: ty + B.y1 * k }, A, { x: A.cw / 2, y: A.ch / 2 });
+      if (!d) return null;
+      const w = v.w * d.z, h = v.h * d.z, s2 = s * d.z;
+      return { x: v.x + (v.w - w) / 2 - d.dx * s2, y: v.y + (v.h - h) / 2 - d.dy * s2, w, h };
     }
     // the rule for the view v and the box R of a node in pixels of the svg: the view moved, or null when nothing moves
     function revealOf(v, R) {
