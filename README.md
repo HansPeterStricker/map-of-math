@@ -1,10 +1,5 @@
-# Mathematics
+# The World of Mathematics
 
-Interactive pages on mathematics.
+A curated map of mathematics: concepts and theorems by their place and kind, with what is surprising about them.
 
-- `maps/`: maps of areas of mathematics with their theorems and conjectures
-- `tableaus/`: tableaus of formulas
-- `graphs/`: graphs of theorems, proofs and concepts
-- `modular-arithmetic/`: modular-arithmetic
-
-Start page: https://hanspeterstricker.github.io/math/
+https://hanspeterstricker.github.io/world-of-math/

@@ -1,0 +1,68 @@
+/* The panel "Explore" of areas.html (todo B156; shared_scripts/area-explore.js): a .schwebe-karte at the right (todo B411),
+   plain (user, 11 November 2026: "Möglichst schlicht und elegant halten"): per list its title and one short line. Colours of
+   .legende-gruppen and of the chosen chips. Loaded after area-graph.css. */
+.graph { --panel-b: 320px; }
+@media (min-width: 1500px) { .graph { --panel-b: 360px; } }
+.graph .explore-panel { position: absolute; right: 0; top: 0; z-index: 5; width: var(--rechts-b); max-height: calc(100% - var(--uk-rechts, 12px) - var(--zieh-ex-y, 0px)); display: flex; flex-direction: column; translate: var(--zieh-ex-x, 0) var(--zieh-ex-y, 0); font-size: 13px; line-height: 1.4; color: #2b2620; }
+.graph .explore-panel[hidden] { display: none; }
+/* since todo B411 (user, 16 November 2026: "Explore wird künftig rechts stehen"; "Legende bleibt immer sichtbar") the panel stands
+   at the right, at the place of the info card, which lies above it; the legend stays visible */
+.explore-panel .ex-kopf { flex: none; }
+.explore-panel .ex-inhalt { overflow-y: auto; min-height: 0; }
+.explore-panel .ex-abschnitt { border-top: 1px solid var(--c-rule); padding: 2px 0 0; }
+/* the heading of a section: at least as large as the names of the lists (user, 11 November 2026), with the triangle of the
+   legend (24 × 24 px) */
+/* the grey line of a section below its heading (collections.js, field line) */
+.explore-panel .ex-serkl { margin: 0 0 4px 26px; font-size: 12px; line-height: 1.35; color: #7a7166; }
+.explore-panel .ex-skopf { display: flex; align-items: center; gap: 2px; margin: 2px 0 1px; font-size: 15px; font-weight: 600; color: #2b2620; }
+.explore-panel .ex-auf { border: 0; background: none; padding: 0; width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: #6f665b; cursor: pointer; border-radius: 4px; }
+.explore-panel .ex-auf:hover { background: #e9e2d5; }
+/* the entries below the heading of a section: indented by the triangle (26 px) and smaller than the heading (user,
+   16 November 2026: "Einträge unter den Rubriken-Labeln müssen in deutlich kleinerer Schrift stehen. Oder zumindest deutlich
+   eingerückt sein") */
+.explore-panel .ex-abschnitt .ex-card { margin-left: 26px; width: calc(100% - 26px); }
+.explore-panel .ex-abschnitt.zu { padding-bottom: 0; }
+
+/* a list: the whole card is the switch of the filter; chosen in the colour of the chosen chips */
+.explore-panel .ex-card { display: block; box-sizing: border-box; width: 100%; text-align: left; padding: 5px 8px; margin: 0 0 2px; border: 1px solid transparent; border-radius: 5px; background: none; cursor: pointer; font: inherit; color: inherit; text-decoration: none; }
+.explore-panel .ex-card:hover { background: #f5f1e8; }
+.explore-panel .ex-card.gewaehlt { background: #e3f3f3; border-color: #5fb0b4; box-shadow: inset 3px 0 0 #5fb0b4; /* one form of the bar, todo B1066 */ }
+.explore-panel .ex-card.aufgeklappt { border-color: #b9ae9c; }
+.explore-panel .ex-titel { display: block; font-size: 13px; font-weight: 600; line-height: 1.25; }
+.explore-panel .ex-zeile { display: block; font-size: 12px; line-height: 1.3; margin-top: 1px; color: #7a7166; }
+
+/* the button "Explore" in row 2 before "Filters" (todo B411); its look comes from .typ-knopf like "Filters" */
+/* one logic for "Explore", "Filters" and "Display" (user, 16 November 2026: "Logik der Farbwechsel von Explore und Filter? …
+   volles Rot ist zuviel. Etwas dezenter"): pressed (light green, as "Display") only while its panel is open; a chosen list shows
+   only its chip */
+header.leiste #c-explore.an { background: #e8efe3; border-color: #6b8f5e; }
+header.leiste .explore-knopf:disabled { opacity: .45; cursor: default; }
+/* the chips of the chosen lists in the third row of the toolbar ("Only: <list> ×") */
+/* as high as a chip also when empty, so that the toolbar keeps its height whether lists are chosen or not */
+header.leiste .nur-listen { display: inline-flex; gap: 6px; align-items: center; min-height: 33px; border-left: 0 !important; }
+
+/* the panel touched or opened last lies above "Filters" and "Display" (todo B453; above the toolbar's stacking level 20) */
+/* the panel on top of the stack (PANEL_UI.restack of area-filters.js) casts a stronger shadow */
+.graph .explore-panel { transition: transform .2s; }
+.graph .explore-panel.vorn { box-shadow: 0 4px 16px rgba(0, 0, 0, .2); }
+
+/* the heading of a subsection (Related areas: Pairs, Triples; todo B518.10): small, grey, at the indentation of the entries */
+/* a subsection heading, never smaller than the text of the entries (user, 23 November 2026: "Überschriften nicht kleiner als
+   Haupttext") */
+.explore-panel .ex-unter { display: flex; align-items: center; gap: 2px; margin: 4px 0 1px 14px; font-size: 14px; font-weight: 600; color: #2b2620; }
+
+/* The bar of a path (todo B994.3, area-tour.js): at the bottom of the picture, centred; sizes and colours of STYLEGUIDE.md */
+.graph .tour-leiste { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; z-index: 6; width: min(560px, calc(100% - 32px)); padding: 0 12px 10px; font-size: var(--fs-entry); line-height: 1.45; color: var(--c-text); }
+.graph .tour-leiste[hidden] { display: none; }
+.tour-leiste .tl-kopf { display: flex; align-items: center; justify-content: space-between; margin: 0 -12px 6px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--c-edge); }
+.tour-leiste .tl-titel { font-size: var(--fs-text); font-weight: 600; color: var(--c-title); }
+.tour-leiste .tl-stufen { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-bottom: 6px; }
+.tour-leiste .tl-stufe { border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; padding: 0 6px; font: inherit; font-size: var(--fs-grey); color: var(--c-control); cursor: pointer; }
+.tour-leiste .tl-stufe.an { background: var(--c-control); border-color: var(--c-control); color: var(--c-on-fill); }
+.tour-leiste .tl-pfeil { color: var(--c-grey-line); font-size: var(--fs-grey); }
+.tour-leiste .tl-station { font-size: var(--fs-text); font-weight: 600; color: var(--c-title); }
+.tour-leiste .tl-text { margin: 2px 0 8px; }
+.tour-leiste .tl-nav { display: flex; align-items: center; justify-content: space-between; }
+.tour-leiste .tl-nav button { border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; padding: 1px 10px; font: inherit; color: var(--c-control); cursor: pointer; }
+.tour-leiste .tl-nav button:disabled { color: var(--c-quiet); cursor: default; }
+.tour-leiste .tl-zahl { font-size: var(--fs-grey); color: var(--c-grey-line); }

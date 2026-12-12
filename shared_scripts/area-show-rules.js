@@ -1,0 +1,194 @@
+// Rules of the buttons of the toolbar of graphs/areas.html as pure transitions (todo B175, plan reports/B175 2026-11-11
+// Kantenarten und Knotengruppen/plan.md, task 2; spec spec.md there, sections 3 to 5). No DOM: the file also loads in Node
+// (tests/test-show-rules.js). Every click of the rows "Edges" and of the groups of nodes calls exactly one raw setter; what
+// a click changes besides its own button (Areas off beside entities, Subareas and the groups, the groups a kind of edges
+// needs, "Show all nodes" beside a kind of edges switched on, the kind "analogy") are rows of the table graphs/ACTIONS.md, applied in
+// writeHash by area-actions-run.js (todo B558, plan reports/B558 2026-11-20 Tabelle der Aktionen/plan.md, T5). The toolbar
+// (applyTransition in area-toolbar-*.js) derives buttons, picture, bands and address from the state afterwards (R1, R8).
+//   State (fields of state of area-graph.js): show (Set of the groups and "edges"), areasOff (boolean), kinds (Set with exactly
+//   one kind of edges), layout ("e2", "circle", "matrix"), ext (boolean, the check box "external edges", todo B143),
+//   hideOrphans (boolean, the check box "Hide orphans", todo B612).
+//   Setters: setShow (one button), toggleEdgeKind (one segment, todo B985), setEdgeKind (an action), setExt, setOrphans; the orphans of a kind switched on
+//   orphansActive, orphansOf (todo B612, B612.3); the rules of the buttons Circle and Bipartite
+//   normKinds and normShow for older addresses; areasOffByDefault for the address. Each returns a Result { changed: keys changed ("areas" for the button Areas, "uses" for the kind of edges,
+//   "ext", "orphans"), on: [], off: [] }.
+// Loaded before area-legend.js and area-toolbar-*.js (list extra of tests/make-overview.js).
+(function () {
+  "use strict";
+  // ---- the buttons of the groups of nodes (todo B184, B494, B566): a kind of nodes is shown while a group of entities or
+  // Subareas is on (kindShown); while a kind of nodes is shown the button Areas (the check box "Show points of the areas")
+  // cannot switch the points of the areas on (plan B558, T5: a rule that is no action); Subareas and a group of entities
+  // stand together only for Theories with the kind of edges "analogy" (beside; the rows entities-subareas and subareas of
+  // graphs/ACTIONS.md switch the other off).
+  // no group "proofs": the map shows no proofs since todo B589 (user, 21 November 2026); normShow reads an older "proofs"
+  const ENTITY_GROUPS = ["concepts", "statements", "conjectures", "methods", "theories"];
+  // every key of state.show in the order of the address: the groups of entities, "edges" (a kind of edges switched on, todo B985), Subareas (todo B295, E6)
+  const SHOW_KEYS = ENTITY_GROUPS.concat(["edges", "subareas"]);
+  const entityGroupsOn = (state) => ENTITY_GROUPS.some((k) => state.show.has(k));
+  // a kind of nodes shown: a group of entities or Subareas (todo B494, rule 5); takes a state or the Set show
+  const kindShown = (x) => { const show = x instanceof Set ? x : x.show; return show.has("subareas") || ENTITY_GROUPS.some((k) => show.has(k)); };
+  // the group of entities g may be on beside Subareas: Theories with the kind of edges "analogy" (todo B566; the waves of the
+  // dictionaries join subareas and theories); besideKind takes the kind, beside the state
+  const besideKind = (kind, g) => g === "theories" && kind === "analogy";
+  const analogyOverview = (show, kind) => show.has("edges") && kind === "analogy";
+  const ANALOGY_GROUPS = [["subareas", "theories"], ["statements", "concepts"]];
+  const beside = (state, g) => {
+    const kind = state.kinds ? [...state.kinds][0] : null;
+    return (g === "methods" && analogyOverview(state.show, kind)) || besideKind(kind, g);
+  };
+  // Areas is off by default beside entities and Subareas and in focus (todo B226), for the address only: it names Areas where
+  // it differs (area-graph-address.js); entering an area switches it off by the row focus of graphs/ACTIONS.md (todo B558)
+  const areasOffByDefault = (show, focus) => kindShown(show) || !!focus;
+  // the hexagons of the subareas are shown with the kind "Subareas" of Entities, or with "Show nodes" and "Show subareas" of the
+  // pane "Areas" both on while no kind is shown (todo B1082, S468; user, 9 December 2026: "show nodes und show subareas ON:
+  // Knoten der Subareas anzeigen!")
+  const subareaNodesShown = (state) => state.show.has("subareas") || (!state.areasOff && !!state.subregions && !kindShown(state));
+  // with "Show subareas" on and "Show nodes" off the map names the subareas, not the areas: the hexagons stay hidden, their names
+  // are placed by the same decision of the map (todo B1112, S486: "Wenn show subareas ON müssen natürlich die Namen der Subareas
+  // und nicht der Areas gezeigt werden")
+  const subareaNamesOnly = (state) => !subareaNodesShown(state) && !!state.subregions && !!state.areasOff;
+  // the points of the areas, while on, stand faint only in focus (todo B226); beside a kind of nodes they are off (todo B494)
+  const areasFaint = (state, focus) => !!focus;
+  // an address with Subareas and a group of entities that may not stand beside them (older bookmarks): the entities win, as
+  // when they are switched on (todo B494, rule 3; todo B566: besideKind). Returns a new set.
+  function normKinds(show, kind, preferred) {
+    const out = new Set(show);
+    if (analogyOverview(out, kind)) {
+      const [areas, entities] = ANALOGY_GROUPS;
+      if (areas.includes(preferred)) entities.forEach((k) => out.delete(k));
+      else if (entities.some((k) => out.has(k))) areas.forEach((k) => out.delete(k));
+    } else if (preferred == null && out.has("subareas") && ENTITY_GROUPS.some((k) => out.has(k) && !besideKind(kind, k))) out.delete("subareas");
+    return out;
+  }
+  // one button of the row "Nodes", or key "edges" (a kind switched on or off by an action; the segments call toggleEdgeKind); "areas" the button Areas: it cannot switch the points of
+  // the areas on while a kind of nodes is shown
+  function setShow(state, key, on) {
+    const b = snap(state);
+    if (key === "areas") { if (!on || !kindShown(state)) state.areasOff = !on; }
+    else if (on) state.show.add(key); else state.show.delete(key);
+    if (on && analogyOverview(state.show, kindOf(state))) state.show = normKinds(state.show, kindOf(state), key);
+    return diff(state, b);
+  }
+
+  // ---- The one table of the groups of nodes per kind of edges (todo B936; user, 4 December 2026, S391: "Bei der
+  // Gelegenheit noch mal für jeden Kantentyp festlegen, welche Knotentypen er ein- und ausblendet, wenn show all edges gewählt
+  // wird"; graphs/SPEC-areas.md, "Kind of edges switched on: groups of nodes per kind"). Each kind shows exactly the kinds of
+  // nodes at the two ends of its edges (counted in the data by tests/test-edge-groups.js):
+  //   shows  the groups switching the kind on switches on while a group of entities is on (for "analogy" always); every other
+  //          group of entities goes off. The rows edges-<kind> of graphs/ACTIONS.md apply it and put the groups back when
+  //          the kind goes off (tests/test-edge-groups.js checks that the rows say the same as this table)
+  //   needs  the groups without which the kind draws nothing between entities, each entry a list of alternatives, one of which
+  //          must be on (spec, section 4): the segment is hatched while one is missing (edgesHatched)
+  // "Hide orphans" then hides every node shown without an edge of the kind drawn (orphansOf).
+  // The analogies (todo B935; user, 4 December 2026, S390: "Ich bin für Subareas"): by default only the waves between
+  // subareas; Theories (beside Subareas, besideKind) adds the analogies between theories, Statements or Concepts (instead of
+  // Subareas, normKinds) shows the analogies between single statements and concepts.
+  const EDGE_GROUPS = {
+    def: { shows: ["concepts"], needs: [["concepts"]] },
+    stmt: { shows: ["concepts", "statements", "conjectures"], needs: [["concepts"], ["statements", "conjectures"]] },
+    proof: { shows: ["statements", "conjectures"], needs: [["statements", "conjectures"]] },
+    // the method edges are drawn to the statements shown (drawPlacedEdges of area-map-nodes.js)
+    method: { shows: ["methods", "statements", "conjectures"], needs: [["methods"], ["statements"]] },
+    // the kind at theories (todo B314): the theories and all kinds of their members
+    theory: { shows: ["theories", "concepts", "statements", "conjectures", "methods"], needs: [["theories"], ["statements", "concepts", "conjectures", "methods"]] },
+    // the analogies (todo B377.7, B566, B935): Subareas is no group of entities, nothing is missing
+    analogy: { shows: ["subareas"], needs: [] },
+    // the conditional premises (todo B610.4, B936): conjectures (or statements with only claimed proofs) assumed in a
+    // conditional proof of a statement or conjecture
+    conditional: { shows: ["statements", "conjectures"], needs: [["conjectures"]] },
+  };
+  // the groups needed per kind (read by missingFor and the tests)
+  const EDGE_NEEDS = Object.fromEntries(Object.entries(EDGE_GROUPS).map(([k, v]) => [k, v.needs]));
+  // what switching the kind on switches: { on: its groups, off: the other groups of entities }; null for an unknown kind
+  const edgeShows = (kind) => { const G = EDGE_GROUPS[kind]; return G ? { on: G.shows.slice(), off: ENTITY_GROUPS.filter((g) => !G.shows.includes(g)) } : null; };
+  const kindOf = (state) => [...state.kinds][0];
+  // the groups missing for a kind: per alternative not met its first element; none while no entities are shown (then the kind
+  // draws bands, nothing is missing)
+  function missingFor(state, kind) {
+    if (!entityGroupsOn(state) || !EDGE_NEEDS[kind]) return [];
+    return EDGE_NEEDS[kind].filter((alt) => !alt.some((g) => state.show.has(g))).map((alt) => alt[0]);
+  }
+  // the segment chosen is hatched while the kind is switched on and a group it needs is missing (decision 4 of the spec)
+  const edgesHatched = (state) => state.show.has("edges") && missingFor(state, kindOf(state)).length > 0;
+
+  // the Result of a setter from a snapshot of show, areasOff, the kind and ext
+  function snap(state) { return { show: new Set(state.show), areasOff: state.areasOff, kind: kindOf(state), ext: !!state.ext, orphans: !!state.hideOrphans }; }
+  function diff(state, b) {
+    const changed = [...new Set([...b.show, ...state.show])].filter((k) => b.show.has(k) !== state.show.has(k));
+    if (b.areasOff !== state.areasOff) changed.push("areas");
+    if (b.kind !== kindOf(state)) changed.push("uses");
+    if (b.ext !== !!state.ext) changed.push("ext");
+    if (b.orphans !== !!state.hideOrphans) changed.push("orphans");
+    return { changed, on: [], off: [] };
+  }
+  // a segment of the kinds of edges: unknown or chosen already, nothing happens
+  function setEdgeKind(state, kind) {
+    // a kind without an entry in EDGE_NEEDS left the button without effect and without a word (todo B295, R7)
+    if (!EDGE_NEEDS[kind] && typeof console !== "undefined") console.warn("setEdgeKind: no entry in EDGE_NEEDS for the kind \"" + kind + "\"");
+    if (!EDGE_NEEDS[kind] || kind === kindOf(state)) return { changed: [], on: [], off: [] };
+    const b = snap(state);
+    state.kinds = new Set([kind]);
+    if (analogyOverview(state.show, kind)) state.show = normKinds(state.show, kind);
+    return diff(state, b);
+  }
+  // A segment of the panel "Relations" clicked (todo B985; user, 7 December 2026, variant C: "Show all edges weg, stattdessen
+  // zeigt Auswahl einer Kantenart sofort alle Kanten"; answers 1 a, 3 a): the kind not switched on is chosen and switched on
+  // (all edges of the kind at once, "edges" in state.show), the kind switched on is switched off; then no edges are drawn. The
+  // kind chosen last stays in state.kinds. The rows edges-<kind> and orphans of graphs/ACTIONS.md follow "edges".
+  function toggleEdgeKind(state, kind) {
+    if (!EDGE_NEEDS[kind] && typeof console !== "undefined") console.warn("toggleEdgeKind: no entry in EDGE_NEEDS for the kind \"" + kind + "\"");
+    if (!EDGE_NEEDS[kind]) return { changed: [], on: [], off: [] };
+    const b = snap(state);
+    if (state.show.has("edges") && kind === kindOf(state)) state.show.delete("edges");
+    else { state.kinds = new Set([kind]); state.show.add("edges"); }
+    if (analogyOverview(state.show, kind)) state.show = normKinds(state.show, kind);
+    return diff(state, b);
+  }
+  // whether the kind is switched on (the segment shows as chosen; todo B985)
+  const kindOn = (state, kind) => state.show.has("edges") && state.kinds.has(kind);
+  // the check box "external edges" (todo B143): only its own state
+  function setExt(state, on) {
+    const b = snap(state);
+    state.ext = !!on;
+    return diff(state, b, [], []);
+  }
+
+  // ---- the check box "Hide orphans" of the row "Edges" (todo B612; user, 22 November 2026: "checkbox "hide orphans" in der
+  // Zeile mit den Kanten: Nach show all edges blendet er alle Knoten ohne Kanten aus"). Its own state only; the row orphans of
+  // graphs/ACTIONS.md switches it on with a kind of edges (user, 22 November 2026: "Wenn Show all edges: immer hide orphans ON"; since todo B985 the kind switched on).
+  function setOrphans(state, on) {
+    const b = snap(state);
+    state.hideOrphans = !!on;
+    return diff(state, b);
+  }
+  // it acts only while a kind of edges is switched on
+  const orphansActive = (state) => !!state.hideOrphans && state.show.has("edges");
+  // The orphans (todo B612.3; user, 22 November 2026: "Hide orphans funktioniert nicht stabil"): among the nodes drawn after all
+  // other rules (buttons, filters, room, zoom), those that are an end of no edge drawn. nodes: the ids of the nodes drawn (the
+  // page passes their elements); edges: the edges drawn, each as the list of the ids of its ends (an edge counts at each end,
+  // also when its other end is no node, such as the point of an area, or when it has one end only, the stub of an external
+  // edge; an edge from a node to itself does not count); keep: ids never orphans (the node selected). Returns the Set of the
+  // orphans. An orphan is an end of no edge drawn, so leaving it out takes no edge from another node: one pass is exact and
+  // does not depend on the order.
+  function orphansOf(nodes, edges, keep) {
+    const joined = new Set(keep || []);
+    (edges || []).forEach((E) => {
+      const ends = (E || []).filter((x) => x != null);
+      if (ends.length > 1 && new Set(ends).size === 1) return;
+      ends.forEach((x) => joined.add(x));
+    });
+    return new Set((nodes || []).filter((n) => !joined.has(n)));
+  }
+
+  // An older address with "proofs" (the button "Proofs", removed with todo B589) shows the statements instead. Returns a new
+  // set.
+  function normShow(show) {
+    const out = new Set(show);
+    if (out.has("proofs")) { out.delete("proofs"); out.add("statements"); }
+    return out;
+  }
+
+  const RULES = { normShow, normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareaNodesShown, subareaNamesOnly, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
+  if (typeof window !== "undefined") window.AREA_SHOW_RULES = RULES;
+  if (typeof module !== "undefined") module.exports = RULES;
+})();
