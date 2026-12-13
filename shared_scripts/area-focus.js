@@ -362,6 +362,31 @@
     const zoomTip = (k) => window.AREA_TIP.rich('<div class="edge-tip"><b>' + ZOOM_TIPS[k][0] + "</b>" + (ZOOM_TIPS[k][1] ? "<div>" + ZOOM_TIPS[k][1] + "</div>" : "") + "</div>");
     zoomButtons.innerHTML = `<button data-zstep="in"${zoomTip("in")}>+</button><button data-zstep="out"${zoomTip("out")}>−</button><button data-zstep="map"${zoomTip("map")}>${ICON_MAP}</button><button data-zstep="area"${zoomTip("area")}>${ICON_AREA}</button><button data-zstep="fit"${zoomTip("fit")}>${ICON_FIT}</button>`;
     svg.parentNode.appendChild(zoomButtons);
+    // Panels may cover the row of the zoom buttons; the buttons then stand left of them (todo B1215; user, 13 December 2026,
+    // S526: "Auch Filter, Explore etc. dürfen Zoom-Knöpfe verdecken, diese rutschen dann nach Links (wie für Infokarte)"; for the
+    // card todo B1107): measured at their place at the right and moved left of every panel that reaches their row and overlaps
+    // them, until none does. One rule for all panels (R8); the class ik-deckt of the card went with it.
+    const COVERING = ".infokarte, .explore-panel, .filter-panel, .inhalt-panel, .lean-fenster, .lese-panel";
+    function placeZoomButtons() {
+      if (!zoomButtons.isConnected || zoomButtons.style.display === "none") return;
+      zoomButtons.style.right = "";
+      const host = zoomButtons.parentElement.getBoundingClientRect(), base = parseFloat(getComputedStyle(zoomButtons).right) || 12;
+      const panels = [...document.querySelectorAll(COVERING)].filter((p) => !p.hidden && p.offsetWidth > 0 && getComputedStyle(p).display !== "none" && getComputedStyle(p).visibility !== "hidden").map((p) => p.getBoundingClientRect());
+      let right = base;
+      for (let i = 0; i <= panels.length; i++) {
+        const w = zoomButtons.offsetWidth, h = zoomButtons.offsetHeight, x1 = host.right - right, x0 = x1 - w, y1 = host.bottom - (parseFloat(getComputedStyle(zoomButtons).bottom) || 12), y0 = y1 - h;
+        const hit = panels.find((r) => r.bottom > y0 - 4 && r.top < y1 && r.left < x1 && r.right > x0);
+        if (!hit) break;
+        right = host.right - hit.left + base;
+      }
+      zoomButtons.style.right = right === base ? "" : right + "px";
+    }
+    // after any change of the panels (shown, hidden, resized, moved) and of the window, once per frame
+    let placing = 0;
+    const placeSoon = () => { if (!placing) placing = requestAnimationFrame(() => { placing = 0; placeZoomButtons(); }); };
+    new MutationObserver((ms) => { if (ms.some((m) => m.target !== zoomButtons && !zoomButtons.contains(m.target))) placeSoon(); })
+      .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class", "style", "open"] });
+    window.addEventListener("resize", placeSoon);
     const goalButtons = { area: zoomButtons.querySelector('[data-zstep="area"]'), fit: zoomButtons.querySelector('[data-zstep="fit"]') };
     zoomButtons.addEventListener("click", (ev) => {
       const b = ev.target.closest("button[data-zstep]");

@@ -30,7 +30,7 @@
     // ------------------------------------------------------------ search (7 November 2026)
     // User: "Wir brauchen dringend die Suche wieder … nach Gebieten, Teilgebieten, Entitäten … Autocomplete-Einträge nach Typ
     // gruppiert, Klick auf einen Treffer funktioniert wie Klick auf die Entität selbst". A field in the title row; the hits
-    // grouped as Statements, Concepts, Methods, Theories, Proofs, then Groups, Areas, Subareas (at most 5 each, "… n more"; user,
+    // grouped as Statements and conjectures (todo B1216), Concepts, Methods, Theories, Proofs, then Groups, Areas, Subareas (at most 5 each, "… n more"; user,
     // 13 December 2026: "Subareas erst nach den anderen Entitäten! Mentioned in descriptions weg", "Groups und Areas nach
     // Proofs!", todo B1207; the search in the
     // descriptions waits in the backlog, todo B1208). A choice works like a double click (group, area, subarea), like a
@@ -83,7 +83,7 @@
       SIDX = rows;
       return rows;
     }
-    const TYPES = [["theorem", "Statements"], ["concept", "Concepts"], ["method", "Methods"], ["theory", "Theories"], ["proof", "Proofs"], ["group", "Groups"], ["area", "Areas"], ["subarea", "Subareas"]];
+    const TYPES = [["theorem", "Statements and conjectures"], ["concept", "Concepts"], ["method", "Methods"], ["theory", "Theories"], ["proof", "Proofs"], ["group", "Groups"], ["area", "Areas"], ["subarea", "Subareas"]];
     let SR = { hits: [], open: new Set(), active: -1 }, searchBox = null, searchList = null;
     function runSearch(q) {
       const words = norm(q).split(" ").filter(Boolean);
@@ -112,7 +112,12 @@
       if (r.type === "group") return `<i class="sw-farbe" style="background:${r.F.color}"></i>`;
       if (r.type === "area") return window.AREA_LAYOUT.pointSvg(r.folder, r.u.F ? r.u.F.color : "#999", "sw-sym");
       if (r.type === "subarea") { const cl = classFills(r.folder)[r.ci]; return window.NODE_DRAW.symbolHtml("subarea", cl ? cl.fill : "#ccc", { cls: "sw-sym" }); }
-      return `<svg class="sw-sym" viewBox="-9 -9 18 18"><path d="${window.NODE_SHAPES.path(r.kind, 6)}" fill="#6f665b"/></svg>`;
+      // a node or a proof with its symbol in the base colour of its area, as in the info card (NODE_DRAW.symbolHtml; todo B1216;
+      // user, 13 December 2026: "korrekte Symbole in richtigen Farben anzeigen")
+      if (r.type === "proof") return window.NODE_DRAW.symbolHtml("proof", null, { cls: "sw-sym" });
+      // the kind drawn (a claimed proof, a theorem not yet proved then …: kindOfKey of area-model.js, as in the info card)
+      const u = allAreas.find((x) => x.folder && x.folder.folder === r.folder), kind = (model.kindOfKey && r.key && model.kindOfKey(r.key)) || r.kind || r.type;
+      return window.NODE_DRAW.symbolHtml(kind === "objekt" ? r.kind || r.type : kind, u && u.F ? u.F.color : "#9a9285", { cls: "sw-sym" });
     }
     function renderSearch() {
       const q = searchBox.value;

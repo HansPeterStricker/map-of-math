@@ -3,7 +3,7 @@
    .legende-gruppen and of the chosen chips. Loaded after area-graph.css. */
 .graph { --panel-b: 320px; }
 @media (min-width: 1500px) { .graph { --panel-b: 360px; } }
-.graph .explore-panel { position: absolute; right: 0; top: 0; z-index: 5; width: var(--rechts-b); max-height: calc(100% - var(--uk-rechts, 12px) - var(--zieh-ex-y, 0px)); display: flex; flex-direction: column; translate: var(--zieh-ex-x, 0) var(--zieh-ex-y, 0); font-size: 13px; line-height: 1.4; color: #2b2620; }
+.graph .explore-panel { position: absolute; right: 0; top: 0; z-index: 5; width: var(--rechts-b); max-height: calc(100% - var(--zl-h, 0px) - var(--zieh-ex-y, 0px)); /* over the zoom buttons, todo B1215 */ display: flex; flex-direction: column; translate: var(--zieh-ex-x, 0) var(--zieh-ex-y, 0); font-size: 13px; line-height: 1.4; color: #2b2620; }
 .graph .explore-panel[hidden] { display: none; }
 /* since todo B411 (user, 16 November 2026: "Explore wird künftig rechts stehen"; "Legende bleibt immer sichtbar") the panel stands
    at the right, at the place of the info card, which lies above it; the legend stays visible */

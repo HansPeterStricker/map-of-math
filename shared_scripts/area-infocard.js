@@ -475,8 +475,9 @@
         written = proofs.map((q, j) => (withGraph(q, j) ? one(q, j) : "")).join("");
       }
       if (written) main.push(section("Proofs", /* not "Written proofs": a proof may have no text linked (user, 23 November 2026, S206: "A wie empfohlen") */ `<ul class="ik-beweisliste">${written}</ul>`, true, "", "written-proofs"));
-      // a conjecture without a proof with graph shows its state as a conjecture without proofs does (todo B1199)
-      else if (e.kind === "conjecture") main.push(section("Proof", REL.stateLine(key), true));
+      // a refuted conjecture says so under "Proof"; an open one, with partial results or not, gets no section "Proof" (todo B1217;
+      // user, 13 December 2026, S528: "WEG"): its symbol says it is open, "Partly proved by" lists the partial results
+      else if (e.kind === "conjecture" && REL.refutedLine(key)) main.push(section("Proof", REL.refutedLine(key), true));
       // the formalizations that prove the statement at least in part; every entry of the data, none merged, each a closed fold
       // of its own (todo B625)
       const F = FORMAL.entries(e, key);
@@ -595,23 +596,8 @@
     // the head stays at the top while the card is scrolled (todo B258, CSS .ik-kopf); a fine line below it once scrolled
     const lineUnderHead = () => card.classList.toggle("gerollt", card.scrollTop > 0);
     card.addEventListener("scroll", () => { if (!card.hidden && card.clientHeight === heldH) held = card.scrollTop; lineUnderHead(); });
-    // --ik-b: the width of the card, by which the zoom buttons stand left of it (todo B984, area-graph.css)
-    // The buttons move only when the card would cover them (todo B1107; user, 10 December 2026, S483: "Knöpfe müssen nicht nach
-    // links verschoben sein, nur wenn Panel sie verdecken würde"): class ik-deckt on the .graph while the lower edge of the card
-    // reaches the row of the buttons (their height does not change when they move sideways)
-    const setWidth = () => {
-      if (!card.hidden && card.offsetWidth) document.documentElement.style.setProperty("--ik-b", card.offsetWidth + "px");
-      const host = card.parentElement, zk = host && host.querySelector(".zoom-knoepfe");
-      if (!host) return;
-      const covers = !card.hidden && !!zk && zk.offsetHeight > 0 && card.getBoundingClientRect().bottom > zk.getBoundingClientRect().top - 4;
-      host.classList.toggle("ik-deckt", covers);
-    };
-    if (window.ResizeObserver) {
-      new ResizeObserver(() => { setWidth(); if (!card.hidden && card.clientHeight !== heldH) holdScroll(held); }).observe(card);
-      if (card.parentElement) new ResizeObserver(setWidth).observe(card.parentElement);
-    }
-    // shown or hidden: the attribute hidden changes without a change of size
-    new MutationObserver(setWidth).observe(card, { attributes: true, attributeFilter: ["hidden"] });
+    // the zoom buttons move left of the card only while it would cover them (placeZoomButtons of area-focus.js, todo B1215)
+    if (window.ResizeObserver) new ResizeObserver(() => { if (!card.hidden && card.clientHeight !== heldH) holdScroll(held); }).observe(card);
     // a section closed: before the browser closes it, the empty block takes its height (no frame with the card moved); after
     // the toggle the block is set to the room needed
     // A proof opened closes the other proofs of the card (todo B941; user, 4 December 2026, S396: "Aufklappen eines Beweises muss

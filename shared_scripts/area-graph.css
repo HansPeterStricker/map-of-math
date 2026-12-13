@@ -545,9 +545,7 @@ header.leiste #controls .show-knopf { width: 124px; padding: 0 6px; flex: none; 
    todo B470), by which the elements at the lower border move up */
 :root { --uk-rechts: calc(12px + var(--zl-h, 0px)); }
 html:has(.graph .zoom-knoepfe:not([style*="display: none"])) { --uk-rechts: calc(52px + var(--zl-h, 0px)); }
-/* left of the card only while the card would cover them (class ik-deckt of area-infocard.js; todo B1107, S483) */
-.graph.ik-deckt:has(> .infokarte:not([hidden])) .zoom-knoepfe { right: calc(var(--ik-b, var(--rechts-b)) + 12px); }
-html:has(.graph > .infokarte:not([hidden])) { --uk-rechts: var(--zl-h, 0px); }
+/* left of a panel only while it would cover them (placeZoomButtons of area-focus.js, inline right; todos B1107, B1215) */
 .graph .zoom-knoepfe button[aria-disabled="true"]:hover { background: rgba(255, 253, 248, .95); border-color: var(--c-control-edge); }
 /* the group chips "All edges", "All concepts", "All theorems": on, partly, off (with #controls, above "#controls button" of
    concept-graph.css, which had hidden these states) */
@@ -638,7 +636,8 @@ header.leiste #controls .gruppen-knopf.aus { color: #9a9086; border-style: dashe
    30 November 2026: "Die Panels Filters, Explore, Display und Infokarte dürfen Areas Nodes Edges überdecken – und sollen!";
    until then below them, --wahl-h of B772.1.3, which only the legend at the right of the matrix keeps) */
 .graph .infokarte { position: absolute; top: 0; }
-header.leiste .filter-panel { position: fixed; top: var(--leiste-h, 50px); max-height: calc(100vh - var(--leiste-h, 50px) - var(--uk-rechts)); }
+/* down to the lower edge, over the row of the zoom buttons, which move left of it (todo B1215; user, 13 December 2026, S526) */
+header.leiste .filter-panel { position: fixed; top: var(--leiste-h, 50px); max-height: calc(100vh - var(--leiste-h, 50px) - var(--zl-h, 0px)); }
 .graph .infokarte { max-height: 100%; overflow-y: auto; z-index: 7; font-size: 14px; line-height: 1.45; color: #2b2620; }
 .graph .infokarte[hidden] { display: none; }
 /* the head: trail, title and line of the kind; × at its upper right corner (todo B206: no empty band above the title) */
