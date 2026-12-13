@@ -97,7 +97,9 @@ window.COLLECTIONS = {
     // (todo B360.7) went with todo B596 (user, 21 November 2026: "Contributors zugunsten most prolific entfernen")
     { id: "prolific", title: "Most prolific contributors", line: "The ten persons who contributed the most, more at a tie: defined concepts, stated and proved statements, invented methods, and established theories", help: "The ten persons (more at a tie on the tenth place) with the most concepts, statements, proofs, methods and theories in the data; statements count for who stated them, proofs for who proved them. A click shows the work of one person; a second click shows all again." },
     // "In depth" renamed "Go deeper" (todo B1210; user, 13 December 2026: "In depth umbenennen in Go deeper")
-    { id: "in-depth", title: "Go deeper", line: "Statements with an original paper, a proof graph or a formalization, and statements whose proofs surprise", help: "Statements for which the map shows more than the statement: a link to the original paper of a proof, a proof graph derived from a written proof, or a formalization in a proof assistant. Selected from the data by a rule. A click shows only them; a second click shows all again." },
+    // without its first four lists (original proofs, proof graphs, formalized statements, formalized proofs), which stay for
+    // addresses and as filters (todo B1211; user, 13 December 2026: "DIe ersten vier Go deeper EInträge raus")
+    { id: "in-depth", title: "Go deeper", line: "Proofs by AI, long waits for a proof, easy statements with hard proofs, and Lean blueprints", help: "Statements for which the map shows more than the statement: a link to the original paper of a proof, a proof graph derived from a written proof, or a formalization in a proof assistant. Selected from the data by a rule. A click shows only them; a second click shows all again." },
     // the last section, "Strongly related areas" (todo B1210; user, 13 December 2026: "am Ende Related areas (-> Strongly related areas)")
     // related areas by the closeness alone, in two subsections (todo B518.10; user, 21 November 2026: "Zwei unterrubriken: Paare
     // und Triple (die jeweils besonders stark benachbart sind, unabhängig von räumlichem Abstand auf karte"; "B518.10 ist
@@ -198,24 +200,24 @@ window.COLLECTIONS = {
     // the section "In depth" (user, 22 November 2026): first the statements with a link to an original paper (todo B607.4). The
     // four lists of the section are presets of the switches of the panel "Filters" (todo B617, B942: filterOnly, their rows in
     // graphs/ACTIONS.md set orig, pgraph, fstate, formal); the rules stay in tests/collection-rules.js for the counts
-    { id: "original-proofs", kind: "list", group: "in-depth", origin: "computed", filterOnly: true, title: "Statements with original proofs", short: "Original proofs", line: "A proof with a link to the paper in which it first appeared",
+    { id: "original-proofs", kind: "list", group: "in-depth", hidden: true, origin: "computed", filterOnly: true, title: "Statements with original proofs", short: "Original proofs", line: "A proof with a link to the paper in which it first appeared",
       rule: "Statements with a proof whose original paper the data link (field originalPaper of the proof).",
       text: "For these statements the card links the paper in which a proof first appeared, under “► Original proof” of that proof. The list sets the filter “With original proof”, which can be changed while it is chosen." },
     // statements with a proof graph derived from a written proof (todo B540.7): every theorem with a proof that has a
     // reconstruction B in data/proof-variants.js (tests/collection-rules.js)
-    { id: "written-proof-graphs", kind: "list", group: "in-depth", origin: "computed", filterOnly: true, title: "Statements with proof graphs", short: "Proof graphs", line: "A proof graph that an AI derived from a written proof",
+    { id: "written-proof-graphs", kind: "list", group: "in-depth", hidden: true, origin: "computed", filterOnly: true, title: "Statements with proof graphs", short: "Proof graphs", line: "A proof graph that an AI derived from a written proof",
       rule: "Statements with a proof whose premises an AI model derived from a written proof (reconstruction B).",
       text: "For these statements an AI model derived from a written proof the results it applies, its intermediate results and its idea, each with the place in the text. The card of the statement says whether a second AI instance or an expert has reviewed it. The list sets the filter “With proof graphs”, which can be changed while it is chosen." },
     // statements stated in Lean (todo B942; user, 4 December 2026: "Explore unterscheiden zwischen Formalized statements und
     // Statements with formalized proofs"; only Lean since todo B1012): an entry of formal with system lean and match same or
     // general at any level (FORMAL_AI.summary(t).leanStatement), or a proof graph read from Lean; also conjectures
-    { id: "formalized-statements", kind: "list", group: "in-depth", origin: "computed", filterOnly: true, title: "Formalized statements", short: "Formalized statements", line: "Stated in Lean, proved or not",
+    { id: "formalized-statements", kind: "list", group: "in-depth", hidden: true, origin: "computed", filterOnly: true, title: "Formalized statements", short: "Formalized statements", line: "Stated in Lean, proved or not",
       rule: "Statements and conjectures that are stated in Lean (any level, the formal statement is ours or implies it).",
       text: "These statements are written in the formal language of the proof assistant Lean, so that a computer can check a proof of them. Some are formally proved, others only stated; among them are open conjectures. A formalization of only a special case or a part does not count. The list sets the filter “With Lean formalization”, which can be changed while it is chosen." },
     // statements with a formalized proof (todo B443; user, 22 November 2026: "Statements with formalizations LEAN etc., also
     // graphs"; title since todo B942): a complete formalization in Lean or another proof assistant, or a proof graph read from
     // Lean (reconstruction C); the id stays for old addresses
-    { id: "lean-formalized", kind: "list", group: "in-depth", origin: "computed", filterOnly: true, title: "Statements with formalized proofs", short: "Formalized proofs", line: "Proved in Lean or another proof assistant; some with a proof graph",
+    { id: "lean-formalized", kind: "list", group: "in-depth", hidden: true, origin: "computed", filterOnly: true, title: "Statements with formalized proofs", short: "Formalized proofs", line: "Proved in Lean or another proof assistant; some with a proof graph",
       rule: "Statements with a complete formalization in Lean or another proof assistant (statement and a proof without gaps), or with a proof whose premises were derived from a formalized proof in Lean (reconstruction C).",
       text: "A computer has checked every step of some proof of these statements in a proof assistant such as Lean. The proof shown on this map may follow a different route; for some statements the map also shows the proof graph read from the Lean proof. The list sets the filter “With formalized proof”, which can be changed while it is chosen." },
     // proof graphs from Lean alone: not offered in Explore, its members are in "Statements with formalized proofs" (user,
