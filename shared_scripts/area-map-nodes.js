@@ -567,7 +567,11 @@
       // 7 November 2026: "Erst berechnen, welche Knoten angezeigt werden könnten, wenn alle Typen angezeigt werden. Wenn man dann
       // einen Typ abwählt, bleiben die anderen stehen."); the chips only hide nodes, they never let others move up. The names
       // of groups, areas and subareas are background and take no room from the nodes (todo B1141).
-      const tAll = every.map((it) => ({ id: it.A.folder + "|" + it.key, key: it.key, mx: it.x, my: it.y, r: it.rs, kind: it.kind, ext: 0, imp: it.imp, ord: it.ord, linkable: it.linkable, label: it.label, labelShort: it.labelShort }));
+      // the nodes of an area marked by a click (red outline) come first (first, todo B1218; user, 13 December 2026, S527: "Wenn ein
+      // Gebiet markiert ist, in dem keine Knoten sichtbar sind, dann sollten hier Knoten angezeigt werden, die sonst durch Label
+      // aus anderen Gebieten verdeckt würden"): names and nodes of other areas give way to them; a preview (hover) does not
+      const S = state.selection, marked = S && S.kind === "area" ? ((window.GRAPH_AREAS || []).find((a) => a.prefix === S.key) || {}).folder || null : null;
+      const tAll = every.map((it) => ({ id: it.A.folder + "|" + it.key, key: it.key, mx: it.x, my: it.y, r: it.rs, kind: it.kind, ext: 0, imp: it.imp, ord: it.ord, linkable: it.linkable, first: it.A.folder === marked, label: it.label, labelShort: it.labelShort }));
       // the methods shown and the hexagons of the subareas (button "Subareas", todo B552; area-subareas.js) in the room the
       // nodes and their names leave; the names of the subareas alone (hexagons hidden, "Show subareas" with "Show nodes" off)
       // after them in what is left (todo B1136: "Subarea namen dürfen Knoten und Label nicht verdrängen")

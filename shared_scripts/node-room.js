@@ -74,7 +74,8 @@
   // (methods, which take no part in the room) show in any case, a name only where it is free; o.all ("Show all nodes") shows
   // every candidate, o.ends ("Show all edges", shownEnds of area-model.js) every candidate whose key it holds (a function of the candidates is called with them). Without names (o.names false or no measures) only (1) counts. A candidate with linkable false (hidden
   // afterwards by the menus of the kinds or the chips) takes room as any other, but takes no precedence and gives none.
-  //   cands: [{ x, y, r, kind, ext?, imp, ord, keep?, always?, obstacle?, key?, id?, linkable?, places, m?, m1? }] in pixels
+  //   first (the nodes of the area marked, todo B1218): after keep and before all others in the order of the decision
+  //   cands: [{ x, y, r, kind, ext?, imp, ord, keep?, first?, always?, obstacle?, key?, id?, linkable?, places, m?, m1? }] in pixels
   //          of the screen (centre, radius; places of namePlaces; m, m1 the measures of
   //          the whole and the short name, nameMetrics); obstacle (with always): the shape stands in the way of every name and
   //          shape from the start, not only once the candidate is decided (the hexagons of the subareas, todo B552)
@@ -110,7 +111,7 @@
     if (links) cands.forEach((c) => { if (c.key != null && c.linkable !== false) byKey.set(c.key, c); });
     const partners = (c) => { const L = links && links.get(c.key), P = []; if (L) L.forEach((k) => { const q = byKey.get(k); if (q && q !== c) P.push(q); }); return P; };
     const lk = new Map(cands.map((c) => [c, links && c.linkable !== false && partners(c).length ? 1 : 0]));
-    const rank = (p, q) => (q.keep ? 1 : 0) - (p.keep ? 1 : 0) || lk.get(q) - lk.get(p) || q.imp - p.imp || p.ord - q.ord;
+    const rank = (p, q) => (q.keep ? 1 : 0) - (p.keep ? 1 : 0) || (q.first ? 1 : 0) - (p.first ? 1 : 0) || lk.get(q) - lk.get(p) || q.imp - p.imp || p.ord - q.ord;
     const order = cands.slice().sort(rank), done = new Set();
     // The rivals of the names: every candidate with its shape and the boxes of its name at all its places (reach: their
     // hull), in one grid per importance 1 to 5, so that a name of c reads only the levels of its rivals; a grid is built
@@ -213,7 +214,7 @@
   // the node moves into its name, as distances grow faster than the places; finding P3 of the prototype). Methods and
   // hexagons (always) show on every level; their names are decided on each level anew.
   //   input: { units, font1, gnf, links, all, ends, ringOf }
-  //     units: [{ id, key, kind, ext, imp, ord, linkable, X, Y, r1, grow, keep, always, obstacle, m, m1, nameCls, nameSvg, label,
+  //     units: [{ id, key, kind, ext, imp, ord, linkable, X, Y, r1, grow, keep, first, always, obstacle, m, m1, nameCls, nameSvg, label,
   //            labelShort }]: X, Y the place in pixels at z = 1 (any origin), r1 the radius at z = 1 (grow: times g(z), else
   //            fixed), keep first and in any case (the node selected), m, m1 the measures of the whole and the short name
   //            (nameMetrics), null without a name
@@ -230,7 +231,7 @@
       const z = ZS[i], G = growthAt(z), font = input.font1 * G.f;
       const cands = U.map((u) => {
         const r = u.grow ? u.r1 * G.g : u.r1, ring = input.ringOf && u.grow ? input.ringOf(u.imp, r) : 0;
-        const c = { u, id: u.id, key: u.key, kind: u.kind, ext: u.ext || 0, imp: u.imp, ord: u.ord, linkable: u.linkable, keep: !!u.keep, always: !!u.always, obstacle: !!u.obstacle,
+        const c = { u, id: u.id, key: u.key, kind: u.kind, ext: u.ext || 0, imp: u.imp, ord: u.ord, linkable: u.linkable, keep: !!u.keep, first: !!u.first, always: !!u.always, obstacle: !!u.obstacle,
           x: u.X * z, y: u.Y * z, r, ring, m: u.m || null, m1: u.m1 || null, nameCls: u.nameCls, nameSvg: u.nameSvg, label: u.label, labelShort: u.labelShort,
           places: namePlaces(ring || r, G.f, { ext: u.ext || 0 }) };
         if (u.always || !sides.has(u.id)) return c;

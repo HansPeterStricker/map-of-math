@@ -332,6 +332,7 @@
       const cx = v.x + v.w / 2 + (ev.clientX - rect.left - rect.width / 2) * s, cy = v.y + v.h / 2 + (ev.clientY - rect.top - rect.height / 2) * s;
       // only a transform of the picture until the wheel rests (todo B168, B1061: a gesture, area-graph-view.js)
       api.setView({ x: cx - (cx - v.x) * f, y: cy - (cy - v.y) * f, w: v.w * f, h: v.h * f }, { gesture: true });
+      if (api.userMoved) api.userMoved();
     }, { capture: true, passive: false });
     // Zoom buttons at the bottom right of the picture (S3, user, 7 November 2026; todo B225, 12 November 2026): + and − enlarge
     // or reduce about the centre of the picture by 1.5, animated (the keys + and − act alike). Zooming only changes the view; in focus
@@ -415,7 +416,7 @@
       // ein- und ausblenden")
       const k = w / v.w;
       if (Math.abs(k - 1) < 1e-6) return;
-      animate({ x: cx - w / 2, y: cy - (v.h * k) / 2, w, h: v.h * k }, () => {}, () => {}, 350);
+      animate({ x: cx - w / 2, y: cy - (v.h * k) / 2, w, h: v.h * k }, () => {}, () => { if (api.userMoved) api.userMoved(); }, 350);
     }
     // both buttons only zoom: selection, marks, focus and the areas side by side stay (user, 12 November 2026: "Klick auf
     // Ellipse und GEbiet soll nur Zoomen, alle anderen Einstellungen bleiben gleich, insbesonder Auswahl und Markierungen")
@@ -423,14 +424,15 @@
       if (Z.anim || (!Z.folder && !api.isMap())) return;
       // the whole map in the free picture beside legend and card (todo B396)
       const v = api.home();
-      if (v) animate(v, () => {}, () => {}, 450);
+      // the whole map: the page chooses the view again, the address loses at= (todo B1219)
+      if (v) animate(v, () => {}, () => { if (api.setOwnView) api.setOwnView(false); api.writeHash(); }, 450);
     }
     function showGoal(k) {
       if (Z.anim) return;
       const g = deps.zoomGoals ? deps.zoomGoals()[k] : null;
       // the highlighted subgraph: its view is measured at the click (todo B983)
       if (k === "fit") { if (g && deps.fitHighlight) deps.fitHighlight(); return; }
-      if (g && g.view) animate(g.view, () => {}, () => {}, 450);
+      if (g && g.view) animate(g.view, () => {}, () => { if (api.userMoved) api.userMoved(); }, 450);
     }
     return { outlinePaths, syncSmall, setSubareas, focusByDouble, setFocusSub, leaveSub, onPoint: pointHit, morphLayer, drawMorph, redrawRegions, drawRegions, layerOrder, afterMark, markOwnPoint, removeInterior, focusOn, forgetFocusLayers, zoomOut, setInner, syncZoomButtons, zoomStep, stopAnimation };
   } };

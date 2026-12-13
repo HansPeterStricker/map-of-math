@@ -18,8 +18,9 @@
   const pairs = (hash) => String(hash || "").replace(/^#/, "").split("&").filter(Boolean).map((p) => { const i = p.indexOf("="); return i < 0 ? [p, ""] : [p.slice(0, i), p.slice(i + 1)]; });
   const join = (ps) => "#" + ps.map(([k, v]) => k + "=" + v).join("&");
   // the parameters that make a step, sorted by name, as "a=1&b=2"
+  // at= (the view chosen by the reader, todo B1219) is no step either, but a step back does not carry it: the entry keeps its own
   function stepPart(hash) {
-    return pairs(hash).filter(([k]) => !NON_STEP_KEYS.includes(k)).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([k, v]) => k + "=" + v).join("&");
+    return pairs(hash).filter(([k]) => !NON_STEP_KEYS.includes(k) && k !== "at").sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([k, v]) => k + "=" + v).join("&");
   }
   // what writeHash does with a new address: "none" (unchanged), "push" (a step of the user: a new entry), "replace"
   function decide({ armed, from, to }) {

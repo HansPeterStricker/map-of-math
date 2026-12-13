@@ -616,6 +616,14 @@
     document.fonts.ready.then(again);
   }
   const scale = () => Math.max(view.w / SZ.width(), view.h / SZ.height());
+  // own: the view was chosen by the reader (wheel, drag, zoom buttons), so the address carries it as at= (todo B1219; user,
+  // 13 December 2026: "xy-versatz und Zoomstufe in die URL?"); written once the gesture rests (hooks.ownViewChanged)
+  let own = false, ownTimer = 0;
+  function userMoved() {
+    own = true;
+    clearTimeout(ownTimer);
+    ownTimer = setTimeout(() => { if (hooks.ownViewChanged) hooks.ownViewChanged(); }, 450);
+  }
   svg.addEventListener("wheel", (ev) => {
     ev.preventDefault();
     const f = ev.deltaY > 0 ? 1.15 : 1 / 1.15, rect = rest(), s = scale();
@@ -623,6 +631,7 @@
     const cy = view.y + view.h / 2 + (ev.clientY - rect.top - rect.height / 2) * s;
     view = { x: cx - (cx - view.x) * f, y: cy - (cy - view.y) * f, w: view.w * f, h: view.h * f };
     applyView({ gesture: true });
+    userMoved();
   }, { passive: false });
   let drag = null, moved = false;
   const dragged = () => moved;
@@ -636,9 +645,10 @@
     applyView({ gesture: true });
   });
   // the end of a drag applies the whole view at once, without waiting for the rest
-  window.addEventListener("pointerup", () => { if (drag && moved) applyView({ split: true }); drag = null; box.classList.remove("dragging"); setTimeout(() => { moved = false; }, 0); });
+  window.addEventListener("pointerup", () => { if (drag && moved) { applyView({ split: true }); userMoved(); } drag = null; box.classList.remove("dragging"); setTimeout(() => { moved = false; }, 0); });
   // a click into the sea ends no selection (todo B646; user, 23 November 2026: "Ins Meer klicken soll Beweisgraphen und Info-Karte
   // nicht schließen!!"); a selection ends by the × of the card, ↶ Back or a second click on its object
-    return { getView, setView, assignView, rest, fit, home, frame, roomForLegend, scheduleDeclutter, applyView, scale, dragged, zoomReference };
+    return { getView, setView, assignView, rest, fit, home, frame, roomForLegend, scheduleDeclutter, applyView, scale, dragged, zoomReference,
+      ownView: () => own, setOwnView: (on) => { own = !!on; clearTimeout(ownTimer); }, userMoved };
   } };
 })();

@@ -121,6 +121,9 @@
     if (state.selection) parts.push(...window.AREA_SELECTION.toHash(state.selection));
     else if (state.pair) parts.push("pair=" + encodeURIComponent(state.pair.from + ">" + state.pair.to));
     if (!state.show.size && isStartLook(parts.map((p) => p.split("=")[0]))) parts.push("show=none");
+    // the view chosen by the reader (todo B1219): last, so that it does not change the start look
+    const at = atOf();
+    if (at) parts.push("at=" + at);
     const h = "#" + parts.join("&");
     // one entry of the history per step of the user (todo B399, T1 to T3): the first change after an input of the user is
     // a new entry; the entry left keeps the view of the moment of the input
@@ -240,12 +243,36 @@
   // o.staged (the first load only, todo B1061): the drawing after the state is read runs in several tasks (readParts), the
   // rest of reading follows the last of them and then o.done; a change of the address meanwhile is read after it (onHashChange)
   let staging = false, hashMissed = false;
+  // The view in the address (todo B1219; user, 13 December 2026: "xy-versatz und Zoomstufe in die URL?"): at=<x>,<y>,<z>, the
+  // centre relative to the whole map (home: its centre 0,0, its height 1) and the zoom as a multiple of the whole map, so that
+  // the same link shows the same place in every window; written only while the reader chose the view (wheel, drag, zoom
+  // buttons; ownView of area-graph-view.js), read before every other view of the address
+  const r4 = (x) => String(Math.round(x * 10000) / 10000);
+  function atOf() {
+    if (!deps.ownView || !deps.ownView()) return "";
+    const v = deps.getView && deps.getView(), H = deps.home && deps.home();
+    if (!v || !H || !(v.h > 0) || !(H.h > 0)) return "";
+    return [(v.x + v.w / 2 - (H.x + H.w / 2)) / H.h, (v.y + v.h / 2 - (H.y + H.h / 2)) / H.h, H.h / v.h].map(r4).join(",");
+  }
+  function viewOfAt(text) {
+    const [x, y, z] = String(text || "").split(",").map(Number), H = deps.home && deps.home();
+    if (!H || ![x, y, z].every(Number.isFinite) || !(z > 0)) return null;
+    const w = H.w / z, h = H.h / z, cx = H.x + H.w / 2 + x * H.h, cy = H.y + H.h / 2 + y * H.h;
+    return { x: cx - w / 2, y: cy - h / 2, w, h };
+  }
   function fromHash(o) {
     const saved = UNDO.own(history.state) && history.state.view ? history.state.view : null;
     const restore = !!saved && (!!(o && o.restore) || !fromHash.done);
+    // at= read before the address is written again while it is read (which drops it until the view is the reader's)
+    const atText = parseHash(location.hash).get("at");
     const rest = () => {
+      const atView = viewOfAt(atText);
       if (restore && deps.setView) deps.setView(Object.assign({}, saved));
+      else if (atView && deps.setView) deps.setView(atView);
       else if (o && o.instant) deps.setView(deps.home());
+      if (deps.setOwnView) deps.setOwnView(!!atView);
+      // the address dropped at= while it was read: written again with the view of the link
+      if (atView) writeHash();
       syncBack();
     };
     if (!(o && o.staged)) { readHash({ ...o, instant: restore || !!(o && o.instant) }); rest(); return; }

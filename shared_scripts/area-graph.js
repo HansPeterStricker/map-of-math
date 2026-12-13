@@ -248,8 +248,10 @@
     ], { closed: true });
   // kind of edges and address (area-graph-address.js, todo B164)
   // getView, setView and stopAnimation for the button "↶ Back" (todo B399): the view of each entry of the history
-  const GA = window.AREA_GRAPH_ADDRESS.create({ AL, G, MX, TB, USED_KINDS, growCircles, hooks, paintBg, state, svg, syncClasses, update, draw: (...a) => draw(...a), refresh: (...a) => refresh(...a), getView: () => getView(), setView: (v) => setView(v), home, stopAnimation: () => { GW.cancelLayout(); if (hooks.stopAnimation) hooks.stopAnimation(); } });
+  const GA = window.AREA_GRAPH_ADDRESS.create({ AL, G, MX, TB, USED_KINDS, growCircles, hooks, paintBg, state, svg, syncClasses, update, draw: (...a) => draw(...a), refresh: (...a) => refresh(...a), getView: () => getView(), setView: (v) => setView(v), home, ownView: () => GV.ownView(), setOwnView: (on) => GV.setOwnView(on), stopAnimation: () => { GW.cancelLayout(); if (hooks.stopAnimation) hooks.stopAnimation(); } });
   const { edgeKind, chooseEdgeKind, writeHash, fromHash } = GA;
+  // the view chosen by the reader rests: the address gets at= (todo B1219)
+  hooks.ownViewChanged = () => writeHash();
   // the line "Edges" of the kind switched on in the panel "Relations" (area-node-count.js; todo B1007, decision 6 a: the second
   // line after the selection; the name and the tooltip of the kind as in the panel, todo B1121, decisions 1 a and 2 a), its × switches the kind off as a second click on its segment (todo B985); a click on the line
   // opens the panel "Relations" (decision 7 a)
@@ -280,6 +282,9 @@
     // the whole start state as after "Reset", legend folded (closing a list or a person of Explore, todo B1212; user,
     // 13 December 2026: "Auch die Legende soll zugehen: der KOMPLETTE Startzustand!!!")
     resetPage: () => hooks.reset(),
+    // the view chosen by the reader (zoom buttons; todo B1219): userMoved marks it and writes at= when it rests, setOwnView(false)
+    // gives the view back to the page (the whole map)
+    userMoved: () => GV.userMoved(), setOwnView: (on) => GV.setOwnView(on),
     // a setting of the picture (panels of the tabs, todo B873) or the switch of the road map view applied (area-toolbar-rules.js; todo B490.7), the
     // classes of the svg after a change of where the page stands
     applyDisplay: (r) => TB.applyDisplay(r), syncClasses,
