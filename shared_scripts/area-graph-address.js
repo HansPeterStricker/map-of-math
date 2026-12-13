@@ -231,6 +231,8 @@
     // the panels outside the address close as after Ctrl+F5 (user, 12 December 2026: "Reset schließt auch alle Panel: exakt
     // selbe Ansicht wie nach Strg-F5"): the reading panel of an original
     if (window.AREA_READING) window.AREA_READING.close();
+    // the page chooses the view again: no at= (todo B1219)
+    if (deps.setOwnView) deps.setOwnView(false);
     const next = { ...UNDO.entered(history.state), resetEpoch: lastReset + 1 };
     try {
       history.replaceState(before, "", location.href);
@@ -252,7 +254,9 @@
     if (!deps.ownView || !deps.ownView()) return "";
     const v = deps.getView && deps.getView(), H = deps.home && deps.home();
     if (!v || !H || !(v.h > 0) || !(H.h > 0)) return "";
-    return [(v.x + v.w / 2 - (H.x + H.w / 2)) / H.h, (v.y + v.h / 2 - (H.y + H.h / 2)) / H.h, H.h / v.h].map(r4).join(",");
+    const at = [(v.x + v.w / 2 - (H.x + H.w / 2)) / H.h, (v.y + v.h / 2 - (H.y + H.h / 2)) / H.h, H.h / v.h].map(r4).join(",");
+    // the whole map is the view the page chooses itself
+    return at === "0,0,1" ? "" : at;
   }
   function viewOfAt(text) {
     const [x, y, z] = String(text || "").split(",").map(Number), H = deps.home && deps.home();
