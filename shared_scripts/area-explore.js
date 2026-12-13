@@ -212,12 +212,18 @@
       after();
     }
     // In Explore, a person and a curated list replace each other in one transition (B765.4.2).
+    // A second click on the list chosen closes it and the panel (todo B1212; user, 13 December 2026: "Explore-Panel soll beim
+    // Schließen auch zugehen"); the settings go back by the table of ACTIONS.md (to the start page after a link, todo B1209)
     function toggleList(id) {
-      setFacets(lists().includes(id) ? { lists: "" } : { lists: id, person: "" });
+      const off = lists().includes(id);
+      setFacets(off ? { lists: "" } : { lists: id, person: "" });
+      if (off) closePanel();
     }
     function togglePerson(id) {
-      setFacets(personOn() === id ? { person: "" } : { person: id, lists: "" });
+      const off = personOn() === id;
+      setFacets(off ? { person: "" } : { person: id, lists: "" });
       after();
+      if (off) closePanel();
     }
 
     // ------------------------------------------------------------ access
