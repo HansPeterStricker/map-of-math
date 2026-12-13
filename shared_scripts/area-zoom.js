@@ -531,6 +531,8 @@
       later(() => {
       // the panel "Explore" (explore=1, explore=<id>; todo B156)
       EXP.fromAddress(q);
+      // the panel "Filters" (filters=1; todo B1214)
+      FILT.setOpen(q.get("filters") === "1");
       // the multiple selection after the selection and the card of the address
       multiFromAddress = true;
       MULTI.fromAddress(q);
@@ -813,7 +815,7 @@
       // address: the area and the kind of nodes; the layout of the inside only if it is A (levels); the choice of edges and
       // the size of the nodes when not 1
       hashParts: () => [].concat(Z.inner !== "both" ? ["inner=" + Z.inner] : [], Z.imp !== DEFAULT_IMP ? ["imp=" + Z.imp] : [], Z.diff !== DEFAULT_DIFF ? ["diff=" + Z.diff] : [], window.AREA_FILTERS.active(Z.facets).map((k) => k + "=" + Z.facets[k]),
-        Z.folder ? ["focus=" + Z.folder].concat(Z.sub != null ? ["fsub=" + Z.sub] : [], Z.subs === false ? ["subs=0"] : []) : [], TREE.hashParts(), Z.allNodes ? ["allnodes=1"] : [], Z.allEdges ? [] : ["alledges=0"], Z.bring ? ["bring=1"] : [], card() && card().proof ? ["proof=" + (card().proof + 1)] : [], card() && card().lean != null ? ["lean=" + (card().lean + 1)] : [], EXP.hashParts(), MULTI.hashParts(), window.PROOF_VERSIONS ? window.PROOF_VERSIONS.hashParts() : []),
+        Z.folder ? ["focus=" + Z.folder].concat(Z.sub != null ? ["fsub=" + Z.sub] : [], Z.subs === false ? ["subs=0"] : []) : [], TREE.hashParts(), Z.allNodes ? ["allnodes=1"] : [], FILT.isOpen() ? ["filters=1"] : [], Z.allEdges ? [] : ["alledges=0"], Z.bring ? ["bring=1"] : [], card() && card().proof ? ["proof=" + (card().proof + 1)] : [], card() && card().lean != null ? ["lean=" + (card().lean + 1)] : [], EXP.hashParts(), MULTI.hashParts(), window.PROOF_VERSIONS ? window.PROOF_VERSIONS.hashParts() : []),
       fromHash: fromAddress,
       // a running animation stopped with its last step, before a step back is read (todo B399)
       stopAnimation: () => stopAnimation(),

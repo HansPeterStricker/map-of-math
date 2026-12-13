@@ -267,7 +267,9 @@
   hooks.forward = () => GA.forward();
   // Reset closes also the panel of the tabs Areas, Entities, Relations (user, 12 December 2026: "Reset soll auch Area etc.
   // schließen!"); its state before stays in the history for "↶ Back" (resetPanels)
-  hooks.reset = () => { GA.reset(); TB.setContentTabTo(null); };
+  // "Reset": the whole start state, the legend folded too (todo B1213; user, 13 December 2026: "Ja, Reset soll die Legende auch
+  // zuklappen. Das wurde schon mehrfach verlangt!!")
+  hooks.reset = () => { GA.reset(); TB.setContentTabTo(null); LG.setFolded(true); };
   hooks.syncBack = () => GA.syncBack();
 
   // Zoom into an area (todo B101 step 1, user, 5 November 2026): shared_scripts/area-zoom.js, loaded before this file,
@@ -275,9 +277,9 @@
   // afterControls, hashParts, fromHash)
   if (window.AREA_ZOOM && AL && window.AREA_CELLS) Object.assign(hooks, window.AREA_ZOOM({
     svg, state, G, allAreas, layoutE, edgeKind, chooseEdgeKind, tip, moveTip, clear, clearSelection, writeHash, draw, drawControls: TB.drawControls, update,
-    // the whole start state as after "Reset", with the legend folded (closing a list or a person of Explore, todo B1212; user,
+    // the whole start state as after "Reset", legend folded (closing a list or a person of Explore, todo B1212; user,
     // 13 December 2026: "Auch die Legende soll zugehen: der KOMPLETTE Startzustand!!!")
-    resetPage: () => { hooks.reset(); LG.setFolded(true); },
+    resetPage: () => hooks.reset(),
     // a setting of the picture (panels of the tabs, todo B873) or the switch of the road map view applied (area-toolbar-rules.js; todo B490.7), the
     // classes of the svg after a change of where the page stands
     applyDisplay: (r) => TB.applyDisplay(r), syncClasses,

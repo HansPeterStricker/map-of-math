@@ -363,6 +363,9 @@
       const fb = document.getElementById("c-filters");
       if (fb) fb.classList.toggle("an", on);
       if (on && p) window.PANEL_UI.front(p); else window.PANEL_UI.restack();
+      // the address says whether the panel is open (filters=1; todo B1214; user, 13 December 2026: "URLs sollte auch enthalten,
+      // ob Filter geöffnet sind"); like "Explore" not an entry of its own in the history
+      if (api.writeHash) api.writeHash();
       return true;
     }
     const close = () => setOpen(false);
