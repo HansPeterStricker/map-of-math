@@ -134,8 +134,8 @@
       const FA = window.FORMAL_AI, S = FA && e.kind !== "conjecture" ? FA.summary(e) : null;
       if (!S || !S.claimed) return "";
       const word = S.disputed ? "disputed" : S.claimBy === "ai" ? "an AI proof, not yet confirmed" : "not yet accepted";
-      // the source (FORMAL_AI.claimSource) in the compact form without link; the full form with its link stands under
-      // "References" (todo B639, F8)
+      // the source (FORMAL_AI.claimSource) in the compact form without link; the full form with its link stands as the
+      // "Reference" of the claimed proof (todos B639, F8, B1194)
       const src = FA.claimSource(e), text = src ? " " + esc(RF.compact(RF.citeSource(src, window.GRAPH_REFERENCES))) : "";
       const lean = leanMode() && (e.proofs || []).some((b) => FA.leanChecked(e, b)) ? " Checked in Lean." : "";
       return `<div class="ik-zeile"><b>Proof claimed:</b> ${word}.${text}${lean}</div>`;
@@ -238,8 +238,10 @@
     const sourceSections = (input) => {
       // "References" grouped by proof when papers of more than one proof stand there (todo B897), each group with the grey caption
       // div.ik-sub of RF.groupsHtml (R3), the other entries after the groups without caption
-      const S = SRC.sections(input), refs = RF.groupsHtml(S.referenceGroups, null, richHtml) + RF.listHtml(S.referenceRest), seeAlso = RF.groupsHtml(S.seeAlso, fold);
-      return (refs ? section("References", refs, false, "ik-siehe", "references") : "") + (seeAlso ? section("See also", seeAlso, false, "ik-siehe", "see-also") : "");
+      // no section "References" any more: original papers stand under "Original paper(s)", the text read and the source of a
+      // claimed proof as the "Reference" of their proof (todo B1194; user, 13 December 2026: "Ja, wie vorgeschlagen umsetzen")
+      const S = SRC.sections(input), seeAlso = RF.groupsHtml(S.seeAlso, fold);
+      return seeAlso ? section("See also", seeAlso, false, "ik-siehe", "see-also") : "";
     };
     // the links to the reference works of COLLECTIONS.elsewhere for one place ("theorem" or "concept"), searched by name
     // Each link leads to the page of the node itself when it is known (COLLECTION_DATA.wikipedia and COLLECTION_DATA.pages,
@@ -456,6 +458,8 @@
             (by ? `<span class="ik-beweismeta">${esc(by)}</span>` : "") + `</summary>` +
             // the original papers, the reconstruction shown and the formalization (area-infocard-proof.js)
             PROOF_BLOCK.proofBody(key, e, q, j, recs(j), { pre: L.pre, originals: (q.originalPaper || []).map((x) => RF.citeOriginal(x, window.JOURNAL_ABBREVIATIONS || {})),
+              // only at a statement whose proofs are all claimed, as the line "Proof claimed" (input.claim)
+              claim: input.claim && window.FORMAL_AI.claimSourceOf(q) ? RF.citeSource(window.FORMAL_AI.claimSourceOf(q), window.GRAPH_REFERENCES) : null,
               reference: SRC.proofReference(input, j), formalization: FORMAL.oneToOne(e, q),
               uses: AD.proofUsedBy(key, j), assumes: AD.conditionalOfProof(key, j), graphControls: !additional }) + `</details></li>`;
         };

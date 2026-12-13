@@ -34,9 +34,12 @@
 //     sections(input) -> { references: Cite[], referenceGroups: [{ id, caption, cites }], referenceRest: Cite[],
 //       seeAlso: [{ id, caption, cites }] } (seeAlso in the order of SEE_ALSO, all groups)
 //     proofReference(input, j) -> { cite, original } | null
-//     original(input) -> Cite[]: the original papers of the first proof in time (the earliest year of its papers; at the same
-//       year the first in the order of the proofs), shown in the section "Original paper" at the top of the card of a statement
-//       and not again under "References" (todo B1075; user, 9 December 2026, "wie empfohlen", answer 1 a); none at a conjecture
+//     original(input) -> Cite[]: the original papers of all proofs, the proofs in time (the earliest year of their papers; at the
+//       same year in the order of the proofs), each paper once, shown in the section "Original paper(s)" at the top of the card of
+//       a statement and nowhere else on the card (todo B1075; todo B1194, user, 13 December 2026: "Original papers, die nicht für
+//       die Rekonstruktion eines Beweises verwendet werden, sollen nur unter Original paper(s) erscheinen (alle für alle
+//       Beweise)"; a paper a reconstruction has read stands again as the "Reference" of its proof); at a conjecture the papers of its
+//       conditional proofs the same (todo B1194, user, 13 December 2026: "Ja, wie vorgeschlagen umsetzen")
 // Loaded after area-infocard-refs.js and before area-infocard.js; in Node through vm (tests/test-infocard-sources.js).
 (function () {
   "use strict";
@@ -64,13 +67,10 @@
       return (s && GROUP_OF_KIND[s.kind]) || (list(WPR.DEFAULT_SOURCES).some((x) => x.id === id) ? "encyclopedias" : "texts");
     };
     function original(input) {
-      if (!input.e || input.e.kind === "conjecture") return [];
-      let best = null, year = Infinity;
-      proofsOf(input).forEach((q) => {
-        const ps = list(q.originalPaper), y = Math.min(...ps.map((o) => (Number.isFinite(+o.year) ? +o.year : Infinity)));
-        if (ps.length && (!best || y < year)) { best = q; year = y; }
-      });
-      return best ? RF.dedupe(list(best.originalPaper).map((o) => RF.citeOriginal(o, input.journals))) : [];
+      if (!input.e) return [];
+      const yearOf = (q) => Math.min(...list(q.originalPaper).map((o) => (Number.isFinite(+o.year) ? +o.year : Infinity)));
+      const qs = proofsOf(input).map((q, i) => ({ q, i, y: yearOf(q) })).filter((x) => list(x.q.originalPaper).length).sort((a, b) => a.y - b.y || a.i - b.i);
+      return RF.dedupe([].concat(...qs.map((x) => list(x.q.originalPaper).map((o) => RF.citeOriginal(o, input.journals)))));
     }
     function sections(input) {
       const S = split(input), src = input.sources;

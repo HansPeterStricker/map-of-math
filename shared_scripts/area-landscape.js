@@ -417,8 +417,14 @@
       if (glDraw) glDraw.hide();
       if (svg.classList.contains("gl-an")) svg.classList.remove("gl-an", "lt-karte", "lt-fokus");
     }
-    // the path data of the regions, enough to see a new gap or new borders
-    const sigOf = (paths) => paths.reduce((s, p) => s + (p.getAttribute("d") || "").length, 0) + ":" + paths.length;
+    // the path data and the fills of the regions, enough to see a new gap, new borders or new tones (todo B1183, S516: the
+    // landscape gives the regions tones of its own; back on a watercolour the regions get their colours again with the same
+    // paths, and a key without the fills kept the layer of WebGL with the tones of the landscape)
+    const sigOf = (paths) => {
+      let h = 0;
+      for (const p of paths) { const c = p.getAttribute("fill") || ""; for (let i = 0; i < c.length; i++) h = (h * 31 + c.charCodeAt(i)) | 0; }
+      return paths.reduce((s, p) => s + (p.getAttribute("d") || "").length, 0) + ":" + paths.length + ":" + (h >>> 0).toString(36);
+    };
     // The regions of the map computed beforehand (todo B1174; user, 12 December 2026: "Wasserfarben für Erststart
     // vorabberechnen, damit sie sofort da sind!"): area-watercolour-start.js (tests/make-watercolour-start.js) holds the regions
     // of the map without "Subareas" (the default) as SR.collect gives them, in the coordinates of the map (independent of the screen; WebGL paints them at the

@@ -35,7 +35,8 @@ function groups(deps) {
   legend.className = "legende-gruppen schwebe-karte";
   box.appendChild(legend);
   const LG_FOLD_KEY = "areas-legend-folded";
-  let lgFolded = (() => { try { return localStorage.getItem(LG_FOLD_KEY) === "1"; } catch (e) { return false; } })();
+  // folded unless the reader has opened it in this browser (todo B1191; user, 13 December 2026: "Legende ist offen, soll aber zu sein")
+  let lgFolded = (() => { try { return localStorage.getItem(LG_FOLD_KEY) !== "0"; } catch (e) { return true; } })();
   // lgOpen: the open entries ("<group>", "a:<folder>"), shapesOpen: the open groups of shapes; cur: the last view applied
   const lgOpen = new Set(), shapesOpen = new Set();
   let cur = null, drawnRows = "";

@@ -77,7 +77,7 @@
     panel = document.createElement("section");
     panel.className = "lese-panel";
     panel.hidden = true;
-    panel.innerHTML = `<div class="lp-kopf"><div class="lp-zeile"><span class="lp-titel"></span><a class="lp-extern" target="_blank" rel="noopener">New tab${window.AREA_INFOCARD_REFS.EXTERNAL_SIGN}</a><button type="button" class="lp-zu zu-knopf" aria-label="Close">×</button></div>` +
+    panel.innerHTML = `<div class="lp-kopf"><div class="lp-zeile"><span class="lp-titel"></span><button type="button" class="lp-zu zu-knopf" aria-label="Close">×</button></div>` +
       `<div class="lp-wer"></div><div class="lp-zeile"><span class="lp-ort"></span><label class="lp-seite">Page <input type="number" min="1"></label></div></div><div class="lp-rumpf"></div>`;
     host.appendChild(panel);
     panel.querySelector(".lp-zu").addEventListener("click", close);
@@ -109,7 +109,6 @@
     f.src = src;
     f.title = "Original text";
     box.appendChild(f);
-    panel.querySelector(".lp-extern").href = src;
   }
   function open(o) {
     const R = o && readerOf(o.url);

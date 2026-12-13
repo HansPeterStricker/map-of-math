@@ -330,7 +330,7 @@
       const sub = Q && p.sections[1] && Q.names.includes(p.sections[1]) ? p.sections[1] : null, sec = top ? SC.pathOf(top, sub) : null;
       const OPS = pointsOf(model, C, P);
       const kind = !P ? "all" : !top || (Q && !sub) ? "parts" : "steps", pic = pictureFor(p, model, C, P, kind, sec, OPS.marks);
-      const head = (lv) => WIN.head({ title: "Theorem: " + richHtml(t0.name), sub: subLine(t0, p, lv ? lv.refText : "", top ? "Section: " + [P.title(top)].concat(sub ? [Q.title(sub)] : []).join(" › ") : "", lv ? lv.read : null), about: lv ? lv.about : "", back: RULES.canBack(p),
+      const head = (lv) => WIN.head({ title: "Theorem: " + richHtml(t0.name), sub: subLine(t0, p, lv ? lv.refText : "", top ? "Section: " + [P.title(top)].concat(sub ? [Q.title(sub)] : []).join(" › ") : "", lv ? lv.read : null, model.rec), about: lv ? lv.about : "", back: RULES.canBack(p),
         tools: lv ? toolsOf(p, model) : null, legend: lv && window.PROOF_GRAPH_LEGEND ? legendOf(model, kind, P, OPS) : "" });
       // the arrangement is not yet there: the head and an empty picture under the progress wheel
       if (!pic) { view = null; WIN.world.innerHTML = ""; WIN.steps(null); head(null); return; }
@@ -553,7 +553,9 @@
       const WP = window.WRITTEN_PROOFS || {};
       return SRC.proofReference({ key: ck, e: t0, pre: m[1], written: (WP.items || {})[ck] || [], variants: { [m[1] + ":" + q.id]: { B: it.variant } }, sources: WP.sources || [] }, p.proof);
     }
-    function subLine(t0, p, refText, part, read) {
+    // the sign of the pill "PDF": an arrow down onto a line, drawn like the sign of "Read here" (area-reading.js)
+    const DOWNLOAD_SIGN = `<svg class="ik-lese-zeichen" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 1.5v6.5M3.2 5.4 6 8.2l2.8-2.8M2 10.5h8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    function subLine(t0, p, refText, part, read, rec) {
       // persons and year as on the card, the year only together with persons (AREA_INFOCARD_PROOF.byline; user, 23 November 2026:
       // "Jahreszahl nur, wenn auch Author")
       const by = window.AREA_INFOCARD_PROOF.byline(t0, p.proof, treeModel.cardKeyOf(p.root));
@@ -565,7 +567,11 @@
       // the button that opens the text read, else the original paper (todo B1075, answer 3 a): in the reading panel when it can show
       // it, else as a link to a new tab
       const btn = read && window.AREA_READING ? " " + window.AREA_READING.buttonHtml(read, read.label) : "";
-      return `<div class="bf-beweis">Proof: ${richHtml(proofName(t0, p.proof))}${ver ? " " + esc(ver) : ""}${part ? " › " + esc(part) : ""}${btn}</div>` + (by ? `<div class="bf-meta">${esc(by)}</div>` : "") + (refText ? `<div class="bf-meta">Reference: ${esc(refText)}</div>` : "");
+      // the PDF of this graph, when tests/export-proof-graph-pdf.js --publish has made one (todo B1193; user, 13 December 2026:
+      // "Download link für Proof graph PDF"): a pill that downloads the file
+      const ck = /^t\|(.+)$/.exec(treeModel.cardKeyOf(p.root) || ""), pdf = ck && rec && window.PROOF_GRAPH_PDFS ? window.PROOF_GRAPH_PDFS.files[ck[1] + "|" + p.proof + "|" + rec] : null;
+      const dl = pdf ? ` <a class="ik-graph-link bf-pdf" href="${esc(pdf)}" download>${DOWNLOAD_SIGN}PDF</a>` : "";
+      return `<div class="bf-beweis">Proof: ${richHtml(proofName(t0, p.proof))}${ver ? " " + esc(ver) : ""}${part ? " › " + esc(part) : ""}${btn}${dl}</div>` + (by ? `<div class="bf-meta">${esc(by)}</div>` : "") + (refText ? `<div class="bf-meta">Reference: ${esc(refText)}</div>` : "");
     }
     // what the button of the head opens (todo B1075): the text read by B (label "Read the original" when it is an original paper,
     // else "Read the text"), without one the first original paper of the proof with an address; null without either. The button

@@ -97,7 +97,7 @@
 //   window.FORMAL_AI = { SYSTEMS, LEVELS, MATCHES, LINK_KINDS, TREE_KINDS, FORMATS, SCOPES, CHECKED_BY, SHARES,
 //                        VERIFICATIONS, ACCEPTANCE, formalProblems, formalWarnings, linksOf, formalDecls, aiProblems,
 //                        acceptanceProblems, acceptanceWarnings, refWarnings, summary, aiLine, provedFormally, oneToOne,
-//                        libraryName, placeOf, LIBRARY_NAMES, sourceProblems, claimSource, conditionalOf, conditionalProblems,
+//                        libraryName, placeOf, LIBRARY_NAMES, sourceProblems, claimSource, claimSourceOf, conditionalOf, conditionalProblems,
 //                        effectiveLevel, leanChecked, conceptFormalProblems, conceptDeclKindProblems,
 //                        CONCEPT_FORMAL_FIELDS, CONCEPT_LIBRARIES, CONCEPT_DECL_KINDS }
 //   formalProblems, aiProblems and acceptanceProblems take hasWork(key) as an optional second argument (tests/check-theorems.js)
@@ -216,9 +216,15 @@
     if (!noAccessed && !(typeof o.accessed === "string" && DAY.test(o.accessed))) P.push(`${at}: accessed missing or not YYYY-MM-DD`);
     return P;
   }
+  // the source of one proof q of a claim: its acceptance, else its AI proof unless withdrawn; null without (todo B1194)
+  function claimSourceOf(q) {
+    if (!q) return null;
+    if (isObj(q.acceptance) && q.acceptance.source) return q.acceptance.source;
+    return isObj(q.ai) && q.ai.source && q.ai.verification !== "withdrawn" ? q.ai.source : null;
+  }
   function claimSource(t) {
-    const q = (Array.isArray(t && t.proofs) ? t.proofs : []).find((p) => p && ((isObj(p.acceptance) && p.acceptance.source) || (isObj(p.ai) && p.ai.source && p.ai.verification !== "withdrawn")));
-    return q ? (isObj(q.acceptance) && q.acceptance.source ? q.acceptance.source : q.ai.source) : null;
+    const q = (Array.isArray(t && t.proofs) ? t.proofs : []).find((p) => claimSourceOf(p));
+    return q ? claimSourceOf(q) : null;
   }
 
   // the problems of the field formal of a statement t
@@ -609,7 +615,7 @@
 
   root.FORMAL_AI = { SYSTEMS, LEVELS, MATCHES, LINK_KINDS, TREE_KINDS, FORMATS, SCOPES, CHECKED_BY, SHARES, VERIFICATIONS,
     ACCEPTANCE, formalProblems, formalWarnings, linksOf, formalDecls, aiProblems, acceptanceProblems, acceptanceWarnings,
-    refWarnings, summary, aiLine, provedFormally, oneToOne, libraryName, placeOf, LIBRARY_NAMES, sourceProblems, claimSource,
+    refWarnings, summary, aiLine, provedFormally, oneToOne, libraryName, placeOf, LIBRARY_NAMES, sourceProblems, claimSource, claimSourceOf,
     conditionalOf, conditionalProblems, effectiveLevel, leanChecked, inLean, conceptFormalProblems, conceptDeclKindProblems,
     CONCEPT_FORMAL_FIELDS, CONCEPT_LIBRARIES, CONCEPT_DECL_KINDS };
 })();

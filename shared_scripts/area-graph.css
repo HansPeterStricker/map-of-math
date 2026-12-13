@@ -1046,6 +1046,8 @@ header.leiste #controls .show-knopf.an:hover:not(:disabled) { background: #a3491
 /* the bullet of an entry: a small brown square, hanging left of the title, the same in every list of links of the card (styleguide
    Q6; todo B875, S345: "zu blass, zu klein, zu langweilig"; todo B804, S353: "einheitlich braune Quadrate, keine blauen") */
 .infokarte .ik-refs .ik-ref::before { content: ""; position: absolute; left: -11px; top: 0.56em; width: 5px; height: 5px; background: var(--c-bullet); }
+/* the one "Reference" of a proof has no bullet (todo B1194) */
+.infokarte .ik-refs.ik-einzel .ik-ref::before { content: none; }
 /* the lists of a section start one step in (styleguide B643: at most one step of indentation in the info card) */
 /* every list of sources under a fold: its text aligned with the caption of the fold, its bullet under the fold's triangle
    (user, 24 November 2026, S247: "Bullet points unter dem Aufklappdreieck, Text mit 'References' aligniert") */
@@ -1098,9 +1100,9 @@ header.leiste #controls .show-knopf.an:hover:not(:disabled) { background: #a3491
 .infokarte a.ik-graph-link:hover { background: #f3eee6; text-decoration: none; }
 .infokarte a.ik-graph-link.an { background: #f3e2c4; border-color: #c98a2e; color: var(--c-text); }
 /* the same pill as a button, also outside the card: "Read here" opens the reading panel (STYLEGUIDE.md H4; todo B1132, decision 7 a) */
-.graph button.ik-graph-link { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--c-control-edge); background: #fff; border-radius: 999px; padding: 1px 10px 1px 8px; font: inherit; font-size: var(--fs-grey); font-weight: 400; line-height: 1.5; color: var(--c-control); cursor: pointer; vertical-align: 1px; }
-.graph button.ik-graph-link:hover { background: #f3eee6; }
-.graph button.ik-graph-link .ik-lese-zeichen { flex: none; color: #8a7a64; }
+.graph :is(button.ik-graph-link, a.bf-pdf) { text-decoration: none; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--c-control-edge); background: #fff; border-radius: 999px; padding: 1px 10px 1px 8px; font: inherit; font-size: var(--fs-grey); font-weight: 400; line-height: 1.5; color: var(--c-control); cursor: pointer; vertical-align: 1px; }
+.graph :is(button.ik-graph-link, a.bf-pdf):hover { background: #f3eee6; }
+.graph :is(button.ik-graph-link, a.bf-pdf) .ik-lese-zeichen { flex: none; color: #8a7a64; }
 /* the one external-link sign ↗ (STYLEGUIDE.md H5; todo B1132, sketch 2026-12-10 1600 b1132-links.html, E2): grey, after a space
    (S233), everywhere the same */
 .ik-extern-zeichen { display: inline-block; margin-left: 0.3em; vertical-align: -1px; color: #8a7a64; }
@@ -2005,7 +2007,6 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
 .infokarte a.ik-lean-beweis .ik-lese-zeichen { flex: none; color: #8a7a64; }
 .bf-beweis .lp-lesen { margin-left: 8px; vertical-align: 1px; font-weight: normal; }
 /* "New tab" in the head of the panel: an external link (G3), source blue with the sign */
-.lese-panel a.lp-extern { font-size: 12px; white-space: nowrap; }
 a.lp-stelle-link { color: var(--c-link-source); text-decoration: none; }
 a.lp-stelle-link:hover { text-decoration: underline; }
 .graph .lese-panel { position: absolute; z-index: 61; left: 16px; top: 16px; width: 560px; height: 600px; min-width: 320px; min-height: 240px;

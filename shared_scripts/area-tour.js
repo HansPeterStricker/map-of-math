@@ -45,7 +45,7 @@
     function render() {
       if (!TOUR) { if (bar) bar.hidden = true; return; }
       if (!bar) {
-        bar = document.createElement("aside");
+        bar = document.createElement("div"); // not aside: the general rule for aside in style.css (sticky, top 0, max-height) stretched the bar over the map (todo B1189)
         bar.className = "tour-leiste schwebe-karte";
         host.appendChild(bar);
         bar.addEventListener("click", onClick);

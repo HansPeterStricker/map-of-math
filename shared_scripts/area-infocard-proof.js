@@ -183,9 +183,13 @@
       const ai = window.FORMAL_AI && window.FORMAL_AI.aiLine ? window.FORMAL_AI.aiLine(q) : null;
       if (ai) html += grey("AI proof: " + esc(ai));
       const B = items.find((x) => x.key === "B") || items.find((x) => x.key === "BP"), A = items.find((x) => x.key === "A"), it = B || A;
-      // one list of the original papers and the text read (todo B692.9), the text read only at B and BP
-      const refs = RF.proofRefs(list(o.originals), B ? o.reference : null);
-      if (refs.length) html += fold(`proof${j}-references`, "ik-quelle", "References", RF.listHtml(refs));
+      // "Reference": the text a reconstruction B or BP has read and the source of a claimed proof (FORMAL_AI.claimSourceOf),
+      // one entry without bullet; the original papers stand only under "Original paper(s)" at the top of the card, and the card
+      // has no section "References" at its end (todo B1194; user, 13 December 2026: "da immer nur eine Referenz pro Beweis
+      // verwendet wird, kann es dort ‚Reference' heißen und Bulletpoints sind nicht nötig", then "Ja, wie vorgeschlagen umsetzen")
+      const claim = o.claim ? [Object.assign({}, o.claim, { labels: ["source of the claimed proof"] })] : [];
+      const refs = RF.dedupe(RF.proofRefs([], B ? o.reference : null).concat(claim));
+      if (refs.length) html += fold(`proof${j}-references`, "ik-quelle", refs.length > 1 ? "References" : "Reference", refs.length > 1 ? RF.listHtml(refs) : RF.listHtml(refs).replace('class="ik-liste ik-refs"', 'class="ik-liste ik-refs ik-einzel"'));
       if (it) html += reconstruction(j, it, o, tkey);
       if (o.formalization) html += formalFold(o.formalization, `proof${j}-formal`, "Formalization");
       if (!it && window.PROOF_GRAPH_STATUS) html += window.PROOF_GRAPH_STATUS.noneBoxHtml({ esc });
