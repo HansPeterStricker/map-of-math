@@ -376,6 +376,15 @@
       },
       fitHighlight: late.fn("select", "fitHighlight") }));
     const { morphLayer, drawMorph, redrawRegions, drawRegions, layerOrder, afterMark, markOwnPoint, removeInterior, focusOn, forgetFocusLayers, zoomOut, setInner, syncZoomButtons, zoomStep, stopAnimation } = FOCUS;
+    // the nodes of an area marked by a click come first on the map (todo B1218, area-map-nodes.js): a new mark decides them again
+    let markedArea = null;
+    function markAndPlace() {
+      afterMark();
+      const S = state.selection, now = S && S.kind === "area" ? S.key : null;
+      if (now === markedArea) return;
+      markedArea = now;
+      if (MN.g && !Z.folder) updateMapNodes();
+    }
     // the neighbourhood of a node (area-pin.js, todo B164, R10)
     const PINM = late.set("pin", window.AREA_PIN.create({ ARROW_KINDS, KIND_COLOUR, Z, api, pinLine, arrowMarkers, arrowFits, arrowHead, classTitle, contents, cutName, dirFor, drawRef: VIEW.drawRef, edgeCurve, edgePath, el, entityTipCls, showKeyTip: NODES.showKeyTip, findNode, hexHsl, isPlacedKey, kindOfKey, lookupAny, partnersOf, richHtml, svg, unitOf, click: late.fn("select", "click"), menu: late.fn("menu", "open"), hoverLeave: late.fn("select", "hoverLeave"), openTarget: late.fn("select", "open"), multiFrame: (k) => multiFrame(k) }));
     const { neighbourhood, neighbourhoodLayer } = PINM;
@@ -760,7 +769,7 @@
       animating: () => !!Z.anim,
       // the toolbar is drawn anew: the buttons of the panel "Explore" and of the timeline follow their state
       afterControls: function () { const r = TBZ.afterControls.apply(this, arguments); EXP.syncButton(); TL.sync(); return r; },
-      areaBandsAllowed, entityGroupsShown, syncShow: TBZ.syncShow, onShow: TBZ.onShow, afterMark,
+      areaBandsAllowed, entityGroupsShown, syncShow: TBZ.syncShow, onShow: TBZ.onShow, afterMark: markAndPlace,
       // the click rule for the layers of area-graph.js (points, legend, matrix, panel): area-select.js
       selectClick: (t) => SELECT.click(t), menuOpen: (t, ev) => MENU.open(t, ev), selectTarget: (t) => SELECT.select(t), unselect: () => SELECT.unselect(), openTarget: (t) => SELECT.open(t),
       // a double click on an area brings it into focus (todo B1167)
