@@ -33,7 +33,7 @@
 //          side by side; their rows of graphs/ACTIONS.md (list:<id>, side-by-side) end selection, card and focus and give them
 //          back when the list or the areas are taken away (todo B558).
 //          Opening and closing the panel change only its visibility and the address; the map is not drawn again (todo B480).
-//   deps: api (writeHash), svg, SZ (invalidate), Z, util (esc, richHtml), model (collectionIndex), multi (area-multi.js),
+//   deps: api (writeHash, resetPage: the whole start state, todo B1212), svg, SZ (invalidate), Z, util (esc, richHtml), model (collectionIndex), multi (area-multi.js),
 //         showList, setFacet of the root.
 //   api: panelState, restorePanel, hashParts, fromAddress, sync, syncButton, openPanel, closePanel, showCollection, showAreas,
 //        toggleList.
@@ -212,18 +212,19 @@
       after();
     }
     // In Explore, a person and a curated list replace each other in one transition (B765.4.2).
-    // A second click on the list chosen closes it and the panel (todo B1212; user, 13 December 2026: "Explore-Panel soll beim
-    // Schließen auch zugehen"); the settings go back by the table of ACTIONS.md (to the start page after a link, todo B1209)
+    // A second click on the list chosen closes it and shows the whole start state as "Reset": settings, panels, legend, view
+    // (todo B1212; user, 13 December 2026: "Explore-Panel soll beim Schließen auch zugehen", "Auch die Legende soll zugehen: der
+    // KOMPLETTE Startzustand!!!")
     function toggleList(id) {
       const off = lists().includes(id);
       setFacets(off ? { lists: "" } : { lists: id, person: "" });
-      if (off) closePanel();
+      if (off) api.resetPage();
     }
     function togglePerson(id) {
       const off = personOn() === id;
       setFacets(off ? { person: "" } : { person: id, lists: "" });
       after();
-      if (off) closePanel();
+      if (off) api.resetPage();
     }
 
     // ------------------------------------------------------------ access

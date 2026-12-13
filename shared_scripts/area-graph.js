@@ -275,6 +275,9 @@
   // afterControls, hashParts, fromHash)
   if (window.AREA_ZOOM && AL && window.AREA_CELLS) Object.assign(hooks, window.AREA_ZOOM({
     svg, state, G, allAreas, layoutE, edgeKind, chooseEdgeKind, tip, moveTip, clear, clearSelection, writeHash, draw, drawControls: TB.drawControls, update,
+    // the whole start state as after "Reset", with the legend folded (closing a list or a person of Explore, todo B1212; user,
+    // 13 December 2026: "Auch die Legende soll zugehen: der KOMPLETTE Startzustand!!!")
+    resetPage: () => { hooks.reset(); LG.setFolded(true); },
     // a setting of the picture (panels of the tabs, todo B873) or the switch of the road map view applied (area-toolbar-rules.js; todo B490.7), the
     // classes of the svg after a change of where the page stands
     applyDisplay: (r) => TB.applyDisplay(r), syncClasses,

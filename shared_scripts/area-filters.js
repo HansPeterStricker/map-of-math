@@ -46,7 +46,7 @@
 //                      Experimental, and only they count in "Filters · n" (todo B501, F1 B, F3 A); without groups every
 //                      facet is shown
 //   deps: api (controls), Z (facets, imp, diff), setFacet(key, value), setLevels(values) (importance and difficulty, the
-//         transition of area-toolbar-zoom-handlers.js; "Clear all"), showCollection(id), closeExplore()
+//         transition of area-toolbar-zoom-handlers.js; "Clear all"), showCollection(id), resetPage()
 // The panel has no facet of the types of statements, of the kinds of concepts or of the tags (todos B713, B714; user,
 // 25 November 2026: "Type(s) für Sätze und Konzepte: erst mal entfernen -> Backlog", "► Tags: erst mal entfernen -> Backlog
 // (sowohl Filter als auch Info-Karte)"); the parameters types=, kind= and tags= of older addresses are ignored. Filters have no chips (user, 16 November 2026: "Filter nicht als Pills"; todo B558, F4):
@@ -330,8 +330,8 @@
     const setLevels = deps.setLevels || (() => {});
     // the panel "Explore" at its section of a list (showCollection of area-explore.js), for a click on the chip of a list (B620)
     const showCollection = deps.showCollection || (() => {});
-    // closing a list closes the panel "Explore" too (closePanel of area-explore.js; todo B1212)
-    const closeExplore = deps.closeExplore || (() => {});
+    // closing a list leads to the whole start state, as "Reset" (todo B1212)
+    const resetPage = deps.resetPage || (() => {});
     const C = () => api.controls;
     // the funnel of the button "Filters" (todo B409; user, 16 November 2026: "Filters Knopf mit Trichter statt Dreieck"), 16 px
     // in the colour of the text of the button, as the signs of the buttons of the groups
@@ -442,8 +442,9 @@
       if (t.closest("[data-filter-close]")) { close(); return; }
       if (t.closest("[data-filter-clear]")) { reset(); return; }
       // the chip of the list chosen (todo B620): × takes it away, a click elsewhere on it opens "Explore" at the list
-      // (and closes "Explore", todo B1212; user, 13 December 2026: "Explore-Panel soll beim Schließen auch zugehen")
-      if (t.closest("[data-zlist-off]")) { setFacet("lists", ""); closeExplore(); return; }
+      // and shows the whole start state as "Reset" (todo B1212; user, 13 December 2026: "Explore-Panel soll beim Schließen auch
+      // zugehen", "Auch die Legende soll zugehen: der KOMPLETTE Startzustand!!!")
+      if (t.closest("[data-zlist-off]")) { setFacet("lists", ""); resetPage(); return; }
       const lc = t.closest("[data-filter-list]");
       if (lc) { showCollection(lc.dataset.filterList); return; }
       const lv = t.closest("[data-facet-level]");
