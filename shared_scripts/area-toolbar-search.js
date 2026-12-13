@@ -30,8 +30,10 @@
     // ------------------------------------------------------------ search (7 November 2026)
     // User: "Wir brauchen dringend die Suche wieder … nach Gebieten, Teilgebieten, Entitäten … Autocomplete-Einträge nach Typ
     // gruppiert, Klick auf einen Treffer funktioniert wie Klick auf die Entität selbst". A field in the title row; the hits
-    // grouped as Groups, Areas, Subareas, Theorems, Concepts, Methods, Proofs (at most 5 each, "… n more"), then "Mentioned in
-    // descriptions" (text, formula, example of a method). A choice works like a double click (group, area, subarea), like a
+    // grouped as Statements, Concepts, Methods, Theories, Proofs, then Groups, Areas, Subareas (at most 5 each, "… n more"; user,
+    // 13 December 2026: "Subareas erst nach den anderen Entitäten! Mentioned in descriptions weg", "Groups und Areas nach
+    // Proofs!", todo B1207; the search in the
+    // descriptions waits in the backlog, todo B1208). A choice works like a double click (group, area, subarea), like a
     // click on the node in focus (theorem, concept, method: the node shown, the chips unchanged, the card opens) or like a click
     // in the info card on a proof under "Used in proofs" (proof: its card with the proof unfolded; todos B259, B584). "/" jumps
     // into the field.
@@ -58,8 +60,7 @@
           ((D && D[list]) || []).forEach((e) => {
             const key = keyOf(type === "theorem", a.prefix, e.id);
             // the name and the further names (field aliases; todo B469)
-            const description = (window.AREA_ENTITY_SEARCH || {})[key] || ((e.text || "") + " " + (e.formula || ""));
-            rows.push({ type, name: e.name, n: norm([e.name].concat(e.aliases || []).join(" ")), d: norm(description), key, folder: a.folder, imp: e.importance || 1, kind: e.kind });
+            rows.push({ type, name: e.name, n: norm([e.name].concat(e.aliases || []).join(" ")), key, folder: a.folder, imp: e.importance || 1, kind: e.kind });
             // the proofs of a theorem by name and author (todo B259; the persons with name, short name and aliases, todo B360.7): key p|<prefix>:<theorem id>/<slug>, the theorem behind;
             // ordered by the importance of the theorem (order), without stars of their own
             if (type === "theorem") (e.proofs || []).forEach((P, i) => {
@@ -68,22 +69,21 @@
             });
           });
         });
-        // the methods of the folder (todo B259): name; text and example as "Mentioned in descriptions"
+        // the methods of the folder (todo B259): name
         const M = DATA.data(a, "methods");
         ((M && M.methods) || []).forEach((e) => {
-          rows.push({ type: "method", name: e.name, n: norm(e.name), d: norm((e.text || "") + " " + (e.example || "")), key: "m|" + a.prefix + ":" + e.id, folder: a.folder, imp: e.importance || 1, kind: "method" });
+          rows.push({ type: "method", name: e.name, n: norm(e.name), key: "m|" + a.prefix + ":" + e.id, folder: a.folder, imp: e.importance || 1, kind: "method" });
         });
-        // the theories and programs of the folder (todo B305): name and further names; text and goal as "Mentioned in
-        // descriptions"
+        // the theories and programs of the folder (todo B305): name and further names
         const Y = DATA.data(a, "theories");
         ((Y && Y.theories) || []).forEach((e) => {
-          rows.push({ type: "theory", name: e.name, n: norm([e.name].concat(e.aliases || []).join(" ")), d: norm((e.text || "") + " " + (e.goal || "")), key: DATA.placedKey("theory", a.prefix, e.id), folder: a.folder, imp: e.importance || 1, kind: e.kind });
+          rows.push({ type: "theory", name: e.name, n: norm([e.name].concat(e.aliases || []).join(" ")), key: DATA.placedKey("theory", a.prefix, e.id), folder: a.folder, imp: e.importance || 1, kind: e.kind });
         });
       });
       SIDX = rows;
       return rows;
     }
-    const TYPES = [["group", "Groups"], ["area", "Areas"], ["subarea", "Subareas"], ["theorem", "Theorems"], ["concept", "Concepts"], ["method", "Methods"], ["theory", "Theories"], ["proof", "Proofs"], ["text", "Mentioned in descriptions"]];
+    const TYPES = [["theorem", "Statements"], ["concept", "Concepts"], ["method", "Methods"], ["theory", "Theories"], ["proof", "Proofs"], ["group", "Groups"], ["area", "Areas"], ["subarea", "Subareas"]];
     let SR = { hits: [], open: new Set(), active: -1 }, searchBox = null, searchList = null;
     function runSearch(q) {
       const words = norm(q).split(" ").filter(Boolean);
@@ -93,7 +93,6 @@
       searchIndex().forEach((r) => {
         const ranks = words.map((w) => at(r.n, w));
         if (ranks.every((x) => x >= 0)) hits.push({ r, type: r.type, rank: Math.max(...ranks) });
-        else if (r.d && words.every((w) => r.d.includes(w) || r.n.includes(w))) hits.push({ r, type: "text", rank: 2 });
       });
       hits.sort((a, b) => a.rank - b.rank || (b.r.imp || b.r.order || 0) - (a.r.imp || a.r.order || 0) || (a.r.name < b.r.name ? -1 : 1));
       return hits;
@@ -161,23 +160,15 @@
       if (!h1) return;
       const w = document.createElement("span");
       w.className = "suche suchfeld";
-      w.innerHTML = `<span class="sw-lupe" aria-hidden="true">⌕</span><input type="search" id="suche-feld" placeholder="Search areas, theorems, concepts, methods, theories, proofs" autocomplete="off"><div class="sw-liste" hidden></div>`;
+      w.innerHTML = `<span class="sw-lupe" aria-hidden="true">⌕</span><input type="search" id="suche-feld" placeholder="Search areas, statements, concepts, methods, theories, proofs" autocomplete="off"><div class="sw-liste" hidden></div>`;
       h1.appendChild(w);
       searchBox = w.querySelector("input"); searchList = w.querySelector(".sw-liste");
       let timer = 0;
       searchBox.addEventListener("input", () => {
         clearTimeout(timer);
         timer = setTimeout(() => {
-          const q = searchBox.value, loader = window.AREA_ENTITY_LOAD;
-          SR = { hits: runSearch(q), open: new Set(), active: 0 };
+          SR = { hits: runSearch(searchBox.value), open: new Set(), active: 0 };
           renderSearch();
-          if (loader && norm(q) && !window.AREA_ENTITY_SEARCH) loader.search().then(() => {
-            SIDX = null;
-            if (searchBox.value === q) {
-              SR.hits = runSearch(q);
-              if (document.activeElement === searchBox) renderSearch();
-            }
-          }, () => {});
         }, 60);
       });
       searchBox.addEventListener("focus", () => { if (norm(searchBox.value)) renderSearch(); });

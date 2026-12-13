@@ -80,7 +80,7 @@ window.COLLECTIONS = {
   version: 1,
   groups: [
     // the paths first (todo B994.3; user, 7 December 2026: "B994 wie empfohlen umsetzen", with it the section "Paths" of answer 6 a;
-    // the ninth section, its place first decided by the coordinator, folded at the first load like every section but "Curated lists")
+    // the ninth section, its place first decided by the coordinator, folded at the first load like every section, todo B1210)
     { id: "paths", title: "Paths", line: "Guided paths from the whole map down to a single proof step", help: "Paths written by hand: a sequence of stops from the whole map down to a statement, its formal proof in Lean, its proof graph and a single step. A click starts the path; the bar at the bottom leads from stop to stop." },
     // the lists in four sections (todo B581; user, 20 November 2026: "Explore Listen gliedern: Curated lists: Wikipedia's list /
     // Wikipedia's glossaries / Proofs from the Book / Formalizing 100 Theorems // 1000+ formalized theorems (JETZT DOCH!) //
@@ -90,22 +90,27 @@ window.COLLECTIONS = {
     // and AI streichen", "Most prolific an zweite Stelle // An dritter: In depth mit Statements with original proofs, Statements
     // with proof graphs, Statements with formalizations")
     { id: "curated", title: "Curated lists", line: "Lists published and maintained by others. (Not fully covered here)", help: "Lists published by others. A click on a list shows only its members on the map; a second click shows all again." },
-    // right after the curated lists (user, 23 November 2026: "Related areas nach curated lists")
-    // related areas by the closeness alone, in two subsections (todo B518.10; user, 21 November 2026: "Zwei unterrubriken: Paare
-    // und Triple (die jeweils besonders stark benachbart sind, unabhängig von räumlichem Abstand auf karte"; "B518.10 ist
-    // unabhängig von Zahl der Kanten"); the entries stand in related of collections-data.js
-    { id: "related", title: "Related areas", line: "Areas whose papers often share MSC classes", subs: [{ id: "pairs", title: "Pairs" }, { id: "triples", title: "Triples" }],
-      help: "The pairs and triples of areas whose papers in zbMATH Open most often carry classes of both or all three areas, compared with chance, wherever they lie on the map. A click shows them side by side; a second click ends that view." },
+    // the second section, only the landmarks RH, GRH and π (todo B1210; user, 13 December 2026: "Interesting als zweite rubrik, aber
+    // nur mit den letzten drei Einträgen, die ersten fünf -> In depth")
+    { id: "interesting", title: "Interesting" },
     // persons: the ten persons with the most nodes (todo B471); the section "Contributions" with twenty persons chosen by hand
     // (todo B360.7) went with todo B596 (user, 21 November 2026: "Contributors zugunsten most prolific entfernen")
     { id: "prolific", title: "Most prolific contributors", line: "The ten persons who contributed the most, more at a tie: defined concepts, stated and proved statements, invented methods, and established theories", help: "The ten persons (more at a tie on the tenth place) with the most concepts, statements, proofs, methods and theories in the data; statements count for who stated them, proofs for who proved them. A click shows the work of one person; a second click shows all again." },
-    { id: "in-depth", title: "In depth", line: "Statements with an original paper, a proof graph derived from a written proof, or a formalization", help: "Statements for which the map shows more than the statement: a link to the original paper of a proof, a proof graph derived from a written proof, or a formalization in a proof assistant. Selected from the data by a rule. A click shows only them; a second click shows all again." },
+    // "In depth" renamed "Go deeper" (todo B1210; user, 13 December 2026: "In depth umbenennen in Go deeper")
+    { id: "in-depth", title: "Go deeper", line: "Statements with an original paper, a proof graph or a formalization, and statements whose proofs surprise", help: "Statements for which the map shows more than the statement: a link to the original paper of a proof, a proof graph derived from a written proof, or a formalization in a proof assistant. Selected from the data by a rule. A click shows only them; a second click shows all again." },
+    // the last section, "Strongly related areas" (todo B1210; user, 13 December 2026: "am Ende Related areas (-> Strongly related areas)")
+    // related areas by the closeness alone, in two subsections (todo B518.10; user, 21 November 2026: "Zwei unterrubriken: Paare
+    // und Triple (die jeweils besonders stark benachbart sind, unabhängig von räumlichem Abstand auf karte"; "B518.10 ist
+    // unabhängig von Zahl der Kanten"); the entries stand in related of collections-data.js
+    { id: "related", title: "Strongly related areas", line: "Areas whose papers often share MSC classes", subs: [{ id: "pairs", title: "Pairs" }, { id: "triples", title: "Triples" }],
+      help: "The pairs and triples of areas whose papers in zbMATH Open most often carry classes of both or all three areas, compared with chance, wherever they lie on the map. A click shows them side by side; a second click ends that view." },
     // the work named in the citations of prizes (todo B664; user, 23 November 2026: "Neue Explore-Rubrik: "Preisgekröntes",
     // beginnend mit Fields und Abel"); further prizes follow with todo B663
-    { id: "prizes", title: "Prize-winning work", line: "Theorems and theories named in the citations of major prizes", help: "The work that the citations of major prizes of mathematics name; the prizes honour people, not theorems. A click on a list shows only its members on the map; a second click shows all again." },
-    { id: "interesting", title: "Interesting" },
-    { id: "most-used", title: "Most used", line: "The theorems, concepts and methods used most often in the data", help: "The theorems, concepts and methods used most often in the data. A click shows only them; a second click shows all again." },
-    { id: "expositions", title: "Video expositions", line: "Theorems, concepts, methods and theories explained in videos on the web, all together or by channel", help: "Theorems, concepts, methods and theories explained on the web in videos (and some animations or interactive pages), all together or by channel (todo B417). A click shows only them; a second click shows all again." },
+    // not offered in Explore (todo B1210; user, 13 December 2026: "Wir nehmen aus Explore raus: Prize-winning und Video und most
+    // used"); their lists stay for addresses with lists= and as the filters "Prize" and "Explained in a video" (todo B1081)
+    { id: "prizes", hidden: true, title: "Prize-winning work", line: "Theorems and theories named in the citations of major prizes", help: "The work that the citations of major prizes of mathematics name; the prizes honour people, not theorems. A click on a list shows only its members on the map; a second click shows all again." },
+    { id: "most-used", hidden: true, title: "Most used", line: "The theorems, concepts and methods used most often in the data", help: "The theorems, concepts and methods used most often in the data. A click shows only them; a second click shows all again." },
+    { id: "expositions", hidden: true, title: "Video expositions", line: "Theorems, concepts, methods and theories explained in videos on the web, all together or by channel", help: "Theorems, concepts, methods and theories explained on the web in videos (and some animations or interactive pages), all together or by channel (todo B417). A click shows only them; a second click shows all again." },
   ],
   items: [
     // the three curated paths (todo B994.4; user, 7 December 2026: paths P1, P2 and P5 of reports/B994 2026-12-07 Pfade vom
@@ -142,10 +147,10 @@ window.COLLECTIONS = {
         { title: "Patching Hecke algebras", level: "step", state: { theorem: "dio:fermat-last-theorem", rec: "B", sections: "Taylor–Wiles theorem: minimal Hecke algebras are complete intersections|5.10 J-structures", step: "69" },
           text: "The step of Taylor and Wiles that closed the gap in Wiles' first argument of 1993: choose sets Q<sub>n</sub> of auxiliary primes q ≡ 1 mod ℓ<sup>n</sup> and patch the Hecke algebras T<sub>Q<sub>n</sub></sub> together in the limit. It shows that R<sub>∅</sub> → T<sub>∅</sub> is an isomorphism of complete intersections in the minimal case, the case the modularity lifting theorem starts from." },
       ] },
-    { id: "riemann-hypotheses-path", kind: "tour", group: "paths", title: "The Riemann hypotheses", line: "The Riemann hypothesis, its analogue over finite fields, and what follows from it",
+    { id: "riemann-hypotheses-path", kind: "tour", group: "paths", title: "The Riemann hypothesis", line: "The Riemann hypothesis, its analogue over finite fields, and what follows from it",
       stops: [
-        { title: "The list of the Riemann hypotheses", level: "list", state: { show: "statements,conjectures,edges", lists: "riemann-hypotheses", allnodes: "1", explore: "riemann-hypotheses" },
-          text: "The list shows the Riemann hypothesis, its generalizations and the statements whose known proof assumes one of them; arrows lead from each hypothesis to the statements that use it. Many results of number theory are proved only under such a hypothesis, so their proofs are complete only once the hypothesis is proved." },
+        { title: "The Riemann hypothesis and what follows from it", level: "list", state: { show: "statements,conjectures,edges", lists: "riemann-hypothesis", allnodes: "1", explore: "riemann-hypothesis" },
+          text: "The list shows the Riemann hypothesis and the statements whose known proof assumes it; arrows lead from the hypothesis to the statements that use it. Many results of number theory are proved only under it, so their proofs are complete only once the hypothesis is proved." },
         { title: "Riemann hypothesis", level: "node", state: { show: "statements,conjectures", node: "t|ar:riemann-hypothesis" },
           text: "Every nontrivial zero of the Riemann zeta function has real part 1/2. Riemann stated it in 1859; by von Koch it is equivalent to the number of primes up to x differing from li(x) by at most about √x log x. The card marks its only proof as claimed: announced in November 2026 by Levent Alpöge, found with Claude and formalized in Lean, but not yet confirmed by experts." },
         { title: "The analogue over finite fields", level: "relation", state: { show: "statements,conjectures,edges", analogy: "ag:deligne-riemann-hypothesis~ar:riemann-hypothesis" },
@@ -222,13 +227,13 @@ window.COLLECTIONS = {
     // theorems with an AI proof (todo B366.7; user, 16 November 2026: "Explore-Liste KI-generated proofs", "auch beanspruchte"),
     // under "Curated lists" (user, 22 November 2026: "Theorems with AI-generated proofs -> Curated, Unterzeile "proved by a large
     // reasoning model"")
-    { id: "ai-proofs", kind: "list", group: "interesting", origin: "computed", title: "Theorems with AI-generated proofs", short: "AI proofs", line: "Proved by a large language model",
+    { id: "ai-proofs", kind: "list", group: "in-depth", origin: "computed", title: "Theorems with AI-generated proofs", short: "AI proofs", line: "Proved by a large language model",
       rule: "Theorems with a proof that an AI system found wholly or in substantial part, confirmed or only claimed (not withdrawn).",
       text: "Theorems with a proof that an AI system found wholly or in substantial part, confirmed or only claimed (not withdrawn).",
       members: "data" },
     // the theorems with the longest time from the first statement to the first proof (todo B337; user, 14 November 2026: "Die am
     // längste unbewiesenen Sätz"): at least a hundred years between the middles of stated and year (tests/collection-rules.js)
-    { id: "longest-open", kind: "list", group: "interesting", origin: "computed", title: "Longest from statement to proof", short: "Longest open", line: "A hundred years or more from the first statement to the first proof",
+    { id: "longest-open", kind: "list", group: "in-depth", origin: "computed", title: "Longest from statement to proof", short: "Longest open", line: "A hundred years or more from the first statement to the first proof",
       rule: "Theorems whose first proof came at least a hundred years after their first statement (stated and year of the data, middles of the spans).",
       text: "Theorems that waited a hundred years or more between their first statement and their first proof, such as Fermat's Last Theorem (1637 to 1995) and the Kepler conjecture (1611 to 1998). Only theorems with a recorded year of statement count.",
       members: "data" },
@@ -246,7 +251,7 @@ window.COLLECTIONS = {
     // "Easy to state, hard to prove" is a list among the lists (todo B424.3); "For beginners" and "All expositions" left out
     // (user, 16 November 2026: "For beginners erst mal wieder raus", "All expositions kann ganz raus"; rules kept in
     // tests/collection-rules.js)
-    { id: "easy-hard", kind: "list", group: "interesting", origin: "computed", filterOnly: true, title: "Easy statements with hard proofs", short: "Easy to state, hard to prove", line: "Simple to state; even the easiest proof is hard",
+    { id: "easy-hard", kind: "list", group: "in-depth", origin: "computed", filterOnly: true, title: "Easy statements with hard proofs", short: "Easy to state, hard to prove", line: "Simple to state; even the easiest proof is hard",
       rule: "Theorems whose statement is easy to understand (complexity at most 2) while even their easiest proof in the data is hard (complexity at least 4).",
       text: "Theorems whose statement is easy to understand (complexity at most 2) while even their easiest proof in the data is hard (complexity at least 4). The list sets the filters; each can be changed while it is chosen." },
     // the work of the Fields Medalists 1936 to 2026 (todo B375; user, 15 November 2026: "Sätze oder Theorien für die es die
@@ -278,7 +283,7 @@ window.COLLECTIONS = {
     // "lean-blueprint" und es großzügig vergeben"): every node that a public blueprint states as its main goal or contains as a
     // named or clearly identifiable result or definition, matched by hand in reports/B653 2026-11-23 Lean-Blueprints/zuordnung.json;
     // the tag names the projects
-    { id: "lean-blueprint", kind: "list", group: "interesting", title: "Lean blueprints", short: "Lean blueprint", tag: "Lean blueprint", line: "Results and definitions of public Lean blueprints",
+    { id: "lean-blueprint", kind: "list", group: "in-depth", title: "Lean blueprints", short: "Lean blueprint", tag: "Lean blueprint", line: "Results and definitions of public Lean blueprints",
       text: "A blueprint is the written plan of a project that formalizes a proof in the proof assistant Lean, with a graph of its results and definitions. This list shows the theorems, concepts, methods and theories that a public blueprint states as its goal or contains.",
       origin: "published", source: { work: "LeanBlueprint" },
       members: "data" },

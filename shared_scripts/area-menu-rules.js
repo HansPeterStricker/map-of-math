@@ -19,7 +19,7 @@
 //        showCard(t) the first entry "Show info card" of every menu of the map of an area, subarea or group (not of a node, whose
 //        click opens its card; todo B1154) with the hint
 //        "Double-click" at its right, as the shortcut of a menu of Windows (todo B1144; it acts as the double click, todo B1142);
-//        newTab(key) the command "Open in new tab" of a node (todo B996). The menu of a name in the info card has
+//        no command "Open in new tab" (removed with todo B1196; Ctrl-click still opens a node in a new tab, todo B1006). The menu of a name in the info card has
 //        its own two entries (area-infocard.js, todo B1158). An item with
 //        external: true opens a new tab of the browser and carries the external sign.
 // "Follow the premises recursively" stands right below "Premises of its standard proof": the target
@@ -118,9 +118,7 @@
     }
     // "Show info card" first in the menu of an area, subarea or group, with the hint "Double-click" (todo B1144); not in the menu
     // of a node, whose click opens its card (todo B1154; user, 11 December 2026: "SHOW INFO CARD für Knoten wieder rausnehmen");
-    // "Open in new tab" of a node last (todo B996): the selection of the node in a new tab of the browser
     if (ctx.showCard && target.kind !== "node") sections.unshift(["", [{ label: "Show info card", shortcut: "Double-click", run: () => ctx.showCard(base) }]]);
-    if (target.kind === "node" && ctx.newTab) sections.push(["", [{ label: "Open in new tab", run: () => ctx.newTab(target.key) }]]);
     return sections.filter(([, items]) => items.length).map(([section, items]) => ({ section, items }));
   }
   const API = { LABELS, MAX_PROOFS, typeOf, label, entries, same, edgeLabels: (kind) => (EDGE_LABELS[kind] || []).map((key) => LABELS[key]) };

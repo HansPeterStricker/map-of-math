@@ -35,7 +35,7 @@
   }
   const itemCount = (u) => {
     const c = u.items.filter((it) => it.type === "c").length, t = u.items.length - c;
-    return `${fmtN(c)} concept${c === 1 ? "" : "s"}, ${fmtN(t)} theorem${t === 1 ? "" : "s"}`;
+    return `${fmtN(c)} concept${c === 1 ? "" : "s"}, ${fmtN(t)} statement${t === 1 ? "" : "s"}`;
   };
   // tooltip of a node: only its name (user, 5 November 2026), no MSC classes (todo B1138)
   function unitTip(u) { return u.name; }

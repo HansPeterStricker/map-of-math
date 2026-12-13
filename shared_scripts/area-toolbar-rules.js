@@ -51,7 +51,7 @@
   const PANE_LAYOUT = {
     // the choice "Style" at the end (todo B1101; user, 10 December 2026: "Style und Towers am Ende!")
     areas: [
-      { title: null, rows: ["c-names-areas", "c-lines", "c-borders", "c-areas", "c-subregions", "c-style"] },
+      { title: null, rows: ["c-names-areas", "c-lines", "c-borders", "c-subregions", "c-style"] },
     ],
     // the switch "Important statements as mountains" at the end of the tab Entities (todo B1111, S485; user, 10 December 2026:
     // "Statt dessen Important statements as moutains auf dem Panel Entities")

@@ -5,7 +5,7 @@
 //     "2 possible errors"; none when nothing is recorded) and below it the grey line of the verdict (PROOF_OPEN_POINTS.verdict).
 //   - The card floats at the right of the body over the right column (div.bf-about, 420 px wide): the verdict with the line on
 //     the check, "Possible errors" (red "!"), "Open questions" (ochre "?"), "Notes" folded to one grey line (its points by sub:
-//     rule, link, meta), "How it was reconstructed" (origin, text read, the model of each step from origin.steps, approval,
+//     rule, link, meta), "How it was derived" (origin, text read, the model of each step from origin.steps, approval,
 //     date, the prompts as links) and a grey foot. A point names its place ("Proof step 8 · §21.3 …"); a click on the place
 //     calls deps.onPlace(located) and the card stays open. Without openPoints the groups give way to the sentence that nothing
 //     is recorded (decision 8 of the brief).
@@ -23,7 +23,7 @@
 //   window.AREA_ABOUT_CARD.create({ win (AREA_PROOF_WINDOW), host, esc, onPlace(located), onChange() }) ->
 //     { headHtml(info), draw(info), signsHtml(list), reset(key) }
 //   Every graph shows the same parts and rows (todo B1031): verdict, the three groups of points ("n/a" without recorded open
-//   points) and the template TEMPLATE of "How it was reconstructed", a row without a value "n/a".
+//   points) and the template TEMPLATE of "How it was derived", a row without a value "n/a".
 //   info = { key (the tree), way (the reconstruction: "A", "B", "BP" …), points, located, counts, verdict, recorded, status (PROOF_GRAPH_STATUS.statusOf), origin, reviews }
 (function () {
   "use strict";
@@ -68,7 +68,7 @@
     function placeOf(x) {
       if (!x.card) return "";
       const part = x.part ? " · " + String(x.part).replace(/^Proof of /, "") : "";
-      if (x.n == null) return "The theorem" + part;
+      if (x.n == null) return "The statement" + part;
       if (x.entry) return `Step ${x.n}, used result ${x.p.at.entry}` + part;
       return (x.zone === "step" ? "Proof step " : "Result of step ") + x.n + part;
     }
@@ -104,7 +104,7 @@
       const same = day(t0) === day(t1);
       return { label: "Date", text: same ? `${day(t0)} ${year}` : `${day(t0)} to ${day(t1)} ${year}`, sub: same ? `Run from ${hm(t0)} to ${hm(t1)}` : `Run from ${day(t0)}, ${hm(t0)} to ${day(t1)}, ${hm(t1)}` };
     }
-    // the template of "How it was reconstructed" (todo B1031; user, 7 December 2026: "Template für dieses Panel! … Überall die
+    // the template of "How it was derived" (todo B1031; user, 7 December 2026: "Template für dieses Panel! … Überall die
     // gleichen Felder, wenn not available "n/a""): the same rows in the same order for every reconstruction; a row without a
     // value says "n/a". Extra facts of a way (the target in Lean of a blueprint, the Lean check) follow the template.
     const TEMPLATE = ["Origin", "Text read", "Written by", "Checked by", "Explained by", "Linked by", "Approved by", "Date", "Steps"];
@@ -179,7 +179,7 @@
       const link = (x) => { const k = promptKeyOf(x.href); return k ? ` <a class="ab-p-link${promptKey === k ? " an" : ""}" data-prompt="${esc(k)}" data-pipe="">${esc(x.label)}</a>` : " " + window.AREA_INFOCARD_REFS.externalLink(x.href, esc(x.label)); }; // STYLEGUIDE.md H5 (todo B1132)
       const td = (d) => (d.text ? esc(d.text) : "") + (d.links ? list(d.links).map((x) => (x.href ? link(x) : "")).join("") : "") +
         (d.html ? `<div class="ab-g">${d.html}</div>` : d.sub ? `<div class="ab-g">${esc(d.sub)}</div>` : "");
-      return `<div class="ab-rubrik"><div class="ab-r-kopf">How it was reconstructed</div><table>` + rows.map((d) => `<tr><td class="ab-l">${esc(d.label)}</td><td>${td(d)}</td></tr>`).join("") + `</table></div>`;
+      return `<div class="ab-rubrik"><div class="ab-r-kopf">How it was derived</div><table>` + rows.map((d) => `<tr><td class="ab-l">${esc(d.label)}</td><td>${td(d)}</td></tr>`).join("") + `</table></div>`;
     }
     function cardHtml(info) {
       const red = info.recorded && info.counts.A > 0;

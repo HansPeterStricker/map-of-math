@@ -21,8 +21,7 @@
 //         24 November 2026: "ohne alle nicht-bekannten Sätze in der DB, sonst ufert es aus"). No tick (backlog B634). The
 //         mouse over an entry highlights nothing in the proof window (todo B907, decision 4)
 //      d. "► Methods", only with methods, in the same form
-//      Constructions are not shown (backlog B624; the data stay). A proof without A and B shows the grey line "Not yet
-//      reconstructed." instead (O1).
+//      Constructions are not shown (backlog B624; the data stay).
 //   4. "► Formalization", only with a formalization that follows the proof one to one (FORMAL_AI.oneToOne; O7), drawn by
 //      formalFold, the drawer of the folds of "Formalized proofs" (area-infocard-formal.js, todo B625): labelled lines and the
 //      button "Open in <site>"
@@ -32,15 +31,15 @@
 //      werden"; "B977 wie empfohlen"), at every proof: "Diagram" (graph sign) opens the window of the reconstruction shown,
 //      "On the map" (world map, AREA_ICONS.MAP) selects the proof graph on the map (AREA_SELECTION.proofGraphTarget). The part
 //      shown is filled (.an, aria-pressed), a click on it ends that view; the two exclude each other (area-tree-view.js).
-//      Without a reconstruction "Diagram" is grey (aria-disabled) with the tooltip "No reconstruction yet"; a trivial graph
+//      The card shows only proofs with a graph (todo B1199), so "Diagram" always has a reconstruction; a trivial graph
 //      (PROOF_GRAPH_SIZE.isTrivial, todo B940, decision 2 a: at most four cards, or one own step with no premise unfolded) has
 //      no part "Diagram", unless the window shows it (an older address with rec=, decision 5 a); without a node to
 //      show "On the map" likewise (AREA_SELECTION.proofOnMapShows). Each part is a link a.ik-umschalter-teil with the
 //      address of its view (todo B996, area-new-tab.js: v.1 and v.2 of a proof in two tabs; a grey part has no href). Handler
 //      .ik-umschalter-teil in area-infocard.js. No
 //      status box below it: origin and state of the check stand in the tooltip of the coloured bar left of the name of the
-//      proof (todo B941; user, 4 December 2026, S396). A proof without any reconstruction has above it the grey box "Proof
-//      idea and graph not yet derived by AI" (todo B692, addendum b; PROOF_GRAPH_STATUS.noneBoxHtml; styleguide I5).
+//      proof (todo B941; user, 4 December 2026, S396). A proof without any reconstruction does not stand on the card (todo
+//      B1199; before: the grey box "Proof idea and graph not yet derived by AI" of todo B692, addendum b).
 // Layout (user, 19 November 2026, S180; todo B623): every level indented by the same step (area-graph.css); the titles of the
 // folds in the size of the body text of the card. Every line starts with a capital letter (RF.capLine, todo B633).
 // Pure: it returns HTML and reads no state except through isOpen and shown.
@@ -147,10 +146,11 @@
     const MAP_SIGN = () => ((window.AREA_ICONS && window.AREA_ICONS.MAP) || "").replace('width="20" height="20"', 'class="ik-graph-zeichen" width="14" height="14"');
     const part = (view, tkey, j, rec, on, off, sign, label) => `<a${off ? "" : ' href="#"'} role="button" class="ik-umschalter-teil${on ? " an" : ""}" data-view="${view}" data-graph-of="${esc(tkey)}" data-proof="${j}"${rec ? ` data-rec="${esc(rec)}"` : ""} aria-pressed="${on}"${off ? ` aria-disabled="true" title="${esc(off)}"` : ""}>${sign}${label}</a>`;
     // a trivial graph has no part "Diagram" (todo B940, decision 2 a), unless the window shows it (an older address with rec=,
-    // decision 5 a), so that the part shown can end it
+    // decision 5 a), so that the part shown can end it; without a reconstruction none either (the card shows no such proof,
+    // todo B1199)
     const graphSwitch = (tkey, j, d, map) =>
       `<div class="ik-graph-zeile"><span class="ik-umschalter" role="group" aria-label="Proof graph">` +
-      (d.trivial && shown(j) == null ? "" : part("diagram", tkey, j, d.rec, !!d.rec && shown(j) != null, d.rec ? "" : "No reconstruction yet", GRAPH_SIGN, "Proof graph")) +
+      (!d.rec || (d.trivial && shown(j) == null) ? "" : part("diagram", tkey, j, d.rec, shown(j) != null, "", GRAPH_SIGN, "Proof graph")) +
       part("map", tkey, j, null, map && onMap(j), map ? "" : "No statement of the map is used", MAP_SIGN(), "On the map") + `</span></div>`;
     // an entry without a node: its name in grey, its statement in the tooltip; a statement with the light grey circle before it
     const unlinked = (name, statement, sym) => (sym ? kindSymbol("unlinked", UNLINKED) : "") + `<span class="ik-leise"${statement ? ` title="${esc(plain(statement))}"` : ""}>${richHtml(RF.capLine(name || "unnamed"))}</span>`;
@@ -192,7 +192,6 @@
       if (refs.length) html += fold(`proof${j}-references`, "ik-quelle", refs.length > 1 ? "References" : "Reference", refs.length > 1 ? RF.listHtml(refs) : RF.listHtml(refs).replace('class="ik-liste ik-refs"', 'class="ik-liste ik-refs ik-einzel"'));
       if (it) html += reconstruction(j, it, o, tkey);
       if (o.formalization) html += formalFold(o.formalization, `proof${j}-formal`, "Formalization");
-      if (!it && window.PROOF_GRAPH_STATUS) html += window.PROOF_GRAPH_STATUS.noneBoxHtml({ esc });
       // "Diagram" opens the best graph: B, else B′ in place of B (todo B559.4, F2 b), else A; the switch at every proof (todo B977)
       if (o.graphControls !== false) {
         const SEL = window.AREA_SELECTION;

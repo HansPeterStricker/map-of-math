@@ -161,7 +161,7 @@
     unknown: "",
   };
   const FORMATS = [{ key: "html", name: "HTML" }, { key: "pdf", name: "PDF" }, { key: "json", name: "JSON" }, { key: "csv", name: "CSV" }, { key: "dot", name: "DOT" }];
-  const SCOPES = [{ key: "theorem", name: "this theorem" }, { key: "project", name: "the whole project" }];
+  const SCOPES = [{ key: "theorem", name: "this statement" }, { key: "project", name: "the whole project" }];
   // the state of the check of a formalization (todo B603.4, Q6 a, O1 a)
   const CHECKED_BY = [
     { key: "kernel", name: "accepted into the library" }, { key: "author", name: "stated by the author" },

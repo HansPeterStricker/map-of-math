@@ -613,6 +613,9 @@
         if (nm) occ.push(window.NODE_DRAW.nameBox(nm, 11 * GR.f, state.fontSize || 1, u.x, u.y, v.place));
       });
       MN.occupied = { ctm, boxes: occ };
+      // the names of the areas take the room these leave: placed again with the new obstacles (todo B1206: on the first load the
+      // names were placed before the first decision of the nodes, without obstacles, and stayed so until the next rest)
+      if (api.scheduleDeclutter) api.scheduleDeclutter();
       // the candidates of the decision for tests/test-basics.js (rules 13 and 20; AREA_ZOOM_STATE.roomCands)
       MN.room = units.filter((u) => !u.hx && (!u.it || u.it.cand)).map((u) => {
         const it = u.it, want = it ? it.wants : true;

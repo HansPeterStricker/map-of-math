@@ -30,7 +30,8 @@ function map(deps) {
   // The ids of the inputs are those of the former toolbar, so that the handlers below change only what they change (todo
   // B106). Controls without effect in a state are not drawn there (data-only with data-collapse).
   // the titles as in the tabs of the legend (todo B851; user, 1 December 2026: "Vereinheitlichen Nodes -> Entities, Edges -> Relations")
-  const CONTENT_TITLE = { areas: "Areas", nodes: "Entities", edges: "Relations", experimental: "Experimental" }, CONTENT_KEY = "areas-content-tab";
+  // the tabs "Nodes" and "Edges" (todo B1203; user, 13 December 2026: "Entities -> Nodes , Relations -> Edges")
+  const CONTENT_TITLE = { areas: "Areas", nodes: "Nodes", edges: "Edges", experimental: "Experimental" }, CONTENT_KEY = "areas-content-tab";
   let contentTab = (() => { try { const v = localStorage.getItem(CONTENT_KEY); return ["areas", "nodes", "edges"].includes(v) ? v : null; } catch (e) { return null; } })();
   // the fourth tab "Experimental" (background, shape of the borders, gap, hexagon cells, threshold of the bands; todo B928) is
   // hidden; the key Shift+E (not Ctrl+E, which the browsers take for the search of the address bar) shows it with its panel
@@ -112,8 +113,6 @@ function map(deps) {
       "c-lines": () => row("map zoom", zl(sw("c-lines", state.lines, "Show borders"))),
       // the names of the entities and of the subareas (todo B833: "Show labels subareas WEG, steht jetzt bei Show labels von Nodes")
       "c-labels-nodes": () => row("map zoom", zl(sw("c-labels-nodes", state.nodeNames, "Show labels"))),
-      // the points of the areas on or off (todo B477): the setter of the button Areas, setShow "areas"
-      "c-areas": () => row("map zoom", zl(sw("c-areas", !state.areasOff, "Show nodes"))),
       "c-names-areas": () => row("map circle zoom", zl(sw("c-names-areas", state.names, "Show names"))),
       // the regions of the subareas (todo B820, B839): the transition setSubregions, the only switch of the regions
       "c-subregions": () => row("map zoom", zl(sw("c-subregions", state.subregions, "Show subareas"))),
@@ -246,7 +245,6 @@ function map(deps) {
   controls.addEventListener("change", (ev) => {
     if (ev.target.id === "c-ext") applyTransition(SHOW_RULES.setExt(state, ev.target.checked));
     if (ev.target.id === "c-orphans") applyTransition(SHOW_RULES.setOrphans(state, ev.target.checked));
-    if (ev.target.id === "c-areas") applyTransition(SHOW_RULES.setShow(state, "areas", ev.target.checked));
     // the regions of the subareas (todo B820, B839): the transition setSubregions (hooks.setSubregions of area-zoom.js)
     if (ev.target.id === "c-proved" && hooks.setProved) hooks.setProved(ev.target.checked);
     if (ev.target.id === "c-mountains") applyDisplay(RULES.setMountains(state, ev.target.checked));

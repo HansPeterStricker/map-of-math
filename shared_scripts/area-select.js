@@ -215,11 +215,16 @@
       const v = api.getView(), f = nodeForm(key), B = svg.getBoundingClientRect();
       return v && f ? revealOf(v, { x: f.left - B.left, y: f.top - B.top, w: f.width, h: f.height }) : null;
     }
-    // A group, an area or a subarea selected (todos B1122, B1188): its box (boxOf of its goal) whole in the free picture by
-    // SEL.boxFit (moved only as far as needed, zoomed out only when it does not fit): the view changed, or null
+    // A group, an area or a subarea selected (todos B1122, B1188): its box (boxOf of its goal) whole in the picture by
+    // SEL.boxFit (moved only as far as needed, zoomed out only when it does not fit): the view changed, or null. The picture is
+    // the whole svg: legend, card and panels of any kind only cover, they never move the map; the view of the whole map never
+    // moves (todo B1204; user, 13 December 2026: "sorge dafür, dass sie bei Auswahl von Gruppen oder Gebieten nicht springt.
+    // (Eigentlich gibt es keinen Grund!) Genauso wenig beim Öffnen von Panels jeglicher Art")
     function boxView(t) {
-      const g = SEL.goal(t, info), B = g ? boxOf(g) : null, v = api.getView(), s = api.scale(), A = freeArea();
+      const g = SEL.goal(t, info), B = g ? boxOf(g) : null, v = api.getView(), s = api.scale(), F = freeRect();
       if (!B || !v || !(s > 0)) return null;
+      if (api.isMap() && state.level === "areas" && !Z.folder && sameView(v, api.home())) return null;
+      const A = { x0: 0, y0: 0, x1: F.cw, y1: F.ch, cw: F.cw, ch: F.ch };
       const k = 1 / s, tx = A.cw / 2 - (v.x + v.w / 2) * k, ty = A.ch / 2 - (v.y + v.h / 2) * k;
       const d = SEL.boxFit({ x0: tx + B.x0 * k, y0: ty + B.y0 * k, x1: tx + B.x1 * k, y1: ty + B.y1 * k }, A, { x: A.cw / 2, y: A.ch / 2 });
       if (!d) return null;

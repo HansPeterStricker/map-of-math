@@ -122,7 +122,7 @@
     function panelHtml() {
       if (!Z.folder) return null;
       const u = unitOf(Z.folder), I = interior(Z.folder, Z.inner), E = edgesOf(Z.folder, Z.inner);
-      const what = Z.inner === "both" ? "concepts and theorems" : Z.inner, kinds = Z.inner === "concepts" ? "definitions" : Z.inner === "theorems" ? "proofs" : "definitions, statements and proofs";
+      const what = Z.inner === "both" ? "concepts and statements" : Z.inner === "theorems" ? "statements" : Z.inner, kinds = Z.inner === "concepts" ? "definitions" : Z.inner === "theorems" ? "proofs" : "definitions, statements and proofs";
       const rows = [...E.outside.entries()].sort((a, b) => b[1].length - a[1].length)
         .map(([ou, list]) => `<li><a href="#" data-zoom-to="${esc(ou.folder.folder)}"><i class="farbe" style="background:${ou.F.color}"></i>${esc(ou.label)}</a> <span class="meta">${list.length}</span></li>`).join("");
       return `<div class="kopf"><h2>${esc(u.name)}</h2><p class="meta">${I.nodes.length} ${what}, ${usesMap(Z.folder) ? "laid out like the map: the subareas as regions, every node with the same number of cells, at their centroid, shaded by logical depth (light: small, dark: large)" : "laid out as in the concept graph of the area with the theorems shown"}; lines are ${kinds} inside the area and edges to other areas.</p></div>` +

@@ -68,7 +68,7 @@
     relation: { form: "diamond", entity: "concept", group: "concepts", one: "relation", many: "relations", help: "A relationship between two or more things (divides, congruent, isomorphic, homotopic)." },
     morphismus: { form: "diamond", entity: "concept", group: "concepts", one: "map", many: "maps", help: "A map between things, usually preserving structure (homomorphism, continuous map, functor)." },
     problem: { form: "diamond", entity: "concept", group: "concepts", one: "problem", many: "problems", help: "A posed task: to find, decide or optimise something (halting problem, boundary value problem, travelling salesman)." },
-    theorem: { form: "circle", entity: "theorem", group: "statements", one: "theorem", many: "theorems", help: "A proven statement, or an axiom of a theory (assumed there without proof)." },
+    theorem: { form: "circle", entity: "theorem", group: "statements", one: "statement", many: "statements", help: "A proven statement, or an axiom of a theory (assumed there without proof)." },
     conjecture: { form: "circle", entity: "theorem", group: "conjectures", one: "conjecture", many: "conjectures", help: "A statement believed true but not yet proven.", outlined: true },
     method: { form: "triangle", group: "methods" },
     proof: { form: "square", group: "proofs" },
@@ -79,19 +79,19 @@
     // the sign of a dictionary in the middle of the wave of its analogy (todo B486, plan P6): an open book, white pages with
     // the rim in the colour of the analogies; no kind of the data, no row of the legend
     dictionary: { form: "book" },
-    theory: { form: "pentagon", entity: "theory", group: "theories", one: "theory", many: "theories", help: "A body of concepts and theorems with central results of its own." },
+    theory: { form: "pentagon", entity: "theory", group: "theories", one: "theory", many: "theories", help: "A body of concepts and statements with central results of its own." },
     program: { form: "pentagon", entity: "theory", group: "theories", one: "program", many: "programs", help: "A plan of research with a stated goal, carried by conjectures.", outlined: true },
     // the derived rows (todo B371.7): the first row whose of holds the kind and whose when fits the facts is drawn
     // a theorem not yet proved in the year of the timeline (todo B470; user, 17 November 2026: "Ja, wenn Satz früher nur
     // Vermutung war wechselt Symbol"): an empty circle as a conjecture; the fact openThen comes from AREA_DATA.drawKindOf with
     // the year of the timeline; no row of the legend
-    "open-then": { form: "circle", of: ["theorem"], when: { openThen: true }, outlined: true, one: "theorem not yet proved at that time", many: "theorems not yet proved at that time", help: "A theorem whose first proof lies after the year of the timeline: at that time it was a conjecture." },
-    claimed: { form: "circle", of: ["theorem"], when: { claimed: true }, mark: "inner", one: "theorem with a claimed proof", many: "theorems with a claimed proof", help: "A statement all of whose proofs are claimed but not yet accepted: an AI proof not yet confirmed, or a proof by people that experts have not yet accepted or that is disputed. The white circle inside: begun, not finished." },
+    "open-then": { form: "circle", of: ["theorem"], when: { openThen: true }, outlined: true, one: "statement not yet proved at that time", many: "statements not yet proved at that time", help: "A statement whose first proof lies after the year of the timeline: at that time it was a conjecture." },
+    claimed: { form: "circle", of: ["theorem"], when: { claimed: true }, mark: "inner", one: "statement with a claimed proof", many: "statements with a claimed proof", help: "A statement all of whose proofs are claimed but not yet accepted: an AI proof not yet confirmed, or a proof by people that experts have not yet accepted or that is disputed. The white circle inside: begun, not finished." },
     // a conjecture with a conditional proof (todo B525; user, 18 November 2026: "Form ok"; 20 November 2026: "Schon mal in
     // die LEgende aufnehmen Quickfix"): an empty circle with a filled dot in the middle (open outside, proved inside); the
     // fact conditional is FORMAL_AI.summary(t).conditional (todo B610.4): a conditional proof that is not claimed (todo B610.14);
     // legend: true shows the row also without such a node
-    conditional: { form: "circle", of: ["conjecture", "theorem"], when: { conditional: true }, outlined: true, mark: "dot", legend: true, one: "conjecture with a conditional proof", many: "conjectures with a conditional proof", help: "A statement proved under a conjecture, or under a theorem whose proofs are only claimed (as the Riemann hypothesis): open as long as that condition is open. The dot inside: a complete conditional proof." },
+    conditional: { form: "circle", of: ["conjecture", "theorem"], when: { conditional: true }, outlined: true, mark: "dot", legend: true, one: "conjecture with a conditional proof", many: "conjectures with a conditional proof", help: "A statement proved under a conjecture, or under a statement whose proofs are only claimed (as the Riemann hypothesis): open as long as that condition is open. The dot inside: a complete conditional proof." },
     "program-partly": { form: "pentagon", of: ["program"], when: { state: "partly-realized" }, mark: "inner", one: "partly realized program", many: "partly realized programs", help: "A program whose goal is realized in part. The white circle inside: begun, not finished." },
     "program-realized": { form: "pentagon", of: ["program"], when: { state: "realized" }, one: "realized program", many: "realized programs", help: "A program whose goal is realized; filled like a theory." },
     "program-abandoned": { form: "pentagon", of: ["program"], when: { state: "abandoned" }, outlined: true, mark: "stroke", one: "abandoned program", many: "abandoned programs", help: "A program given up: white inside with a diagonal stroke." },
@@ -105,7 +105,7 @@
     // both examples have the same grey rim in the proof graph (S286). The
     // facts come from the model of the proof graph (proof-tree-recon.js) and the card (area-infocard-proof.js); no row of the
     // legend
-    intermediate: { form: "circle", of: ["theorem"], when: { intermediate: true }, fill: "#dcd6cb", one: "intermediate result of the text", many: "intermediate results of the text", help: "A result proved in the text that was read, on the way to the theorem; not a node of the map." },
+    intermediate: { form: "circle", of: ["theorem"], when: { intermediate: true }, fill: "#dcd6cb", one: "intermediate result of the text", many: "intermediate results of the text", help: "A result proved in the text that was read, on the way to the statement; not a node of the map." },
     unlinked: { form: "circle", of: ["theorem"], when: { unlinked: true }, fill: "#dcd6cb", one: "statement without a node", many: "statements without a node", help: "A named result used in a proof that is not a node of the map." },
     // an auxiliary object of a proof (glossary "Hilfsobjekt") that is no concept of the map, in a proof graph (todo B559.16;
     // user, 23 November 2026: "Hilfsobjekte (wieder) zeigen: auf jeden Fall", "Rauten in der Spalte: Ja"): a diamond with the

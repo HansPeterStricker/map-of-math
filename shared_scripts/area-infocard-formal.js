@@ -181,7 +181,7 @@
     // todo B645 (user, 23 November 2026, S217): long names break only after "." and "/" (1); the note on the match folded behind
     // "► Note" (4); every label explains itself in its tooltip (5)
     const LABEL_TIPS = {
-      Declaration: "The name of the theorem in the proof assistant",
+      Declaration: "The name of the statement in the proof assistant",
       Library: "The library of formal proofs it belongs to",
       Location: "The file or module where it stands",
       Status: "How much is formalized: the whole proof, part of it, or only the statement",

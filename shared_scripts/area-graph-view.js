@@ -79,20 +79,21 @@
   // reference of the zoom (size of the points, growth of the nodes).
   function home(mix) {
     if (mix == null && state.layout === "matrix") return fit(mix);
-    // the map as large as the window allows (todo B815; user, 30 November 2026: "Weltkarte kann durchaus noch etwas größer sein,
-    // genug Platz ist da"): the view is the box of the drawn regions with a margin of 1.5 %, without the room the frame keeps
-    // for the names of the outer points (names may reach to the edge of the window or lie under the legend, B772.1.3). Only the
+    // the whole map at 95 % of the height of the picture, centred in both directions (todo B1204; user, 13 December 2026: "Wir
+    // machen es einfacher: setze sie auf 95% der verfügbaren Höhe, zentriere in beide Richtungen"); narrower only when its width
+    // would exceed 95 % of the width. Legend, card and panels lie over it and never move it ("Die offene Legende verdrängt die
+    // Karte wieder. DAS DARF NICHT SEIN!!"); names of the outer points may reach to the edge of the window (B772.1.3). Only the
     // whole map of the areas; the circle, the change of layout and a map not yet drawn keep the frame
     const sec = state.level === "areas" && (mix == null ? state.mix : mix) >= 1 ? svg.querySelector(":scope > g.sektoren") : null, bb = sec && sec.getBBox ? sec.getBBox() : null;
     if (bb && bb.width > 0 && bb.height > 0) {
-      const m = { x: bb.x - 0.015 * bb.width, y: bb.y - 0.015 * bb.height, w: 1.03 * bb.width, h: 1.03 * bb.height };
       // with the timeline at the bottom the map fits into the picture above it (todo B834; user, 30 November 2026: "Timeline ON
       // -> Karte leicht verkleinern, damit sie passt")
-      const W = SZ.width(), H = SZ.height(), t = timelineHeight();
-      let v = m;
-      if (t > 0 && W > 0 && H - t > 100) {
-        const s = Math.min(W / m.w, (H - t) / m.h), cx = m.x + m.w / 2, cy = m.y + m.h / 2;
-        v = { x: cx - W / (2 * s), y: cy - (H - t) / (2 * s), w: W / s, h: H / s };
+      const W = SZ.width(), H = SZ.height(), t = timelineHeight(), HA = H - t > 100 ? H - t : H;
+      let v = { x: bb.x - 0.025 * bb.width, y: bb.y - 0.025 * bb.height, w: 1.05 * bb.width, h: 1.05 * bb.height };
+      if (W > 0 && H > 0) {
+        // one pixel of the screen is s units of the map; the centre of the box in the centre of the picture above the timeline
+        const s = Math.max(bb.height / (0.95 * HA), bb.width / (0.95 * W)), cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+        v = { x: cx - (W / 2) * s, y: cy - (HA / 2) * s, w: W * s, h: H * s };
       }
       if (mix == null) lastHome = v;
       return v;
@@ -257,6 +258,12 @@
       // area-map-nodes.js; todo B1148, part 5 of the plan of B1146), not from the drawn DOM: the same input gives the same names
       // of the areas, whatever was drawn before or hangs under the mouse (hover-solo)
       const nodeBoxes = (hooks.nameObstacles && hooks.nameObstacles()) || [];
+      // below the zoom NAMES_FROM_Z (class namen-fern) a name may not be covered at all, except the name of a marked area (todo
+      // B1206; user, 13 December 2026, S524: "Ich finde, hier ist genug Platz um Area-Label anzuzeigen. Versuche es"; replaces
+      // hiding all names below that zoom of todo B1073)
+      const growth = hooks.zoomGrowth ? hooks.zoomGrowth() : null;
+      const far = state.layout === "e2" && !!growth && Number.isFinite(growth.z) && growth.z < NAMES_FROM_Z;
+      const coverMax = (t) => (far && !(t.parentNode && t.parentNode.classList && t.parentNode.classList.contains("hell")) ? 0 : COVER_MAX);
       const covered = (t) => {
         const mt = t.getScreenCTM(), n = t.getNumberOfChars();
         if (!mt) return 0;
@@ -304,7 +311,7 @@
           const b = { left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y + h / 2 };
           if (!fits(b)) continue;
           t.setAttribute("transform", `translate(${((x - mx) / m.a).toFixed(2)} ${((y - my) / m.a).toFixed(2)})`);
-          if (inRegion(t, folder) && covered(t) <= COVER_MAX) return b;
+          if (inRegion(t, folder) && covered(t) <= coverMax(t)) return b;
         }
         t.removeAttribute("transform");
         return null;
@@ -317,7 +324,7 @@
         if (!curved.has(t)) t.setAttribute("y", (dy / m.a).toFixed(2));
         const folder = u.folder && u.folder.folder;
         const fits = (b) => b.left >= S.left + M && b.right <= S.right - M && b.top >= S.top + M && b.bottom <= S.bottom - M && !taken.some((o) => meets(o, b));
-        let ok = fits(bx) && inRegion(t, folder) && covered(t) <= COVER_MAX, placed = bx;
+        let ok = fits(bx) && inRegion(t, folder) && covered(t) <= coverMax(t), placed = bx;
         if (!ok) { const alt = spotInRegion(t, folder, bx, m, fits); if (alt) { ok = true; placed = alt; } }
         t.style.visibility = ok ? "" : "hidden";
         if (ok) taken.push(placed);

@@ -11,7 +11,9 @@
 //   adopt(rows, snap, env)          -> memo: the rows whose Start holds are running without values kept (T6: an address
 //                                   without memory, a link or a bookmark, changes nothing, and its end puts nothing back);
 //                                   except a row that sets a setting of env.unstated (not stated by the address) to another
-//                                   value: it begins in the next settle (todo B725)
+//                                   value: it begins in the next settle (todo B725). With env.home (the settings of the start
+//                                   page) every row adopted keeps the value of the start page as its value before for each
+//                                   setting it sets that home names, so that its end leads to the start page (todo B1209)
 // Rules (plan, T1 to T3): a row begins when Start holds (and every word of Where), and ends when End holds, without End when
 // Start no longer holds. Per setting one stack of entries of the rows running, in the order they began; a row that sets a
 // value always gets an entry, also when the value is set already. When the top entry ends, the setting gets its value before
@@ -112,7 +114,15 @@
   function adopt(rows, snap, env) {
     const cur = S().derive(copy(snap)), ev = { event: env && env.event ? env.event : null, last: null }, unstated = new Set((env && env.unstated) || []);
     const open = (r) => (r.sets || []).some((s) => unstated.has(s.name) && !S().same(s.name, cur[s.name], s.value));
-    return { active: rows.filter((r) => mayBegin(r, cur, ev) && !open(r)).map((r) => r.id), holds: {}, last: cur };
+    const active = rows.filter((r) => mayBegin(r, cur, ev) && !open(r)), held = {}, home = env && env.home;
+    // a link that opens a list: closing the list shows the start page (user, 13 December 2026: "Wenn der Link der Einstieg in
+    // den Atlas ist und ich die Liste schließe, möchte ich auf der normalen Startseite landen"; todo B1209)
+    if (home) active.forEach((r) => (r.sets || []).forEach((s) => {
+      if (!(s.name in home) || !whereOk(s.where, cur)) return;
+      if (s.alt) { const prefix = s.name.slice(0, s.name.indexOf(":") + 1); if (s.alt.some((g) => cur[prefix + g] === "on")) return; }
+      (held[s.name] = held[s.name] || []).push({ id: r.id, before: copy(home[s.name]), set: s.value });
+    }));
+    return { active: active.map((r) => r.id), holds: held, last: cur };
   }
   const api = { emptyMemo, holds, settle, adopt };
   if (typeof window !== "undefined") window.AREA_ACTIONS = api;

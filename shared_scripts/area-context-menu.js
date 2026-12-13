@@ -80,7 +80,7 @@
         const dg = window.AREA_INFOCARD_PROOF.diagram(key, j, D.reconstructionsOf(key, j)), rec = dg.rec, shown = !!deps.shownRec && deps.shownRec(key, j) != null;
         const map = SEL.proofGraphTarget(key, j), onMap = R.same(S.selected(), map), any = SEL.proofOnMapShows(D, key, j);
         const diagram = rec ? { label: "Proof graph as diagram", indent: true, checked: shown, run: () => { if (shown) deps.closeGraph(); else { S.select(plain); deps.openGraph(key, j, rec); } } }
-          : { label: "Proof graph as diagram", indent: true, tip: "No reconstruction yet" };
+          : { label: "Proof graph as diagram", indent: true, tip: "No proof graph derived yet" };
         const onTheMap = any ? { label: "Proof graph on the map", indent: true, checked: onMap, preview: onMap ? null : map, run: () => S.select(onMap ? plain : map) }
           : { label: "Proof graph on the map", indent: true, tip: "No statement of the map is used" };
         // a trivial graph has no entry "Proof graph as diagram" unless it is shown (todo B940, decisions 2 a, 5 a)
@@ -96,8 +96,6 @@
     const ctxOf = () => ({
       typeOf: (key) => R.typeOf(MD.lookupAny(key)), counts, kinds: KINDS(), relationKinds: window.RELATION_KINDS || {}, relationKeys: window.RELATION_KIND_KEYS,
       colour: (k) => MD.KIND_COLOUR(k), proofActions, dictionaries, showCard: (t) => S.open({ kind: t.kind, key: t.key }),
-      // "Open in new tab" (todo B996): the address of the selection of the node in a new tab of the browser (area-new-tab.js)
-      newTab: window.AREA_NEW_TAB ? (key) => window.open(window.AREA_NEW_TAB.hashOf(window.AREA_NEW_TAB.nodeSpec({ kind: "node", key })), "_blank") : null,
       defaultKind: () => chosenKind(),
       // the number of nodes "Follow the premises recursively" draws (todo B680; B678.3)
       recursive: (key) => MD.partnersOf(key, "in", "proof").length,

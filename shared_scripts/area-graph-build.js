@@ -37,14 +37,14 @@
     { key: "def", name: "Concepts in definitions", short: "definitions", text: "a concept of X is used in a definition in Y", color: "#d08a2c",
       inside: "def", ends: ["objekt", "objekt"], pair: "Concept → Concept", verb: "in the definition of", out: "Used in definitions", in: "Rests on (concepts in its definition)", weight: true,
       tip: "Joins a concept to every concept whose definition uses it." },
-    { key: "stmt", name: "Concepts in statements", short: "statements", text: "a concept of X occurs in the statement of a theorem of Y", color: "#3f7fbf",
+    { key: "stmt", name: "Concepts in statements", short: "statements", text: "a concept of X occurs in a statement of Y", color: "#3f7fbf",
       inside: "statement", ends: ["objekt", "theorem"], pair: "Concept → Statement", verb: "in the statement of", out: "Used in statements", in: "Rests on (concepts in its statement)", weight: true,
       tip: "Joins a concept to every statement and conjecture that uses it." },
-    { key: "proof", name: "Statements in proofs", short: "proofs", text: "a theorem of X is a premise of a proof of a theorem of Y", color: "#c8485a",
+    { key: "proof", name: "Statements in proofs", short: "proofs", text: "a statement of X is a premise of a proof of a statement of Y", color: "#c8485a",
       inside: "proof", ends: ["theorem", "theorem"], pair: "Statement → Statement", verb: "in a proof of", out: "Used in proofs", in: "Rests on (premises)", weight: true,
       tip: "Joins a statement to every statement whose proof uses it as a premise." },
     // the colour of the chip Method → Statement (area-toolbar-*.js METHOD_COLOUR is the same value)
-    { key: "method", name: "Methods in proofs", short: "methods", text: "a method of X is used in a proof of a theorem of Y", color: "#2e8b57",
+    { key: "method", name: "Methods in proofs", short: "methods", text: "a method of X is used in a proof of a statement of Y", color: "#2e8b57",
       inside: "method", ends: ["method", "theorem"], pair: "Method → Statement", verb: "in a proof of", out: "Used in proofs", in: "Rests on (methods)", weight: false,
       tip: "Joins a method to every statement whose proof uses it." },
     // the kind at theories and programs (todo B314, stage 2; user, 14 November 2026: "X IST WIRKLICH ein X und steht für

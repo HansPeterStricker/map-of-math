@@ -93,7 +93,7 @@
     // list of Explore (n.lists, the collections of the node; a theorem also by its proofs); "any" a member of one of the four
     // lists (todo B759.1.1: "Any prize")
     { key: "prize", name: LABELS.prize, section: "people", applies: ALL, control: "pick",
-      get options() { return prizeOptions(); }, def: "", tip: "Entities named in the citation of a major prize.\nThe prizes honour people, not theorems.",
+      get options() { return prizeOptions(); }, def: "", tip: "Entities named in the citation of a major prize.\nThe prizes honour people, not statements.",
       test: (v, n) => !!n.lists && (v === "any" ? Object.values(PRIZES).some((id) => n.lists.has(id)) : n.lists.has(PRIZES[v])), chip: (v) => (prizeOptions().find(([k]) => k === v) || [v, v])[1] },
     // "Encyclopedia" (key site, todo B759.2.1; user, 10 December 2026, S484: "Statt Wikipedia ein dropbox mit den See
     // also-Quellen", "Any source: ja", "Video bleibt separat"): a page of the node of its own in one of the reference works of the

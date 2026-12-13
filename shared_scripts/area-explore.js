@@ -55,9 +55,9 @@
 
     // ------------------------------------------------------------ state
     const EX = { panel: false, openEntry: null };
-    // at every load of the page (also after "Reset") only "Curated lists" is unfolded (user, 23 November 2026: "Beim allerersten
-    // Öffnen von Explore (auch nach Reset): nur curated lists aufgeklappt"); folding and unfolding holds until the next load
-    const initialClosed = C.groups.map((g) => g.id).filter((id) => id !== "curated");
+    // at every load of the page (also after "Reset") every section is folded (todo B1210; user, 13 December 2026: "Alle Rubriken
+    // am Anfang zugeklappt"); folding and unfolding holds until the next load
+    const initialClosed = C.groups.map((g) => g.id);
     let closed = new Set(initialClosed);
     // the subsections (Pairs, Triples) folded at each load, unfolded one by one (user, 23 November 2026: "Pairs und Triples
     // aufklappbar, am Anfang zugeklappt"); key "<group>:<sub>"
@@ -117,8 +117,9 @@
     const piecesHtml = (ps) => ps.join("");
     // a section per group of collections.js with its entries; empty sections are left out; a folded section shows only its heading.
     // A group with subs (Related areas: Pairs, Triples; todo B518.10) shows each subsection with a small heading and its entries
+    // a group with hidden: true is not offered (todo B1210: prizes, most used, videos); its lists stay for addresses
     function sectionHtml(g) {
-      const es = entriesOf(g);
+      const es = g.hidden ? [] : entriesOf(g);
       if (!es.length) return "";
       const body = g.subs ? g.subs.map((s) => { const ps = es.filter((it) => it.sub === s.id).map(pieceOf), k = g.id + ":" + s.id, so = !closedSubs.has(k); return ps.length ? `<div class="ex-unter"><button class="ex-auf" data-subtoggle="${esc(k)}">${tri(so)}</button><span>${esc(s.title)}</span></div>` + (so ? piecesHtml(ps) : "") : ""; }).join("")
         : piecesHtml(es.map(pieceOf));

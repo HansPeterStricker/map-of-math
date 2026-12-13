@@ -11,7 +11,8 @@
 //                   picture follows once (deps.applyTransition, deps.zEffects) and the address is written (deps.writeHash)
 //     mark(event)   an event for the next settle (event:reveal-theorem, event:reveal-concept)
 //     memo(), adopt(auto)   the memory; adopt takes the memory of an entry of the history, or without one (a link, a
-//                   bookmark) makes every row whose Start holds running without values kept (AREA_ACTIONS.adopt)
+//                   bookmark) makes every row whose Start holds running, with the settings of the start page as the values
+//                   before, so that closing what the link opened shows the start page (AREA_ACTIONS.adopt, todo B1209)
 //   deps: state, Z, applyTransition(r), writeHash(), update(); the facts: roadmap(), multi() ("none", "areas"),
 //         related() (a group of Related areas side by side, todo B641), central() (the list chosen names central
 //         nodes, todo B610.8); the drawing after a change of fields of Z: setAllNodes(on), applyChoice(),
@@ -141,11 +142,25 @@
       if (z.length) zEffects(z);
       if (changed.length) deps.applyTransition({ changed, on, off });
     }
+    // the settings of the start page (START_SHOW and the defaults of area-graph-address.js, area-zoom.js and area-filters.js):
+    // the values before of the rows a link begins (todo B1209); the facts and the settings not named stay as they are
+    function home() {
+      const s = {};
+      GROUPS.forEach((g) => { s["show:" + g] = onOff(g === "statements"); });
+      s.orphans = "off";
+      s.allNodes = "off";
+      s.allEdges = "on";
+      s.imp = String(window.AREA_FILTERS.LEVEL_DEFAULTS.imp);
+      s.diff = String(window.AREA_FILTERS.LEVEL_DEFAULTS.diff);
+      Object.keys(FD).forEach((k) => { s["facet:" + k] = "none"; });
+      s.origin = "none";
+      return s;
+    }
     // unstated: the settings the address does not state (AREA_ACTIONS.adopt, todo B725)
     function adopt(auto, unstated) {
       const rows = (window.AREA_ACTIONS_DATA && window.AREA_ACTIONS_DATA.rows) || [];
       // an event marked while the address was read (an analogy of the address selected) stays for the settle that follows
-      state.auto = auto && Array.isArray(auto.active) ? JSON.parse(JSON.stringify(auto)) : A.adopt(rows, snapshot(), { unstated: unstated || [] });
+      state.auto = auto && Array.isArray(auto.active) ? JSON.parse(JSON.stringify(auto)) : A.adopt(rows, snapshot(), { unstated: unstated || [], home: home() });
     }
     return { snapshot, put, settle, mark: (e) => { event = e; }, memo: () => state.auto, adopt, busy: () => busy, DISPLAY };
   }

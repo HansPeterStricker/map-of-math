@@ -381,7 +381,7 @@
     // there are some)
     function listsOf(folder, ci, split) {
       const I = importantOf(folder, ci, split);
-      return section("Main theorems", nodeList(I.theorems), true) + (split ? section("Conjectures", nodeList(I.conjectures), I.conjectures.length > 0) : "") +
+      return section("Main statements", nodeList(I.theorems), true) + (split ? section("Conjectures", nodeList(I.conjectures), I.conjectures.length > 0) : "") +
         section("Main concepts", nodeList(I.concepts), true) + section("Methods", nodeList(I.methods), I.methods.length > 0) +
         (I.theories.length ? section("Theories", nodeList(I.theories), true) : "");
     }
@@ -411,8 +411,8 @@
       // under "See also"; user, 16 November 2026: "Unter Video expositions nicht nur Theorems and Concepts, sondern auch Theorien!")
       return html + REL.sections(CARD.key) + sourceSections(sourcesInput(CARD.key, e, L.pre, siteEntries(e.name, null, CARD.key)));
     }
-    // The sections of the card of a statement after its head: "Statement", "Original paper", "Written proofs" (every proof without
-    // formalOnly) or at a conjecture "Proof" with its state; "Formalized proofs"; "Used concepts" (todo B1077); "Used in proofs of"; the relations without numbers;
+    // The sections of the card of a statement after its head: "Statement", "Original paper", "Proofs" (every proof with a proof graph,
+    // without formalOnly; todo B1199) or, without one, at a conjecture "Proof" with its state; "Formalized proofs"; "Used concepts" (todo B1077); "Used in proofs of"; the relations without numbers;
     // "References"; "See also" (todo B607.7). Every section only with entries, no number in brackets.
     function statementSections(L, e, out, nodeRefs) {
       const key = CARD.key, AD = window.AREA_DATA.get();
@@ -434,7 +434,16 @@
       // a paper only at a publisher gets the free version a reconstruction B has read, when it is the same paper (equal title)
       const readTexts = RD ? (e.proofs || []).map((q, j) => SRC.proofReference(input, j)).filter((r) => r && r.cite && RD.readerOf(r.cite.url)).map((r) => r.cite) : [];
       const altOf = (c) => { const r = readTexts.find((x) => RD.samePaper(x.title, c.title)); return r ? { url: r.url, title: RF.compact(r) } : null; };
-      if (top.length) main.push(section(top.length > 1 ? "Original papers" : "Original paper", RF.listHtml(top.map((c) => Object.assign({}, c, RD ? { pill: RD.pillHtml(c, altOf(c)), access: RD.accessWords(c, altOf(c)) } : {}))), false, "ik-siehe ik-original", "original"));
+      // one paper without bullet, as the one "Reference" of a proof (todo B1198; user, 13 December 2026: "Original paper ohne bullet
+      // point, wenn es nur eines ist")
+      const one = (html, n) => (n === 1 ? html.replace('class="ik-liste ik-refs"', 'class="ik-liste ik-refs ik-einzel"') : html);
+      if (top.length) main.push(section(top.length > 1 ? "Original papers" : "Original paper", one(RF.listHtml(top.map((c) => Object.assign({}, c, RD ? { pill: RD.pillHtml(c, altOf(c)), access: RD.accessWords(c, altOf(c)) } : {}))), top.length), false, "ik-siehe ik-original", "original"));
+      // only proofs with a proof graph stand under "Proofs" (todo B1199; user, 13 December 2026: "Proofs ohne Graph sollen komplett
+      // verschwinden. Rubrik Proofs ohne Einträge soll fehlen (keine falschen Erwartungen machen)"; decision 1 a: what stood only
+      // in such a proof is not shown elsewhere): a graph is what "Proof graph" or "On the map" of the proof shows
+      // (AREA_INFOCARD_PROOF.diagram, the one rule of the card), a trivial graph included
+      const withGraph = (q, j) => q.formalOnly !== true && !!window.AREA_INFOCARD_PROOF.diagram(key, j, recs(j)).rec;
+      let written = "";
       if (proofs.length) {
         // every proof with its name, difficulty, persons and year, folded on its own and closed at first (todos B380,
         // B584: a click on the name only unfolds); the one whose graph the window shows highlighted (todo B162)
@@ -463,9 +472,11 @@
               reference: SRC.proofReference(input, j), formalization: FORMAL.oneToOne(e, q),
               uses: AD.proofUsedBy(key, j), assumes: AD.conditionalOfProof(key, j), graphControls: !additional }) + `</details></li>`;
         };
-        const written = proofs.map((q, j) => (q.formalOnly === true ? "" : one(q, j))).join("");
-        if (written) main.push(section("Proofs", /* not "Written proofs": a proof may have no text linked (user, 23 November 2026, S206: "A wie empfohlen") */ `<ul class="ik-beweisliste">${written}</ul>`, true, "", "written-proofs"));
-      } else if (e.kind === "conjecture") main.push(section("Proof", REL.stateLine(key), true));
+        written = proofs.map((q, j) => (withGraph(q, j) ? one(q, j) : "")).join("");
+      }
+      if (written) main.push(section("Proofs", /* not "Written proofs": a proof may have no text linked (user, 23 November 2026, S206: "A wie empfohlen") */ `<ul class="ik-beweisliste">${written}</ul>`, true, "", "written-proofs"));
+      // a conjecture without a proof with graph shows its state as a conjecture without proofs does (todo B1199)
+      else if (e.kind === "conjecture") main.push(section("Proof", REL.stateLine(key), true));
       // the formalizations that prove the statement at least in part; every entry of the data, none merged, each a closed fold
       // of its own (todo B625)
       const F = FORMAL.entries(e, key);

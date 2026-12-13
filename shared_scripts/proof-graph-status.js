@@ -1,8 +1,9 @@
 // The status box of a proof graph (todo B647.4; plan reports/B647 2026-11-23 Statusbox/plan.md, E1 to E5; sketch
 // skizzen/B647 2026-11-23 1230 Statusbox.html): the level a reconstruction has reached, its colour, the headline (the origin)
 // and one line on the state of the check (todo B692.1), and the details, computed from the data alone (statusOf), and the one
-// drawer of the mark and of the short box (shortBoxHtml, noneBoxHtml, markHtml) for the info card (since todo B987 only the box
-// of a proof without reconstruction; bareTip gives the tooltip of the graph sign after a proof's name, todo B1027) and the comparison window (R3). In the proof window the card "About this proof
+// drawer of the mark (markHtml) for the comparison window (R3); bareTip gives the tooltip of the graph sign after a proof's
+// name on the info card (todo B1027). The short box is gone: since todo B987 the card drew only the grey box of a proof without
+// reconstruction, and since todo B1199 the card shows no such proof. In the proof window the card "About this proof
 // graph" (area-about-card.js, todo B957) shows the headline, the line of the check and the details; the box there is gone.
 //
 // Levels (E1): old (A′, grey), A (red), Bold (B′), B, Bunclear, Bfix, Bredo, Bok (all yellow), H (green), BP (blue: the
@@ -20,7 +21,6 @@
   // check, one per level (statusOf may make it more precise: two other AIs, the name of the human, the steps formalized); only
   // where a check happened (todo B692.12; user, 24 November 2026, S245: "Unterzeile der Statusbox kann fehlen"): none at old, A,
   // B and an older reading without a check of its quotes.
-  // "none" is the box of a proof without any reconstruction (noneBoxHtml; todo B692, addendum b).
   // todo B905 (user, 30 November 2026: "Derived from a reference -> … reference text")
   const REF = "Derived from a reference text by AI";
   const LEVELS = {
@@ -34,7 +34,6 @@
     Bok: { colour: "yellow", head: REF, sub: "Confirmed against the reference by another AI" },
     H: { colour: "green", head: REF, sub: "Approved by a human" },
     BP: { colour: "blue", head: "Translated from a Lean blueprint", sub: "" },
-    none: { colour: "grey", head: "Proof idea and graph not yet derived by AI", sub: "" },
   };
   // the state of the formalization of a blueprint item in words (PROOF_VARIANTS.LEAN_STATES)
   const LEAN_WORDS = { mathlib: "In Mathlib", complete: "Proof formalized with all its steps", proved: "Proof formalized", defined: "Definition formalized",
@@ -180,32 +179,13 @@
     const esc = o.esc;
     return `<span class="ps-top ps-c-${s.colour}"><span class="ps-mark" title="${esc(bareTip(s))}"></span><span class="ps-head">${esc(s.head)}</span></span>`;
   }
-  // the headline inside a box: no mark, the coloured left edge of the box shows the colour (user, 24 November 2026, S228:
-  // "Balken nicht wiederholen, am Rahmen genügt")
-  function headHtml(s, o) {
-    return `<span class="ps-top ps-c-${s.colour}"><span class="ps-head">${o.esc(s.head)}</span></span>`;
-  }
-  // the line of the check below the headline (todo B692.1): on the info card very small, in the proof window small (CSS)
-  const subHtml = (s, o) => (text(s.sub) ? `<div class="ps-line">${o.esc(s.sub)}</div>` : "");
-  // the short box: the headline and the line of the check, without the details (the info card below "Show proof graph"; user,
-  // 24 November 2026, S228: "Erklärung im selben Kasten wie auf der Beweis-Karte (nur ohne … Details)"; todo B692.1: "Unterzeile
-  // (auf Infokarte tiny …)")
-  function shortBoxHtml(s, o) {
-    return s ? `<div class="ps-box ps-short ps-c-${s.colour}">` + headHtml(s, o) + subHtml(s, o) + `</div>` : "";
-  }
-  // the box of a proof without any reconstruction (todo B692, addendum b; user, 24 November 2026, S243: "im selben Stil wie die
-  // Statusbox (Farbe grau, stimmt schon)"): the short box of the level "none"
-  function noneBoxHtml(o) {
-    const L = LEVELS.none;
-    return shortBoxHtml({ level: "none", colour: L.colour, head: L.head, sub: L.sub }, o);
-  }
   // the tooltip of the graph sign of the info card (todo B941, B1027)
   // what names the object ("Proof graph", "Proof idea"), the origin follows in small letters, without the line of the check
   // (todo B1037; user, 7 December 2026: "ohne \"Confirmed...\" Aber: \"Proof graph derived ...\" bzw. \"Proof idea derived...\"")
   function bareTip(s, what) {
     return /^Proof /.test(s.head) ? s.head : (what || "Proof graph") + " " + s.head.charAt(0).toLowerCase() + s.head.slice(1);
   }
-  const PROOF_GRAPH_STATUS = { LEVELS, LEAN_WORDS, statusOf, shortBoxHtml, noneBoxHtml, markHtml, bareTip, openPoints };
+  const PROOF_GRAPH_STATUS = { LEVELS, LEAN_WORDS, statusOf, markHtml, bareTip, openPoints };
   if (typeof window !== "undefined") window.PROOF_GRAPH_STATUS = PROOF_GRAPH_STATUS;
   if (typeof module !== "undefined") module.exports = PROOF_GRAPH_STATUS;
 })();

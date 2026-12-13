@@ -62,7 +62,7 @@
     }
     function stateLine(key) {
       const s = D().conjectureState(key);
-      if (s === "refuted") return `<p class="ik-zeile"><b>Refuted:</b> a theorem gives a counterexample or proves the negation (see “Refuted by”); the conjecture stays a conjecture.</p>`;
+      if (s === "refuted") return `<p class="ik-zeile"><b>Refuted:</b> a statement gives a counterexample or proves the negation (see “Refuted by”); the conjecture stays a conjecture.</p>`;
       if (s === "partly") return `<p class="ik-leise">Open: a conjecture with partial results (see “Partly proved by”).</p>`;
       return `<p class="ik-leise">Open: a conjecture.</p>`;
     }

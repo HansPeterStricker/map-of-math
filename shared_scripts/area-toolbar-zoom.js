@@ -230,14 +230,8 @@
       // the button Areas (todo B184: changed only by setShow, the address by areasOffByDefault)
       const abt = api.controls.querySelector("button[data-areas]");
       if (abt) abt.classList.toggle("an", !state.areasOff);
-      // its check box "Show nodes" in the panel Areas (todo B477, B873)
-      const abx = api.controls.querySelector("#c-areas");
-      if (abx) {
-        // while a kind of nodes is shown the check box has no effect: drawn back and disabled (todo B494, rule 5)
-        const lock = SHOW_RULES.kindShown(state), lb = abx.closest("label");
-        abx.checked = !state.areasOff; abx.disabled = lock;
-        if (lb) lb.classList.toggle("zurueck", lock);
-      }
+      // no check box "Show nodes" in the panel Areas (removed with todo B1203; user, 13 December 2026: "Show nodes in Areas weg!"):
+      // the points of the areas follow areasOffByDefault and the address (areas=0|1)
       // "Show all nodes" (todo B447) after Z.allNodes, also when the address set it
       const all = api.controls.querySelector("button[data-allnodes]");
       if (all) all.classList.toggle("an", !!Z.allNodes);

@@ -634,7 +634,7 @@
       return {
         root: view.root, name: t.name, kind: t.kind,
         proofs: ps.map((p, i) => ({ name: p.name, on: act(view.root) === i })),
-        why, stat: why || `${view.nodes.size} theorems, ${view.depth} levels`,
+        why, stat: why || `${view.nodes.size} statements, ${view.depth} levels`,
         nodes: view.nodes.size, depth: view.depth, stepOn, stepLevel: Math.min(stepLevel, view.depth),
       };
     }

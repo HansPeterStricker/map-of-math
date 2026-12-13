@@ -206,7 +206,7 @@
         return window.NODE_DRAW.symbolHtml(r.kind, (a && a.color) || "#9a9285");
       };
       CMP.show({ title: "Comparison",
-        sub: `<div class="vf-zeile">Theorem: ${richHtml(t0.name)}</div><div class="vf-zeile">Proof: ${richHtml(proofName(t0, p.proof))}</div>` + window.PROOF_GRAPH_STATUS.markHtml(st, { esc }),
+        sub: `<div class="vf-zeile">Statement: ${richHtml(t0.name)}</div><div class="vf-zeile">Proof: ${richHtml(proofName(t0, p.proof))}</div>` + window.PROOF_GRAPH_STATUS.markHtml(st, { esc }),
         html: PC.introHtml(matrix, { esc }) + PC.tableHtml(matrix, { esc, rich: richHtml, symbol }), beside: WIN.rect() });
     }
     // a theorem without proof that a theory assumes says so (todo B333): "Axiom of ZF, ZFC: no proof"
@@ -314,7 +314,7 @@
       if (record) record(treeModel.cardKeyOf(p.root), p.proof);
       // The index lets the model identify the proofs it reads, including proofs in other areas.
       const model = treeModel.modelOf(p.root, p.proof, p.rec, { open: p.open || [], closed: p.closed || [] }, record);
-      if (model && loadProofData(p, needed, { title: "Theorem: " + richHtml(t0.name), sub: subLine(t0, p, "", ""), back: RULES.canBack(p) }, [model])) return false;
+      if (model && loadProofData(p, needed, { title: "Statement: " + richHtml(t0.name), sub: subLine(t0, p, "", ""), back: RULES.canBack(p) }, [model])) return false;
       if (!model) { stopWheel(); view = null; WIN.world.innerHTML = ""; WIN.steps(null); return; }
       // the parts (E4): a graph with fewer than two parts has no P-Graph
       const P0 = SC.parts(model), P = P0 && P0.names.length >= 2 ? P0 : null;
@@ -330,7 +330,7 @@
       const sub = Q && p.sections[1] && Q.names.includes(p.sections[1]) ? p.sections[1] : null, sec = top ? SC.pathOf(top, sub) : null;
       const OPS = pointsOf(model, C, P);
       const kind = !P ? "all" : !top || (Q && !sub) ? "parts" : "steps", pic = pictureFor(p, model, C, P, kind, sec, OPS.marks);
-      const head = (lv) => WIN.head({ title: "Theorem: " + richHtml(t0.name), sub: subLine(t0, p, lv ? lv.refText : "", top ? "Section: " + [P.title(top)].concat(sub ? [Q.title(sub)] : []).join(" › ") : "", lv ? lv.read : null, model.rec), about: lv ? lv.about : "", back: RULES.canBack(p),
+      const head = (lv) => WIN.head({ title: "Statement: " + richHtml(t0.name), sub: subLine(t0, p, lv ? lv.refText : "", top ? "Section: " + [P.title(top)].concat(sub ? [Q.title(sub)] : []).join(" › ") : "", lv ? lv.read : null, model.rec), about: lv ? lv.about : "", back: RULES.canBack(p),
         tools: lv ? toolsOf(p, model) : null, legend: lv && window.PROOF_GRAPH_LEGEND ? legendOf(model, kind, P, OPS) : "" });
       // the arrangement is not yet there: the head and an empty picture under the progress wheel
       if (!pic) { view = null; WIN.world.innerHTML = ""; WIN.steps(null); head(null); return; }

@@ -241,7 +241,7 @@
     // name and tip of each kind from the one table KINDS (todo B1121, decision 4 a)
     TB.block("Meaning of the kinds", G.KINDS.map((k) => `<span><i style="background:${k.color}"></i><b>${esc(k.name)}:</b> ${esc(k.tip)}</span>`), { closed: true }) +
     TB.block("Points, bands and colours", [
-      `<span class="hinweis">Each point is an area of these graphs or, at the level of MSC classes, one of its classes (the first MSC class of a concept or theorem); its size grows with the number of its concepts and theorems.</span>`,
+      `<span class="hinweis">Each point is an area of these graphs or, at the level of MSC classes, one of its classes (the first MSC class of a concept or statement); its size grows with the number of its concepts and statements.</span>`,
       `<span class="hinweis">A band leads from X to Y when Y uses X. It is wide at X and narrow at Y; its width grows with the number of single edges (square root).</span>`,
       `<span><i style="background:color-mix(in srgb, #9a9286 22%, #fbfaf6);border:2px solid #9a9286"></i>Grey, pale inside: an MSC main class without a folder of these graphs; its concepts and theorems stand provisionally in other folders. They show where folders are missing.</span>`,
       `<span class="hinweis">A click on a point marks it with its neighbours and lists the connections in the panel, each with its single edges. A click on a band or on a number of the table marks that connection. A click beside the points clears the marking.</span>`,
@@ -284,6 +284,8 @@
     markSelection: () => { if (state.layout === "e2") drawBands(); update(); }, syncLegend: () => LG.syncLegend(),
     // the whole legend folded or open ("On the map", todo B902)
     legendFolded: () => LG.folded(), setLegendFolded: (on) => LG.setFolded(on),
+    // the names of the areas placed again (once per frame), after a new decision of the nodes of the map (area-map-nodes.js)
+    scheduleDeclutter,
     dragged, fit, home, frame, scale, sizes: SZ, rest: GV.rest, getView, setView, zoomReference, controls: TB.controls, panel, refresh: (parts) => refresh(parts), areaTip, tipSoon, tipMove, tipOff, bandList, placeBands, bandCounts,
     // the areas with a folder in the order of the legend, and the legend drawn again (the multiple selection, todo B102)
     areaOrder: () => GROUPS.areas.filter((g) => g.F && !g.F.gray).flat().filter((u) => u.folder).map((u) => u.key),
