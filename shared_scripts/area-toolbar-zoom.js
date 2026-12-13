@@ -282,7 +282,7 @@
       // (area-map-nodes.js)
       const pic = document.querySelector("svg.area-graph");
       const pointsOff = !SHOW_RULES.areaPointsShown(state);
-      if (pic) { pic.classList.toggle("ohne-gebietsknoten", pointsOff); pic.classList.toggle("gebietsnamen-ohne-knoten", pointsOff && !Z.folder); pic.classList.toggle("fokus-knoten", !!Z.folder && SHOW_RULES.areasFaint(state, Z.folder)); pic.classList.toggle("tg-knoten-an", window.AREA_SHOW_RULES.subareaNodesShown(state)); pic.classList.toggle("tg-nur-namen", window.AREA_SHOW_RULES.subareaNamesOnly(state) && !Z.folder); }
+      if (pic) { pic.classList.toggle("ohne-gebietsknoten", pointsOff); pic.classList.toggle("gebietsnamen-ohne-knoten", pointsOff); pic.classList.toggle("fokus-knoten", !!Z.folder && SHOW_RULES.areasFaint(state, Z.folder)); pic.classList.toggle("tg-knoten-an", window.AREA_SHOW_RULES.subareaNodesShown(state)); pic.classList.toggle("tg-nur-namen", window.AREA_SHOW_RULES.subareaNamesOnly(state) && !Z.folder); }
       // the road map view (todo B490.8, B667): in the panel Experimental background, form of the borders, gap and cells have no
       // effect there, because the ground replaces them; "Show borders" draws the borders of the diagram on the ground;
       // everything else acts as in the diagram

@@ -437,7 +437,10 @@
         for (const g of [u.g, u.g.standIn]) {
           if (!g || !g.isConnected) continue;
           g.querySelectorAll(":scope > .form, :scope > .symbol-mark").forEach((e) => e.setAttribute("transform", transform));
-          g.querySelectorAll(":scope > text").forEach((t) => {
+          // the names placed inside their regions (class gebietsnamen-ohne-knoten) belong to placeAreaNames of area-graph-view.js,
+          // which moves them by a transform of their own: not touched here (todo B1220; until then a later zoomStyle without a new
+          // placement wrote translate(0,0) over that place, and the name stood at its point, outside the picture or under a panel)
+          if (!svg.classList.contains("gebietsnamen-ohne-knoten")) g.querySelectorAll(":scope > text").forEach((t) => {
             const x = +t.getAttribute("x") || 0, y = +t.getAttribute("y") || 0;
             t.setAttribute("transform", kp === 1 ? "" : `translate(${(x * (kp - 1)).toFixed(2)},${(y * (kp - 1)).toFixed(2)})`);
           });
