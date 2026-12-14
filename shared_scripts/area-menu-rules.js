@@ -101,7 +101,9 @@
     ] : [["Edges", edges]];
     sections.push(["Relations", relations]);
     if (type === "statement" && ctx.proofActions) {
-      sections.push(["Proofs", ctx.proofActions(target.key).flatMap((p) => [{ heading: p.name }, ...p.items])]);
+      // a proof without an entry (trivial graph and trivial graph on the map, todo B1253) has no heading either
+      const pr = ctx.proofActions(target.key).filter((p) => p.items.length).flatMap((p) => [{ heading: p.name }, ...p.items]);
+      if (pr.length) sections.push(["Proofs", pr]);
     }
     // "Show info card" first in the menu of an area, subarea or group, with the hint "Double-click" (todo B1144); not in the menu
     // of a node, whose click opens its card (todo B1154; user, 11 December 2026: "SHOW INFO CARD für Knoten wieder rausnehmen");

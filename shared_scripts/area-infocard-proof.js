@@ -173,10 +173,13 @@
     // a trivial graph has no part "Diagram" (todo B940, decision 2 a), unless the window shows it (an older address with rec=,
     // decision 5 a), so that the part shown can end it; without a reconstruction none either (the card shows no such proof,
     // todo B1199)
-    const graphSwitch = (tkey, j, d, map) =>
-      `<div class="ik-graph-zeile"><span class="ik-umschalter" role="group" aria-label="Proof graph">` +
-      (!d.rec || (d.trivial && shown(j) == null) ? "" : part("diagram", tkey, j, d.rec, shown(j) != null, "", GRAPH_SIGN, "Proof graph")) +
-      part("map", tkey, j, null, map && onMap(j), map ? "" : "No statement of the map is used", MAP_SIGN(), "On the map") + `</span></div>`;
+    // "On the map" only when its graph on the map is not trivial (map, AREA_SELECTION.proofOnMapShows; todo B1253, decisions
+    // 1 b, 2 a), or while it is shown, so that the part can end it; without either part no row
+    const graphSwitch = (tkey, j, d, map) => {
+      const g = !d.rec || (d.trivial && shown(j) == null) ? "" : part("diagram", tkey, j, d.rec, shown(j) != null, "", GRAPH_SIGN, "Proof graph");
+      const m = map || onMap(j) ? part("map", tkey, j, null, onMap(j), "", MAP_SIGN(), "On the map") : "";
+      return g || m ? `<div class="ik-graph-zeile"><span class="ik-umschalter" role="group" aria-label="Proof graph">` + g + m + `</span></div>` : "";
+    };
     // an entry without a node: its name in grey, its statement in the tooltip; a statement with the light grey circle before it
     const unlinked = (name, statement, sym) => (sym ? kindSymbol("unlinked", UNLINKED) : "") + `<span class="ik-leise"${statement ? ` title="${esc(plain(statement))}"` : ""}>${richHtml(RF.capLine(name || "unnamed"))}</span>`;
     const listOf = (xs, attrs) => `<div class="ik-liste"${attrs || ""}>${window.AREA_TIP.more(xs.map((x) => `<div class="ik-eintrag">${x}</div>`))}</div>`;

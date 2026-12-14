@@ -12,6 +12,13 @@
 //     depth     the longest chain of own squares (1 = one step from the premises to the theorem)
 //     nodes     all nodes of the initial graph; cards: the cards the proof window draws (one per result)
 //   isTrivial(r)               T3 or T5 (decision 1 a)
+//   mapMeasure(P)              the same measure on the proof graph on the map (P of AREA_DATA.proofOnMap): prem the
+//                              premises it draws (statements and concepts, not the methods), unfolded those of them joined
+//                              to another premise rather than to the theorem alone (the recursive premises the map shows)
+//   mapTrivial(P)              the graph on the map is trivial: at most 3 premises and none unfolded, the counterpart of T1
+//                              and T3 on the map (todo B1253; user, 14 December 2026: "insbesondere nicht, wenn es nur 1-3
+//                              unmittelbare Prämissen und keine rekursiven Prämissen gibt … dasselbe Komplexitätsmaß"); then
+//                              "On the map" is not offered
 //   shownRec(items)            the reconstruction "Diagram" opens: with B, BP or A the best graph (PROOF_VARIANTS.bestGraph,
 //                              which can put B′ in place of B), else null (A′ never; todo B977)
 //   ofProof(root, i, o)        { rec, trivial, size } of the graph "Diagram" opens for proof i of root, null without one;
@@ -31,6 +38,11 @@
     T5: { text: "at most 4 cards in the initial picture", test: (r) => r.cards <= 4 },
   };
   const isTrivial = (r) => !!r && (THRESHOLDS.T3.test(r) || THRESHOLDS.T5.test(r));
+  function mapMeasure(P) {
+    const ps = list(P && P.partners).filter((p) => p[1] !== "method");
+    return { prem: ps.length, unfolded: ps.filter((p) => list(p[2]).some((u) => u !== P.root)).length };
+  }
+  const mapTrivial = (P) => { const r = mapMeasure(P); return r.prem <= 3 && r.unfolded === 0; };
   function shownRec(items) {
     items = list(items);
     if (!items.some((x) => HAS_GRAPH.has(x.key))) return null;
@@ -93,5 +105,5 @@
     const cardKey = (k) => { const x = k.indexOf(":"), b = D.areaOfFolder(k.slice(0, x)); return "t|" + (b ? b.prefix : k.slice(0, x)) + ":" + k.slice(x + 1); };
     return ofProof(a.folder + ":" + mm[2], j, { recsOf: (k, i) => D.reconstructionsOf(cardKey(k), i) });
   }
-  W.PROOF_GRAPH_SIZE = { THRESHOLDS, measure, isTrivial, shownRec, ofProof, ofCard };
+  W.PROOF_GRAPH_SIZE = { THRESHOLDS, measure, isTrivial, mapMeasure, mapTrivial, shownRec, ofProof, ofCard };
 })();

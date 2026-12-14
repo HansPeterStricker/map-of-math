@@ -31,9 +31,13 @@
   const same = (a, b) => !!a && !!b && a.kind === b.kind && a.key === b.key && dirOf(a) === dirOf(b) && !!a.bands === !!b.bands && (a.pair || null) === (b.pair || null) && (a.via || null) === (b.via || null) && recOf(a) === recOf(b);
   // "Proof graph on the map" of proof j of the statement key (todo B680): the one form of this target (context menu and card)
   const proofGraphTarget = (key, j) => Object.assign({ kind: "node", key, dir: "in", rec: true }, +j > 0 ? { proof: +j } : {});
-  // whether "On the map" of proof j has a node to show (D the api of AREA_DATA, proofOnMap): the part "On the map" of the card
-  // and the entry "Proof graph on the map" of the context menu are grey otherwise (todo B977)
-  const proofOnMapShows = (D, key, j) => { const P = D && D.proofOnMap(key, j); return !!P && P.nodes.length > 0; };
+  // whether "On the map" of proof j is offered (D the api of AREA_DATA, proofOnMap): its graph on the map is not trivial
+  // (PROOF_GRAPH_SIZE.mapTrivial, the one rule; todo B1253, decision 1 b); otherwise the part "On the map" of the card and the
+  // entry "Proof graph on the map" of the context menu are missing (decision 2 a), unless that graph is shown
+  const proofOnMapShows = (D, key, j) => {
+    const P = D && D.proofOnMap(key, j), PS = (typeof window !== "undefined" ? window : globalThis).PROOF_GRAPH_SIZE;
+    return !!P && P.nodes.length > 0 && !(PS && PS.mapTrivial(P));
+  };
   // the kind a target shows: its via, else the kind chosen in the toolbar (todo B487, P1)
   const viaOf = (t, chosen) => (t && t.via) || chosen;
   // a click on t: on another object or with the other direction t is selected; on the same object with the same direction

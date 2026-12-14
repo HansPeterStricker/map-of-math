@@ -81,10 +81,10 @@
         const map = SEL.proofGraphTarget(key, j), onMap = R.same(S.selected(), map), any = SEL.proofOnMapShows(D, key, j);
         const diagram = rec ? { label: "Proof graph as diagram", indent: true, checked: shown, run: () => { if (shown) deps.closeGraph(); else { S.select(plain); deps.openGraph(key, j, rec); } } }
           : { label: "Proof graph as diagram", indent: true, tip: "No proof graph derived yet" };
-        const onTheMap = any ? { label: "Proof graph on the map", indent: true, checked: onMap, preview: onMap ? null : map, run: () => S.select(onMap ? plain : map) }
-          : { label: "Proof graph on the map", indent: true, tip: "No statement of the map is used" };
+        // a trivial graph on the map has no entry "Proof graph on the map" unless it is shown (todo B1253, decision 2 a)
+        const onTheMap = any || onMap ? { label: "Proof graph on the map", indent: true, checked: onMap, preview: onMap ? null : map, run: () => S.select(onMap ? plain : map) } : null;
         // a trivial graph has no entry "Proof graph as diagram" unless it is shown (todo B940, decisions 2 a, 5 a)
-        return { name: p.name || "Proof " + (j + 1), items: dg.trivial && !shown ? [onTheMap] : [diagram, onTheMap] };
+        return { name: p.name || "Proof " + (j + 1), items: (dg.trivial && !shown ? [] : [diagram]).concat(onTheMap ? [onTheMap] : []) };
       });
     }
     // the dictionaries of a node or theory (todo B486): their entry opens the card of the analogy
