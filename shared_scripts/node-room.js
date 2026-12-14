@@ -62,7 +62,8 @@
   // todos B235, B241, B257: user, 7 November 2026: "Beim Zoomen werden jederzeit so viele Knoten angezeigt wie gut Platz haben,
   // bei gewählter Knoten- und Schriftgröße"). In the order of the decision (keep first; with a kind switched on (links) the
   // candidates joined by an edge of the kind chosen to another candidate, and the partners of a candidate shown at once after
-  // it; then the more important first, then by ord) a candidate shows if (1) its shape overlaps no shape and no name of a
+  // it; then the signs of proof graphs by the colour of their graph, green, yellow, blue, red, grey, every other node as yellow
+  // (sgn, todo B1252); then the more important first, then by ord) a candidate shows if (1) its shape overlaps no shape and no name of a
   // candidate shown (touching allowed) and (2) its whole name, else its short form, stands free at one of its places (namePlaces): inside the
   // frame, over none of the boxes taken (names of areas, subareas and marks, frame.blocks; never the panels over the picture, todo B1148) and
   // over no name and no shape of a candidate shown. The name then stands at that place. Which free place: in the order of
@@ -111,7 +112,7 @@
     if (links) cands.forEach((c) => { if (c.key != null && c.linkable !== false) byKey.set(c.key, c); });
     const partners = (c) => { const L = links && links.get(c.key), P = []; if (L) L.forEach((k) => { const q = byKey.get(k); if (q && q !== c) P.push(q); }); return P; };
     const lk = new Map(cands.map((c) => [c, links && c.linkable !== false && partners(c).length ? 1 : 0]));
-    const rank = (p, q) => (q.keep ? 1 : 0) - (p.keep ? 1 : 0) || (q.first ? 1 : 0) - (p.first ? 1 : 0) || lk.get(q) - lk.get(p) || q.imp - p.imp || p.ord - q.ord;
+    const rank = (p, q) => (q.keep ? 1 : 0) - (p.keep ? 1 : 0) || (q.first ? 1 : 0) - (p.first ? 1 : 0) || lk.get(q) - lk.get(p) || (q.sgn || 4) - (p.sgn || 4) || q.imp - p.imp || p.ord - q.ord;
     const order = cands.slice().sort(rank), done = new Set();
     // The rivals of the names: every candidate with its shape and the boxes of its name at all its places (reach: their
     // hull), in one grid per importance 1 to 5, so that a name of c reads only the levels of its rivals; a grid is built
@@ -231,7 +232,7 @@
       const z = ZS[i], G = growthAt(z), font = input.font1 * G.f;
       const cands = U.map((u) => {
         const r = u.grow ? u.r1 * G.g : u.r1, ring = input.ringOf && u.grow ? input.ringOf(u.imp, r) : 0;
-        const c = { u, id: u.id, key: u.key, kind: u.kind, ext: u.ext || 0, imp: u.imp, ord: u.ord, linkable: u.linkable, keep: !!u.keep, first: !!u.first, always: !!u.always, obstacle: !!u.obstacle,
+        const c = { u, id: u.id, key: u.key, kind: u.kind, ext: u.ext || 0, imp: u.imp, sgn: u.sgn, ord: u.ord, linkable: u.linkable, keep: !!u.keep, first: !!u.first, always: !!u.always, obstacle: !!u.obstacle,
           x: u.X * z, y: u.Y * z, r, ring, m: u.m || null, m1: u.m1 || null, nameCls: u.nameCls, nameSvg: u.nameSvg, label: u.label, labelShort: u.labelShort,
           places: namePlaces(ring || r, G.f, { ext: u.ext || 0 }) };
         if (u.always || !sides.has(u.id)) return c;

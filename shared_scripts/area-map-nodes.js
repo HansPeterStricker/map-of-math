@@ -405,10 +405,12 @@
           if (!d) return;
           // a sign of a proof graph has one size, large enough to be seen: importance 4 for its radius, room and level (todo B1234;
           // user, 14 December 2026: "Symbole sind jetzt schlecht zu erkennen. War vorher besser. Alle gleiche größe")
-          const impBase = nodeImportance(folder, id, D0), imp = drawKindAt(d, d.kind || p.vn.kind) === "proof-graph" ? SIGN_IMP : impBase;
+          // imp: the importance of the statement (room, order, filter, tooltip) for every kind drawn; size: the size drawn, the one
+          // size SIGN_IMP for a sign (todo B1250: until then the sign took importance 4 for everything, so FLT lost its priority)
+          const imp = nodeImportance(folder, id, D0), size = drawKindAt(d, d.kind || p.vn.kind) === "proof-graph" ? SIGN_IMP : imp;
           // the kind of the data first, so that a new kind needs no new layouts (7 November 2026)
           // kind the kind of the data (menus, filters), dk the kind drawn (todo B371.7: a theorem with a claimed proof)
-          const kind = d.kind || p.vn.kind, dk = drawKindAt(d, kind), rg = rMed * IMP_FACTOR[imp - 1];
+          const kind = d.kind || p.vn.kind, dk = drawKindAt(d, kind), rg = rMed * IMP_FACTOR[size - 1];
           // not appended: a node hangs in MN.g only while it is shown (updateMapNodes; todo B168: the hidden nodes, about
           // 21 800 elements, made every change of style cost about 40 ms)
           const nkey = (isT(id) ? "t|" : "c|") + (window.AREA_DATA.hasPrefix(isT(id) ? id.slice(2) : id) ? (isT(id) ? id.slice(2) : id) : (areaOf(folder) || {}).prefix + ":" + (isT(id) ? id.slice(2) : id));
@@ -417,14 +419,14 @@
           // every other kind in the colour of its area and the size of its importance; updateMapNodes takes it when the kind drawn
           // changes without a new layout (button Proofs on or off), so that the picture is the same as after a fresh drawing (todo
           // B1250; until then the signs kept the colours and sizes of the statements and the statements those of the signs, S547, S548)
-          const look = (k) => { const im = k === "proof-graph" ? SIGN_IMP : impBase; return { imp: im, rg: rMed * IMP_FACTOR[im - 1], paint: window.NODE_DRAW.proofSignPaint(k, nkey) || window.NODE_DRAW.paint({ kind: k, base, t, depth: p.vn.depth, maxDepth: V.maxDepth }) }; };
+          const look = (k) => { const sz = k === "proof-graph" ? SIGN_IMP : imp; return { size: sz, rg: rMed * IMP_FACTOR[sz - 1], paint: window.NODE_DRAW.proofSignPaint(k, nkey) || window.NODE_DRAW.paint({ kind: k, base, t, depth: p.vn.depth, maxDepth: V.maxDepth }) }; };
           const paint = look(dk).paint;
-          const gi = window.NODE_DRAW.drawNode(null, { cls: "mk-knoten stufe-" + imp, data: { key: nkey }, kind: dk, r: rg, fill: paint.fill, rim: paint.rim, inner: true });
+          const gi = window.NODE_DRAW.drawNode(null, { cls: "mk-knoten stufe-" + size, data: { key: nkey }, kind: dk, r: rg, fill: paint.fill, rim: paint.rim, inner: true });
           const sh = gi.firstChild;
           signClass(gi, paint);
           // the area is no longer opened by a click on a node
           wireNode(gi, nkey, { isTheorem: isT(id), tip: () => { const ci = p.vn.cls, cn = ci != null && P0.classes[ci] ? P0.classes[ci].name : ""; return entityTip(d.name, folder, cn, dk, imp, d, nkey); } });
-          MN.items.push({ ci: p.vn.cls, cn: p.vn.cls != null && P0.classes[p.vn.cls] ? P0.classes[p.vn.cls].name : "", g: gi, sh, A, x: p.x, y: p.y, rg, imp, diff: ((window.NODE_SHAPES.difficulty(d) || {}).d || 0), kind, dk, paint, look, grp: isT(id) ? "theorems" : "concepts", name: d.name, text: null, rs: 0, key: gi.dataset.key });
+          MN.items.push({ ci: p.vn.cls, cn: p.vn.cls != null && P0.classes[p.vn.cls] ? P0.classes[p.vn.cls].name : "", g: gi, sh, A, x: p.x, y: p.y, rg, imp, size, diff: ((window.NODE_SHAPES.difficulty(d) || {}).d || 0), kind, dk, paint, look, grp: isT(id) ? "theorems" : "concepts", name: d.name, text: null, rs: 0, key: gi.dataset.key });
         });
       });
       // the nodes of each area, the most important first (within a level in the order of the layout)
@@ -482,6 +484,11 @@
       [...g.classList].filter((c) => c.startsWith("ps-c-")).forEach((c) => g.classList.remove(c));
       if (paint && paint.colour) g.classList.add("ps-c-" + paint.colour);
     }
+    // the priority of a sign of a proof graph among the candidates for room, before importance (todo B1250; user, 14 December
+    // 2026, S550: "Gelb hat Vorrang vor Rot"): the order of the signs (green, yellow, blue, red, grey) of AREA_INFOCARD_PROOF;
+    // every other node counts as yellow, so that it ranks with the signs of read texts by its importance
+    const SIGN_RANK = { green: 5, yellow: 4, blue: 3, red: 2, grey: 1 };
+    const signRank = (it) => (it.paint && it.paint.colour ? SIGN_RANK[it.paint.colour] || 1 : 4);
     function updateMapNodes() {
       if (!MN.g) return;
       // the kind drawn at the year of the timeline (todo B470) and with what counts as proved (todo B610.11): a theorem not yet
@@ -491,18 +498,15 @@
       const drawnFor = Z.facets.until + "|" + Z.facets.proved + "|" + state.show.has("proofs");
       if (MN.drawnFor !== drawnFor) {
         MN.drawnFor = drawnFor;
-        let resort = false;
         MN.items.forEach((it) => {
           const NKi = window.NODE_SHAPES.KINDS[it.kind], L = it.kind === "theorem" || (NKi && NKi.entity === "concept" && !NKi.of) ? lookup(it.key) : null, dk = L ? drawKindAt(L.e, it.kind) : it.dk;
           if (dk === it.dk) return;
-          if (it.look) { const L2 = it.look(dk); if (L2.imp !== it.imp) { it.g.classList.remove("stufe-" + it.imp); it.g.classList.add("stufe-" + L2.imp); resort = true; } it.imp = L2.imp; it.rg = L2.rg; it.paint = L2.paint; }
+          if (it.look) { const L2 = it.look(dk); if (L2.size !== it.size) { it.g.classList.remove("stufe-" + it.size); it.g.classList.add("stufe-" + L2.size); } it.size = L2.size; it.rg = L2.rg; it.paint = L2.paint; }
           const ng = window.NODE_DRAW.drawNode(null, { kind: dk, r: it.rg, fill: it.paint.fill, rim: it.paint.rim, inner: true }), t = it.sh.getAttribute("transform");
           it.g.replaceChild(ng.firstChild, it.sh); it.sh = it.g.firstChild; if (t) it.sh.setAttribute("transform", t); it.dk = dk;
           signClass(it.g, it.paint);
           registerNode(it.key, { place: "map", g: it.g, x: it.x, y: it.y, r: it.rs, folder: it.A.folder, ci: it.ci, src: it, kind: dk, paint: it.paint });
         });
-        // the nodes of each area again the most important first (as after a fresh drawing)
-        if (resort) MN.areas.forEach((A) => A.items.sort((x, y) => y.imp - x.imp));
       }
       const ZG = zoomStyle();
       const zoomed = svg.classList.contains("gezoomt");
@@ -548,7 +552,7 @@
         const stOn = (P === null ? showNode(it.grp, it.dk || it.kind) : P) && diffPass(it.diff);
         if (!stOn || !facetPass(it.key)) return false;
         // constant size on the screen at every zoom, as inside the area (user, 7 November 2026)
-        it.rs = window.NODE_SHAPES.radius(it.imp) * (state.scale || 1) * GR.g;
+        it.rs = window.NODE_SHAPES.radius(it.size || it.imp) * (state.scale || 1) * GR.g;
         const q = new DOMPoint(it.x, it.y).matrixTransform(ctm);
         it.sx = q.x; it.sy = q.y;
         it.linkable = kindShown(it) && inSel(Z.imp, String(it.imp));
@@ -576,7 +580,7 @@
         const q = new DOMPoint(E.x, E.y).matrixTransform(sctm);
         return { E, key: E.key, id: E.folder + "|" + E.key, x: q.x, y: q.y, r: E.r * nodeScale(), kind: "method", imp: E.imp, ord: 1e6 + j, always: true, label: E.name, labelShort: cutName(E.name, 30) };
       });
-      const unitOf = (it) => ({ it, key: it.key, id: it.A.folder + "|" + it.key, x: it.sx, y: it.sy, r: it.rs, ring: RMx ? RMx.ringOf(it.imp, it.rs) : 0, kind: it.kind, ext: 0, imp: it.imp, ord: it.ord, linkable: it.linkable, label: it.label, labelShort: it.labelShort });
+      const unitOf = (it) => ({ it, key: it.key, id: it.A.folder + "|" + it.key, x: it.sx, y: it.sy, r: it.rs, ring: RMx ? RMx.ringOf(it.imp, it.rs) : 0, kind: it.kind, ext: 0, imp: it.imp, sgn: signRank(it), ord: it.ord, linkable: it.linkable, label: it.label, labelShort: it.labelShort });
       // the hexagons of the subareas with their names (button "Subareas", todo B552; area-subareas.js), radius as drawn
       const SUBN = deps.subareas ? deps.subareas() : null;
       const hexes = SUBN ? SUBN.hexUnits(V, m, ctm, SUB_R * (state.scale || 1)) : [];
@@ -604,7 +608,7 @@
       // Gebiet markiert ist, in dem keine Knoten sichtbar sind, dann sollten hier Knoten angezeigt werden, die sonst durch Label
       // aus anderen Gebieten verdeckt würden"): names and nodes of other areas give way to them; a preview (hover) does not
       const S = state.selection, marked = S && S.kind === "area" ? ((window.GRAPH_AREAS || []).find((a) => a.prefix === S.key) || {}).folder || null : null;
-      const tAll = every.map((it) => ({ id: it.A.folder + "|" + it.key, key: it.key, mx: it.x, my: it.y, r: it.rs, kind: it.kind, ext: 0, imp: it.imp, ord: it.ord, linkable: it.linkable, first: it.A.folder === marked, label: it.label, labelShort: it.labelShort }));
+      const tAll = every.map((it) => ({ id: it.A.folder + "|" + it.key, key: it.key, mx: it.x, my: it.y, r: it.rs, kind: it.kind, ext: 0, imp: it.imp, sgn: signRank(it), ord: it.ord, linkable: it.linkable, first: it.A.folder === marked, label: it.label, labelShort: it.labelShort }));
       // the methods shown and the hexagons of the subareas (button "Subareas", todo B552; area-subareas.js) in the room the
       // nodes and their names leave; the names of the subareas alone (hexagons hidden, "Show subareas" with "Show nodes" off)
       // after them in what is left (todo B1136: "Subarea namen dürfen Knoten und Label nicht verdrängen")
@@ -685,7 +689,7 @@
       });
       if (changed) { const frag = document.createDocumentFragment(); MN.items.forEach((it) => { if (hangs(it)) frag.appendChild(it.g); }); MN.g.appendChild(frag); }
       // the important nodes in their white circle (road map view, todo B667); without it when the view ends
-      if (RMd) MN.items.forEach((it) => (RMx && it.vis ? RMd.dress(it.g, { imp: it.imp, r: growthRatio * it.rs }) : it.g.__rm && RMd.undress(it.g)));
+      if (RMd) MN.items.forEach((it) => (RMx && it.vis ? RMd.dress(it.g, { imp: it.size || it.imp, r: growthRatio * it.rs }) : it.g.__rm && RMd.undress(it.g)));
       drawEntityEdges();
       // the areas side by side follow a new choice of the chips (todo B102; area-multi-areas.js through the root)
       if (deps.afterNodes) deps.afterNodes();
@@ -721,9 +725,9 @@
         if (it.A.folder === Z.folder || !(it.x > V.x - m && it.x < V.x + V.w + m && it.y > V.y - m && it.y < V.y + V.h + m)) return;
         const P = it.grp === "theorems" ? statementShown(it.key, proofsOfItem(it)) : null;
         if (!((P === null ? showNode(it.grp, it.dk || it.kind) : P) && diffPass(it.diff) && facetPass(it.key) && kindShown(it) && inSel(Z.imp, String(it.imp)))) return;
-        it.rs = window.NODE_SHAPES.radius(it.imp) * (state.scale || 1) * GR.g;
+        it.rs = window.NODE_SHAPES.radius(it.size || it.imp) * (state.scale || 1) * GR.g;
         const q = new DOMPoint(it.x, it.y).matrixTransform(ctm);
-        units.push({ it, key: it.key, id: it.A.folder + "|" + it.key, x: q.x, y: q.y, r: it.rs, ring: 0, kind: it.kind, ext: 0, imp: it.imp, ord: it.ord, linkable: false, label: it.name, labelShort: it.name });
+        units.push({ it, key: it.key, id: it.A.folder + "|" + it.key, x: q.x, y: q.y, r: it.rs, ring: 0, kind: it.kind, ext: 0, imp: it.imp, sgn: signRank(it), ord: it.ord, linkable: false, label: it.name, labelShort: it.name });
       });
       units.forEach((u) => { u.places = window.NODE_DRAW.namePlaces(u.r, GR.f, {}); });
       const got = units.length ? window.NODE_ROOM.placeNodes(units, { font: 11 * GR.f, gnf: state.fontSize || 1, frame: window.NODE_ROOM.FREE, taken: [], all: Z.allNodes, names: false, links: null }) : new Map();
