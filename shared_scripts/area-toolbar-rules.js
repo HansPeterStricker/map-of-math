@@ -210,8 +210,8 @@
     return { changed };
   }
   // the choices of "Style" in the tab Areas (todo B1101; user, 10 December 2026): [surface, name]; the other surfaces stay in
-  // the tab Experimental; the landscape since todo B1233 (user, 14 December 2026: "über Areas Style auswählbar machen")
-  const STYLE_SURFACES = [["flat", "Flat"], ["glaze", "Watercolour"], ["pens", "Coloured hatching"], ["tint", "Hatching on tint"], ["landscape", "Landscape"]];
+  // the tab Experimental, the landscape too (todo B1243; user, 14 December 2026: "Landschaften wieder rausnehmen")
+  const STYLE_SURFACES = [["flat", "Flat"], ["glaze", "Watercolour"], ["pens", "Coloured hatching"], ["tint", "Hatching on tint"]];
   // the mountains from the address (todo B1067): with the landscape on unless &mountains=0 (then as chosen with it), without
   // it only with &mountains=1
   function mountainsFromAddress(state, value) {

@@ -21,7 +21,9 @@
     // the box hides (todo B467*).
     function nodeCounts() {
       if (["circle", "matrix"].includes(state.layout)) return { counts: {}, none: true };
-      const grpOf = (it) => (it.grp === "concepts" ? "concepts" : it.kind === "conjecture" ? "conjectures" : "statements");
+      // a statement drawn as the sign of its proof graph (button Proofs, kind proof-graph, todo B1221) counts as a proof (todo
+      // B1247; user, 14 December 2026, S548: "Zähler muss heissen of 927 proofs")
+      const grpOf = (it) => (it.grp === "concepts" ? "concepts" : it.dk === "proof-graph" ? "proofs" : it.kind === "conjecture" ? "conjectures" : "statements");
       // a node counts when an element with its key really shows (AREA_EDGE_ENDS.shown: no ancestor hidden or transparent), the
       // copies of the layer of the neighbourhood included: under a highlight the other nodes are transparent (todo B1038) and
       // do not count (todo B1048; user, 8 December 2026, S445: "Shown... stimmt nicht!")
@@ -46,7 +48,7 @@
       const ids = new Set();
       if (Z.folder) svg.querySelectorAll("g.zknoten[data-id]").forEach((e) => { const b = e.getBoundingClientRect(); if (b.width > 0 && b.right > S.left && b.left < S.right && b.bottom > S.top && b.top < S.bottom && getComputedStyle(e).display !== "none") ids.add(e.getAttribute("data-id")); });
       const C = {}, seen = new Set();
-      ["concepts", "statements", "conjectures"].forEach((g) => { if (state.show.has(g)) C[g] = [0, 0]; });
+      ["concepts", "statements", "proofs", "conjectures"].forEach((g) => { if (state.show.has(g)) C[g] = [0, 0]; });
       MN.items.forEach((it) => {
         if (seen.has(it.key) || (Z.folder && it.A.folder !== Z.folder)) return;
         if (!(showNode(it.grp, it.dk || it.kind) && kindShown(it) && facetPass(it.key) && diffPass(it.diff) && inSel(Z.imp, String(it.imp)))) return;

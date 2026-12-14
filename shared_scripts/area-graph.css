@@ -659,13 +659,14 @@ header.leiste .filter-panel { position: fixed; top: var(--leiste-h, 50px); max-h
    Minimize-Symbol. Infokarte wird dann oben rechts minimiert"): minimized, the card is one row with its title, its tabs and
    everything below are hidden, it stands at the upper right corner (no moving, no resizing); a click on it restores it */
 .graph .infokarte .ik-kopf > .ik-min { position: absolute; top: calc(var(--karte-py) + 2px); right: calc(var(--karte-px) + 24px); margin: 0; cursor: pointer; }
-/* the whole name in one row, the card as wide as it needs (user, 14 December 2026, S538: "Minimierte Karte soll vollen Namen
-   zeigen, nicht unnötig verkleinern"); cut only at the width of the picture */
-.graph .infokarte.ik-minimiert { width: max-content !important; max-width: calc(100% - 24px); height: auto !important; min-height: 0 !important; resize: none !important; translate: none; overflow: hidden; cursor: pointer; }
+/* the whole name, the card as wide as when open, the name wrapped as on the open card, in two rows if need be (user, 14 December
+   2026, S538: "Minimierte Karte soll vollen Namen zeigen, nicht unnötig verkleinern"; S546, todo B1245: "Genauso umbrechen wie
+   auf der vollen Infokarte. Minimiertes Panel darf deshalb auch zweizeilig sein") */
+.graph .infokarte.ik-minimiert { height: auto !important; min-height: 0 !important; resize: none !important; translate: none; overflow: hidden; cursor: pointer; }
 .graph .infokarte.ik-minimiert > :not(.ik-kopf), .graph .infokarte.ik-minimiert .ik-kopf > :not(.ik-titelzeile, .ik-min, .ik-zu) { display: none !important; }
 .graph .infokarte.ik-minimiert .ik-kopf { position: static; margin-bottom: calc(-1 * var(--karte-py)); cursor: pointer; }
 .graph .infokarte.ik-minimiert .ik-titelzeile { padding-right: 52px; }
-.graph .infokarte.ik-minimiert h3 { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.graph .infokarte.ik-minimiert h3 { margin: 0; }
 .graph .infokarte .ik-kopf > .ik-reiterzeile { margin-bottom: 6px; }
 .graph .infokarte h3 { margin: 0 0 4px; line-height: 24px; font-size: var(--fs-title); color: var(--c-title); text-transform: none; font-variant: normal; letter-spacing: 0; }
 .graph .infokarte .ik-meta { color: #6f665b; font-size: 13px; margin: 2px 0; }

@@ -30,7 +30,7 @@
 //   row { entries: [{ id, label, kind, ends, colour, tip? }], hover(id) }
 (function () {
   "use strict";
-  const NAMES = [["concepts", "concept", "concepts"], ["statements", "statement", "statements"], ["conjectures", "conjecture", "conjectures"], ["methods", "method", "methods"], ["theories", "theory", "theories"]];
+  const NAMES = [["concepts", "concept", "concepts"], ["statements", "statement", "statements"], ["proofs", "proof", "proofs"], ["conjectures", "conjecture", "conjectures"], ["methods", "method", "methods"], ["theories", "theory", "theories"]];
   let box = null, provider = null, lastHtml = "", selRow = null, relProvider = null, relOwn = null, openPanel = null, rows = {};
   const num = (n) => n.toLocaleString("en-US");
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
