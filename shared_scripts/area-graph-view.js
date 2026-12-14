@@ -130,6 +130,11 @@
   let declutterPending = false;
   // the names placed again in the next frame, once (todo B164, stage 20: the transition for the other parts)
   function scheduleDeclutter() { if (!declutterPending) { declutterPending = true; requestAnimationFrame(declutter); } }
+  // a highlight that begins or ends (class hover-solo, set by area-pin.js and area-analogy.js) and "Show all nodes" (class
+  // alle-knoten) change the obstacles of the names of the areas: placed again (todo B1220, S532: one place for every setter)
+  const SOLO_CLASSES = ["hover-solo", "alle-knoten"];
+  let soloWas = SOLO_CLASSES.map((c) => svg.classList.contains(c)).join();
+  new MutationObserver(() => { const now = SOLO_CLASSES.map((c) => svg.classList.contains(c)).join(); if (now !== soloWas) { soloWas = now; scheduleDeclutter(); } }).observe(svg, { attributes: true, attributeFilter: ["class"] });
   let declutterRetry = 0;
   function declutter() {
     declutterPending = false;
@@ -257,7 +262,10 @@
       // The nodes and their names as obstacles come from the decision of the nodes of the map (hooks.nameObstacles,
       // area-map-nodes.js; todo B1148, part 5 of the plan of B1146), not from the drawn DOM: the same input gives the same names
       // of the areas, whatever was drawn before or hangs under the mouse (hover-solo)
-      const nodeBoxes = (hooks.nameObstacles && hooks.nameObstacles()) || [];
+      // while a highlight holds (hover-solo: the nodes of the map are out, the layer g.schwebe-praemissen shows the node and its
+      // partners), the obstacles are the shapes and names of that layer (todo B1220, S532)
+      const solo = svg.classList.contains("hover-solo") ? [...svg.querySelectorAll("g.schwebe-praemissen :is(.form, text)")] : null;
+      const nodeBoxes = solo ? solo.map((e) => e.getBoundingClientRect()).filter((b) => b.width && b.height).map((b) => ({ left: b.left - 2, right: b.right + 2, top: b.top - 1, bottom: b.bottom + 1 })) : (hooks.nameObstacles && hooks.nameObstacles()) || [];
       // below the zoom NAMES_FROM_Z (class namen-fern) a name may not be covered at all, except the name of a marked area (todo
       // B1206; user, 13 December 2026, S524: "Ich finde, hier ist genug Platz um Area-Label anzuzeigen. Versuche es"; replaces
       // hiding all names below that zoom of todo B1073)

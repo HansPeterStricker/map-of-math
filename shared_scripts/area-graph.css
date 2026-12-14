@@ -498,8 +498,9 @@ header.leiste #controls { min-width: max-content; }
 .area-graph g.karten-klassen > g.tg-flaechen { transition: opacity 1.1s ease-in-out; }
 .area-graph.zoom-blass g.karten-klassen > g.tg-flaechen { opacity: .72; }
 
-/* test switch "Show all nodes" (7 November 2026): the points and names of the areas hidden */
-.area-graph.alle-knoten:not(.gezoomt) > g.knoten-alle { display: none; }
+/* test switch "Show all nodes" (7 November 2026): the points of the areas hidden; their names in their regions stay (todo
+   B1220, S532; user, 14 December 2026: "WANN IMMER GEBIETSNAMEN PLAtz haben und Show names ON sollen sie angezeigt werden") */
+.area-graph.alle-knoten:not(.gezoomt):not(.gebietsnamen-ohne-knoten) > g.knoten-alle { display: none; }
 
 /* buttons "Show theorems", "Show concepts", "Show edges" (step S1, 7 November 2026): actions, pressed = on, greyed while
    no chip of their group is chosen; before their group of chips (with #controls, above "#controls button" of
@@ -884,7 +885,8 @@ body.karte-ziehen, body.karte-ziehen * { cursor: move !important; user-select: n
 /* the nodes of statements, concepts and the rest are out altogether, not pale (todo B1038; user, 7 December 2026: "jetzt doch alle
    anderen Knoten komplett auszublenden", "Ja"); the regions of the areas and subareas stay */
 .graph svg.area-graph.hover-solo g.karten-knoten, .area-graph.hover-solo g.zoom-knoten, .area-graph.hover-solo g.extra-knoten { opacity: 0 !important; pointer-events: none; }
-.area-graph.hover-solo :is(g.karten-knoten, g.knoten-alle, g.zoom-knoten, g.extra-knoten) text:not(.symbol) { display: none; }
+.area-graph.hover-solo :is(g.karten-knoten, g.zoom-knoten, g.extra-knoten) text:not(.symbol),
+.area-graph.hover-solo:not(.gebietsnamen-ohne-knoten) g.knoten-alle text:not(.symbol) { display: none; }
 .area-graph.hover-solo g.zoom-klassennamen, .area-graph.hover-solo g.karten-kanten,
 .area-graph.hover-solo g.kanten, .area-graph.hover-solo g.zoom-innen, .area-graph.hover-solo g.zoom-aussen,
 .area-graph.hover-solo g.zoom-beweis-kanten, .area-graph.hover-solo g.zoom-marken { opacity: 0 !important; transition: none !important; pointer-events: none !important; }
@@ -1885,9 +1887,12 @@ header.leiste #controls .inhalt-panel .seg.an:not(.schraffiert) { color: var(--f
    Knoten sichtbar sind"): shown with "Show names", quieter than the entities */
 .area-graph.gebietsnamen-ohne-knoten.entitaeten-sichtbar:not(.gezoomt) g.knoten-alle { opacity: .6; filter: none; }
 .area-graph.gebietsnamen-ohne-knoten.entitaeten-sichtbar:not(.ohne-knotennamen):not(.ohne-namen) .knoten-alle .knoten > text:not(.symbol) { display: inline; }
-/* while a node, its preview or an analogy is highlighted (hover-solo), the names of the areas and groups are out as well (todo B938;
-   user, 7 December 2026, S419: „Areas labels aber auch ausblenden“) */
-.area-graph.hover-solo g.knoten-alle .knoten > text:not(.symbol), .area-graph.hover-solo text.gruppe-name { display: none !important; }
+/* while a node, its preview or an analogy is highlighted (hover-solo), the names of the groups and the labels of the points
+   of the areas are out (todo B938, S419); the names of the areas in their regions stay wherever they have room beside the
+   highlight, quieter than it (todo B1220, S532; user, 14 December 2026: "WANN IMMER GEBIETSNAMEN PLAtz haben und Show names ON
+   sollen sie angezeigt werden. IMMER!"; their obstacles are then the nodes and names of the highlight, placeAreaNames) */
+.area-graph.hover-solo:not(.gebietsnamen-ohne-knoten) g.knoten-alle .knoten > text:not(.symbol), .area-graph.hover-solo text.gruppe-name { display: none !important; }
+.graph svg.area-graph.hover-solo.gebietsnamen-ohne-knoten g.knoten-alle { opacity: .6 !important; }
 /* the nodes that have room only without names (it.solo of area-map-nodes.js) show only while hover-solo holds, pale like the
    others (todo B938, S419: „Alle Knoten anzeigen, die bei ausgeblendeten labeln in dieser Zoomstufe angezeigt würden“) */
 .area-graph:not(.hover-solo) g.mk-knoten.nur-solo, .area-graph:not(.hover-solo) g.nd-name.of-nur-solo { display: none; }
