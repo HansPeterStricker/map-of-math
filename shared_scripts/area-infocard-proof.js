@@ -120,14 +120,15 @@
     const tip = st && window.PROOF_GRAPH_STATUS ? window.PROOF_GRAPH_STATUS.bareTip(st, "Proof graph") : "Proof graph";
     return signHtml(st && st.colour, tip);
   }
-  // the order of the colours for statementSign (todo B1133, recommendation of the todo: red only when every graph is after A)
-  const SIGN_ORDER = ["green", "yellow", "blue", "red", "grey"];
+  // the order of the colours for statementSign (todo B1133: red only when every graph is after A): green, blue, yellow, red,
+  // grey (todo B1252; user, 14 December 2026: "Die Reihenfolge ist definitiv grün, blau, gelb, rot")
+  const SIGN_ORDER = ["green", "blue", "yellow", "red", "grey"];
   // the best proof graph of a statement (todo B1221; user, 14 December 2026: "bester Beweisgraph wie vorgeschlagen"): of the
-  // proofs whose graph is not trivial the one whose graph comes first in SIGN_ORDER (after a text B, else a blueprint BP, else
+  // proofs whose graph is not trivial the one whose graph comes first in SIGN_ORDER (a blueprint BP, else after a text B, else
   // general knowledge A), of equals the first in the list proofs (the standard proof first); { j, colour } or null. Kept per
   // statement (the data do not change). The one rule of the sign of a statement and of its node in the group Proofs.
   const BEST = new Map();
-  // the rank of the graph of proof j in SIGN_ORDER (green, yellow, blue, red, grey), a proof without a graph worth one last:
+  // the rank of the graph of proof j in SIGN_ORDER (green, blue, yellow, red, grey), a proof without a graph worth one last:
   // the order of the proofs on the card (todo B1238; user, 14 December 2026: ""Gelbe" Beweise unter Proofs vor den "roten" -
   // der "beste" immer zuerst")
   function graphRank(tkey, j) {

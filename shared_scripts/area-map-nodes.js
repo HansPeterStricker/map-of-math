@@ -490,12 +490,11 @@
     // blue (a Lean blueprint) before yellow (user, 14 December 2026: "Noch wichtiger als gelb ist blau!!")
     const SIGN_RANK = { green: 5, blue: 4, yellow: 3, red: 2, grey: 1 };
     const signRank = (it) => (it.paint && it.paint.colour ? SIGN_RANK[it.paint.colour] || 1 : 0);
-    // the priority of a sign of a proof graph for room (todo B1252, variant D; user, 14 December 2026: "Also Empfehlung D, aber
-    // mit blau > gelb > rot"): importance 5 always first; below it the importance plus the worth of the graph, blue +1,
-    // yellow and green +0.5, red and grey 0, so a blue sign of importance 4 ranks with a red one of importance 5 but never before
-    // a statement of importance 5; every other node by its importance alone
-    const SIGN_BONUS = { blue: 1, yellow: 0.5, green: 0.5, red: 0, grey: 0 };
-    const signPri = (it) => (it.imp >= 5 ? 10 : it.imp + (it.paint && it.paint.colour ? SIGN_BONUS[it.paint.colour] || 0 : 0));
+    // the priority of a node for room (todo B1252; user, 14 December 2026: "Für show proofs zählt als erstes blau vor gelb vor rot.
+    // Wenn es schon zu viele gelbe gibt zählt danach die Wichtigkeit. Wenn es zuviele Rote gibt, auch"; replaces variant D of the
+    // same evening): a sign of a proof graph first by the colour of its graph (green, blue, yellow, red, grey), within a colour
+    // by importance; every other node counts as yellow and by its importance, so that without signs only importance decides
+    const signPri = (it) => 10 * (it.paint && it.paint.colour ? SIGN_RANK[it.paint.colour] || 1 : SIGN_RANK.yellow) + it.imp;
     function updateMapNodes() {
       if (!MN.g) return;
       // the kind drawn at the year of the timeline (todo B470) and with what counts as proved (todo B610.11): a theorem not yet

@@ -62,8 +62,8 @@
   // todos B235, B241, B257: user, 7 November 2026: "Beim Zoomen werden jederzeit so viele Knoten angezeigt wie gut Platz haben,
   // bei gewählter Knoten- und Schriftgröße"). In the order of the decision (keep first; with a kind switched on (links) the
   // candidates joined by an edge of the kind chosen to another candidate, and the partners of a candidate shown at once after
-  // it; then the higher priority first (pri, else the importance: the sign of a proof graph ranks by importance and the colour
-  // of its graph, todo B1252), then by the colour (sgn), then by ord) a candidate shows if (1) its shape overlaps no shape and no name of a
+  // it; then the higher priority first (pri, else the importance: the sign of a proof graph ranks first by the colour of its
+  // graph, then by importance, todo B1252), then by the colour (sgn), then by ord) a candidate shows if (1) its shape overlaps no shape and no name of a
   // candidate shown (touching allowed) and (2) its whole name, else its short form, stands free at one of its places (namePlaces): inside the
   // frame, over none of the boxes taken (names of areas, subareas and marks, frame.blocks; never the panels over the picture, todo B1148) and
   // over no name and no shape of a candidate shown. The name then stands at that place. Which free place: in the order of
