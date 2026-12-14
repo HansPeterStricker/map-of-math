@@ -202,6 +202,8 @@
   // glyphs (todo B1220, S533: with the 24 places nearest to the middle only, a large region whose middle held the highlight,
   // as Elementary number theory, had no name although its lower half was empty)
   const SPOT_STEP = 18, SPOT_TRIES = 60, SPOT_ROOM = 4;
+  // the last decision "all or none" of the names of the areas (todo B1246), kept for the margin between on and off
+  let areaNamesAll = false;
   function placeAreaNames(names, taken) {
     const S = svg.getBoundingClientRect(), M = 2;
     const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -352,7 +354,13 @@
         return null;
       };
       const at = names.map(([u, t]) => { const m = t.parentNode.getScreenCTM(); return { u, t, r: t.getBoundingClientRect(), m }; });
+      // all or none (todo B1246, AREA_SHOW_RULES.namesAll): first each name with room as before (ok), then the decision over the
+      // names whose region shows in the picture (inPic: the visible part of its region could hold the name); with "all" a name
+      // without room stands pale in the middle of the visible part of its region, over the nodes' room, under the nodes; with
+      // "none" only the names of marked areas with room stay
+      const res = [];
       at.forEach(({ u, t, r, m }) => {
+        t.classList.remove("name-blass");
         if (!m || !m.a || !r.width) { t.style.visibility = "hidden"; return; }
         // a curved name is centred on the place of its point by its curve (todo B874), a straight one by a shift of y
         const dy = curved.has(t) ? 0 : m.f - (r.top + r.height / 2), bx = { left: r.left - 2, right: r.right + 2, top: r.top + dy - 1, bottom: r.bottom + dy + 1 };
@@ -361,8 +369,23 @@
         const fits = (b) => b.left >= S.left + M && b.right <= S.right - M && b.top >= S.top + M && b.bottom <= S.bottom - M && !taken.some((o) => meets(o, b));
         let ok = fits(bx) && inRegion(t, folder) && covered(t) <= coverMax(t), placed = bx;
         if (!ok) { const alt = spotInRegion(t, folder, bx, m, fits); if (alt) { ok = true; placed = alt; } }
+        const fill = folder && svg.querySelector(`.zoom-region[data-folder="${folder}"] .zoom-flaeche`), fr = fill && fill.getBoundingClientRect();
+        const vis = fr && { left: Math.max(fr.left, S.left + M), right: Math.min(fr.right, S.right - M), top: Math.max(fr.top, S.top + M), bottom: Math.min(fr.bottom, S.bottom - M) };
+        const inPic = !!vis && vis.right - vis.left >= bx.right - bx.left && vis.bottom - vis.top >= bx.bottom - bx.top;
+        res.push({ u, t, m, bx, ok, placed, inPic, vis, marked: !!(t.parentNode && t.parentNode.classList && t.parentNode.classList.contains("hell")) });
         t.style.visibility = ok ? "" : "hidden";
         if (ok) taken.push(placed);
+      });
+      const pic = res.filter((x) => x.inPic);
+      areaNamesAll = window.AREA_SHOW_RULES.namesAll(pic.filter((x) => x.ok).length, pic.length, areaNamesAll);
+      res.forEach((x) => {
+        if (!areaNamesAll) { if (x.ok && !x.marked) x.t.style.visibility = "hidden"; return; }
+        if (x.ok || !x.inPic) return;
+        // the pale name in the middle of the visible part of its region (the name moved by a translation in the units of its group)
+        const mx = (x.bx.left + x.bx.right) / 2, my = (x.bx.top + x.bx.bottom) / 2, cx = (x.vis.left + x.vis.right) / 2, cy = (x.vis.top + x.vis.bottom) / 2;
+        x.t.setAttribute("transform", `translate(${((cx - mx) / x.m.a).toFixed(2)} ${((cy - my) / x.m.a).toFixed(2)})`);
+        x.t.classList.add("name-blass");
+        x.t.style.visibility = "";
       });
       return;
     }

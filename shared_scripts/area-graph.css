@@ -2097,3 +2097,6 @@ a.lp-stelle-link:hover { text-decoration: underline; }
 /* the grey line of the extra information of an entity at the end of its tooltip (todo B1159, area-extras.js) */
 .knoten-tip .tip-extras { margin-top: 5px; }
 .knoten-tip .tip-extra-zeichen { vertical-align: -1px; }
+/* a name of an area or subarea without room, shown because most names have room (all or none, todo B1246; user, 14 December
+   2026): pale, in its region, the nodes over it */
+.area-graph text.name-blass { opacity: 0.45; }

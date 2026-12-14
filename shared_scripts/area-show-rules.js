@@ -58,6 +58,12 @@
   // are placed by the same decision of the map (todo B1112, S486: "Wenn show subareas ON müssen natürlich die Namen der Subareas
   // und nicht der Areas gezeigt werden")
   const subareaNamesOnly = (state) => !subareaNodesShown(state) && !!state.subregions && !!state.areasOff;
+  // The names of the areas inside their regions and the names of the subareas alone stand all or none (todo B1246; user,
+  // 14 December 2026, S547: "Wenn mehr als 70% (oder so) aller namen angezeigt werden können - dann alle anzeigen. Wenn weniger:
+  // keiner"): placed of total in the picture have room; on from NAMES_ALL_ON, off below NAMES_ALL_OFF (so that the names do not
+  // flicker while zooming); wasOn: the decision before. A name without room then stands pale in its region (class name-blass).
+  const NAMES_ALL_ON = 0.7, NAMES_ALL_OFF = 0.6;
+  const namesAll = (placed, total, wasOn) => total > 0 && placed / total >= (wasOn ? NAMES_ALL_OFF : NAMES_ALL_ON);
   // the points of the areas, while on, stand faint only in focus (todo B226); beside a kind of nodes they are off (todo B494)
   const areasFaint = (state, focus) => !!focus;
   // an address with Subareas and a group of entities that may not stand beside them (older bookmarks): the entities win, as
@@ -193,7 +199,7 @@
     return new Set((nodes || []).filter((n) => !joined.has(n)));
   }
 
-  const RULES = { normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
+  const RULES = { normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, namesAll, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
   if (typeof window !== "undefined") window.AREA_SHOW_RULES = RULES;
   if (typeof module !== "undefined") module.exports = RULES;
 })();

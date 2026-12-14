@@ -235,6 +235,7 @@
         if (c) { P.text.setAttribute("x", 0); P.text.setAttribute("y", 0); P.text.setAttribute("text-anchor", "middle"); }
         else { P.text.setAttribute("x", pl[0]); P.text.setAttribute("y", pl[1]); P.text.setAttribute("text-anchor", pl[2]); }
         P.text.style.visibility = "";
+        P.text.classList.toggle("name-blass", !!got.pale);
         if (c && got.path) curve.push({ P, sk, nm, path: got.path });
       });
       const cv = curve.map((it) => {
@@ -250,8 +251,15 @@
     // the curve), inside the frame, under no panel and over no box taken (the nodes and their names) and no other name of a
     // subarea; the full name first, then the short one; else it is hidden. units: hexUnits with their metrics (m, m1);
     // f: the font in px; g: the factor of the font. Returns Map unit → { place, short, centre [dx, dy] in px, path }.
+    // All or none (todo B1246, AREA_SHOW_RULES.namesAll): counted are the subareas with a visible part of their region; with
+    // "all" a name without room stands pale (pale: true) at the middle of what is seen of its subarea, else no name stands.
+    let subNamesAll = false;
     function placeNamesInside(units, taken, frame, f, g) {
-      const out = new Map(), boxes = taken.slice(), bend = 1 + 2 * window.AREA_CURVED_NAMES.MAX_BEND;
+      const out = new Map(), boxes = taken.slice(), bend = 1 + 2 * window.AREA_CURVED_NAMES.MAX_BEND, missed = [];
+      let seen = 0;
+      // the frame cut to the picture (NODE_ROOM.FREE is unbounded): names whole inside the picture, counted only where seen (todo B1246)
+      const P0 = svg.getBoundingClientRect();
+      frame = { left: Math.max(frame.left, P0.left + 2), right: Math.min(frame.right, P0.right - 2), top: Math.max(frame.top, P0.top + 2), bottom: Math.min(frame.bottom, P0.bottom - 2), blocks: frame.blocks || [] };
       const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
       const inFrame = (b) => b.left >= frame.left && b.right <= frame.right && b.top >= frame.top && b.bottom <= frame.bottom && !(frame.blocks || []).some((k) => hit(k, b));
       units.forEach((u) => {
@@ -267,10 +275,12 @@
         // the targets: points of the visible part of the region (a 9 × 9 grid over its box, inside region and outline), the one
         // nearest to their centroid first, so that the name stands centred in what is seen of its subarea
         const R = path.getBoundingClientRect(), pts = [];
-        for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) { const x = R.left + (i + 0.5) * R.width / 9, y = R.top + (j + 0.5) * R.height / 9; if (inFill(x, y)) pts.push([x, y]); }
+        for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) { const x = R.left + (i + 0.5) * R.width / 9, y = R.top + (j + 0.5) * R.height / 9; if (x > frame.left && x < frame.right && y > frame.top && y < frame.bottom && inFill(x, y)) pts.push([x, y]); }
         if (!pts.length) return;
         const cx = pts.reduce((t, q) => t + q[0], 0) / pts.length, cy = pts.reduce((t, q) => t + q[1], 0) / pts.length;
         const targets = [[cx, cy], ...pts.sort((p1, p2) => Math.hypot(p1[0] - cx, p1[1] - cy) - Math.hypot(p2[0] - cx, p2[1] - cy)).slice(0, 12)];
+        seen++;
+        missed.push({ u, cx, cy, path });
         for (const m of [u.m, u.m1]) {
           if (!m) continue;
           for (const [tx, ty] of targets) {
@@ -279,9 +289,19 @@
             if (!inFrame(b) || boxes.some((k) => hit(k, b)) || !inside(b)) continue;
             boxes.push(b);
             out.set(u, { place: [tx - u.x, ty - u.y, "middle"], short: m === u.m1, centre: [tx - u.x, ty - u.y], path });
+            missed.pop();
             return;
           }
         }
+      });
+      subNamesAll = window.AREA_SHOW_RULES.namesAll(out.size, seen, subNamesAll);
+      if (!subNamesAll) return new Map();
+      // the pale name kept inside the frame (its full width; a name wider than the frame is left out)
+      missed.forEach(({ u, cx, cy, path }) => {
+        const m = u.m, w = m ? (m.x1 - m.x0) * f * g + 4 : 0, h = m ? (m.y1 - m.y0) * f * g * bend : 0;
+        if (!m || w > frame.right - frame.left || h > frame.bottom - frame.top) return;
+        const x = Math.min(Math.max(cx, frame.left + w / 2), frame.right - w / 2), y = Math.min(Math.max(cy, frame.top + h / 2), frame.bottom - h / 2);
+        out.set(u, { place: [x - u.x, y - u.y, "middle"], short: false, centre: [x - u.x, y - u.y], path, pale: true });
       });
       return out;
     }
