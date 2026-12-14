@@ -33,12 +33,12 @@
       // that the table depends only on what its signature holds
       const s0 = +(o.GR.z * o.s).toPrecision(8), g = o.GR.g;
       const met = o.named ? ND.nameMetrics(svg, all.flatMap((u) => [u.label, u.labelShort]), FONT1) : [];
-      const U = all.map((u, i) => ({ id: u.id, key: u.key, kind: u.kind, ext: u.ext || 0, imp: u.imp, sgn: u.sgn, ord: u.ord, linkable: u.linkable, keep: !!u.keep, always: !!u.keep, first: !!u.first,
+      const U = all.map((u, i) => ({ id: u.id, key: u.key, kind: u.kind, ext: u.ext || 0, imp: u.imp, pri: u.pri, sgn: u.sgn, ord: u.ord, linkable: u.linkable, keep: !!u.keep, always: !!u.keep, first: !!u.first,
         X: r2(u.mx / s0), Y: r2(u.my / s0), r1: r2(u.r / g), grow: true, m: o.named ? met[2 * i] : null, m1: o.named && u.labelShort !== u.label ? met[2 * i + 1] : null,
         label: u.label, labelShort: u.labelShort }));
       // the input of the table (the measures of the names belong to it: measured before the web font has loaded they differ)
       const sig = [o.gnf || 1, !!o.all, !!o.named, o.linkKey || "", o.ringKey || "", o.ends ? [...o.ends].sort().join(",") : ""].join(";") + "#" +
-        U.map((u) => [u.id, u.X, u.Y, u.imp, u.sgn || 4, u.ord, u.kind, u.linkable === false ? 0 : 1, u.keep ? 1 : 0, u.first ? 1 : 0, u.r1, u.label, u.labelShort, w2(u.m), w2(u.m1)].join(",")).join("|");
+        U.map((u) => [u.id, u.X, u.Y, u.imp, u.pri != null ? u.pri : "", u.sgn || 0, u.ord, u.kind, u.linkable === false ? 0 : 1, u.keep ? 1 : 0, u.first ? 1 : 0, u.r1, u.label, u.labelShort, w2(u.m), w2(u.m1)].join(",")).join("|");
       let T = tables.get(sig);
       if (T) { tables.delete(sig); tables.set(sig, T); } else {
         T = NR.table({ units: U, font1: FONT1, gnf: o.gnf || 1, links: o.links || null, all: !!o.all, ends: o.ends || null, ringOf: o.ringOf || null });

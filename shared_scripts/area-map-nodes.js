@@ -489,7 +489,13 @@
     // 5 verdrängen"): green, blue, yellow, red, grey; every other node counts as yellow, so that it ranks with the signs of read texts by its importance
     // blue (a Lean blueprint) before yellow (user, 14 December 2026: "Noch wichtiger als gelb ist blau!!")
     const SIGN_RANK = { green: 5, blue: 4, yellow: 3, red: 2, grey: 1 };
-    const signRank = (it) => (it.paint && it.paint.colour ? SIGN_RANK[it.paint.colour] || 1 : 3);
+    const signRank = (it) => (it.paint && it.paint.colour ? SIGN_RANK[it.paint.colour] || 1 : 0);
+    // the priority of a sign of a proof graph for room (todo B1252, variant D; user, 14 December 2026: "Also Empfehlung D, aber
+    // mit blau > gelb > rot"): importance 5 always first; below it the importance plus the worth of the graph, blue +1,
+    // yellow and green +0.5, red and grey 0, so a blue sign of importance 4 ranks with a red one of importance 5 but never before
+    // a statement of importance 5; every other node by its importance alone
+    const SIGN_BONUS = { blue: 1, yellow: 0.5, green: 0.5, red: 0, grey: 0 };
+    const signPri = (it) => (it.imp >= 5 ? 10 : it.imp + (it.paint && it.paint.colour ? SIGN_BONUS[it.paint.colour] || 0 : 0));
     function updateMapNodes() {
       if (!MN.g) return;
       // the kind drawn at the year of the timeline (todo B470) and with what counts as proved (todo B610.11): a theorem not yet
@@ -581,7 +587,7 @@
         const q = new DOMPoint(E.x, E.y).matrixTransform(sctm);
         return { E, key: E.key, id: E.folder + "|" + E.key, x: q.x, y: q.y, r: E.r * nodeScale(), kind: "method", imp: E.imp, ord: 1e6 + j, always: true, label: E.name, labelShort: cutName(E.name, 30) };
       });
-      const unitOf = (it) => ({ it, key: it.key, id: it.A.folder + "|" + it.key, x: it.sx, y: it.sy, r: it.rs, ring: RMx ? RMx.ringOf(it.imp, it.rs) : 0, kind: it.kind, ext: 0, imp: it.imp, sgn: signRank(it), ord: it.ord, linkable: it.linkable, label: it.label, labelShort: it.labelShort });
+      const unitOf = (it) => ({ it, key: it.key, id: it.A.folder + "|" + it.key, x: it.sx, y: it.sy, r: it.rs, ring: RMx ? RMx.ringOf(it.imp, it.rs) : 0, kind: it.kind, ext: 0, imp: it.imp, pri: signPri(it), sgn: signRank(it), ord: it.ord, linkable: it.linkable, label: it.label, labelShort: it.labelShort });
       // the hexagons of the subareas with their names (button "Subareas", todo B552; area-subareas.js), radius as drawn
       const SUBN = deps.subareas ? deps.subareas() : null;
       const hexes = SUBN ? SUBN.hexUnits(V, m, ctm, SUB_R * (state.scale || 1)) : [];
@@ -609,7 +615,7 @@
       // Gebiet markiert ist, in dem keine Knoten sichtbar sind, dann sollten hier Knoten angezeigt werden, die sonst durch Label
       // aus anderen Gebieten verdeckt würden"): names and nodes of other areas give way to them; a preview (hover) does not
       const S = state.selection, marked = S && S.kind === "area" ? ((window.GRAPH_AREAS || []).find((a) => a.prefix === S.key) || {}).folder || null : null;
-      const tAll = every.map((it) => ({ id: it.A.folder + "|" + it.key, key: it.key, mx: it.x, my: it.y, r: it.rs, kind: it.kind, ext: 0, imp: it.imp, sgn: signRank(it), ord: it.ord, linkable: it.linkable, first: it.A.folder === marked, label: it.label, labelShort: it.labelShort }));
+      const tAll = every.map((it) => ({ id: it.A.folder + "|" + it.key, key: it.key, mx: it.x, my: it.y, r: it.rs, kind: it.kind, ext: 0, imp: it.imp, pri: signPri(it), sgn: signRank(it), ord: it.ord, linkable: it.linkable, first: it.A.folder === marked, label: it.label, labelShort: it.labelShort }));
       // the methods shown and the hexagons of the subareas (button "Subareas", todo B552; area-subareas.js) in the room the
       // nodes and their names leave; the names of the subareas alone (hexagons hidden, "Show subareas" with "Show nodes" off)
       // after them in what is left (todo B1136: "Subarea namen dürfen Knoten und Label nicht verdrängen")
@@ -728,7 +734,7 @@
         if (!((P === null ? showNode(it.grp, it.dk || it.kind) : P) && diffPass(it.diff) && facetPass(it.key) && kindShown(it) && inSel(Z.imp, String(it.imp)))) return;
         it.rs = window.NODE_SHAPES.radius(it.size || it.imp) * (state.scale || 1) * GR.g;
         const q = new DOMPoint(it.x, it.y).matrixTransform(ctm);
-        units.push({ it, key: it.key, id: it.A.folder + "|" + it.key, x: q.x, y: q.y, r: it.rs, ring: 0, kind: it.kind, ext: 0, imp: it.imp, sgn: signRank(it), ord: it.ord, linkable: false, label: it.name, labelShort: it.name });
+        units.push({ it, key: it.key, id: it.A.folder + "|" + it.key, x: q.x, y: q.y, r: it.rs, ring: 0, kind: it.kind, ext: 0, imp: it.imp, pri: signPri(it), sgn: signRank(it), ord: it.ord, linkable: false, label: it.name, labelShort: it.name });
       });
       units.forEach((u) => { u.places = window.NODE_DRAW.namePlaces(u.r, GR.f, {}); });
       const got = units.length ? window.NODE_ROOM.placeNodes(units, { font: 11 * GR.f, gnf: state.fontSize || 1, frame: window.NODE_ROOM.FREE, taken: [], all: Z.allNodes, names: false, links: null }) : new Map();
