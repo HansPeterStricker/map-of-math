@@ -340,35 +340,41 @@
       proofGraphView(prev, next, o.restoreProofView !== false, !!o.keepView);
       if (deps.onSelection) deps.onSelection(prev, next, o);
     }
-    // The view of "On the map" (todo B680.1; user, 25 November 2026: "Zoomstufe gewählt, in der alle Knoten sichtbar sind
-    // (alternativ: immer ganze Weltkarte)"; todo B902, user, 3 December 2026: "show on map soll die Weltkarte zentrieren, nicht
-    // verschieben"; "Legende soll zugeklappt sein"; todo B979: always the start view, 100 %): selecting the proof graph on
-    // the map folds the legend and shows the whole map (mapView), never a part of it moved to the nodes; also after loading the
-    // address, once a running animation has ended. Its end gives the view before back, unless the view was changed meanwhile
+    // The view of "On the map" (todo B1256; user, 14 December 2026: "der aktuelle Zoom sollte sich bei On the map nach
+    // Möglichkeit gar nicht ändern, auf keinen Fall aber herauszoomen", answers 1 a and 2 a): selecting the proof graph on the
+    // map folds the legend (todo B902) and keeps the zoom; the map moves only as far as needed (graphMove); the whole graph
+    // shows the button "Fit highlight". Also after loading the address, once a running animation has ended. Its end gives the view before back, unless the view was changed meanwhile
     // (graphs/CLAUDE.md, Grundsatzentscheidungen), and the legend open again if it was open and is still folded.
     // PG: { sig, before, at, legend } of the view set (legend: the legend was open before).
     let PG = null;
-    // The whole map for "On the map" (todo B979; user, 6 December 2026: "Proof graph on the map soll Weltkarte immer klassisch
-    // 100% zentriert zeigen, egal, von wo man kommt. Kopf des Beweisgraphen mag verschwinden"): the start view of the whole map
-    // (home of area-graph-view.js), the same as the button of the whole map; no room is kept for legend, card or proof window.
-    function mapView() {
-      const home = api.home();
-      if (home) return home;
-      const fr = api.frame();
-      return fr ? viewOfBox({ x0: fr.x, y0: fr.y, x1: fr.x + fr.w, y1: fr.y + fr.h }) : null;
-    }
     const isRec = (t) => !!t && t.kind === "node" && !!t.rec;
-    // whether the statement of the proof graph t and every node of its graph on the map (AREA_DATA.proofOnMap) is drawn and lies
-    // whole inside the svg (todo B1256)
-    function graphInPicture(t) {
-      const D = window.AREA_DATA && window.AREA_DATA.get(), P = D && D.proofOnMap(t.key, +t.proof || 0), B = svg.getBoundingClientRect();
-      if (!P) return false;
-      return [t.key].concat(P.nodes).every((k) => { const r = nodeForm(k); return !!r && r.left >= B.left && r.top >= B.top && r.right <= B.right && r.bottom <= B.bottom; });
+    // The move of "On the map" at the zoom of the view (todo B1256, answers 1 a and 2 a): the view moved, or null when nothing
+    // moves. The picture is the whole svg less GRAPH_MARGIN (panels, card and legend only cover, they never move the map); the
+    // boxes are the drawn forms of the statement of the proof graph t and of the nodes of its graph on the map
+    // (AREA_DATA.proofOnMap), without names. Per axis: a graph that fits comes whole into the picture by the least move; one that
+    // does not fit moves its middle towards the middle of the picture, but only so far that the statement stays whole in it.
+    const GRAPH_MARGIN = 12;
+    function graphMove(t) {
+      const D = window.AREA_DATA && window.AREA_DATA.get(), P = D && D.proofOnMap(t.key, +t.proof || 0);
+      const v = api.getView(), s = api.scale(), B = svg.getBoundingClientRect();
+      if (!P || !v || !(s > 0)) return null;
+      const box = (r) => (r ? { x0: r.left - B.left, y0: r.top - B.top, x1: r.right - B.left, y1: r.bottom - B.top } : null);
+      const S = box(nodeForm(t.key)), boxes = [S].concat(P.nodes.map((k) => box(nodeForm(k)))).filter(Boolean);
+      if (!boxes.length) return null;
+      const G = { x0: Math.min(...boxes.map((b) => b.x0)), y0: Math.min(...boxes.map((b) => b.y0)), x1: Math.max(...boxes.map((b) => b.x1)), y1: Math.max(...boxes.map((b) => b.y1)) };
+      const A = { x0: GRAPH_MARGIN, y0: GRAPH_MARGIN, x1: B.width - GRAPH_MARGIN, y1: B.height - GRAPH_MARGIN };
+      const shift = (a0, a1, g0, g1, s0, s1) => {
+        if (g1 - g0 <= a1 - a0) return g0 < a0 ? a0 - g0 : g1 > a1 ? a1 - g1 : 0;
+        const d = (a0 + a1) / 2 - (g0 + g1) / 2;
+        return s0 == null ? d : Math.min(Math.max(d, a0 - s0), a1 - s1);
+      };
+      const dx = shift(A.x0, A.x1, G.x0, G.x1, S && S.x0, S && S.x1), dy = shift(A.y0, A.y1, G.y0, G.y1, S && S.y0, S && S.y1);
+      return Math.abs(dx) < 1 && Math.abs(dy) < 1 ? null : { x: v.x - dx * s, y: v.y - dy * s, w: v.w, h: v.h };
     }
     const sameView = (a, b) => !!a && !!b && Math.abs(a.w - b.w) <= 0.01 * b.w && Math.abs(a.x - b.x) <= 0.01 * b.w && Math.abs(a.y - b.y) <= 0.01 * b.w;
     // keepView: the proof graph selected by a click on the sign of a proof graph on the map (todo B1236; user, 14 December 2026,
     // S542/S543: "Klick auf Fermat's Theorem markiert zunächst richtig, zoomt dann aber unnötigerweise hinaus … Regel ggf.
-    // anpassen"): the view stays as for a click on a node (todo B929), the whole map is only the rule of "On the map" of the card
+    // anpassen"): the view stays as for a click on a node (todo B929); "On the map" of the card keeps the zoom and may move the map (graphMove)
     function proofGraphView(prev, next, restoreView, keepView) {
       if (isRec(next) && sig(prev) !== sig(next) && keepView) {
         const v = api.getView();
@@ -384,15 +390,11 @@
         const run = () => {
           if (Z.anim && tries++ < 120) { requestAnimationFrame(run); return; }
           if (sig(state.selection) !== want) return;
-          // no zoom out when every node of the proof graph on the map is already in the picture (todo B1256; user,
-          // 14 December 2026: "Das nach On the map ein unnötiger Zoom-Out erfolgt ist noch nicht behoben!!"): the view stays;
-          // otherwise the whole map (todo B979). Panels only cover (they do not count); the nodes are read once drawn.
+          // the zoom stays, the map moves only as far as needed (graphMove, todo B1256); the nodes are read once drawn
           if (waited < 2) { waited++; requestAnimationFrame(run); return; }
-          if (graphInPicture(next)) { PG = { sig: want, before, at: api.getView(), legend }; return; }
-          const view = mapView();
-          if (!view) return;
-          PG = { sig: want, before, at: view, legend };
-          animate(view, () => {}, () => {}, 600);
+          const view = graphMove(next);
+          PG = { sig: want, before, at: view || api.getView(), legend };
+          if (view) animate(view, () => {}, () => {}, 400);
         };
         requestAnimationFrame(run);
         return;
