@@ -1963,6 +1963,9 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
 .area-graph.dim-outside .dim-out > text:not(.symbol), .area-graph.dim-outside .of-dim-out text:not(.symbol), .area-graph.dim-outside text.gruppe-name.dim-out,
 .area-graph.dim-outside g.zoom-klassennamen > .dim-out,
 .area-graph.dim-outside g.berg.dim-out { display: none !important; }
+/* the names of the areas inside their regions stay beside a selection, pale as their areas (todo B1220; user, 14 December 2026,
+   S531: "hier hätte ich gerne Gebietsnamen angezeigt. Warum sehe ich keine") */
+.area-graph.dim-outside.gebietsnamen-ohne-knoten g.knoten-alle > .knoten.dim-out > text:not(.symbol) { display: inline !important; }
 /* the shapes of a mountain take the mouse for the tooltip of its statement (todo B1076, area-mountains.js) */
 .area-graph g.berge g.berg path, .area-graph g.berge g.berg circle, .area-graph g.berge g.berg rect { pointer-events: visiblePainted; }
 /* a node or name of the map under another mountain takes no mouse, the mountain keeps its tooltip (todo B1117) */

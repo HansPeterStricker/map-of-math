@@ -690,7 +690,7 @@
     late.check();
     return {
       // the obstacles of the names of the areas from the decision of the nodes of the map (todo B1148; placeAreaNames)
-      nameObstacles: () => MAPN.nameObstacles(),
+      nameObstacles: () => (Z.folder ? (contents() && contents().occupied ? MAPN.nameObstacles(contents().occupied) : []) : MAPN.nameObstacles()),
       // the first load (todo B1061, area-graph-address.js readParts): what the drawing needs computed in a task before it,
       // results kept by their modules (the borders along the small hexagons, fillSectors)
       prepare() { if (api.isMap()) GM.smallSectors(); },

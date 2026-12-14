@@ -663,6 +663,10 @@
         C.room = all.filter((u) => u.pic).map((u) => ({ zone: F(), key: u.key, folder: F(), mx: u.mx, my: u.my, name: u.label, short: u.labelShort, kind: u.kind, x: u.x, y: u.y, r: u.r, ext: u.ext || 0, n: 0, side: null, imp: u.imp,
           keep: !!u.keep, always: !!u.always, wants: !!(u.always || u.linkable), room: got.has(u), shown: got.has(u) && !!(u.always || u.linkable), names, at: got.has(u) ? got.get(u).at : null,
           box: got.get(u) && got.get(u).place ? ND.nameBox(got.get(u).short ? u.m1 : u.m, 11 * GR.f, state.fontSize || 1, u.x, u.y, got.get(u).place) : null }));
+        // the obstacles of the names of the areas in focus (todo B1220; user, 14 December 2026, S531): these nodes shown and their
+        // names, in pixels of the screen of this decision (read by nameObstacles of area-map-nodes.js)
+        if (F() === Z.folder) C.occupied = { el: svg, ctm: svg.getScreenCTM(), boxes: C.room.filter((c) => c.shown).flatMap((c) => [{ left: c.x - c.r, right: c.x + c.r, top: c.y - c.r, bottom: c.y + c.r }].concat(c.box ? [c.box] : [])) };
+        if (F() === Z.folder && api.scheduleDeclutter) api.scheduleDeclutter();
         // the names written at their places (hidden where there is none)
         const fs = 11 * s * GR.f;
         C.nodeEls.forEach((g) => { const t = ND.nameOf(g); if (t) t.style.visibility = "hidden"; });

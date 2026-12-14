@@ -698,8 +698,9 @@
       units.forEach((u) => { u.places = window.NODE_DRAW.namePlaces(u.r, GR.f, {}); });
       const got = units.length ? window.NODE_ROOM.placeNodes(units, { font: 11 * GR.f, gnf: state.fontSize || 1, frame: window.NODE_ROOM.FREE, taken: [], all: Z.allNodes, names: false, links: null }) : new Map();
       got.forEach((v, u) => { u.it.vis = u.it.room = true; });
-      // in focus the nodes of the other areas, without names, are the obstacles of the names of the areas (todo B1148)
-      MN.occupied = { ctm, boxes: [...got.keys()].map((u) => ({ left: u.x - u.r, right: u.x + u.r, top: u.y - u.r, bottom: u.y + u.r })) };
+      // in focus the pale nodes of the other areas, without names, are background and no obstacles of the names of the areas;
+      // the obstacles are the nodes of the area in focus and their names (focusOccupied of area-interior.js; todo B1220, S531)
+      MN.occupied = null;
       const ref = api.zoomReference(), shapeScale = ref ? ref.s : api.scale(), growthRatio = ref ? ref.g / GR.g : 1;
       const frag = document.createDocumentFragment();
       MN.items.forEach((it) => {
@@ -733,8 +734,9 @@
     }
     // the obstacles of the names of the areas in pixels of the screen now (todo B1148): the boxes of the last decision moved
     // by the change of the view since (the matrix of then inverted, the one of now applied); null before the first decision
-    function nameObstacles() {
-      const O = MN.occupied, now = MN.g && MN.g.getScreenCTM();
+    // O: another decision { ctm, boxes } with the element whose matrix ctm was (el; the nodes in focus, todo B1220)
+    function nameObstacles(O = MN.occupied) {
+      const now = O && O.el ? O.el.getScreenCTM() : MN.g && MN.g.getScreenCTM();
       if (!O || !now) return null;
       const T = now.multiply(O.ctm.inverse());
       return O.boxes.map((b) => {
