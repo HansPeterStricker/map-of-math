@@ -613,9 +613,11 @@ header.leiste #controls .gruppen-knopf.aus { color: #9a9086; border-style: dashe
 .area-graph.zoom-blass g.sektoren > :not(.land), .area-graph.zoom-blass g.zoom-regionen { opacity: .72 !important; }
 .area-graph.zoom-blass .knoten-alle { opacity: 1 !important; pointer-events: auto !important; }
 .area-graph.zoom-blass:not(.gebietsnamen-ohne-knoten) .knoten-alle .knoten > text:not(.symbol) { display: none; }
-/* the names of the neighbouring areas in their regions also in focus (todo B1220; user, 13 December 2026, S530: "Ich sehe schon
-   wieder keine Gebietsnamen"), placed as on the map (placeAreaNames); the own area is named in the head of the page */
-.area-graph.zoom-blass.gebietsnamen-ohne-knoten .knoten-alle .knoten:not(.zoom-eigen) > text:not(.symbol) { opacity: 1; }
+/* the names of the areas in their regions also in focus (todo B1220; user, 13 December 2026, S530: "Ich sehe schon wieder keine
+   Gebietsnamen"), placed as on the map (placeAreaNames), the area in focus too, besides the head of the page (user, 14 December
+   2026, S537: "Noch immer werden wichtige Area-Name nicht angezeigt!"): its point stays hidden (ohne-gebietsknoten), its group
+   no longer fades out */
+.area-graph.zoom-blass.gebietsnamen-ohne-knoten .knoten-alle .knoten > text:not(.symbol), .area-graph.zoom-blass.gebietsnamen-ohne-knoten .knoten.zoom-eigen { opacity: 1; }
 
 /* the closed outline of a lit class (strokes cut in half by the clips, hence twice as wide) */
 .area-graph .klasse-umriss { fill: none; stroke: #2b2620; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
