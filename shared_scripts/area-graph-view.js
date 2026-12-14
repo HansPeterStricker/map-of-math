@@ -197,8 +197,11 @@
   // a name that has no room at the place of its point looks for a place in the visible part of its region (todo B1145, S507;
   // user, 11 December 2026: "Hier ist wirklich genug Platz für Area-Labels"): the centres of a grid of SPOT_STEP px inside
   // the picture and the region, nearest to the middle of that visible part first, at most SPOT_TRIES of them; only when the
-  // visible part of the region is at least SPOT_ROOM times the box of the name
-  const SPOT_STEP = 36, SPOT_TRIES = 24, SPOT_ROOM = 4;
+  // visible part of the region is at least SPOT_ROOM times the box of the name. The places free of every obstacle come first,
+  // then by the share of the box the obstacles cover, then by the distance from the middle; only then the exact test of the
+  // glyphs (todo B1220, S533: with the 24 places nearest to the middle only, a large region whose middle held the highlight,
+  // as Elementary number theory, had no name although its lower half was empty)
+  const SPOT_STEP = 18, SPOT_TRIES = 60, SPOT_ROOM = 4;
   function placeAreaNames(names, taken) {
     const S = svg.getBoundingClientRect(), M = 2;
     const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -265,12 +268,25 @@
       // while a highlight holds (hover-solo: the nodes of the map are out, the layer g.schwebe-praemissen shows the node and its
       // partners), the obstacles are the shapes and names of that layer (todo B1220, S532)
       const solo = svg.classList.contains("hover-solo") ? [...svg.querySelectorAll("g.schwebe-praemissen :is(.form, text)")] : null;
+      // the lines of the highlight, as small boxes every 6 px along them: a name may not touch them at all (a name crossed by a
+      // line is not readable)
+      const lineBoxes = () => {
+        const out = [];
+        svg.querySelectorAll("g.schwebe-praemissen path.hv-linie").forEach((p) => {
+          const mt = p.getScreenCTM(), L = mt && p.getTotalLength ? p.getTotalLength() : 0;
+          if (!L) return;
+          const k = Math.max(1, Math.hypot(mt.a, mt.b)), n = Math.min(400, Math.ceil((L * k) / 6));
+          for (let i = 0; i <= n; i++) { const q = p.getPointAtLength((L * i) / n).matrixTransform(mt); out.push({ left: q.x - 3, right: q.x + 3, top: q.y - 3, bottom: q.y + 3 }); }
+        });
+        return out;
+      };
+      const lineObs = solo ? lineBoxes() : [];
       const nodeBoxes = solo ? solo.map((e) => e.getBoundingClientRect()).filter((b) => b.width && b.height).map((b) => ({ left: b.left - 2, right: b.right + 2, top: b.top - 1, bottom: b.bottom + 1 })) : (hooks.nameObstacles && hooks.nameObstacles()) || [];
-      // below the zoom NAMES_FROM_Z (class namen-fern) a name may not be covered at all, except the name of a marked area (todo
-      // B1206; user, 13 December 2026, S524: "Ich finde, hier ist genug Platz um Area-Label anzuzeigen. Versuche es"; replaces
-      // hiding all names below that zoom of todo B1073)
+      // below the zoom NAMES_FROM_Z (class namen-fern) a name may not be covered at all among the many nodes of the map, except
+      // the name of a marked area (todo B1206; user, 13 December 2026, S524); beside a highlight (hover-solo, few nodes) it may be
+      // covered up to COVER_MAX at every zoom (todo B1220, S533: "Immer noch Gebiete ohne Namen!")
       const growth = hooks.zoomGrowth ? hooks.zoomGrowth() : null;
-      const far = state.layout === "e2" && !!growth && Number.isFinite(growth.z) && growth.z < NAMES_FROM_Z;
+      const far = !solo && state.layout === "e2" && !!growth && Number.isFinite(growth.z) && growth.z < NAMES_FROM_Z;
       const coverMax = (t) => (far && !(t.parentNode && t.parentNode.classList && t.parentNode.classList.contains("hell")) ? 0 : COVER_MAX);
       const covered = (t) => {
         const mt = t.getScreenCTM(), n = t.getNumberOfChars();
@@ -282,6 +298,7 @@
           if (!b.width) continue;
           const q = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(mt));
           const g = { left: Math.min(...q.map((p) => p.x)), right: Math.max(...q.map((p) => p.x)), top: Math.min(...q.map((p) => p.y)), bottom: Math.max(...q.map((p) => p.y)) };
+          if (lineObs.some((o) => g.left < o.right && o.left < g.right && g.top < o.bottom && o.top < g.bottom)) return 1;
           const area = (g.right - g.left) * (g.bottom - g.top);
           let over = 0;
           nodeBoxes.forEach((o) => { const w = Math.min(g.right, o.right) - Math.max(g.left, o.left), h = Math.min(g.bottom, o.bottom) - Math.max(g.top, o.top); if (w > 0 && h > 0) over += w * h; });
@@ -309,15 +326,25 @@
         const fr = fill.getBoundingClientRect(), L = Math.max(fr.left, S.left + M), R = Math.min(fr.right, S.right - M), T = Math.max(fr.top, S.top + M), B = Math.min(fr.bottom, S.bottom - M);
         const w = bx.right - bx.left, h = bx.bottom - bx.top;
         if (R - L < w || B - T < h || (R - L) * (B - T) < SPOT_ROOM * w * h) return null;
-        const inv = mf.inverse(), spots = [];
-        for (let y = T + h / 2; y <= B - h / 2; y += SPOT_STEP) for (let x = L + w / 2; x <= R - w / 2; x += SPOT_STEP) if (fill.isPointInFill(new DOMPoint(x, y).matrixTransform(inv))) spots.push([x, y]);
-        if (!spots.length) return null;
-        const cx = spots.reduce((a, p) => a + p[0], 0) / spots.length, cy = spots.reduce((a, p) => a + p[1], 0) / spots.length;
-        spots.sort((p, q) => Math.hypot(p[0] - cx, p[1] - cy) - Math.hypot(q[0] - cx, q[1] - cy));
-        const mx = (bx.left + bx.right) / 2, my = (bx.top + bx.bottom) / 2;
-        for (const [x, y] of spots.slice(0, SPOT_TRIES)) {
+        const inv = mf.inverse(), spots = [], cm = coverMax(t);
+        const boxCover = (b) => { let o = 0; nodeBoxes.forEach((q) => { const ow = Math.min(b.right, q.right) - Math.max(b.left, q.left), oh = Math.min(b.bottom, q.bottom) - Math.max(b.top, q.top); if (ow > 0 && oh > 0) o += ow * oh; }); return o / (w * h); };
+        // a finer grid where the visible part leaves little play around the name (at least 6 px)
+        const step = Math.max(6, Math.min(SPOT_STEP, (R - L - w) / 3, (B - T - h) / 3));
+        for (let y = T + h / 2; y <= B - h / 2; y += step) for (let x = L + w / 2; x <= R - w / 2; x += step) {
+          if (!fill.isPointInFill(new DOMPoint(x, y).matrixTransform(inv))) continue;
           const b = { left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y + h / 2 };
-          if (!fits(b)) continue;
+          if (!fits(b) || lineObs.some((o) => b.left + 2 < o.right && o.left < b.right - 2 && b.top + 1 < o.bottom && o.top < b.bottom - 1)) continue;
+          // the corners of the box inside the region count too (the exact test of the glyphs follows)
+          const out = [[b.left + 2, b.top + 2], [b.right - 2, b.top + 2], [b.left + 2, b.bottom - 2], [b.right - 2, b.bottom - 2]].filter(([a, c]) => !fill.isPointInFill(new DOMPoint(a, c).matrixTransform(inv))).length;
+          const c = Math.min(boxCover(b), 0.99) + out;
+          if (c - Math.floor(c) > Math.max(cm * 2, 0.5)) continue;
+          spots.push({ x, y, b, c });
+        }
+        if (!spots.length) return null;
+        const cx = spots.reduce((a, p) => a + p.x, 0) / spots.length, cy = spots.reduce((a, p) => a + p.y, 0) / spots.length;
+        spots.sort((p, q) => (p.c > 0) - (q.c > 0) || p.c - q.c || Math.hypot(p.x - cx, p.y - cy) - Math.hypot(q.x - cx, q.y - cy));
+        const mx = (bx.left + bx.right) / 2, my = (bx.top + bx.bottom) / 2;
+        for (const { x, y, b } of spots.slice(0, SPOT_TRIES)) {
           t.setAttribute("transform", `translate(${((x - mx) / m.a).toFixed(2)} ${((y - my) / m.a).toFixed(2)})`);
           if (inRegion(t, folder) && covered(t) <= coverMax(t)) return b;
         }
