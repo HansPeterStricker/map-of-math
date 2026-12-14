@@ -595,6 +595,8 @@ header.leiste #controls .gruppen-knopf.aus { color: #9a9086; border-style: dashe
 
 /* edges between the entities on the map (S4, S6): a selected node strong, all others thin */
 .area-graph .karten-kanten .kk { stroke-width: 1.2px; stroke-opacity: .55; vector-effect: non-scaling-stroke; pointer-events: none; }
+/* the waves of single analogies stronger (todo B1249, S549); the wave of a dictionary keeps its own width (path.woerterbuch) */
+.area-graph .karten-kanten .kk.analogy:not(.woerterbuch) { stroke-width: 1.8px; stroke-opacity: .9; }
 /* Names take no mouse, all of them in one rule (todo B275; user, 13 November 2026: "Label sollen doch nicht mehr maussensitiv
    sein … Ein ausreichend großer Hof um die Knoten genügt"; "Auch Namen der Gebeite durchlässig -> einheitlich!"): names of
    nodes, areas, subareas and groups on the map, in focus, side by side, in the neighbourhood and in the proof graph. A node takes the mouse through its hit area (path.treffer of node-draw.js), an area through its region and its
@@ -1983,6 +1985,10 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
    "Wenn Kanten gezeigt werden, soll die Abtönung erfolgen, sonst nicht") */
 .area-graph.kanten-schleier image.lt-bild, .app .graph:has(> svg.area-graph.kanten-schleier) > canvas.flaeche-gl,
 .area-graph.kanten-schleier :is(g.sektoren, g.karten-klassen) { opacity: .55; transition: none; }
+/* stronger while edges are shown: the areas toned down further (todo B1249; user, 14 December 2026, S549: "entweder Gebiete noch
+   weiter abtönen, oder Analogie-Kanten kräftiger. Am besten beides") */
+.area-graph.kanten-schleier image.lt-bild, .app .graph:has(> svg.area-graph.kanten-schleier) > canvas.flaeche-gl,
+.area-graph.kanten-schleier :is(g.sektoren, g.karten-klassen) { opacity: .35; }
 /* a group, an area or a subarea selected (class dim-outside, todo B1122; user, 10 December 2026, decision 1 a): everything outside
    it recedes as the other areas in focus. A veil of the paper (opacity .55 as the veil of a highlight, todo B1106) lies over the
    picture outside the object (g.dim-veil of area-select-dim.js, below nodes, bands and lit outlines); the nodes, the points of the
