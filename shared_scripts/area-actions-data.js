@@ -2,6 +2,50 @@
 (typeof window !== "undefined" ? window : globalThis).AREA_ACTIONS_DATA = {
  "rows": [
   {
+   "id": "proofs",
+   "label": "Proofs on: the proof graphs at the places of their statements",
+   "start": [
+    {
+     "name": "show:proofs",
+     "op": "=",
+     "value": "on"
+    }
+   ],
+   "end": null,
+   "where": [],
+   "sets": [
+    {
+     "name": "show:statements",
+     "value": "off",
+     "alt": null,
+     "where": []
+    }
+   ],
+   "source": "B1221 (Nutzer, 14. Dezember 2026: „Wenn Proofs ON -> Statements OFF und umgekehrt“)"
+  },
+  {
+   "id": "statements",
+   "label": "Statements on",
+   "start": [
+    {
+     "name": "show:statements",
+     "op": "=",
+     "value": "on"
+    }
+   ],
+   "end": null,
+   "where": [],
+   "sets": [
+    {
+     "name": "show:proofs",
+     "value": "off",
+     "alt": null,
+     "where": []
+    }
+   ],
+   "source": "B1221"
+  },
+  {
    "id": "entities",
    "label": "A group of entities on",
    "start": [
@@ -210,6 +254,12 @@
      "value": "off",
      "alt": null,
      "where": []
+    },
+    {
+     "name": "show:proofs",
+     "value": "off",
+     "alt": null,
+     "where": []
     }
    ],
    "source": "B175, B558 A6, A7, A9, B936"
@@ -270,6 +320,12 @@
     },
     {
      "name": "show:theories",
+     "value": "off",
+     "alt": null,
+     "where": []
+    },
+    {
+     "name": "show:proofs",
      "value": "off",
      "alt": null,
      "where": []
@@ -336,6 +392,12 @@
      "value": "off",
      "alt": null,
      "where": []
+    },
+    {
+     "name": "show:proofs",
+     "value": "off",
+     "alt": null,
+     "where": []
     }
    ],
    "source": "B175, B558 A6, A7, A9, B936"
@@ -396,6 +458,12 @@
     },
     {
      "name": "show:theories",
+     "value": "off",
+     "alt": null,
+     "where": []
+    },
+    {
+     "name": "show:proofs",
      "value": "off",
      "alt": null,
      "where": []
@@ -462,6 +530,12 @@
      "value": "on",
      "alt": null,
      "where": []
+    },
+    {
+     "name": "show:proofs",
+     "value": "off",
+     "alt": null,
+     "where": []
     }
    ],
    "source": "B314, B558 A6, A7, A9, B936"
@@ -522,6 +596,12 @@
     },
     {
      "name": "show:theories",
+     "value": "off",
+     "alt": null,
+     "where": []
+    },
+    {
+     "name": "show:proofs",
      "value": "off",
      "alt": null,
      "where": []
@@ -587,6 +667,12 @@
     },
     {
      "name": "show:theories",
+     "value": "off",
+     "alt": null,
+     "where": []
+    },
+    {
+     "name": "show:proofs",
      "value": "off",
      "alt": null,
      "where": []

@@ -652,7 +652,15 @@ header.leiste .filter-panel { position: fixed; top: var(--leiste-h, 50px); max-h
 .graph .infokarte.gerollt .ik-kopf { box-shadow: 0 1px 0 #ebe4d6; }
 /* the × at the place of the × of the other cards: right in the first row of 24 px (todo B475) */
 .graph .infokarte .ik-kopf > .ik-zu { position: absolute; top: calc(var(--karte-py) + 2px); right: var(--karte-px); margin: 0; }
-.graph .infokarte .ik-kopf > :first-child { padding-right: 28px; }
+.graph .infokarte .ik-kopf > :first-child { padding-right: 52px; }
+/* minimize left of × as in the proof window (todo B1225; user, 14 December 2026: "Für Infokarte neben Schließ-x auch ein
+   Minimize-Symbol. Infokarte wird dann oben rechts minimiert"): minimized, the card is one row with its title, its tabs and
+   everything below are hidden, it stands at the upper right corner (no moving, no resizing); a click on it restores it */
+.graph .infokarte .ik-kopf > .ik-min { position: absolute; top: calc(var(--karte-py) + 2px); right: calc(var(--karte-px) + 24px); margin: 0; cursor: pointer; }
+.graph .infokarte.ik-minimiert { width: auto !important; max-width: min(360px, var(--rechts-b)); height: auto !important; min-height: 0 !important; resize: none !important; translate: none; overflow: hidden; cursor: pointer; }
+.graph .infokarte.ik-minimiert > :not(.ik-kopf), .graph .infokarte.ik-minimiert .ik-kopf > :not(.ik-titelzeile, .ik-min, .ik-zu) { display: none !important; }
+.graph .infokarte.ik-minimiert .ik-kopf { position: static; margin-bottom: calc(-1 * var(--karte-py)); cursor: pointer; }
+.graph .infokarte.ik-minimiert h3 { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .graph .infokarte .ik-kopf > .ik-reiterzeile { margin-bottom: 6px; }
 .graph .infokarte h3 { margin: 0 0 4px; line-height: 24px; font-size: var(--fs-title); color: var(--c-title); text-transform: none; font-variant: normal; letter-spacing: 0; }
 .graph .infokarte .ik-meta { color: #6f665b; font-size: 13px; margin: 2px 0; }
@@ -1411,13 +1419,13 @@ html:has(header.leiste .kanten-segmente .seg.an) .area-graph:not(.roadmap) g.kar
    the size before stay inline and hold again when the class goes) */
 /* the symbols of the three states of the proof window as in Windows (todo B680.1): ▁ minimize, ☐ maximize, ❐ restore; 20 px
    like the × (STYLEGUIDE.md, Beweisfenster) */
-.graph .beweis-fenster .bf-symbol { box-sizing: border-box; width: 20px; height: 20px; padding: 0; font-size: 0; color: transparent; background: #fff no-repeat center / 10px; border: 1px solid var(--c-control-edge); border-radius: 5px; }
-.graph .beweis-fenster .bf-symbol[data-sym="min"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8h7' stroke='%237a7066' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.graph :is(.beweis-fenster, .infokarte) .bf-symbol { box-sizing: border-box; width: 20px; height: 20px; padding: 0; font-size: 0; color: transparent; background: #fff no-repeat center / 10px; border: 1px solid var(--c-control-edge); border-radius: 5px; }
+.graph :is(.beweis-fenster, .infokarte) .bf-symbol[data-sym="min"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8h7' stroke='%237a7066' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .graph .beweis-fenster .bf-symbol[data-sym="max"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1.5' y='1.5' width='7' height='7' fill='none' stroke='%237a7066' stroke-width='1.2'/%3E%3C/svg%3E"); }
-.graph .beweis-fenster .bf-symbol[data-sym="restore"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1' y='3.2' width='5.8' height='5.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3Cpath d='M3.2 3.2V1h5.8v5.8H6.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3C/svg%3E"); }
+.graph :is(.beweis-fenster, .infokarte) .bf-symbol[data-sym="restore"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1' y='3.2' width='5.8' height='5.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3Cpath d='M3.2 3.2V1h5.8v5.8H6.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3C/svg%3E"); }
 .graph .beweis-fenster .bf-min { margin-left: auto; }
 .graph .beweis-fenster .bf-max { margin-left: 4px; }
-.graph .beweis-fenster .bf-symbol:hover, .graph .beweis-fenster .bf-max.an { background-color: #efe8da; border-color: #b9ae9c; }
+.graph :is(.beweis-fenster, .infokarte) .bf-symbol:hover, .graph .beweis-fenster .bf-max.an { background-color: #efe8da; border-color: #b9ae9c; }
 .graph .beweis-fenster .bf-max + .zu-knopf { margin-left: 4px; }
 /* maximized: the whole page, the toolbar included (user, 26 November 2026: "Maximize überdecke auch die Toolbar!") */
 .graph .beweis-fenster.bf-maximiert { position: fixed; left: 0 !important; top: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none; resize: none; z-index: 60; border-radius: 0; }

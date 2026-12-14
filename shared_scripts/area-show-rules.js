@@ -10,7 +10,7 @@
 //   hideOrphans (boolean, the check box "Hide orphans", todo B612).
 //   Setters: setShow (one button), toggleEdgeKind (one segment, todo B985), setEdgeKind (an action), setExt, setOrphans; the orphans of a kind switched on
 //   orphansActive, orphansOf (todo B612, B612.3); the rules of the buttons Circle and Bipartite
-//   normKinds and normShow for older addresses; areasOffByDefault for the address. Each returns a Result { changed: keys changed ("areas" for the button Areas, "uses" for the kind of edges,
+//   normKinds for older addresses; areasOffByDefault for the address. Each returns a Result { changed: keys changed ("areas" for the button Areas, "uses" for the kind of edges,
 //   "ext", "orphans"), on: [], off: [] }.
 // Loaded before area-legend.js and area-toolbar-*.js (list extra of tests/make-overview.js).
 (function () {
@@ -20,8 +20,12 @@
   // cannot switch the points of the areas on (plan B558, T5: a rule that is no action); Subareas and a group of entities
   // stand together only for Theories with the kind of edges "analogy" (beside; the rows entities-subareas and subareas of
   // graphs/ACTIONS.md switch the other off).
-  // no group "proofs": the map shows no proofs since todo B589 (user, 21 November 2026); normShow reads an older "proofs"
-  const ENTITY_GROUPS = ["concepts", "statements", "conjectures", "methods", "theories"];
+  // the group "proofs" (todo B1221; user, 14 December 2026: "In Entities auch ein Symbol für Beweisgraphen anzeigen. Pro
+  // Statement wird der "beste" oder vorhandene (Standard-)Beweis angezeigt, genau an der Stelle des Statements. Wenn Proofs
+  // ON -> Statements OFF und umgekehrt"): a statement with a proof graph drawn as the sign of a graph at its place (kind
+  // proof-graph of node-shapes.js); Proofs and Statements exclude each other by the rows proofs and statements of
+  // graphs/ACTIONS.md
+  const ENTITY_GROUPS = ["concepts", "statements", "conjectures", "proofs", "methods", "theories"];
   // every key of state.show in the order of the address: the groups of entities, "edges" (a kind of edges switched on, todo B985), Subareas (todo B295, E6)
   const SHOW_KEYS = ENTITY_GROUPS.concat(["edges", "subareas"]);
   const entityGroupsOn = (state) => ENTITY_GROUPS.some((k) => state.show.has(k));
@@ -187,15 +191,7 @@
     return new Set((nodes || []).filter((n) => !joined.has(n)));
   }
 
-  // An older address with "proofs" (the button "Proofs", removed with todo B589) shows the statements instead. Returns a new
-  // set.
-  function normShow(show) {
-    const out = new Set(show);
-    if (out.has("proofs")) { out.delete("proofs"); out.add("statements"); }
-    return out;
-  }
-
-  const RULES = { normShow, normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
+  const RULES = { normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
   if (typeof window !== "undefined") window.AREA_SHOW_RULES = RULES;
   if (typeof module !== "undefined") module.exports = RULES;
 })();

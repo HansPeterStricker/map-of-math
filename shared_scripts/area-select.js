@@ -36,7 +36,7 @@
 (function () {
   "use strict";
   window.AREA_SELECT = { create(deps) {
-    const { api, svg, state, Z, IK, MN, G, unitOf, areaBox, groupBox, subareaBox, lookupAny, isMethodKey, freeRect, animate, neighbourhood, contents, applyChoice, classOutlines, drawSubBands, focusOn, zoomOut, stopAnimation, drawPath, analogy, markAction } = (window.AREA_DEPS || ((d) => d))(deps, "area-select.js");
+    const { api, svg, state, Z, IK, MN, G, kindOfKey, unitOf, areaBox, groupBox, subareaBox, lookupAny, isMethodKey, freeRect, animate, neighbourhood, contents, applyChoice, classOutlines, drawSubBands, focusOn, zoomOut, stopAnimation, drawPath, analogy, markAction } = (window.AREA_DEPS || ((d) => d))(deps, "area-select.js");
     const SEL = window.AREA_SELECTION;
     const { FILL_SHARE, HOVER_DELAY, DOUBLE_WAIT, same } = SEL;
     const sig = (t) => (t ? t.kind + "|" + t.key + "|" + (t.dir === "out" ? "out" : "in") + "|" + (t.via || "") + (t.rec ? "|rec" + (+t.proof || 0) : "") : "");
@@ -428,9 +428,18 @@
       if (r.select) select({ kind: "area", key: r.select });
       return true;
     }
+    // a node drawn as the sign of a proof graph (group Proofs, todo B1221; user, 14 December 2026: "Link auf den Proof verhält
+    // sich ähnlich wie für Statement mit kleinen Unterschieden: nur Kanten von im Beweis verwendeten Entitäten anzeigen.
+    // Infokarte für den Beweis aufklappen"): its click selects the proof graph of its best proof on the map
+    // (AREA_SELECTION.proofGraphTarget, the same as "On the map" of the card, which then shows that proof unfolded)
+    function proofNodeTarget(t) {
+      if (!t || t.kind !== "node" || t.rec || kindOfKey(t.key) !== "proof-graph") return t;
+      const b = window.AREA_INFOCARD_PROOF && window.AREA_INFOCARD_PROOF.bestGraph(t.key);
+      return b ? SEL.proofGraphTarget(t.key, b.j) : t;
+    }
     function click(t, o = {}) {
       if (ctrlClick(t)) return;
-      t = withDefaultDir(t);
+      t = withDefaultDir(proofNodeTarget(t));
       lastClick = { t, time: performance.now(), x: lastDown.x, y: lastDown.y };
       if (ending) { if (same(state.selection, t)) return; cancelEnding(); }
       const next = SEL.afterClick(state.selection, t);

@@ -68,6 +68,8 @@
 //   window.AREA_INFOCARD_PROOF.statementSign(tkey)  the same sign after the name of a statement in its tooltip when one of its
 //                                   proofs has a graph that is not trivial (todo B1133), in the colour of the best of these
 //                                   graphs in the order green (H), yellow (B), blue (BP), red (A), grey (former database); "" else
+//   window.AREA_INFOCARD_PROOF.bestGraph(tkey)  { j, colour } of that best graph, or null (todo B1221: the node of the
+//                                   statement in the group Proofs and the proof its click opens)
 //   window.AREA_INFOCARD_PROOF.byline(e, j, key?)  the persons and the year of proof j of e, "persons, year" or "" (PERSON_ROLES.proofByline,
 //                                   DATING.proofYear; todo B360.7): the line of the proof on the card and in the head of the
 //                                   window of the proof graph (todo B633)
@@ -120,18 +122,29 @@
   }
   // the order of the colours for statementSign (todo B1133, recommendation of the todo: red only when every graph is after A)
   const SIGN_ORDER = ["green", "yellow", "blue", "red", "grey"];
-  function statementSign(tkey) {
+  // the best proof graph of a statement (todo B1221; user, 14 December 2026: "bester Beweisgraph wie vorgeschlagen"): of the
+  // proofs whose graph is not trivial the one whose graph comes first in SIGN_ORDER (after a text B, else a blueprint BP, else
+  // general knowledge A), of equals the first in the list proofs (the standard proof first); { j, colour } or null. Kept per
+  // statement (the data do not change). The one rule of the sign of a statement and of its node in the group Proofs.
+  const BEST = new Map();
+  function bestGraph(tkey) {
+    if (BEST.has(tkey)) return BEST.get(tkey);
     const AD = window.AREA_DATA && window.AREA_DATA.get(), L = AD && tkey ? AD.lookup(tkey) : null;
-    if (!L || !L.t) return "";
-    let best = -1;
-    (L.e.proofs || []).forEach((_q, j) => {
+    let best = null;
+    if (L && L.t) (L.e.proofs || []).forEach((_q, j) => {
       const items = AD.reconstructionsOf(tkey, j), d = diagram(tkey, j, items);
       if (!d.rec || d.trivial) return;
       const st = graphStatus(AD, tkey, j, items), i = SIGN_ORDER.indexOf(st && st.colour);
       const r = i < 0 ? SIGN_ORDER.length : i;
-      if (best < 0 || r < best) best = r;
+      if (!best || r < best.r) best = { j, r, colour: SIGN_ORDER[r] || "" };
     });
-    return best < 0 ? "" : signHtml(SIGN_ORDER[best] || "", "");
+    const out = best ? { j: best.j, colour: best.colour } : null;
+    if (AD) BEST.set(tkey, out);
+    return out;
+  }
+  function statementSign(tkey) {
+    const b = bestGraph(tkey);
+    return b ? signHtml(b.colour, "") : "";
   }
   window.AREA_INFOCARD_PROOF = { create(deps) {
     const { fold, nodeLink, symbol, kindSymbol, esc, richHtml, RF, isOpen, shown, formalFold } = deps;
@@ -200,5 +213,5 @@
       return html;
     }
     return { proofBody };
-  }, byline, diagram, nameSign, statementSign, graphStatus };
+  }, byline, diagram, nameSign, statementSign, bestGraph, graphStatus };
 })();

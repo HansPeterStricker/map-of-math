@@ -166,8 +166,9 @@
           { key: "subareas", name: "Areas/Subareas", tip: MAP_TIPS.subareas },
           { key: "concepts", name: "Concepts", tip: "Defined notions, in their home subarea" },
           { key: "statements", name: "Statements", tip: "Axioms, theorems, lemmas and corollaries" },
-          // no button "Proofs" (todo B589; user, 21 November 2026: "Beweisknoten nur in landKarte weglassen", "ja" to dropping the
-          // button): the squares of the proofs show on the map only with a list in Explore whose members are proofs
+          // the button "Proofs" (todo B1221; before B589 the squares of the proofs): each statement with a proof graph as the sign
+          // of its best graph at its place; Proofs and Statements exclude each other (rows proofs and statements of ACTIONS.md)
+          { key: "proofs", name: "Proofs", tip: "The best proof graph of each statement that has one, at the place of the statement" },
           { key: "methods", name: "Methods", tip: "Proof methods, in their home subarea" },
           // the theories and programs (todo B305, stage 1; user, 14 November 2026: "Übrigens als Fünfecke!")
           { key: "theories", name: "Theories", tip: "Theories, formal systems and programs, in their home subarea; a program is white inside" },
@@ -220,11 +221,11 @@
     // conjecture empty circle, method triangle, theory pentagon, subarea small hexagon (filled); grey, drawn by the one drawer
     // of the signs of the legend (AREA_LEGEND_KEYS.kindSign; todo B1011, R3; user, 7 December 2026, S422: "alle Symbole hier
     // grau (wie in Legende), Subareas gefüllt")
-    const GROUP_KIND = { areas: "area", subareas: "subarea", concepts: "objekt", statements: "theorem", conjectures: "conjecture", methods: "method", theories: "theory" };
+    const GROUP_KIND = { areas: "area", subareas: "subarea", concepts: "objekt", statements: "theorem", proofs: "proof-graph", conjectures: "conjecture", methods: "method", theories: "theory" };
     const groupIcon = (key) => window.AREA_LEGEND_KEYS.kindSignHtml(GROUP_KIND[key] || key, "form-svg", 16);
     // the groups of the buttons and their keys in state.show: concepts, statements (theorems without conjectures),
     // conjectures; the group of the data (concepts, theorems) each belongs to
-    const GROUP_OF = { concepts: "concepts", statements: "theorems", conjectures: "theorems" };
+    const GROUP_OF = { concepts: "concepts", statements: "theorems", proofs: "theorems", conjectures: "theorems" };
     // the buttons "Show …" and of the groups: pressed when on; "Show edges" greyed (disabled) while no kind of edges is chosen
     function syncShow() {
       // the button Areas (todo B184: changed only by setShow, the address by areasOffByDefault)

@@ -93,6 +93,14 @@
     // callbacks into the modules created after the card (area-select.js, area-tree-view.js, area-explore.js) and the root
     const { reveal, selected, returnTo, hoverEnter, hoverLeave, dismissCard, showProof, menu, areaOfNode, classesOf, classTipOf, classMscOf, select } = (window.AREA_DEPS || ((d) => d))(deps, "area-infocard.js");
     let CARD = null, additionalCard = null, pendingTab = null;
+    // the card minimized to one row at the upper right corner (todo B1225); it stays so for other objects until restored or closed
+    let minimized = false;
+    function setMinimized(on) {
+      if (minimized === on) return;
+      minimized = on;
+      card.classList.toggle("ik-minimiert", on);
+      renderCard();
+    }
     const TABS = window.AREA_INFOCARD_TABS;
     const card = document.createElement("aside");
     card.className = "infokarte schwebe-karte" + (additional ? " ik-zusatz" : "");
@@ -287,6 +295,8 @@
     // proof graph shows for proof j of the theorem of the card, else null (todo B584)
     const shownRec = (j) => (CARD && deps.shownRec ? deps.shownRec(CARD.key, j) : null);
     // onMap(j): the proof graph of proof j is selected on the map (todo B977)
+    // a proof whose graph is selected on the map ("On the map", or the click on its sign in the group Proofs, todo B1221) stands
+    // unfolded on the card, unless it was folded by hand
     const onMapOf = (j) => !!CARD && window.AREA_SELECTION.same(selected(), window.AREA_SELECTION.proofGraphTarget(CARD.key, j));
     // the formalizations of a statement, each a fold of its own (todo B625, area-infocard-formal.js); the same drawer for
     // "Formalized proofs" and "► Formalization" in the block of a proof
@@ -330,6 +340,8 @@
       // stays the handle for dragging the card
       return `<div class="ik-kopf">${row ? `<div class="ik-reiterzeile" role="tablist">${row}</div>` : ""}` +
         `<div class="ik-titelzeile"><h3>${title}</h3></div>` + (sub ? `<div class="ik-meta ik-msc-zeile">${sub}</div>` : "") + (line ? `<div class="ik-art"><i>${line}</i></div>` : "") + (rating || "") +
+        // minimize left of × (todo B1225); while minimized the restore sign
+        `<button type="button" class="ik-min bf-symbol" data-sym="${minimized ? "restore" : "min"}" title="${minimized ? "Restore" : "Minimize"}" aria-label="${minimized ? "Restore" : "Minimize"}">${minimized ? "❐" : "▁"}</button>` +
         `<button class="ik-zu zu-knopf">×</button></div>`;
     }
     // "<kind> in <subarea>": the subarea (else the area) of a node as a link (A5, B5, C5)
@@ -463,7 +475,7 @@
           // nicht den anderen Satz und Beweis öffnen, sondern in derselben Infokarte aufklappen")
           const co = AD.coProvedIn(key, j), coT = co && lookup(co.theorem);
           const label = coT ? `<span class="ik-in" title="${esc(String(q.name || "Standard proof").replace(/<[^>]+>/g, ""))}: proved in the text of this proof">In: ${richHtml(nameOf(node(co.theorem)))}, ${richHtml(proofLabel(coT.e, co.proof))}</span>` : null;
-          return `<li${shownRec(j) != null ? ' class="an"' : ""}><details class="ik-beweis" data-sec="proof${j}"${isOpen(`proof${j}`, false) ? " open" : ""}><summary><span class="ik-beweiszeile">${proofNameHtml((label || richHtml(q.name || "Standard proof")) + window.AREA_INFOCARD_PROOF.nameSign(key, j, recs(j), st) + (!additional && window.PROOF_VERSIONS ? window.PROOF_VERSIONS.html(key, j, esc) : ""))}${diff}</span>` +
+          return `<li${shownRec(j) != null ? ' class="an"' : ""}><details class="ik-beweis" data-sec="proof${j}"${isOpen(`proof${j}`, onMapOf(j)) ? " open" : ""}><summary><span class="ik-beweiszeile">${proofNameHtml((label || richHtml(q.name || "Standard proof")) + window.AREA_INFOCARD_PROOF.nameSign(key, j, recs(j), st) + (!additional && window.PROOF_VERSIONS ? window.PROOF_VERSIONS.html(key, j, esc) : ""))}${diff}</span>` +
             (by ? `<span class="ik-beweismeta">${esc(by)}</span>` : "") + `</summary>` +
             // the original papers, the reconstruction shown and the formalization (area-infocard-proof.js)
             PROOF_BLOCK.proofBody(key, e, q, j, recs(j), { pre: L.pre, originals: (q.originalPaper || []).map((x) => RF.citeOriginal(x, window.JOURNAL_ABBREVIATIONS || {})),
@@ -634,7 +646,7 @@
     function renderCard() {
       // the Lean card follows CARD.lean (todo B931)
       if (LEANW) { const x = CARD && CARD.lean != null && CARD.key ? lookupAny(CARD.key) : null; if (x && x.e) LEANW.show({ t: x.e, tab: CARD.lean, concept: !x.t }); else LEANW.hide(); }
-      if (!CARD) { card.hidden = true; card.innerHTML = ""; drawn = null; restack(); return; }
+      if (!CARD) { card.hidden = true; card.innerHTML = ""; drawn = null; if (minimized) { minimized = false; card.classList.remove("ik-minimiert"); } restack(); return; }
       const proofs = window.AREA_PROOF_LOAD, a = proofs && window.AREA_DATA.get().pendingProofArea(CARD.key);
       const entities = window.AREA_ENTITY_LOAD, entity = entities && entities.pendingKey(CARD.key);
       if ((a || entity) && pendingDetails?.card !== CARD) {
@@ -761,6 +773,8 @@
         if (additional) openTarget(t, { from: "tab", tabs: CARD.tabs }); else select(t, { from: "tab", tabs: CARD.tabs });
         return;
       }
+      // minimize and restore (todo B1225): the sign, or while minimized a click anywhere on the card except ×
+      if (!ev.target.closest(".ik-zu") && (ev.target.closest(".ik-min") || minimized)) { setMinimized(!minimized); return; }
       // the × ends the selection (click rule), else it only closes the card
       if (ev.target.closest(".ik-zu")) { if (additional) closeCard(false); else dismissCard(); return; }
       // × of a tab: the tab closes; was it active, its right neighbour becomes active, else the left one (todo B1132, H6)

@@ -54,7 +54,7 @@
   // panel "Relations" and in the line "Edges" (area-graph.js, area-pin.js); HTML for AREA_TIP.rich
   const edgeTip = (key) => '<div class="edge-tip">' + escT(kindRow(key).tip || key) + '</div>';
   // short names of the groups (the rows of the legend; subareas since todo B1011)
-  const GROUP_NAME = { subareas: "Subareas", concepts: "Concepts", statements: "Statements", methods: "Methods", theories: "Theories", conjectures: "Conjectures" };
+  const GROUP_NAME = { subareas: "Subareas", concepts: "Concepts", statements: "Statements", proofs: "Proofs", methods: "Methods", theories: "Theories", conjectures: "Conjectures" };
   // undirected (third element of edgeEnds): a short wave between the two signs, no arrow head (todo B377.7; plan B178,
   // "gewellte Linie": the sign ∼)
   // look (the line "Edges" of a selected node, todo B1036; user, 7 December 2026, S436: "Den Zielknoten in der Farbe und

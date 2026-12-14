@@ -111,12 +111,18 @@
     // user, 23 November 2026: "Hilfsobjekte (wieder) zeigen: auf jeden Fall", "Rauten in der Spalte: Ja"): a diamond with the
     // light grey of fill; no row of the legend
     auxiliary: { form: "diamond", of: null, when: { auxiliary: true }, fill: "#dcd6cb", one: "auxiliary object of the proof", many: "auxiliary objects of the proof", help: "An object chosen or defined in the proof that is not a concept of the map." },
+    // a statement with a proof graph while the group Proofs is on (todo B1221; user, 14 December 2026: "Symbol: nicht Quadrat,
+    // sondern Graph-Symbol"): the sign of a graph (the roof of AREA_ICONS: three nodes, one above and two below, with two
+    // edges) at the place of the statement; group proofs (set below the table); drawn instead of the statement by
+    // AREA_MODEL proofKindOf, not by the facts of drawKind
+    "proof-graph": { form: "graph", of: ["theorem"], when: { proofGraph: true }, one: "proof graph", many: "proof graphs", help: "The best proof graph of a statement (after a written text, else a Lean blueprint, else general knowledge), at the place of the statement." },
     tentative: { form: "diamond", of: null, when: { tentative: true }, mark: "inner", one: "concept whose definition is not settled", many: "concepts whose definition is not settled", help: "A concept whose definition is not yet settled; its text names the competing approaches. The white circle inside: begun, not finished." },
   };
   // the derived rows take entity and group of their first kind
   // the derived rows tentative and used-then stand for every kind of concept
   NODE_KINDS.tentative.of = NODE_KINDS["used-then"].of = NODE_KINDS.auxiliary.of = Object.keys(NODE_KINDS).filter((k) => NODE_KINDS[k].entity === "concept" && !NODE_KINDS[k].of);
   Object.keys(NODE_KINDS).forEach((k) => { const K = NODE_KINDS[k]; if (K.of) { const B = NODE_KINDS[K.of[0]]; K.entity = B.entity; K.group = B.group; } });
+  NODE_KINDS["proof-graph"].group = "proofs";
   // The kind drawn for a node (todo B371.7): the first derived row whose of holds the kind of the data and whose when fits the
   // facts { claimed?, state?, tentative? } of the node; else the kind of the data itself
   const DERIVED = Object.keys(NODE_KINDS).filter((k) => NODE_KINDS[k].of);
@@ -133,6 +139,18 @@
     square: (r) => { const a = r * 0.85; return `M${f(-a)},${f(-a)}H${f(a)}V${f(a)}H${f(-a)}Z`; },
     hexagon: (r) => poly(6, r, Math.PI / 6),
     pentagon: (r) => poly(5, r * 1.1, UP),
+    // the sign of a graph (todo B1221): three filled nodes of the radius 0.36 r, the top one at (0, −0.85 r), the two below at
+    // (±0.9 r, 0.75 r), joined by two bars of the width 0.22 r that end where their corners meet the rims (one filled path; the parts do not overlap)
+    graph: (r) => {
+      const q = 0.36 * r, w = 0.11 * r, N = [[0, -0.85 * r], [-0.9 * r, 0.75 * r], [0.9 * r, 0.75 * r]];
+      const dot = ([x, y]) => `M${f(x + q)},${f(y)}A${f(q)},${f(q)} 0 1,1 ${f(x - q)},${f(y)}A${f(q)},${f(q)} 0 1,1 ${f(x + q)},${f(y)}Z`;
+      const bar = ([x1, y1], [x2, y2]) => {
+        const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy * w, ny = ux * w;
+        const e = Math.sqrt(q * q - w * w), a = [x1 + ux * e, y1 + uy * e], b = [x2 - ux * e, y2 - uy * e];
+        return `M${f(a[0] + nx)},${f(a[1] + ny)}L${f(b[0] + nx)},${f(b[1] + ny)}L${f(b[0] - nx)},${f(b[1] - ny)}L${f(a[0] - nx)},${f(a[1] - ny)}Z`;
+      };
+      return N.map(dot).join("") + bar(N[0], N[1]) + bar(N[0], N[2]);
+    },
     // an open book: two pages as quadrilaterals with a common middle edge, 2.3 r wide and 1.58 r high (16 × 11 px at r 7)
     book: (r) => { const w = r * 1.15, h = r * 0.79, top = -0.7 * h, low = 0.75 * h; return `M0,${f(top)}L${f(-w)},${f(-h)}L${f(-w)},${f(low)}L0,${f(h)}ZM0,${f(top)}L${f(w)},${f(-h)}L${f(w)},${f(low)}L0,${f(h)}Z`; },
   };

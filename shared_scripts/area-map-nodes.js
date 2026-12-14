@@ -463,7 +463,8 @@
       // the kind drawn at the year of the timeline (todo B470) and with what counts as proved (todo B610.11): a theorem not yet
       // proved then gets the shape of its derived kind ("open-then") from the one drawer, in the same element; the place, the
       // wiring and the scale stay
-      const drawnFor = Z.facets.until + "|" + Z.facets.proved;
+      // and with the group Proofs (todo B1221: a statement with a proof graph drawn as the sign of a graph)
+      const drawnFor = Z.facets.until + "|" + Z.facets.proved + "|" + state.show.has("proofs");
       if (MN.drawnFor !== drawnFor) {
         MN.drawnFor = drawnFor;
         MN.items.forEach((it) => {

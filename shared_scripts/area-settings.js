@@ -23,7 +23,7 @@
     if (!G.AREA_FILTERS && typeof require === "function") G.AREA_FILTERS = require("./area-filters.js");
     return G.AREA_FILTERS;
   };
-  const ENTITY_GROUPS = ["concepts", "statements", "conjectures", "methods", "theories"];
+  const ENTITY_GROUPS = ["concepts", "statements", "conjectures", "proofs", "methods", "theories"];
   const EDGE_KINDS = ["def", "stmt", "proof", "method", "theory", "analogy", "conditional"];
   const SETTINGS = [
     ...ENTITY_GROUPS.concat(["subareas"]).map((g) => ({ name: "show:" + g, values: "bool", control: "button " + g[0].toUpperCase() + g.slice(1) + " of the row Nodes (state.show)" })),

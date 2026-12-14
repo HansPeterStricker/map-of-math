@@ -21,7 +21,7 @@
 // Loaded after area-actions.js and before area-toolbar-*.js (list extra of tests/make-overview.js); created by area-zoom.js.
 (function () {
   "use strict";
-  const GROUPS = ["concepts", "statements", "conjectures", "methods", "theories", "subareas", "edges"];
+  const GROUPS = window.AREA_SETTINGS.ENTITY_GROUPS.concat(["subareas", "edges"]);
   const DISPLAY = ["subregions", "classNames", "names"];
   function create(deps) {
     const { state, Z } = deps;

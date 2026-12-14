@@ -351,11 +351,10 @@
       // for both
       // keys of show= that the page does not know are left out: said aloud (todo B295, R7; "theorems" of older addresses is known)
       const SHOWN = window.AREA_SHOW_RULES.SHOW_KEYS, showParam = q.has("show") ? q.get("show") : isStartLook([...q.keys()]) ? START_SHOW.join(",") : "";
-      const strange = showParam.split(",").filter((k) => k && k !== "none" && k !== "theorems" && k !== "proofs" && !SHOWN.includes(k));
+      const strange = showParam.split(",").filter((k) => k && k !== "none" && k !== "theorems" && !SHOWN.includes(k));
       if (strange.length) console.warn("address: unknown keys in show=: " + strange.join(", "));
       // Subareas (show=…,subareas) beside entities only with uses=analogy (todo B494, rule 2; normKinds)
-      // an older "proofs" stands for the statements (normShow, todo B589)
-      state.show = window.AREA_SHOW_RULES.normKinds(window.AREA_SHOW_RULES.normShow(new Set(showParam.split(",").flatMap((k) => (k === "theorems" ? ["statements", "conjectures"] : [k])).filter((k) => SHOWN.includes(k) || k === "proofs"))), [...state.kinds][0]);
+      state.show = window.AREA_SHOW_RULES.normKinds(new Set(showParam.split(",").flatMap((k) => (k === "theorems" ? ["statements", "conjectures"] : [k])).filter((k) => SHOWN.includes(k))), [...state.kinds][0]);
       // Areas: "areas=0" off, "areas=1" on, else off in focus (focus=, older zoom=; todo B226: an address with focus= enters the
       // area as a double click does); always off while a group of entities or Subareas is on (todo B494, rule 5: an older
       // areas=1 beside them is not followed)

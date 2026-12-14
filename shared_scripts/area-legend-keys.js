@@ -16,7 +16,7 @@
 //     shapesHtml(open, used)       the section of the shapes: per group its first row, with an arrow when the group has more
 //                                  rows; the further rows (the subtypes) below it while the group is in open (a Set of group
 //                                  keys). Rows take no click except the arrow; their tooltip is their title
-//     proofGraphHtml(open)         the block below the shapes: the grey sign of a proof graph, "Proof graph", with an arrow
+//     proofGraphHtml(open)         the row of the proofs among the shapes (todo B1221; a block below them until then, B1197): the grey sign of a proof graph, "Proofs", with an arrow
 //                                  that opens one row per colour of the sign (its origin, PROOF_GRAPH_STATUS; todo B1195)
 //     kindSignHtml(kind, cls, width, height)   the markup of the grey sign of a kind (todo B1011, R3): NODE_DRAW.symbolHtml in
 //                                  SIGN_GREY, the grey of the signs of the legend of the proof window (proof-graph-legend.js);
@@ -31,6 +31,8 @@
   function entityRows(kinds, groups, groupName, used) {
     const rows = [];
     groups.forEach((g) => {
+      // the proofs have a block of their own among the rows (proofGraphHtml, todo B1221), no rows of kinds
+      if (g === "proofs") return;
       const bySig = new Map();
       Object.keys(kinds).forEach((k) => {
         const K = kinds[k];
@@ -71,15 +73,18 @@
     // the groups with subtypes first, then methods, then subareas (S495; user, 10 December 2026: "Methods nach Theories,
     // Subareas nach Methods"); a row without an arrow keeps the place of the arrow, so that all signs stand in one column
     // (S497); the signs of the subtypes under the sign of their group (S499)
-    const last = ["methods", "subareas"], seen = [...new Set(rows.map((r) => r.group))];
-    const groups = seen.filter((g) => !last.includes(g)).concat(last.filter((g) => seen.includes(g)));
+    // the proofs as the sign of a graph after the conjectures, before theories and methods (todo B1221; user, 14 December 2026:
+    // "In der Legende Graph-Symbol wieder unter den Entitäten einreihen, vor Methods und Theories"): the block of the proof
+    // graphs with its colours (proofGraphHtml) in place of rows of the kinds
+    const last = ["methods", "subareas"], seen = [...new Set(rows.map((r) => r.group).concat(["proofs"]))].filter((g) => g !== "proofs");
+    const lead = seen.filter((g) => !last.includes(g)), at = lead.indexOf("conjectures") + 1 || lead.length;
+    const groups = lead.slice(0, at).concat(["proofs"], lead.slice(at), last.filter((g) => seen.includes(g)));
     return '<div class="lg-zeichen">' + groups.map((g) => {
+      if (g === "proofs") return proofGraphHtml(open);
       const R = rows.filter((r) => r.group === g), more = R.length > 1, on = more && open.has(g);
       const lead = more ? `<button class="lg-auf lg-auf-form" data-shape="${g}">${TRI(on)}</button>` : '<span class="lg-ohne-pfeil"></span>';
       return line(R[0], lead) + (more ? `<div class="lg-formen"${on ? "" : " hidden"}>${R.slice(1).map((r) => line(r, '<span class="lg-ohne-pfeil"></span>')).join("")}</div>` : "");
-    }).join("") + "</div>" +
-      // the proof graph in a block of its own below the shapes, set off by the same rule as the shapes from the areas (todo B1197)
-      '<div class="lg-zeichen lg-beweisgraphen">' + proofGraphHtml(open) + "</div>";
+    }).join("") + "</div>";
   }
   // the sign of a proof graph (AREA_ICONS.GRAPH_SIGN, the sign after the name of a proof on the card and in the tooltips) in grey,
   // opened by its arrow to its colours with their origin (todo B1195; user, 13 December 2026: "aufklappbar nur ein grauer Graph
@@ -97,7 +102,7 @@
     const on = open.has("proof-graph"), esc = U().esc;
     const sign = (c) => `<span class="lg-graph-zeichen${c ? " ps-c-" + c : ""}">${G}</span>`;
     const row = (c, label, lead, tip) => `<div class="lg-zeichen-zeile lg-beweisgraph"${tip ? ` title="${esc(tip)}"` : ""}>${lead}${sign(c)}<span>${esc(label)}</span></div>`;
-    return row("", "Proof graphs", `<button class="lg-auf lg-auf-form" data-shape="proof-graph">${TRI(on)}</button>`, "The sign after the name of a proof: it has a proof graph; its colour says where the graph comes from") +
+    return row("", "Proofs", `<button class="lg-auf lg-auf-form" data-shape="proof-graph">${TRI(on)}</button>`, "Proof graphs: with Proofs on, the best proof graph of a statement at its place; after the name of a proof, the sign that it has a proof graph; its colour says where the graph comes from") +
       `<div class="lg-formen"${on ? "" : " hidden"}>${PROOF_GRAPH_ROWS.map(([c, l]) => row(c, l, '<span class="lg-ohne-pfeil"></span>')).join("")}</div>`;
   }
 

@@ -182,7 +182,7 @@
     // "Show all nodes" shows only the kinds whose buttons are on (user, 16 November 2026: "Show all nodes soll nur die Knoten vom
     // ausgewählten Typ anzeigen")
     const showNode = (grp, kind) => groupChosen(grp) && state.show.has(showKey(grp, kind));
-    const showGrp = (grp) => (grp === "concepts" ? showNode("concepts") : showNode("theorems", "theorem") || showNode("theorems", "conjecture"));
+    const showGrp = (grp) => (grp === "concepts" ? showNode("concepts") : showNode("theorems", "theorem") || showNode("theorems", "conjecture") || showNode("theorems", "proof-graph"));
     const entitiesShown = () => showGrp("concepts") || showGrp("theorems");
     // any group of entities shown, the methods and theories too (the placed types of AREA_DATA.TYPES): then the edges belong
     // to the entities and there are no bands of areas and subareas (todo B184, rule 4)
@@ -305,7 +305,18 @@
     // drawKindAt: the same at the year of the timeline (Z.facets.until): a theorem that was a conjecture then is drawn as an
     // empty circle (row "open-then" of NODE_KINDS; todo B470); with Z.facets.proved "lean" a Lean-checked proof counts as
     // proved (todo B610.11)
-    const drawKindAt = (e, kind) => window.AREA_DATA.drawKindOf(e, kind, Z.facets && Z.facets.until, !!Z.facets && Z.facets.proved === "lean");
+    // with the group Proofs on (todo B1221) a statement of the group Statements that has a proof graph (AREA_INFOCARD_PROOF.bestGraph)
+    // is drawn as the sign of that graph (kind proof-graph of NODE_KINDS) and is shown by the button Proofs (showKey)
+    const drawKindAt = (e, kind) => {
+      const dk = window.AREA_DATA.drawKindOf(e, kind, Z.facets && Z.facets.until, !!Z.facets && Z.facets.proved === "lean");
+      return state.show.has("proofs") && proofGraphOf(e, dk) ? "proof-graph" : dk;
+    };
+    const proofGraphOf = (e, dk) => {
+      const K = NK[dk], IP = window.AREA_INFOCARD_PROOF, AD = window.AREA_DATA.get();
+      if (!(K && K.entity === "theorem" && showKey("theorems", dk) === "statements" && IP && AD.keyOfEntity)) return null;
+      const key = AD.keyOfEntity(e);
+      return key ? IP.bestGraph(key) : null;
+    };
     const kindOfKey = (key, L = lookupAny(key)) => (L && L.m ? "method" : L && L.e.kind ? drawKindAt(L.e, L.e.kind) : /^t\|/.test(key || "") ? "theorem" : "objekt");
     // the kinds of edges with an arrow head between two nodes (the neighbourhood, area-pin.js): only where the direction is
     // not told by the kinds of the two nodes, that is between two concepts and between two statements (user, 14 November 2026:
@@ -502,7 +513,7 @@
     // the groups of AREA_FILTERS.groupOf shown on the page, for the facets offered in the panel "Filters" (todo B501): concepts
     // and statements by showNode, methods and theories by their buttons
     function filterGroups() {
-      return [["concept", showNode("concepts")], ["statement", showNode("theorems", "theorem")], ["conjecture", showNode("theorems", "conjecture")],
+      return [["concept", showNode("concepts")], ["statement", showNode("theorems", "theorem") || showNode("theorems", "proof-graph")], ["conjecture", showNode("theorems", "conjecture")],
         ["method", state.show.has("methods")], ["theory", state.show.has("theories")]].filter(([, on]) => on).map(([g]) => g);
     }
     function facetPass(key, includeTimeline = true) {

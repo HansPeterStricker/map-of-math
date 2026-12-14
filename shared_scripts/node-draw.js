@@ -110,6 +110,7 @@
     if (fm === "triangle") return ngon(3, 1.2 * r, -Math.PI / 2);
     if (fm === "hexagon") return ngon(6, r, Math.PI / 6);
     if (fm === "pentagon") return ngon(5, 1.1 * r, -Math.PI / 2);
+    if (fm === "graph") return [[-1.26 * r, 1.11 * r], [-1.26 * r, 0.39 * r], [-0.36 * r, -1.21 * r], [0.36 * r, -1.21 * r], [1.26 * r, 0.39 * r], [1.26 * r, 1.11 * r]];
     if (fm === "book") { const w = 1.15 * r, h = 0.79 * r; return [[-w, -h], [w, -h], [w, h], [-w, h]]; }
     const a = fm === "square" ? 0.85 * r : r, e = ext || 0;
     return e > 0 ? [[-a, a], [-a, -a], [-a + e, -a - e], [a + e, -a - e], [a + e, a - e], [a, a]] : [[-a, a], [-a, -a], [a, -a], [a, a]];
