@@ -24,8 +24,10 @@
   // and the picture of the proof window, whose cards carry text (B965, comment of the user of 5 December 2026)
   const HEADS = ".ik-kopf, .lg-kopf, .ex-kopf, .pkopf, .bf-kopf, .vf-kopf, .lf-kopf, .pf-kopf, .lp-kopf, .schwebe-kopf, .beweis-fenster svg.tz-overlay";
   function overText(ev) {
-    // the text of a control (button, link, switch) is no text to select: it keeps its pointing finger (S407)
-    if (ev.target && ev.target.closest && ev.target.closest("button, a, label, input, select, summary")) return false;
+    // the text of a control (button, link, switch, tab) is no text to select: it keeps its pointing finger (S407); a tab of the
+    // info card as a whole, not only its symbol (user, 14 December 2026: "Tabs auf Info-Karte sollen komplett auf mouseover
+    // reagieren (Mauszeiger) nicht nur das Symbol")
+    if (ev.target && ev.target.closest && ev.target.closest("button, a, label, input, select, summary, [role=tab]")) return false;
     const x = ev.clientX, y = ev.clientY;
     let node = null;
     if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); node = p && p.offsetNode; }
