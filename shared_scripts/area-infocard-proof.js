@@ -127,6 +127,17 @@
   // general knowledge A), of equals the first in the list proofs (the standard proof first); { j, colour } or null. Kept per
   // statement (the data do not change). The one rule of the sign of a statement and of its node in the group Proofs.
   const BEST = new Map();
+  // the rank of the graph of proof j in SIGN_ORDER (green, yellow, blue, red, grey), a proof without a graph worth one last:
+  // the order of the proofs on the card (todo B1238; user, 14 December 2026: ""Gelbe" Beweise unter Proofs vor den "roten" -
+  // der "beste" immer zuerst")
+  function graphRank(tkey, j) {
+    const AD = window.AREA_DATA && window.AREA_DATA.get();
+    if (!AD) return SIGN_ORDER.length + 1;
+    const items = AD.reconstructionsOf(tkey, j), d = diagram(tkey, j, items);
+    if (!d.rec || d.trivial) return SIGN_ORDER.length + 1;
+    const st = graphStatus(AD, tkey, j, items), i = SIGN_ORDER.indexOf(st && st.colour);
+    return i < 0 ? SIGN_ORDER.length : i;
+  }
   function bestGraph(tkey) {
     if (BEST.has(tkey)) return BEST.get(tkey);
     const AD = window.AREA_DATA && window.AREA_DATA.get(), L = AD && tkey ? AD.lookup(tkey) : null;
@@ -213,5 +224,5 @@
       return html;
     }
     return { proofBody };
-  }, byline, diagram, nameSign, statementSign, bestGraph, graphStatus };
+  }, byline, diagram, nameSign, statementSign, bestGraph, graphRank, graphStatus };
 })();

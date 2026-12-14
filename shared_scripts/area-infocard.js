@@ -100,6 +100,8 @@
       minimized = on;
       card.classList.toggle("ik-minimiert", on);
       renderCard();
+      // the minimized panels one below the other (PANEL_UI.restack, todo B1240)
+      restack();
     }
     const TABS = window.AREA_INFOCARD_TABS;
     const card = document.createElement("aside");
@@ -484,7 +486,9 @@
               reference: SRC.proofReference(input, j), formalization: FORMAL.oneToOne(e, q),
               uses: AD.proofUsedBy(key, j), assumes: AD.conditionalOfProof(key, j), graphControls: !additional }) + `</details></li>`;
         };
-        written = proofs.map((q, j) => (withGraph(q, j) ? one(q, j) : "")).join("");
+        // the best graph first (yellow before blue before red, todo B1238), else in the order of the data
+        const rank = proofs.map((_q, j) => window.AREA_INFOCARD_PROOF.graphRank(key, j));
+        written = proofs.map((q, j) => j).sort((a, b) => rank[a] - rank[b] || a - b).map((j) => (withGraph(proofs[j], j) ? one(proofs[j], j) : "")).join("");
       }
       if (written) main.push(section("Proofs", /* not "Written proofs": a proof may have no text linked (user, 23 November 2026, S206: "A wie empfohlen") */ `<ul class="ik-beweisliste">${written}</ul>`, true, "", "written-proofs"));
       // a refuted conjecture says so under "Proof"; an open one, with partial results or not, gets no section "Proof" (todo B1217;

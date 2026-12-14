@@ -197,7 +197,9 @@
     const flat = key === "landscape-flat", k = flat ? "landscape" : SURFACES.includes(key) ? key : "flat", changed = [];
     const isL = k === "landscape", was = !!state.landscape;
     let m = !!state.mountains, auto = !!state.mountainsAuto;
-    if (flat) { m = false; auto = false; } else if (isL && !was && !m) { m = true; auto = true; } else if (!isL && was && auto) { m = false; auto = false; }
+    // the landscape brings no mountains (todo B1241; user, 14 December 2026: "Landscape ohne Berge!"); mountains turned on with
+    // it before (mountainsAuto, older states) go when it is left
+    if (flat) { m = false; auto = false; } else if (!isL && was && auto) { m = false; auto = false; }
     [["landscape", isL], ["paint", PAINTS.includes(k) ? k : ""], ["mountains", m], ["mountainsAuto", auto]].forEach(([f, v]) => { if (put(state, f, v).changed.length) changed.push(f); });
     return { changed };
   }
@@ -208,13 +210,14 @@
     return { changed };
   }
   // the choices of "Style" in the tab Areas (todo B1101; user, 10 December 2026): [surface, name]; the other surfaces stay in
-  // the tab Experimental
-  const STYLE_SURFACES = [["flat", "Flat"], ["glaze", "Watercolour"], ["pens", "Coloured hatching"], ["tint", "Hatching on tint"]];
+  // the tab Experimental; the landscape since todo B1233 (user, 14 December 2026: "über Areas Style auswählbar machen")
+  const STYLE_SURFACES = [["flat", "Flat"], ["glaze", "Watercolour"], ["pens", "Coloured hatching"], ["tint", "Hatching on tint"], ["landscape", "Landscape"]];
   // the mountains from the address (todo B1067): with the landscape on unless &mountains=0 (then as chosen with it), without
   // it only with &mountains=1
   function mountainsFromAddress(state, value) {
-    const m = state.landscape ? value !== "0" : value === "1", changed = [];
-    [["mountains", m], ["mountainsAuto", !!state.landscape && m]].forEach(([f, v]) => { if (put(state, f, v).changed.length) changed.push(f); });
+    // only with &mountains=1, also with the landscape (todo B1241)
+    const m = value === "1", changed = [];
+    [["mountains", m], ["mountainsAuto", false]].forEach(([f, v]) => { if (put(state, f, v).changed.length) changed.push(f); });
     return { changed };
   }
   // the maximum zoom of the zoom button that fits the highlighted subgraph (todo B983); another value gives the default 6

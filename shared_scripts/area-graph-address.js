@@ -110,7 +110,8 @@
     // the switch "Landscape" of the panel Areas (todo B993)
     if (state.landscape) parts.push("landscape=1");
     // the mountains (todo B1067): written where they differ from what the surface brings
-    if (state.landscape ? !state.mountains : state.mountains) parts.push("mountains=" + (state.mountains ? 1 : 0));
+    // only when on, also with the landscape (todo B1241: the landscape brings no mountains)
+    if (state.mountains) parts.push("mountains=1");
     if (state.paint ? state.paint !== "glaze" : !state.landscape) parts.push("paint=" + (state.paint || "flat"));
     // the maximum zoom of the zoom button that fits the highlighted subgraph (todo B983)
     if (state.fitMax !== window.AREA_TOOLBAR_RULES.FIT_MAX[0]) parts.push("fitmax=" + state.fitMax);

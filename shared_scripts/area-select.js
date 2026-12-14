@@ -337,7 +337,7 @@
     // after every change of the selection, before the address is written: the view of "On the map" and the proof window
     // (todo B680.1)
     function changed(prev, next, o = {}) {
-      proofGraphView(prev, next, o.restoreProofView !== false);
+      proofGraphView(prev, next, o.restoreProofView !== false, !!o.keepView);
       if (deps.onSelection) deps.onSelection(prev, next, o);
     }
     // The view of "On the map" (todo B680.1; user, 25 November 2026: "Zoomstufe gewählt, in der alle Knoten sichtbar sind
@@ -359,7 +359,15 @@
     }
     const isRec = (t) => !!t && t.kind === "node" && !!t.rec;
     const sameView = (a, b) => !!a && !!b && Math.abs(a.w - b.w) <= 0.01 * b.w && Math.abs(a.x - b.x) <= 0.01 * b.w && Math.abs(a.y - b.y) <= 0.01 * b.w;
-    function proofGraphView(prev, next, restoreView) {
+    // keepView: the proof graph selected by a click on the sign of a proof graph on the map (todo B1236; user, 14 December 2026,
+    // S542/S543: "Klick auf Fermat's Theorem markiert zunächst richtig, zoomt dann aber unnötigerweise hinaus … Regel ggf.
+    // anpassen"): the view stays as for a click on a node (todo B929), the whole map is only the rule of "On the map" of the card
+    function proofGraphView(prev, next, restoreView, keepView) {
+      if (isRec(next) && sig(prev) !== sig(next) && keepView) {
+        const v = api.getView();
+        PG = { sig: sig(next), before: v, at: v, legend: false };
+        return;
+      }
       if (isRec(next) && sig(prev) !== sig(next)) {
         const before = PG ? PG.before : api.getView(), want = sig(next);
         const legend = PG ? PG.legend : !!api.legendFolded && !api.legendFolded();
@@ -432,14 +440,19 @@
     // sich ähnlich wie für Statement mit kleinen Unterschieden: nur Kanten von im Beweis verwendeten Entitäten anzeigen.
     // Infokarte für den Beweis aufklappen"): its click selects the proof graph of its best proof on the map
     // (AREA_SELECTION.proofGraphTarget, the same as "On the map" of the card, which then shows that proof unfolded)
+    // (the view stays: keepView of proofGraphView, todo B1236)
     function proofNodeTarget(t) {
       if (!t || t.kind !== "node" || t.rec || kindOfKey(t.key) !== "proof-graph") return t;
       const b = window.AREA_INFOCARD_PROOF && window.AREA_INFOCARD_PROOF.bestGraph(t.key);
       return b ? SEL.proofGraphTarget(t.key, b.j) : t;
     }
+    // the kinds whose click opens their card (todo B1154, B1223)
+    const CARD_ON_CLICK = new Set(["node", "analogy"]);
     function click(t, o = {}) {
       if (ctrlClick(t)) return;
+      const sign = proofNodeTarget(t) !== t;
       t = withDefaultDir(proofNodeTarget(t));
+      if (sign) o = Object.assign({}, o, { keepView: true });
       lastClick = { t, time: performance.now(), x: lastDown.x, y: lastDown.y };
       if (ending) { if (same(state.selection, t)) return; cancelEnding(); }
       const next = SEL.afterClick(state.selection, t);
@@ -448,8 +461,10 @@
       if (SEL.DIM_KINDS.has(next.kind) && Z.folder && SEL.endsFocus(next, Z.folder, info)) zoomOut(false);
       // a node opens its card (todo B1154; user, 11 December 2026: "Info-Karte öffnet sich für Knoten jetzt doch schon per
       // Einfachklick (und schließt sich automatisch wieder bei zweitem Einfachklick)"; the second click ends the selection, and
-      // unselect closes the card); other objects open no card, a card open shows the new object (todo B1142, decision 6 a)
-      select(next, IK.cardTarget() || next.kind === "node" ? o : Object.assign({}, o, { card: false }));
+      // unselect closes the card); so does an analogy, its wave or its book, which has no context menu with "Show info card"
+      // (todo B1223; user, 14 December 2026: "Klick auf Wörterbuchsymbol öffnet nicht Infokarte der Analogie"; B486); other
+      // objects open no card, a card open shows the new object (todo B1142, decision 6 a)
+      select(next, IK.cardTarget() || CARD_ON_CLICK.has(next.kind) ? o : Object.assign({}, o, { card: false }));
       bringIntoView(next, next.kind === "node" ? { ifHidden: (o.from || "map") === "map" } : {});
     }
     function cancelEnding() { if (ending) { clearTimeout(ending); ending = 0; } }

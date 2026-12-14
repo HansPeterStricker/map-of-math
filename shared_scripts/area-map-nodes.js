@@ -22,6 +22,8 @@
     const from = (o, name) => (window.AREA_DEPS || ((d) => d))(o, "area-map-nodes.js, " + name);
     const { arrowFits, arrowHead, arrowMarkers, pinLine, cutName, edgeCurve, edgePath, el, esc, hsl, inSel, richHtml, richText, starsHtml } = from(util, "util");
     const { ARROW_KINDS, centralEdges, centralOf, areaBandsAllowed, IMP_FACTOR, KIND_COLOUR, TZ, cxT, edgesOn, entitiesShown, drawnEdges, kindShown, facetPass, lookup, methodEdgesOn, methodIndex, nodeData, nodeImportance, placedShown, proofsOfItem, statementShown, roomLinks, shownEnds, rankOfKey, showNode, subEdges, diffPass, drawKindAt } = from(model, "model");
+    // the importance a sign of a proof graph is drawn with (todo B1234)
+    const SIGN_IMP = 4;
     const { MAPDATA, ZL, areaOf, areaPlaces, classShades, interior, isT, methodClass, smoothUnits, splitMsc, subareaName } = from(geometry, "geometry");
     const { classTitle, entityTip, entityTipCls, forgetNodes, nodeScale, registerNode, wireNode, tipHost, zoomGrowth } = from(nodes, "nodes");
     const { visible } = from(view, "view");
@@ -234,8 +236,15 @@
       // the central node of the edges drawn (todo B1046; user, 8 December 2026, S440: "der markierte Knoten pi hat keine fette
       // Hervorhebung"): drawn with the ring of a selected node, and the line "Relations" of area-node-count.js shows it as
       // the selected node of the line "Edges" (relationOwn)
-      const hubs = central ? [...new Set(list.map((e) => (centralOf().has(e[0]) ? e[0] : e[1])))].map((k) => byKey.get(k)).filter(Boolean) : [];
-      if (window.AREA_NODE_COUNT) window.AREA_NODE_COUNT.relationOwn(hubs.length === 1 ? { kind: hubs[0].dk || hubs[0].kind, fill: hubs[0].paint.fill, rim: hubs[0].paint.rim } : null);
+      // With several central nodes (a list such as the generalized Riemann hypothesis, todo B1235; user, 14 December 2026, S541:
+      // "Die Kantenlegende hier sieht anders aus als die "normale" (mit markierten und farbigen Knoten und anderen Labeln)") the
+      // line shows the one with the most edges, and the directions seen from the central nodes (dirs: "out" when a central node
+      // is the start of an edge, "in" when it is its end), as the line of a selected node.
+      const hubCount = new Map();
+      if (central) list.forEach((e) => { const k = centralOf().has(e[0]) ? e[0] : e[1]; hubCount.set(k, (hubCount.get(k) || 0) + 1); });
+      const hubs = [...hubCount.keys()].sort((a, b) => hubCount.get(b) - hubCount.get(a)).map((k) => byKey.get(k)).filter(Boolean);
+      const dirs = central ? [...new Set(list.map((e) => (centralOf().has(e[0]) ? "out" : "in")))] : [];
+      if (window.AREA_NODE_COUNT) window.AREA_NODE_COUNT.relationOwn(hubs.length ? { kind: hubs[0].dk || hubs[0].kind, fill: hubs[0].paint.fill, rim: hubs[0].paint.rim, dirs } : null);
       if (!list.length || !MN.g.parentNode) return;
       const ref = api.zoomReference(), s = ref ? ref.s : api.scale();
       const growthRatio = ref ? ref.g / zoomGrowth().g : 1;
@@ -392,8 +401,11 @@
         }
         const rs = P.map((p) => p.r).sort((x, y) => x - y), rMed = rs[Math.floor(rs.length / 2)] || 1;
         P.forEach((p) => {
-          const id = p.n[0], imp = nodeImportance(folder, id, D0), d = nodeData(folder, id, D0);
+          const id = p.n[0], d = nodeData(folder, id, D0);
           if (!d) return;
+          // a sign of a proof graph has one size, large enough to be seen: importance 4 for its radius, room and level (todo B1234;
+          // user, 14 December 2026: "Symbole sind jetzt schlecht zu erkennen. War vorher besser. Alle gleiche größe")
+          const imp = drawKindAt(d, d.kind || p.vn.kind) === "proof-graph" ? SIGN_IMP : nodeImportance(folder, id, D0);
           // the kind of the data first, so that a new kind needs no new layouts (7 November 2026)
           // kind the kind of the data (menus, filters), dk the kind drawn (todo B371.7: a theorem with a claimed proof)
           const kind = d.kind || p.vn.kind, dk = drawKindAt(d, kind), rg = rMed * IMP_FACTOR[imp - 1];
@@ -401,7 +413,7 @@
           // 21 800 elements, made every change of style cost about 40 ms)
           const nkey = (isT(id) ? "t|" : "c|") + (window.AREA_DATA.hasPrefix(isT(id) ? id.slice(2) : id) ? (isT(id) ? id.slice(2) : id) : (areaOf(folder) || {}).prefix + ":" + (isT(id) ? id.slice(2) : id));
           const t = cxT(folder, id);
-          const paint = window.NODE_DRAW.paint({ kind: dk, base, t, depth: p.vn.depth, maxDepth: V.maxDepth });
+          const paint = window.NODE_DRAW.proofSignPaint(dk, nkey) || window.NODE_DRAW.paint({ kind: dk, base, t, depth: p.vn.depth, maxDepth: V.maxDepth });
           const gi = window.NODE_DRAW.drawNode(null, { cls: "mk-knoten stufe-" + imp, data: { key: nkey }, kind: dk, r: rg, fill: paint.fill, rim: paint.rim, inner: true });
           const sh = gi.firstChild;
           // the area is no longer opened by a click on a node

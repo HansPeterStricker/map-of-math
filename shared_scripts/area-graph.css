@@ -853,6 +853,19 @@ header.leiste h1 .suche .sw-liste { left: auto; right: 0; }
 .schwebe-kopf { display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 0 0 6px; padding: 0; font-size: 16px; font-weight: 600; line-height: 1.25; color: #26221d; cursor: move; }
 .schwebe-kopf button { cursor: pointer; }
 .schwebe-kopf > .zu-knopf { margin-left: auto; }
+/* minimize of Explore and Filters (todo B1240; user, 14 December 2026: "Auch Explore und Filters mit Minimize. Mehrere minimierte
+   Panels untereinander, nicht überlappend"): the sign left of ×; minimized, the panel is its head row only, as wide as its title,
+   at the upper right; PANEL_UI.restack lays the minimized panels and the minimized card one below the other */
+.schwebe-kopf > .pn-min { margin-left: auto; }
+.schwebe-kopf > .pn-min + .zu-knopf { margin-left: 0; }
+:is(.explore-panel, .filter-panel).panel-minimiert { width: max-content !important; max-width: calc(100% - 24px); height: auto !important; min-height: 0 !important; max-height: none !important; overflow: hidden !important; cursor: pointer; }
+:is(.explore-panel, .filter-panel).panel-minimiert > :not(.schwebe-kopf) { display: none !important; }
+:is(.explore-panel, .filter-panel).panel-minimiert > .schwebe-kopf { margin: 0; cursor: pointer; }
+/* the sign in the head of Filters, whose buttons in the toolbar get another background (stronger rules of the toolbar) */
+header.leiste .filter-panel .schwebe-kopf > .pn-min.bf-symbol { background: #fff no-repeat center / 10px !important; }
+header.leiste .filter-panel .schwebe-kopf > .pn-min.bf-symbol[data-sym="min"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8h7' stroke='%237a7066' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important; }
+header.leiste .filter-panel .schwebe-kopf > .pn-min.bf-symbol[data-sym="restore"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1' y='3.2' width='5.8' height='5.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3Cpath d='M3.2 3.2V1h5.8v5.8H6.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3C/svg%3E") !important; }
+header.leiste .filter-panel .schwebe-kopf > .pn-min.bf-symbol:hover { background-color: #efe8da !important; }
 /* the legend ends above the small world map (todos B300, B306) and scrolls; in the matrix (at the right) above the zoom buttons.
    Card and panel "Display" end above the zoom buttons */
 .graph .legende-gruppen.schwebe-karte { translate: var(--zieh-lg-x, 0) var(--zieh-lg-y, 0); max-height: calc(100% - 24px - var(--zl-h, 0px) - var(--zieh-lg-y, 0px)); }
@@ -1424,13 +1437,13 @@ html:has(header.leiste .kanten-segmente .seg.an) .area-graph:not(.roadmap) g.kar
    the size before stay inline and hold again when the class goes) */
 /* the symbols of the three states of the proof window as in Windows (todo B680.1): ▁ minimize, ☐ maximize, ❐ restore; 20 px
    like the × (STYLEGUIDE.md, Beweisfenster) */
-.graph :is(.beweis-fenster, .infokarte) .bf-symbol { box-sizing: border-box; width: 20px; height: 20px; padding: 0; font-size: 0; color: transparent; background: #fff no-repeat center / 10px; border: 1px solid var(--c-control-edge); border-radius: 5px; }
-.graph :is(.beweis-fenster, .infokarte) .bf-symbol[data-sym="min"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8h7' stroke='%237a7066' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:is(.graph .beweis-fenster, .graph .infokarte, .explore-panel, .filter-panel) .bf-symbol { box-sizing: border-box; width: 20px; height: 20px; padding: 0; font-size: 0; color: transparent; background: #fff no-repeat center / 10px; border: 1px solid var(--c-control-edge); border-radius: 5px; }
+:is(.graph .beweis-fenster, .graph .infokarte, .explore-panel, .filter-panel) .bf-symbol[data-sym="min"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8h7' stroke='%237a7066' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .graph .beweis-fenster .bf-symbol[data-sym="max"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1.5' y='1.5' width='7' height='7' fill='none' stroke='%237a7066' stroke-width='1.2'/%3E%3C/svg%3E"); }
-.graph :is(.beweis-fenster, .infokarte) .bf-symbol[data-sym="restore"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1' y='3.2' width='5.8' height='5.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3Cpath d='M3.2 3.2V1h5.8v5.8H6.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3C/svg%3E"); }
+:is(.graph .beweis-fenster, .graph .infokarte, .explore-panel, .filter-panel) .bf-symbol[data-sym="restore"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1' y='3.2' width='5.8' height='5.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3Cpath d='M3.2 3.2V1h5.8v5.8H6.8' fill='none' stroke='%237a7066' stroke-width='1.1'/%3E%3C/svg%3E"); }
 .graph .beweis-fenster .bf-min { margin-left: auto; }
 .graph .beweis-fenster .bf-max { margin-left: 4px; }
-.graph :is(.beweis-fenster, .infokarte) .bf-symbol:hover, .graph .beweis-fenster .bf-max.an { background-color: #efe8da; border-color: #b9ae9c; }
+:is(.graph .beweis-fenster, .graph .infokarte, .explore-panel, .filter-panel) .bf-symbol:hover, .graph .beweis-fenster .bf-max.an { background-color: #efe8da; border-color: #b9ae9c; }
 .graph .beweis-fenster .bf-max + .zu-knopf { margin-left: 4px; }
 /* maximized: the whole page, the toolbar included (user, 26 November 2026: "Maximize überdecke auch die Toolbar!") */
 .graph .beweis-fenster.bf-maximiert { position: fixed; left: 0 !important; top: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none; resize: none; z-index: 60; border-radius: 0; }
@@ -1964,6 +1977,11 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
 .area-graph.hover-solo image.lt-bild, .app .graph:has(> svg.area-graph.hover-solo) > canvas.flaeche-gl { opacity: .55; transition: none; }
 /* the same veil over the flat areas and the regions of the subareas (S496: "Abtönung vergessen!") */
 .area-graph.hover-solo :is(g.sektoren, g.karten-klassen) { opacity: .55; transition: none; }
+/* the same veil while edges are shown (class kanten-schleier of area-toolbar-zoom.js; todo B1202; user, 13 December 2026:
+   "Beim Zeigen von Kanten/Relations Hintergrund abtönen, damit man die Linien besser sieht (wie beim Markieren eines Knoten)",
+   "Wenn Kanten gezeigt werden, soll die Abtönung erfolgen, sonst nicht") */
+.area-graph.kanten-schleier image.lt-bild, .app .graph:has(> svg.area-graph.kanten-schleier) > canvas.flaeche-gl,
+.area-graph.kanten-schleier :is(g.sektoren, g.karten-klassen) { opacity: .55; transition: none; }
 /* a group, an area or a subarea selected (class dim-outside, todo B1122; user, 10 December 2026, decision 1 a): everything outside
    it recedes as the other areas in focus. A veil of the paper (opacity .55 as the veil of a highlight, todo B1106) lies over the
    picture outside the object (g.dim-veil of area-select-dim.js, below nodes, bands and lit outlines); the nodes, the points of the
@@ -1982,8 +2000,12 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
 .area-graph.dim-outside g.zoom-klassennamen > .dim-out,
 .area-graph.dim-outside g.berg.dim-out { display: none !important; }
 /* the names of the areas inside their regions stay beside a selection, pale as their areas (todo B1220; user, 14 December 2026,
-   S531: "hier hätte ich gerne Gebietsnamen angezeigt. Warum sehe ich keine") */
-.area-graph.dim-outside.gebietsnamen-ohne-knoten g.knoten-alle > .knoten.dim-out > text:not(.symbol) { display: inline !important; }
+   S531: "hier hätte ich gerne Gebietsnamen angezeigt. Warum sehe ich keine"); with "Show subareas" on outside a focus the names
+   of the subareas take their place (teilgebiete-an, todo B1112), also beside a selection: theirs stay, pale as their subareas
+   (todo B1232; user, 14 December 2026, S540: "nach umschalten auf show subareas werden immer noch die Namen der Areas
+   angezeigt") */
+.area-graph.dim-outside.gebietsnamen-ohne-knoten:is(.gezoomt, :not(.teilgebiete-an)) g.knoten-alle > .knoten.dim-out > text:not(.symbol) { display: inline !important; }
+.area-graph.dim-outside.tg-nur-namen:not(.gezoomt) .of-tg-knoten.of-dim-out text.tg-name { display: inline !important; }
 /* the shapes of a mountain take the mouse for the tooltip of its statement (todo B1076, area-mountains.js) */
 .area-graph g.berge g.berg path, .area-graph g.berge g.berg circle, .area-graph g.berge g.berg rect { pointer-events: visiblePainted; }
 /* a node or name of the map under another mountain takes no mouse, the mountain keeps its tooltip (todo B1117) */

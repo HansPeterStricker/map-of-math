@@ -119,7 +119,7 @@
   },
   {
    "id": "subareas-entities",
-   "label": "Subareas on outside the analogy overview",
+   "label": "Subareas on outside the analogy overview; the analogy overview switched on later keeps it (B1224)",
    "start": [
     {
      "name": "show:subareas",
@@ -132,7 +132,13 @@
      "value": null
     }
    ],
-   "end": null,
+   "end": [
+    {
+     "name": "show:subareas",
+     "op": "=",
+     "value": "off"
+    }
+   ],
    "where": [],
    "sets": [
     {
@@ -611,7 +617,7 @@
   },
   {
    "id": "edges-analogy",
-   "label": "Kind switched on: the analogies: the subareas",
+   "label": "Kind switched on without nodes between which there are analogies: the subareas",
    "start": [
     {
      "name": "analogyOverview",
@@ -622,6 +628,31 @@
      "name": "selection",
      "op": "!=",
      "value": "analogy"
+    },
+    {
+     "name": "areas",
+     "op": "=",
+     "value": "off"
+    },
+    {
+     "name": "show:subareas",
+     "op": "=",
+     "value": "off"
+    },
+    {
+     "name": "show:statements",
+     "op": "=",
+     "value": "off"
+    },
+    {
+     "name": "show:concepts",
+     "op": "=",
+     "value": "off"
+    },
+    {
+     "name": "show:theories",
+     "op": "=",
+     "value": "off"
     }
    ],
    "end": [
@@ -637,6 +668,12 @@
    "sets": [
     {
      "name": "show:subareas",
+     "value": "on",
+     "alt": null,
+     "where": []
+    },
+    {
+     "name": "subregions",
      "value": "on",
      "alt": null,
      "where": []
@@ -678,7 +715,7 @@
      "where": []
     }
    ],
-   "source": "B935 (Nutzer, 4. Dezember 2026, S390: „Ich bin für Subareas“), B936"
+   "source": "B935 (Nutzer, 4. Dezember 2026, S390: „Ich bin für Subareas“), B936, B1224 (Nutzer, 14. Dezember 2026: „Wenn keine passenden Knoten angezeigt werden und Analogies angezeigt werden sollen: nur subareas auswählen und Analogies anzeigen (Nicht auch Gebiete)“; Statements, Concepts, Theories und die Gebiete bleiben)"
   },
   {
    "id": "orphans",

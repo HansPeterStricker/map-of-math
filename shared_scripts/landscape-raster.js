@@ -3,8 +3,10 @@
 // region under it, 0 outside). Used by the landscape of graphs/areas.html (the regions are the subareas, their types the
 // landscapes of LANDSCAPE_RULES), by the sketches of B1060 and by the test page playground/canvas-map-generator/.
 //
-// Message in: { cmd: "generate", size, seed, regions: [{ id 1..254, type, polygon | rings }], scale?, sea?, palette?, relief?,
+// Message in: { cmd: "generate", size, seed, regions: [{ id 1..254, type, polygon | rings, clip? }], scale?, sea?, palette?, relief?,
 //   lakeShare? }
+//   id: regions may share an id (then they must share the type); clip: rings the region is clipped to (the outline of its
+//   area, todo B1233), non-zero as the mask of area-landscape.js
 //   type: a landscape key (fields, uplands, alpine, lakes, hills) or one of the six types of the test page
 //   lakeShare: how much of a lake district is water (1.1 as on the test page; 0.85 about a quarter, areas.html, todo B1060)
 // Messages out: { type: "progress", step, label }, { type: "error", message }, { type: "done", bitmap, ids, typeOfId, times }
@@ -122,10 +124,17 @@ function landscapeRasterWorker() {
     for (const r of regions) {
       typeOfId[r.id] = TYPE_INDEX[r.type] ?? T.PLAIN;
       ictx.fillStyle = `rgb(${r.id},0,${(r.id * 37) & 255})`;
+      ictx.save();
+      if (r.clip && r.clip.length) {
+        ictx.beginPath();
+        for (const ring of r.clip) { ring.forEach(([x, y], i) => (i ? ictx.lineTo(x, y) : ictx.moveTo(x, y))); ictx.closePath(); }
+        ictx.clip();
+      }
       ictx.beginPath();
       // a region is one polygon or several rings (filled even-odd, so a ring inside another is a hole)
       for (const ring of r.rings || [r.polygon]) { ring.forEach(([x, y], i) => (i ? ictx.lineTo(x, y) : ictx.moveTo(x, y))); ictx.closePath(); }
       ictx.fill("evenodd");
+      ictx.restore();
     }
     const raw = new Uint32Array(ictx.getImageData(0, 0, N, N).data.buffer);
     const ids = new Uint8Array(NN), BAD = 255;

@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- B1115 A: seven hexagon cells, colours of the areas ar, ag, ana, ant, ca, ft, top -->
-  <polygon points="16,10.55 20.72,13.28 20.72,18.73 16,21.45 11.28,18.73 11.28,13.27" fill="#3f8f8a"/>
-  <polygon points="25.44,10.8 29.94,13.4 29.94,18.6 25.44,21.2 20.94,18.6 20.94,13.4" fill="#9d7cbf"/>
-  <polygon points="20.72,18.97 25.22,21.57 25.22,26.77 20.72,29.37 16.22,26.77 16.22,21.57" fill="#b04a5a"/>
-  <polygon points="11.28,18.98 15.78,21.58 15.78,26.77 11.28,29.38 6.78,26.77 6.78,21.57" fill="#b5651d"/>
-  <polygon points="6.56,10.8 11.06,13.4 11.06,18.6 6.56,21.2 2.06,18.6 2.06,13.4" fill="#c9a33e"/>
-  <polygon points="11.28,2.63 15.78,5.23 15.78,10.43 11.28,13.03 6.78,10.43 6.78,5.23" fill="#2e7d4f"/>
-  <polygon points="20.72,2.63 25.22,5.23 25.22,10.43 20.72,13.03 16.22,10.43 16.22,5.23" fill="#4f7f9f"/>
+  <!-- B1115 A: seven hexagon cells, colours of the areas ar, ag, ana, ant, ca, ft, top; toned towards the ground of the map
+       (42 %) with fine grey borders like the world map (B1230; user, 14 December 2026: "Favicon mit abgetönten Farben, damit es
+       der Weltkarte ähnlicher ist") -->
+  <polygon points="16,10.55 20.72,13.28 20.72,18.73 16,21.45 11.28,18.73 11.28,13.27" fill="#8cb8b1" stroke="#8c8377" stroke-width=".45"/>
+  <polygon points="25.44,10.8 29.94,13.4 29.94,18.6 25.44,21.2 20.94,18.6 20.94,13.4" fill="#c3adcf" stroke="#8c8377" stroke-width=".45"/>
+  <polygon points="20.72,18.97 25.22,21.57 25.22,26.77 20.72,29.37 16.22,26.77 16.22,21.57" fill="#ce9095" stroke="#8c8377" stroke-width=".45"/>
+  <polygon points="11.28,18.98 15.78,21.58 15.78,26.77 11.28,29.38 6.78,26.77 6.78,21.57" fill="#d1a071" stroke="#8c8377" stroke-width=".45"/>
+  <polygon points="6.56,10.8 11.06,13.4 11.06,18.6 6.56,21.2 2.06,18.6 2.06,13.4" fill="#dcc485" stroke="#8c8377" stroke-width=".45"/>
+  <polygon points="11.28,2.63 15.78,5.23 15.78,10.43 11.28,13.03 6.78,10.43 6.78,5.23" fill="#82ae8e" stroke="#8c8377" stroke-width=".45"/>
+  <polygon points="20.72,2.63 25.22,5.23 25.22,10.43 20.72,13.03 16.22,10.43 16.22,5.23" fill="#96afbd" stroke="#8c8377" stroke-width=".45"/>
 </svg>

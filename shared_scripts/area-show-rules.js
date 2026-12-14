@@ -93,7 +93,9 @@
   // "Hide orphans" then hides every node shown without an edge of the kind drawn (orphansOf).
   // The analogies (todo B935; user, 4 December 2026, S390: "Ich bin für Subareas"): by default only the waves between
   // subareas; Theories (beside Subareas, besideKind) adds the analogies between theories, Statements or Concepts (instead of
-  // Subareas, normKinds) shows the analogies between single statements and concepts.
+  // Subareas, normKinds) shows the analogies between single statements and concepts. The row edges-analogy switches the
+  // subareas (with "Show subareas") on only while no nodes with analogies are shown (no Statements, Concepts, Theories, points
+  // of the areas or the kind Areas; todo B1224); beside those the kind keeps them.
   const EDGE_GROUPS = {
     def: { shows: ["concepts"], needs: [["concepts"]] },
     stmt: { shows: ["concepts", "statements", "conjectures"], needs: [["concepts"], ["statements", "conjectures"]] },

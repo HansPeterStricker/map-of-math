@@ -53,6 +53,19 @@
   // dunkel"): base { h, s } the colour of the area, t = (difficulty − 1) / 4 or null; without a value the logical depth
   // (depth of maxDepth). A proof is grey by its own difficulty. An outlined kind (a conjecture) is white inside, its
   // rim keeps the colour of the rim of the other nodes, so that a light conjecture stays visible (todo B204, task 1).
+  // The sign of a proof graph on the map (kind proof-graph, todo B1221) in the colour of its graph, not of its area, and of one
+  // size (todo B1234; user, 14 December 2026: "Proof symbole auf Karte nur in den drei Farben gelb, rot, blau, nicht in
+  // Gebietsfarben!", "Auch keine verschiedenen Größen"): the colours of the signs of the card (.ps-c-* of area-graph.css)
+  // after AREA_INFOCARD_PROOF.bestGraph; null for another kind
+  const SIGN_FILL = { yellow: "#d39b12", red: "#c8372d", blue: "#2f6fb3", green: "#2e8b3a", grey: "#9a948a" };
+  function proofSignPaint(kind, key) {
+    if (kind !== "proof-graph") return null;
+    const IP = window.AREA_INFOCARD_PROOF, b = IP && key ? IP.bestGraph(key) : null;
+    const fill = SIGN_FILL[(b && b.colour) || "grey"] || SIGN_FILL.grey;
+    // the rim in the colour of the sign, so that no white rim takes room from the colour (user, 14 December 2026: "Weiße Kanten
+    // nicht auf Kosten der farbigen")
+    return { fill, rim: fill, open: false };
+  }
   function paint(o) {
     const { kind, base, t } = o;
     if (kind === "proof") return { fill: proofShade(t == null ? null : 1 + 4 * t), rim: "#fff", open: false };
@@ -691,7 +704,7 @@
   // Zeichen ist besser“, „B970 wie empfohlen“); it replaces the grey ring around the sign, which looked like the signs of claimed
   // and conditional statements. tacitHtml(on) -> the markup with a leading space, or "" when on is false
   const tacitHtml = (on) => (on ? ' <sup class="pt-still">tacit</sup>' : "");
-  const api = { numberIn, stepPaint, stepHtml, stepRing, tacitHtml, TREE_K, PAN_RIM, radius, paint, proofShade, wrap, namePlaces, shapePoly, polysMeet, nameMetrics, nameBox, placeNames, wire, tipOf, fitHits, holdHits, shapeRect, shape, symbolHtml, RING_PAD, ring, drawNode, nameText, setName, nameHost, nodeName, nameOf, nodeOf, syncNames };
+  const api = { numberIn, stepPaint, stepHtml, stepRing, tacitHtml, TREE_K, PAN_RIM, radius, paint, proofSignPaint, proofShade, wrap, namePlaces, shapePoly, polysMeet, nameMetrics, nameBox, placeNames, wire, tipOf, fitHits, holdHits, shapeRect, shape, symbolHtml, RING_PAD, ring, drawNode, nameText, setName, nameHost, nodeName, nameOf, nodeOf, syncNames };
   W.NODE_DRAW = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();

@@ -134,6 +134,18 @@
       const R = drawRef(), s = R.s, F = R.f;
       const placeOf = (k) => copyOf(k, frame);
       const T = placeOf(key) && Object.assign(placeOf(key), { key });
+      // A premise drawn as the sign of a proof graph (group Proofs, todo B1221) stands as a statement here: the only exception to
+      // "Proofs or Statements" in one view (todo B1237; user, 14 December 2026, S544: "In dieser Ansicht (premises) müssen
+      // Proof-Symbole für Premises durch Statement-Symbole ersetzt werden. Das ist die einzige Ausnahme für "Proof XOR
+      // Statement" in einer Ansicht"); the node itself keeps its sign. Kind, radius and colours as for a node without an
+      // original drawn (copyOf).
+      const asStatement = (P) => {
+        if (!P || P.kind !== "proof-graph" || !P.L) return P;
+        const NSH = window.NODE_SHAPES, ND = window.NODE_DRAW, R = drawRef(), f = (api.state.scale || 1) * R.g, e = P.L.e;
+        const kind = window.AREA_DATA.drawKindOf(e, e.kind, Z.facets && Z.facets.until, !!Z.facets && Z.facets.proved === "lean");
+        const u = P.L.a && unitOf(P.L.a.folder), D = NSH.difficulty(e);
+        return Object.assign(P, { kind, r: ND.radius(e.importance, f), paint: ND.paint({ kind, base: u && u.F ? hexHsl(u.F.color) : null, t: D ? (D.d - 1) / 4 : null }) });
+      };
       if (!T) return;
       const selection = api.state.selection;
       const selected = selection && selection.kind === "node" && selection.key === key;
@@ -171,7 +183,7 @@
         marker.firstElementChild.remove();
         selectionRadius = +ring.getAttribute("r") + +ring.getAttribute("stroke-width") / 2;
       }
-      const all0 = prem.map(([k, kind, towards, to, group]) => { const P = placeOf(k); return P && Object.assign(P, { edge: kind, key: k, towards, group }, to ? { to } : {}); }).filter((P) => P && !(P.x === T.x && P.y === T.y));
+      const all0 = prem.map(([k, kind, towards, to, group]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group }, to ? { to } : {}); }).filter((P) => P && !(P.x === T.x && P.y === T.y));
       const items = all0.filter((P) => !P.stub), stubs = all0.filter((P) => P.stub);
       const tr = T.r;
       const edgeRadius = (p, padding) => (selected && p === T ? selectionRadius : p.r + padding) * s;

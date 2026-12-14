@@ -343,7 +343,7 @@
       // SECTIONS and FACETS; a rubric whose rows are all hidden is hidden (sync)
       const rubric = (S) => { const fs = FACETS.filter((F) => F.section === S.id); return fs.length ? window.PANEL_UI.section("filter-rubric-" + S.id, S.title, `<div class="fp-erkl">${esc(S.line)}</div><div class="fp-kasten">${fs.map((F) => rowHtml(F)).join("")}</div>`, { attrs: ` data-fp-rubric="${S.id}"` }) : ""; };
       return `<span class="filter-wahl"><button class="typ-knopf" id="c-filters"><span class="knopf-text">Filters</span><b class="filter-zahl"></b>${FUNNEL}</button>` +
-        `<div class="filter-panel schwebe-karte" hidden><div class="pkopf schwebe-kopf"><span>Filters</span><button class="zu-knopf" data-filter-close="1">×</button></div>` +
+        `<div class="filter-panel schwebe-karte" hidden><div class="pkopf schwebe-kopf"><span>Filters</span>${window.PANEL_UI ? window.PANEL_UI.minButton(null) : ""}<button class="zu-knopf" data-filter-close="1">×</button></div>` +
         `<p class="fp-leer" hidden>No entities shown. Switch on concepts, statements, conjectures, methods or theories to filter them.</p>${SECTIONS.map(rubric).join("")}` +
         `<div class="fp-fuss"><button class="typ-alle-knopf" data-filter-clear="1">Clear all</button></div></div></span>`;
     }
@@ -560,19 +560,53 @@ if (typeof window !== "undefined") window.PANEL_UI = (() => {
   // The panel of a tab takes part only in the order on top (z-index), not in the shift: opening or closing it moves no panel at
   // the right edge (todo B1054; user, 8 December 2026, S447/S448: "Öffnen von Area darf Panel rechts (egal welche) nicht
   // bewegen!"); the shift counts the open card, "Explore" and "Filters" only.
+  // Minimize of Explore and Filters (todo B1240; user, 14 December 2026: "Auch Explore und Filters mit Minimize. Mehrere
+  // minimierte Panels untereinander, nicht überlappend"), as the card (todo B1225): the sign left of × (minButton, written by the
+  // panel into its head), a click on it or anywhere on the minimized panel except × toggles the class panel-minimiert; a panel
+  // closed is no longer minimized. The card minimized has the class ik-minimiert of area-infocard.js.
+  const isMin = (el) => !!el && (el.classList.contains("panel-minimiert") || el.classList.contains("ik-minimiert"));
+  const minButton = (el) => { const on = !!el && el.classList.contains("panel-minimiert"); return `<button type="button" class="pn-min bf-symbol" data-sym="${on ? "restore" : "min"}" title="${on ? "Restore" : "Minimize"}" aria-label="${on ? "Restore" : "Minimize"}">${on ? "❐" : "▁"}</button>`; };
+  function setMinimized(el, on) {
+    el.classList.toggle("panel-minimiert", on);
+    const b = el.querySelector(".schwebe-kopf > .pn-min");
+    if (b) b.outerHTML = minButton(el);
+    restack();
+  }
+  document.addEventListener("click", (ev) => {
+    const el = ev.target && ev.target.closest ? ev.target.closest(".explore-panel, .filter-panel") : null;
+    if (!el || ev.target.closest(".zu-knopf")) return;
+    if (!ev.target.closest(".pn-min") && !el.classList.contains("panel-minimiert")) return;
+    ev.stopPropagation(); ev.preventDefault();
+    setMinimized(el, !el.classList.contains("panel-minimiert"));
+  }, true);
+  // the minimized panels and the minimized card one below the other at the upper right, 6 px apart, in the order of KINDS (card,
+  // Explore, Filters); they take no part in the shift of the open panels
+  function stackMinimized(mins) {
+    let y = null;
+    // the place without the shift now on it (a transition of transform may be running: matrixOf, not a reset and a read)
+    mins.forEach((el) => {
+      const R = el.getBoundingClientRect(), top = R.top - matrixOf(el).f;
+      if (y === null) { el.style.transform = ""; y = top + R.height + 6; return; }
+      el.style.transform = `translateY(${Math.round(y - top)}px)`;
+      y += R.height + 6;
+    });
+  }
   function restack() {
     let rank = 0, shift = 0;
+    const mins = [];
     order.forEach((k) => {
       const el = document.querySelector("." + KINDS.find(([x]) => x === k)[1]);
       if (!el) return;
       const box = boxOf(el);
-      if (!isOpen(el)) { el.classList.remove("vorn"); box.style.transform = ""; box.style.zIndex = ""; return; }
+      if (!isOpen(el)) { el.classList.remove("vorn", "panel-minimiert"); box.style.transform = ""; box.style.zIndex = ""; return; }
       const r = rank++;
       el.classList.toggle("vorn", r === 0);
-      if (box === el) { const s = shift++; el.style.transform = s ? `translate(${-14 * s}px, ${10 * s}px)` : ""; }
+      if (box === el && isMin(el)) mins.push(el);
+      else if (box === el) { const s = shift++; el.style.transform = s ? `translate(${-14 * s}px, ${10 * s}px)` : ""; }
       // one scale for all four (the toolbar makes no stacking level of its own, area-graph.css): on top 35, each below one less
       box.style.zIndex = String(35 - r);
     });
+    stackMinimized(KINDS.map(([, c]) => document.querySelector("." + c)).filter((el) => mins.includes(el)));
     shiftTabs();
   }
   // the tabs "Areas · Entities · Relations" (.inhalt-wahl) move to the left of an open card, "Explore" or "Filters" they would
@@ -634,7 +668,7 @@ if (typeof window !== "undefined") window.PANEL_UI = (() => {
     order.splice(0, order.length, ...known, ...defaultOrder.filter((k) => !known.includes(k)));
     restack();
   }
-  return { section, front, restack, order: () => order.slice(), restoreOrder };
+  return { section, front, restack, minButton, order: () => order.slice(), restoreOrder };
 })();
   if (typeof window !== "undefined") window.AREA_FILTERS = FILTERS;
   if (typeof module !== "undefined") module.exports = FILTERS;

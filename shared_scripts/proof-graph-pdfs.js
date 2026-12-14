@@ -25,6 +25,7 @@ window.PROOF_GRAPH_PDFS = { files: {
   "co:polynomial-freiman-ruzsa|0|B": "proof-graph-pdfs/co-polynomial-freiman-ruzsa-0-b.pdf",
   "co:polynomial-freiman-ruzsa|1|BP": "proof-graph-pdfs/co-polynomial-freiman-ruzsa-1-bp.pdf",
   "ct:yoneda-lemma|0|B": "proof-graph-pdfs/ct-yoneda-lemma-0-b.pdf",
+  "dio:fermat-last-theorem|0|B": "proof-graph-pdfs/dio-fermat-last-theorem-0-b.pdf",
   "dio:fermat-two-squares|3|B": "proof-graph-pdfs/dio-fermat-two-squares-3-b.pdf",
   "dio:gelfond-schneider|0|B": "proof-graph-pdfs/dio-gelfond-schneider-0-b.pdf",
   "dio:viazovska-e8|0|B": "proof-graph-pdfs/dio-viazovska-e8-0-b.pdf",

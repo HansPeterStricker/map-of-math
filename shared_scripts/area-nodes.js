@@ -44,6 +44,9 @@
     }
     // The drawing of a node is node-draw.js (todo B204: one drawer for all nodes). The tooltip of the page as the host of
     // NODE_DRAW.wire: shown at the mouse, moved with it, hidden.
+    // the last single click a node took, by itself or by its name (firstWasOther): { key, t }
+    const SECOND_CLICK_MS = 600;
+    let nodeClick = null;
     let tipVersion = 0;
     const tipHost = { show(html, ev) { tipVersion++; api.tip.innerHTML = html; api.tip.hidden = false; api.moveTip(ev); }, move: (ev) => api.moveTip(ev), hide() { tipVersion++; api.tip.hidden = true; } };
     function showKeyTip(key, tip, ev) {
@@ -59,6 +62,17 @@
     // (premises, concepts of the definition), a right click opens its context menu (todo B487), a second click after 1 s ends the selection (B479); a
     // double click on a node outside the area in focus brings its area into focus, inside it opens its card (todo B1167). The window of the proof graph opens only from the card (todo B584).
     // opts: tip() gives the html of the tooltip; click (optional) replaces the selection by a click.
+    // The second click of a double click belongs to the object of its first click (todo B1231; user, 14 December 2026, S539:
+    // "Doppelklick auf Gebiet in der Weltkarte markiert ungewollt einen Knoten (der vielleicht nach dem ersten der zwei Klicks
+    // schon reagiert, obwohl er noch nicht sichtbar ist)"): the first click marks an area, its nodes are placed anew and one may
+    // then lie under the mouse. The second click of a double click never selects (NODE_DRAW.wire ignores a click with detail
+    // > 1), but the double click opened the node; now it opens it only when the node took the first click itself.
+    const firstWasOther = (key) => !nodeClick || nodeClick.key !== key || performance.now() - nodeClick.t > SECOND_CLICK_MS;
+    // dbl of a node whose first click was on its area, not on it: the double click of that area (its focus, without the node)
+    function areaDouble(key) {
+      const home = ((MN && MN.subKey.get(key)) || "").split("|")[0];
+      if (home && home !== Z.folder) focusArea(home);
+    }
     function wireNode(g, key, opts) {
       const T = { kind: "node", key };
       window.NODE_DRAW.wire(g, {
@@ -66,9 +80,9 @@
         enter: (ev) => { showKeyTip(key, opts.tip, ev); hoverEnter(T); }, leave: (ev) => hoverLeave(ev),
         // the same tooltip on the name, later and without the preview (todo B1065)
         nameTip: (ev) => showKeyTip(key, opts.tip, ev),
-        click: opts.click || (() => click({ kind: "node", key })),
+        click: (ev) => { nodeClick = { key, t: performance.now() }; (opts.click || (() => click({ kind: "node", key })))(ev); },
         right: (ev) => menu(T, ev),
-        dbl: () => { const home = ((MN && MN.subKey.get(key)) || "").split("|")[0]; if (home && home !== Z.folder) focusArea(home, T); else openTarget(T); },
+        dbl: () => { if (firstWasOther(key)) { areaDouble(key); return; } const home = ((MN && MN.subKey.get(key)) || "").split("|")[0]; if (home && home !== Z.folder) focusArea(home, T); else openTarget(T); },
       });
     }
     // The full name and mathematical content of an entity (B762.2.2, B762.2.4).

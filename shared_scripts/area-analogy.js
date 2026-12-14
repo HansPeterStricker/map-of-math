@@ -46,9 +46,12 @@
     // a dictionary on the whole map only while the group of its ends is shown: between subareas with Subareas, between theories
     // with Theories; beside other groups the kind "analogy" shows only the analogies in the neighbourhood (todo B494, bug of
     // 17 November 2026: "Statements angezeigt, o->o ausgewählt, auf x -- x (Analogie) gewechselt. Erwartet: Nichts passiert");
-    // in focus as before
+    // the subareas only as hexagons of the subareas ("Show subareas" on), not beside the hexagons of the areas, which show only
+    // their bands (todo B1224; user, 14 December 2026: "Wenn Areas angezeigt werden und Analogies ausgewählt: NUR die Bänder
+    // anzeigen."); in focus as before
+    const groupShown = (A) => (A.between === "theories" ? state.show.has("theories") : window.AREA_SHOW_RULES.subareasChosen(state));
     const drawable = (A) => state.kinds.has("analogy") && (selectedDict() === A.key || (shown() && state.show.has("edges") &&
-      (state.show.has(A.between === "theories" ? "theories" : "subareas") || !!Z.folder && !window.AREA_SHOW_RULES.kindShown(state))));
+      (groupShown(A) || !!Z.folder && !window.AREA_SHOW_RULES.kindShown(state))));
     // the subarea of the page "<folder>|<ci>" of an end of the data { folder, cls }, null without one or under "Smaller
     // classes" (P14; the rule of the methods, methodClass)
     function subKey(E) {

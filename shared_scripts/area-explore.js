@@ -144,7 +144,7 @@
       if (!EX.panel) return;
       drawnPerson = personOn();
       const scroll =panelEl.querySelector(".ex-inhalt") ? panelEl.querySelector(".ex-inhalt").scrollTop : 0;
-      panelEl.innerHTML = `<div class="ex-kopf schwebe-kopf"><span>Explore</span><button class="ex-zu zu-knopf">×</button></div>` +
+      panelEl.innerHTML = `<div class="ex-kopf schwebe-kopf"><span>Explore</span>${window.PANEL_UI.minButton(panelEl)}<button class="ex-zu zu-knopf">×</button></div>` +
         `<div class="ex-inhalt">${(C.groups || []).map(sectionHtml).join("")}</div>`;
       panelEl.querySelector(".ex-inhalt").scrollTop = scroll;
     }

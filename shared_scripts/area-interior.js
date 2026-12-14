@@ -130,6 +130,9 @@
       // whose definition is not settled)
       const D0 = TZ && TZ.data();
       P.forEach((p, i) => { p.kind = V && V.nodes[i] ? V.nodes[i].kind : null; p.dk = p.kind ? drawKindAt(nodeData(F(), p.n[0], D0), p.kind) : null; });
+      // the signs of proof graphs in the colour of their graph and of one size, that of the nodes of importance 4 (todo B1234)
+      const signR = P.map((p) => p.r).sort((a, b) => a - b)[Math.floor(P.length * 0.9)];
+      P.forEach((p, i) => { const sp = window.NODE_DRAW.proofSignPaint(p.dk, keyOfInside(i)); if (sp) { p.fill = sp.fill; p.stroke = sp.rim; p.r = signR; } });
       choose();
       C.gOut = el("g", { class: "zoom-aussen" }, gZoom);
       const gIn = el("g", { class: "zoom-innen" }, gZoom);
@@ -431,6 +434,8 @@
       const out = C.P.map(() => 0), concepts = [], D0 = TZ && TZ.data();
       C.P.forEach((p, i) => {
         const id = p.n[0];
+        // a sign of a proof graph: one level for all (todo B1234)
+        if (p.dk === "proof-graph") { out[i] = 4; return; }
         if (isT(id) && D0) { const t = D0.get(D0.resolve(id.slice(2), F())); if (t && t.importance >= 1 && t.importance <= 5) { out[i] = t.importance; return; } }
         // The importance of a concept comes from the data in every view, also for an area side by side (folder of the drawn
         // area F(); user, 15 November 2026: "Wichtigkeit IMMER aus den Daten"; finding R11 of the review B295). The estimate

@@ -202,15 +202,19 @@
         paths.forEach((p, ci) => { const rings = ringsOf(p.getAttribute("d") || ""), clip = clipOf(p); if (rings.length) raw.push({ type: lands[ci] || "hills", rings, clip }); });
       });
       if (!raw.length) return null;
-      // the ID buffer of the worker holds 254 regions: beyond that, one region per landscape (the type is all the worker needs)
-      if (!wash && raw.length > 254) { const by = new Map(); raw.forEach((r) => { if (!by.has(r.type)) by.set(r.type, { type: r.type, rings: [] }); by.get(r.type).rings.push(...r.rings); }); raw.splice(0, raw.length, ...by.values()); }
+      // the ID buffer of the worker holds 254 ids: beyond that, one id per landscape (the type is all the worker needs), each
+      // region kept with its own rings and clip (todo B1233: merged into one region per landscape, the rings of neighbouring
+      // subareas overlapped beyond the outlines of their areas, cancelled each other out even-odd and lost their clip, so the
+      // map with "Subareas" (348 regions) showed holes in the tones of the areas and the picture spilled over the coast)
+      const idOf = new Map();
+      if (!wash && raw.length > 254) raw.forEach((r) => { if (!idOf.has(r.type)) idOf.set(r.type, idOf.size + 1); r.id = idOf.get(r.type); });
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       raw.forEach((r) => r.rings.forEach((ring) => ring.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); })));
       // a square picture: the box widened to a square round its middle, PAD px free at the edge
       const side = Math.max(x1 - x0, y1 - y0) * N / (N - 2 * PAD), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       const box = { x: cx - side / 2, y: cy - side / 2, w: side, h: side }, k = N / side;
       const px = (ring) => ring.map(([x, y]) => [(x - box.x) * k, (y - box.y) * k]);
-      const regions = raw.map((r, i) => ({ id: i + 1, type: r.type, rgb: r.rgb, rings: r.rings.map(px), clip: r.clip ? r.clip.map(px) : null }));
+      const regions = raw.map((r, i) => ({ id: r.id || i + 1, type: r.type, rgb: r.rgb, rings: r.rings.map(px), clip: r.clip ? r.clip.map(px) : null }));
       return { regions, box, k };
     }
     // a picture: painted by the worker, masked to the regions (the gaps between the subareas stay free), kept as a PNG blob
@@ -489,10 +493,11 @@
       svg.classList.toggle("lt-fokus", focusOn);
     }
     // a frame of the view (area-graph-view.js applyView, the hook onViewBox): provisional while the view moves; the view at
-    // rest (onView) ends the movement; only WebGL draws in every frame
+    // rest (onView) ends the movement; only WebGL draws in every frame; the view at rest draws the pictures of the workers too
+    // (todo B1233: an area in focus without entities shown drew no nodes, so nothing asked for the landscape and it never came)
     function frame(provisional) {
       glMoving = !!provisional;
-      if (on() && glMode() === "gl") schedule();
+      if (on() && (glMode() === "gl" || !provisional)) schedule();
     }
     function glInfo() {
       const base = glDraw ? glDraw.info() : { status: SGL.probe().status, renderer: SGL.probe().renderer, lost: false, scale: 1, frames: 0 };

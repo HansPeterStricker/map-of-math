@@ -83,6 +83,17 @@
     if (planned) return;
     planned = requestAnimationFrame(() => { planned = 0; if (!moving()) refreshNow(); });
   }
+  // the entries of a kind seen from the central nodes (dirs of relationOwn, todo B1235): one per direction with the label of the
+  // line of a selected node ("Used by", "Rests on …"; fields out and in of the kind) and an edge into the node drawn back
+  function directed(entries, dirs) {
+    if (!dirs || !dirs.length) return entries;
+    const KINDS = (window.AREA_GRAPH_BUILD && window.AREA_GRAPH_BUILD.KINDS) || [];
+    return entries.flatMap((e) => {
+      const K = KINDS.find((q) => q.key === e.kind || q.inside === e.kind);
+      if (!K || (e.ends && e.ends[2])) return [e];
+      return dirs.map((d) => Object.assign({}, e, { id: e.id, label: (d === "in" ? K.in : K.out) || e.label, ends: d === "in" ? [e.ends[1], e.ends[0], "back"] : e.ends }));
+    });
+  }
   function refreshNow() {
     if (planned) { cancelAnimationFrame(planned); planned = 0; }
     const b = ensure();
@@ -96,7 +107,7 @@
     if (selRow && selRow.entries.length) { rows.selection = selRow; lines.push(edgeLine("selection", selRow)); }
     // the line "Relations" with the central node of its edges as its selected node (relationOwn, area-map-nodes.js), and without
     // the entries the selection already names (todo B1046; user, 8 December 2026, S441: two equal lines after a click)
-    if (rel && relOwn && !rel.own) rel = Object.assign({}, rel, { own: relOwn });
+    if (rel && relOwn && !rel.own) rel = Object.assign({}, rel, { own: relOwn, entries: directed(rel.entries, relOwn.dirs) });
     if (rel && selRow && selRow.entries.length) rel = Object.assign({}, rel, { entries: rel.entries.filter((e) => !selRow.entries.some((x) => x.id === e.id)) });
     if (rel && rel.entries.length) { rows.relations = rel; lines.push(edgeLine("relations", rel)); }
     let count = "";
