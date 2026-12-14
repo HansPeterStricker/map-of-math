@@ -307,13 +307,25 @@ function map(deps) {
     }
     if (off.length) pulse(off);
   }
+  // whether an open card, Explore or Filters lies over the pane pc (overlapping boxes, higher z-index)
+  function coveredPane(pc) {
+    const P = pc.getBoundingClientRect(), z = (el) => +getComputedStyle(el.closest(".inhalt-wahl") || el).zIndex || 0, zp = z(pc);
+    if (!P.width || !P.height) return false;
+    return [...document.querySelectorAll(".infokarte, .explore-panel, .filter-panel")].some((el) => {
+      if (el.hidden || getComputedStyle(el).display === "none") return false;
+      const R = el.getBoundingClientRect();
+      return R.width > 0 && R.left < P.right && R.right > P.left && R.top < P.bottom && R.bottom > P.top && z(el) > zp;
+    });
+  }
   function onControlClick(ev) {
     const ct = ev.target.closest("button[data-inhalt]");
-    // the tab of the open pane: on top it closes the pane; covered by Filters, Explore or the card it brings the pane on
-    // top (todo B833, rule L7 of STYLEGUIDE.md: the element chosen last lies on top)
+    // the tab of the open pane: it closes the pane; only when Filters, Explore or the card really lies over the pane (their
+    // boxes overlap and theirs is higher) it brings the pane on top first (todo B833, rule L7 of STYLEGUIDE.md: the element
+    // chosen last lies on top). Until todo B1255 the class vorn alone decided, so a pane beside the card or after a load
+    // took two clicks to close (user, 14 December 2026: "muss man zweimal klicken")
     if (ct) {
       const pc = document.getElementById("c-inhalt");
-      if (ct.dataset.inhalt === contentTab && pc && !pc.classList.contains("vorn")) { window.PANEL_UI.front(pc); return; }
+      if (ct.dataset.inhalt === contentTab && pc && coveredPane(pc)) { window.PANEL_UI.front(pc); return; }
       setContentTab(ct.dataset.inhalt);
       return;
     }

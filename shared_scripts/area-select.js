@@ -358,6 +358,13 @@
       return fr ? viewOfBox({ x0: fr.x, y0: fr.y, x1: fr.x + fr.w, y1: fr.y + fr.h }) : null;
     }
     const isRec = (t) => !!t && t.kind === "node" && !!t.rec;
+    // whether the statement of the proof graph t and every node of its graph on the map (AREA_DATA.proofOnMap) is drawn and lies
+    // whole inside the svg (todo B1256)
+    function graphInPicture(t) {
+      const D = window.AREA_DATA && window.AREA_DATA.get(), P = D && D.proofOnMap(t.key, +t.proof || 0), B = svg.getBoundingClientRect();
+      if (!P) return false;
+      return [t.key].concat(P.nodes).every((k) => { const r = nodeForm(k); return !!r && r.left >= B.left && r.top >= B.top && r.right <= B.right && r.bottom <= B.bottom; });
+    }
     const sameView = (a, b) => !!a && !!b && Math.abs(a.w - b.w) <= 0.01 * b.w && Math.abs(a.x - b.x) <= 0.01 * b.w && Math.abs(a.y - b.y) <= 0.01 * b.w;
     // keepView: the proof graph selected by a click on the sign of a proof graph on the map (todo B1236; user, 14 December 2026,
     // S542/S543: "Klick auf Fermat's Theorem markiert zunächst richtig, zoomt dann aber unnötigerweise hinaus … Regel ggf.
@@ -373,10 +380,15 @@
         const legend = PG ? PG.legend : !!api.legendFolded && !api.legendFolded();
         if (legend) api.setLegendFolded(true);
         PG = { sig: want, before, at: null, legend };
-        let tries = 0;
+        let tries = 0, waited = 0;
         const run = () => {
           if (Z.anim && tries++ < 120) { requestAnimationFrame(run); return; }
           if (sig(state.selection) !== want) return;
+          // no zoom out when every node of the proof graph on the map is already in the picture (todo B1256; user,
+          // 14 December 2026: "Das nach On the map ein unnötiger Zoom-Out erfolgt ist noch nicht behoben!!"): the view stays;
+          // otherwise the whole map (todo B979). Panels only cover (they do not count); the nodes are read once drawn.
+          if (waited < 2) { waited++; requestAnimationFrame(run); return; }
+          if (graphInPicture(next)) { PG = { sig: want, before, at: api.getView(), legend }; return; }
           const view = mapView();
           if (!view) return;
           PG = { sig: want, before, at: view, legend };
