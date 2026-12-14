@@ -367,29 +367,12 @@
     // (AREA_DATA.proofOnMap, the one rule), as [key, kind, undefined, users] with kind "proof" or "method"
     // rec of a selection or of partnersOf: true (the standard proof) or { proof: j }; -1 without
     const recProof = (rec) => (!rec ? -1 : typeof rec === "object" ? +rec.proof || 0 : 0);
+    // the proof graph after A unfolds the premises in other areas (todo B1227): until their reconstructions are loaded the graph
+    // is not complete; they are loaded and the event "area-proofs-loaded" lets the neighbourhood draw again (area-pin.js)
     function recursivePartners(key, j) {
-      const P = DATA.proofOnMap(key, j);
+      const pending = new Set(), P = DATA.proofOnMap(key, j, { pending }), PL = window.AREA_PROOF_LOAD;
+      if (pending.size && PL) Promise.all([...pending].map((a) => PL.ensure(a))).then(() => window.dispatchEvent(new CustomEvent("area-proofs-loaded", { detail: { folder: [...pending][0].folder } })), () => {});
       return P ? P.partners.map(([k, kind, users]) => [k, kind, undefined, users]) : [];
-    }
-    function recursivePremises(root) {
-      const found = new Map();
-      let frontier = [root];
-      for (let level = 0; level < 4 && frontier.length && found.size < 60; level++) {
-        const next = [];
-        for (const user of frontier) {
-          for (const key of DATA.proofUses(user, 0, true)?.keys || []) {
-            if (key === root) continue;
-            if (!found.has(key)) {
-              if (found.size >= 60) continue;
-              found.set(key, []);
-              next.push(key);
-            }
-            found.get(key).push(user);
-          }
-        }
-        frontier = next;
-      }
-      return [...found].map(([key, users]) => [key, "proof", undefined, users]);
     }
     // Without a kind of edges switched on in the panel "Relations" (todo B985) and without via or rec, a statement or concept
     // shows its edges by meaning (todo B1007; SELECTION_EDGES.choose of selection-edges.js, the one rule shared with
@@ -421,7 +404,9 @@
       const L = lookupAny(key), K = L && { kind: via || [...state.kinds][0] };
       if (!K) return [];
       let list, chosen = null;
-      if (L.t && via === "proof-recursive") list = recursivePremises(key);
+      // an older address with via=proof-recursive ("Follow the premises recursively", removed with todo B1227): the proof graph
+      // of the standard proof on the map, which since then unfolds the premises after A in the same way
+      if (L.t && via === "proof-recursive") list = recursivePartners(key, 0);
       else if (rec && dir !== "out" && L.t) list = recursivePartners(key, recProof(rec));
       else if (!via && !edgesOn()) { chosen = chosenOf(key); list = chosen ? chosen.partners : allPartners(key, dir, L); }
       else list = allPartners(key, dir, L, via ? { via } : {}).filter(([, kind]) => kind === K.kind);

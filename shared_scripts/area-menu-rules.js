@@ -22,10 +22,8 @@
 //        no command "Open in new tab" (removed with todo B1196; Ctrl-click still opens a node in a new tab, todo B1006). The menu of a name in the info card has
 //        its own two entries (area-infocard.js, todo B1158). An item with
 //        external: true opens a new tab of the browser and carries the external sign.
-// "Follow the premises recursively" stands right below "Premises of its standard proof": the target
-// { kind: "node", key, dir: "in", via: "proof-recursive" } of the statement, without rec. It is not the target of the switch
-// "Proof graph on the map" under each proof (AREA_SELECTION.proofGraphTarget: rec: true, proof j, without via; todo B977); the two show the
-// proof graph on the map by different rules.
+// No entry "Follow the premises recursively" (removed with todo B1227; user, 14 December 2026: "beides wie empfohlen"): "Proof
+// graph on the map" under each proof (AREA_SELECTION.proofGraphTarget; todo B977) shows the same, after A unfolded recursively.
 // An entry of the default kind selects without via (as a click does), any other kind with via (P1). The entry of the default
 // kind with the direction "out" (an undirected kind: its only entry) is isDefault: the right click before todo B487.
 // Loaded before area-context-menu.js; in Node through require
@@ -39,7 +37,6 @@
     "statement|stmt|in": "Show concepts used in this statement",
     "statement|proof|in": "Show immediate premises in the default proof",
     "statement|proof|out": "Show statements whose standard proofs use this result",
-    "statement|proof|rec": "Follow the premises recursively",
     "statement|method|in": "Show methods used in its proofs",
     "method|method|out": "Show statements whose proofs use this method",
     "*|theory|in": "Show connected theories and members",
@@ -92,16 +89,6 @@
       const items = target.kind === "node" && K.key === "analogy" ? relations : edges;
       ["in", "out"].forEach((dir) => { const n = count(K.key, dir); if (n > 0) items.push(item(K.key, dir, n)); });
     });
-    // "Follow the premises recursively" (todo B680): below the immediate premises, also when the statement has none of its own
-    // but its graph has; the target with via "proof-recursive" and without rec (not AREA_SELECTION.proofGraphTarget)
-    const nr = target.kind === "node" && type === "statement" && ctx.recursive ? ctx.recursive(target.key) || 0 : 0;
-    if (nr > 0) {
-      const it = item("proof", "in", nr), t = { kind: "node", key: target.key, dir: "in", rec: true };
-      const at = edges.findIndex((x) => x.kind === "proof" && x.dir === "in");
-      t.via = "proof-recursive";
-      delete t.rec;
-      edges.splice(at < 0 ? edges.length : at + 1, 0, Object.assign(it, { label: LABELS["statement|proof|rec"], tip: "", target: t, checked: same(ctx.selected, t), isDefault: false, rec: true }));
-    }
     if (target.kind === "node") (ctx.relationKeys || Object.keys(tables.relationKinds)).filter((k) => relationOnly(tables, k)).forEach((k) => ["out", "in"].forEach((dir) => { const n = count(k, dir); if (n > 0) relations.push(item(k, dir, n)); }));
     // the commands (Info card, Proof tree, Focus, Wikipedia) are out for now (user, 17 November 2026: "Commands erst einmal raus (-> Backlog)");
     // a dictionary of the object opens the card of the analogy (todo B486) and stands among the relations

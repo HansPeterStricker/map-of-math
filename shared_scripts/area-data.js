@@ -36,7 +36,9 @@
 //     proofUsedBy(tkey, i)     { keys, concepts, methods, rec } the list "► Used by the proof" of proof i on the card (todo B680.1): keys
 //                              the premises (proofUses), methods the methods with a node ("m|…") of the reconstruction the card
 //                              shows (B, else BP, else A); null without the proof
-//     proofOnMap(tkey, i)      { root, nodes, partners } the proof graph on the map ("On the map", todo B680.1; user, 25 November
+//     proofGraphA(tkey, i, pending)  the proof graph after A of proof i as the proof window unfolds it at first, Map statement ->
+//                              statements using it, or null when the card does not show A for the proof (todo B1227)
+//     proofOnMap(tkey, i, o)   { root, nodes, partners } the proof graph on the map ("On the map", todo B680.1; user, 25 November
 //                              2026: "Es sollen alle Knoten ‚Used by the proof‘ angezeigt werden … durch natürliche Kanten
 //                              verbunden"): nodes the keys of proofUsedBy (statements, then methods); partners [key, kind,
 //                              users] per node, kind "proof" or "method", users the nodes among the theorem and nodes it is joined
@@ -166,16 +168,47 @@
       const methods = nodesOf(PSD.allMethods(v), "m"), concepts = nodesOf(PSD.allConstructions(v), "c").filter((k) => !u.keys.includes(k));
       return { keys: u.keys.slice(), concepts, methods, rec: u.rec };
     }
-    // the proof graph on the map (todo B680.1): see the head of the file
-    function proofOnMap(tkey, i) {
+    // The proof graph after A of proof i of tkey as the window of the proof graph unfolds it at first (todo B1227; user,
+    // 14 December 2026: "Proof graph on the map für rote Graphen auch rekursiv"): PROOF_TREE_RECON.build with the reconstruction
+    // A, the premises with a node of the data unfolded with their reconstruction A, at most A_DEPTH levels and about A_CAP nodes
+    // (graphs/CLAUDE.md, „Prämissen“, B678.2). Only when the card shows A for this proof (no B, no BP). Map: card key of a
+    // statement -> the card keys of the statements whose proof in the graph uses it; null otherwise. pending (a Set, optional)
+    // gets the areas whose reconstructions are not loaded yet (area-proof-load.js); the graph is then not complete.
+    function proofGraphA(tkey, i, pending) {
+      const R = W.PROOF_TREE_RECON, L = lookup(tkey);
+      if (!R || !L || !L.t) return null;
+      const items = reconstructionsOf(tkey, i);
+      if (!items.some((x) => x.key === "A") || items.some((x) => x.key === "B" || x.key === "BP")) return null;
+      const toCard = (id) => { const j = String(id).indexOf(":"), A = j > 0 ? areaOfFolder(id.slice(0, j)) : null; const k = A ? "t|" + A.prefix + ":" + id.slice(j + 1) : null; return k && lookup(k) ? k : null; };
+      const recsOf = (k, pi) => { const ck = toCard(k); if (!ck) return []; const pa = pendingProofArea(ck, pi); if (pa && pending) pending.add(pa); return reconstructionsOf(ck, pi); };
+      let m = null;
+      try { m = R.build(L.a.folder + ":" + L.e.id, i, "A", {}, { recsOf }); } catch (e) { m = null; }
+      if (!m || !m.nodes) return null;
+      const byId = new Map(m.nodes.map((n) => [n.id, n])), proved = new Map(), out = new Map();
+      m.edges.forEach(([a, b]) => { const A = byId.get(a), B = byId.get(b); if (A && A.type === "proof" && B && B.type === "theorem") proved.set(a, b); });
+      m.edges.forEach(([a, b]) => {
+        const A = byId.get(a), t = proved.get(b);
+        if (!A || A.type !== "theorem" || A.external || A.intermediate || !t) return;
+        const x = toCard(a), y = toCard(t);
+        if (!x || !y || x === y || x === tkey) return;
+        if (!out.has(x)) out.set(x, []);
+        if (!out.get(x).includes(y)) out.get(x).push(y);
+      });
+      return out;
+    }
+    // the proof graph on the map (todo B680.1): see the head of the file; for a proof the card shows after A, its statements and
+    // lines are those of the proof graph after A (proofGraphA, todo B1227), the methods and concepts of the card join the theorem
+    function proofOnMap(tkey, i, o) {
       const U = proofUsedBy(tkey, i);
       if (!U) return null;
-      const nodes = [...new Set(U.keys.concat(U.concepts || [], U.methods))].filter((k) => k !== tkey), on = new Set(nodes.concat([tkey]));
+      const GA = proofGraphA(tkey, i, o && o.pending);
+      const nodes = [...new Set((GA ? [...GA.keys()] : U.keys).concat(U.concepts || [], U.methods))].filter((k) => k !== tkey), on = new Set(nodes.concat([tkey]));
       const users = new Map(nodes.map((k) => [k, []])), join = (x, y) => { if (x !== y && users.has(x) && !users.get(x).includes(y)) users.get(x).push(y); };
-      ((proofUses(tkey, i, true) || {}).keys || []).concat(U.concepts || [], U.methods).forEach((x) => join(x, tkey));
+      if (GA) GA.forEach((ys, x) => ys.forEach((y) => join(x, y)));
+      (GA ? [] : (proofUses(tkey, i, true) || {}).keys || []).concat(U.concepts || [], U.methods).forEach((x) => join(x, tkey));
       const E = entityIndex(), M = methodIndex();
       nodes.filter((y) => /^t\|/.test(y)).forEach((y) => {
-        (E.into.get(y) || []).filter((e) => e[2] === "proof" && on.has(e[0])).forEach((e) => join(e[0], y));
+        if (!GA) (E.into.get(y) || []).filter((e) => e[2] === "proof" && on.has(e[0])).forEach((e) => join(e[0], y));
         (M.ofStatement.get(y) || []).filter((x) => on.has(x)).forEach((x) => join(x, y));
       });
       return { root: tkey, nodes, partners: nodes.map((k) => [k, /^m\|/.test(k) ? "method" : "proof", users.get(k).length ? users.get(k) : [tkey]]) };
@@ -584,7 +617,7 @@
       const L = lookup(tkey);
       return !!(L && L.t && (L.e.proofs || []).some((P) => { const v = variantEntry(L.a, P); return !!(v && v[way]); }));
     }
-    return { TYPES, typeOfKey, hasPrefix, isPlacedKey, placedKey, placedIndex, theoryIndex, theoryArrow, areas, areaOfFolder, areaOfPrefix, data, conceptById, keyOf, keyOfEntity, lookup, lookupAny, isMethodKey, entityIndex, usersOf, methodIndex, proofsUsing, relationIndex, conjectureState, analogyIndex, analogyPair, analogyShown, analogyEdges, subEdges, axiomTheories, firstUse, reconstructionsOf, variantEntryOf, pendingProofArea, proofStatus, coProvedIn, forgetProofs, hasReconstruction, proofUses, proofUsedBy, proofOnMap, conditionalOfProof, conditionalKeys };
+    return { TYPES, typeOfKey, hasPrefix, isPlacedKey, placedKey, placedIndex, theoryIndex, theoryArrow, areas, areaOfFolder, areaOfPrefix, data, conceptById, keyOf, keyOfEntity, lookup, lookupAny, isMethodKey, entityIndex, usersOf, methodIndex, proofsUsing, relationIndex, conjectureState, analogyIndex, analogyPair, analogyShown, analogyEdges, subEdges, axiomTheories, firstUse, reconstructionsOf, variantEntryOf, pendingProofArea, proofStatus, coProvedIn, forgetProofs, hasReconstruction, proofUses, proofUsedBy, proofOnMap, proofGraphA, conditionalOfProof, conditionalKeys };
   }
   // The facts of an entity that decide the kind drawn (todo B371.7; plan reports/B371 2026-11-16 Begonnen nicht abgeschlossen/
   // plan.md, task 8): type "theorem" { claimed, conditional } from FORMAL_AI.summary (formal-ai.js, the one place of the rule;

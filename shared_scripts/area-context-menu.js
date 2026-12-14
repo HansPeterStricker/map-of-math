@@ -97,8 +97,6 @@
       typeOf: (key) => R.typeOf(MD.lookupAny(key)), counts, kinds: KINDS(), relationKinds: window.RELATION_KINDS || {}, relationKeys: window.RELATION_KIND_KEYS,
       colour: (k) => MD.KIND_COLOUR(k), proofActions, dictionaries, showCard: (t) => S.open({ kind: t.kind, key: t.key }),
       defaultKind: () => chosenKind(),
-      // the number of nodes "Follow the premises recursively" draws (todo B680; B678.3)
-      recursive: (key) => MD.partnersOf(key, "in", "proof").length,
       selected: S.selected(),
     });
     // ------------------------------------------------------------ drawing
