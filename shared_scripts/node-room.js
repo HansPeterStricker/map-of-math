@@ -63,7 +63,7 @@
   // bei gewählter Knoten- und Schriftgröße"). In the order of the decision (keep first; with a kind switched on (links) the
   // candidates joined by an edge of the kind chosen to another candidate, and the partners of a candidate shown at once after
   // it; then the more important first, never a less important before a more important one; of equal importance the signs of
-  // proof graphs by the colour of their graph, green, yellow, blue, red, grey, every other node as yellow (sgn, todo B1252);
+  // proof graphs by the colour of their graph, green, blue, yellow, red, grey, every other node as yellow (sgn, todo B1252);
   // then by ord) a candidate shows if (1) its shape overlaps no shape and no name of a
   // candidate shown (touching allowed) and (2) its whole name, else its short form, stands free at one of its places (namePlaces): inside the
   // frame, over none of the boxes taken (names of areas, subareas and marks, frame.blocks; never the panels over the picture, todo B1148) and

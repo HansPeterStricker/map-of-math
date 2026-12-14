@@ -485,11 +485,11 @@
       if (paint && paint.colour) g.classList.add("ps-c-" + paint.colour);
     }
     // the priority of a sign of a proof graph among the candidates for room of equal importance (todo B1252; user, 14 December
-    // 2026, S550: "Gelb hat Vorrang vor Rot"; "Es hätte schon vorher nicht sein dürfen, dass Wichtigkeit 4 Knoten der Wichtigkeit
-    // 5 verdrängen"): the order of the signs (green, yellow, blue, red, grey) of AREA_INFOCARD_PROOF;
-    // every other node counts as yellow, so that it ranks with the signs of read texts by its importance
-    const SIGN_RANK = { green: 5, yellow: 4, blue: 3, red: 2, grey: 1 };
-    const signRank = (it) => (it.paint && it.paint.colour ? SIGN_RANK[it.paint.colour] || 1 : 4);
+    // 2026, S550: "Gelb hat Vorrang vor Rot", "Noch wichtiger als gelb ist blau!!"; "Es hätte schon vorher nicht sein dürfen, dass Wichtigkeit 4 Knoten der Wichtigkeit
+    // 5 verdrängen"): green, blue, yellow, red, grey; every other node counts as yellow, so that it ranks with the signs of read texts by its importance
+    // blue (a Lean blueprint) before yellow (user, 14 December 2026: "Noch wichtiger als gelb ist blau!!")
+    const SIGN_RANK = { green: 5, blue: 4, yellow: 3, red: 2, grey: 1 };
+    const signRank = (it) => (it.paint && it.paint.colour ? SIGN_RANK[it.paint.colour] || 1 : 3);
     function updateMapNodes() {
       if (!MN.g) return;
       // the kind drawn at the year of the timeline (todo B470) and with what counts as proved (todo B610.11): a theorem not yet
