@@ -61,10 +61,12 @@
   function proofSignPaint(kind, key) {
     if (kind !== "proof-graph") return null;
     const IP = window.AREA_INFOCARD_PROOF, b = IP && key ? IP.bestGraph(key) : null;
-    const fill = SIGN_FILL[(b && b.colour) || "grey"] || SIGN_FILL.grey;
+    const colour = SIGN_FILL[b && b.colour] ? b.colour : "grey", fill = SIGN_FILL[colour];
     // the rim in the colour of the sign, so that no white rim takes room from the colour (user, 14 December 2026: "Weiße Kanten
     // nicht auf Kosten der farbigen")
-    return { fill, rim: fill, open: false };
+    // colour: the class ps-c-<colour> that area-map-nodes.js sets on the sign, with which area-graph.css fixes the colour
+    // (STYLEGUIDE.md K11, todo B1250)
+    return { fill, rim: fill, open: false, colour };
   }
   function paint(o) {
     const { kind, base, t } = o;

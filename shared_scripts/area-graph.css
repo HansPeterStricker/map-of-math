@@ -1429,6 +1429,9 @@ html:has(header.leiste .kanten-segmente .seg.an) .area-graph:not(.roadmap) g.kar
 .ps-c-red { --ps-c: #c8372d; } .ps-c-yellow { --ps-c: #d39b12; } .ps-c-green { --ps-c: #2e8b3a; } .ps-c-grey { --ps-c: #9a948a; }
 /* BP, generated mechanically from a Lean blueprint (todo B653.4) */
 .ps-c-blue { --ps-c: #2f6fb3; }
+/* the sign of a proof graph on the map: only in the colour of its graph (red A, yellow B, blue BP, green H, grey A′), never in the
+   colour of its area, all of one size (STYLEGUIDE.md K11; todo B1234, B1250) */
+.area-graph g.mk-knoten[class*="ps-c-"] path.form { fill: var(--ps-c) !important; stroke: var(--ps-c) !important; }
 .ps-top { display: inline-flex; align-items: center; gap: 7px; }
 /* the mark of the level: a vertical bar as high as one line (user, 24 November 2026: "Ich plädiere für senkrechten Balken von
    der höhe einer zeile"; before a filled circle, which could be taken for a statement node); the one rule for the status box,

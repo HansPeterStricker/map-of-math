@@ -405,7 +405,7 @@
           if (!d) return;
           // a sign of a proof graph has one size, large enough to be seen: importance 4 for its radius, room and level (todo B1234;
           // user, 14 December 2026: "Symbole sind jetzt schlecht zu erkennen. War vorher besser. Alle gleiche größe")
-          const imp = drawKindAt(d, d.kind || p.vn.kind) === "proof-graph" ? SIGN_IMP : nodeImportance(folder, id, D0);
+          const impBase = nodeImportance(folder, id, D0), imp = drawKindAt(d, d.kind || p.vn.kind) === "proof-graph" ? SIGN_IMP : impBase;
           // the kind of the data first, so that a new kind needs no new layouts (7 November 2026)
           // kind the kind of the data (menus, filters), dk the kind drawn (todo B371.7: a theorem with a claimed proof)
           const kind = d.kind || p.vn.kind, dk = drawKindAt(d, kind), rg = rMed * IMP_FACTOR[imp - 1];
@@ -413,12 +413,18 @@
           // 21 800 elements, made every change of style cost about 40 ms)
           const nkey = (isT(id) ? "t|" : "c|") + (window.AREA_DATA.hasPrefix(isT(id) ? id.slice(2) : id) ? (isT(id) ? id.slice(2) : id) : (areaOf(folder) || {}).prefix + ":" + (isT(id) ? id.slice(2) : id));
           const t = cxT(folder, id);
-          const paint = window.NODE_DRAW.proofSignPaint(dk, nkey) || window.NODE_DRAW.paint({ kind: dk, base, t, depth: p.vn.depth, maxDepth: V.maxDepth });
+          // size and colour of a node for a kind drawn (look): the sign of a proof graph in the colour of its graph and of one size,
+          // every other kind in the colour of its area and the size of its importance; updateMapNodes takes it when the kind drawn
+          // changes without a new layout (button Proofs on or off), so that the picture is the same as after a fresh drawing (todo
+          // B1250; until then the signs kept the colours and sizes of the statements and the statements those of the signs, S547, S548)
+          const look = (k) => { const im = k === "proof-graph" ? SIGN_IMP : impBase; return { imp: im, rg: rMed * IMP_FACTOR[im - 1], paint: window.NODE_DRAW.proofSignPaint(k, nkey) || window.NODE_DRAW.paint({ kind: k, base, t, depth: p.vn.depth, maxDepth: V.maxDepth }) }; };
+          const paint = look(dk).paint;
           const gi = window.NODE_DRAW.drawNode(null, { cls: "mk-knoten stufe-" + imp, data: { key: nkey }, kind: dk, r: rg, fill: paint.fill, rim: paint.rim, inner: true });
           const sh = gi.firstChild;
+          signClass(gi, paint);
           // the area is no longer opened by a click on a node
           wireNode(gi, nkey, { isTheorem: isT(id), tip: () => { const ci = p.vn.cls, cn = ci != null && P0.classes[ci] ? P0.classes[ci].name : ""; return entityTip(d.name, folder, cn, dk, imp, d, nkey); } });
-          MN.items.push({ ci: p.vn.cls, cn: p.vn.cls != null && P0.classes[p.vn.cls] ? P0.classes[p.vn.cls].name : "", g: gi, sh, A, x: p.x, y: p.y, rg, imp, diff: ((window.NODE_SHAPES.difficulty(d) || {}).d || 0), kind, dk, paint, grp: isT(id) ? "theorems" : "concepts", name: d.name, text: null, rs: 0, key: gi.dataset.key });
+          MN.items.push({ ci: p.vn.cls, cn: p.vn.cls != null && P0.classes[p.vn.cls] ? P0.classes[p.vn.cls].name : "", g: gi, sh, A, x: p.x, y: p.y, rg, imp, diff: ((window.NODE_SHAPES.difficulty(d) || {}).d || 0), kind, dk, paint, look, grp: isT(id) ? "theorems" : "concepts", name: d.name, text: null, rs: 0, key: gi.dataset.key });
         });
       });
       // the nodes of each area, the most important first (within a level in the order of the layout)
@@ -470,6 +476,12 @@
       sizeAreaPoints(api.scale(), api.fit().w / api.getView().w, ZG.p);
       return ZG;
     }
+    // the class ps-c-<colour> of the sign of a proof graph (paint.colour of NODE_DRAW.proofSignPaint), none on any other node:
+    // area-graph.css fixes the colour of the sign with it (STYLEGUIDE.md K11, todo B1250)
+    function signClass(g, paint) {
+      [...g.classList].filter((c) => c.startsWith("ps-c-")).forEach((c) => g.classList.remove(c));
+      if (paint && paint.colour) g.classList.add("ps-c-" + paint.colour);
+    }
     function updateMapNodes() {
       if (!MN.g) return;
       // the kind drawn at the year of the timeline (todo B470) and with what counts as proved (todo B610.11): a theorem not yet
@@ -479,13 +491,18 @@
       const drawnFor = Z.facets.until + "|" + Z.facets.proved + "|" + state.show.has("proofs");
       if (MN.drawnFor !== drawnFor) {
         MN.drawnFor = drawnFor;
+        let resort = false;
         MN.items.forEach((it) => {
           const NKi = window.NODE_SHAPES.KINDS[it.kind], L = it.kind === "theorem" || (NKi && NKi.entity === "concept" && !NKi.of) ? lookup(it.key) : null, dk = L ? drawKindAt(L.e, it.kind) : it.dk;
           if (dk === it.dk) return;
+          if (it.look) { const L2 = it.look(dk); if (L2.imp !== it.imp) { it.g.classList.remove("stufe-" + it.imp); it.g.classList.add("stufe-" + L2.imp); resort = true; } it.imp = L2.imp; it.rg = L2.rg; it.paint = L2.paint; }
           const ng = window.NODE_DRAW.drawNode(null, { kind: dk, r: it.rg, fill: it.paint.fill, rim: it.paint.rim, inner: true }), t = it.sh.getAttribute("transform");
           it.g.replaceChild(ng.firstChild, it.sh); it.sh = it.g.firstChild; if (t) it.sh.setAttribute("transform", t); it.dk = dk;
+          signClass(it.g, it.paint);
           registerNode(it.key, { place: "map", g: it.g, x: it.x, y: it.y, r: it.rs, folder: it.A.folder, ci: it.ci, src: it, kind: dk, paint: it.paint });
         });
+        // the nodes of each area again the most important first (as after a fresh drawing)
+        if (resort) MN.areas.forEach((A) => A.items.sort((x, y) => y.imp - x.imp));
       }
       const ZG = zoomStyle();
       const zoomed = svg.classList.contains("gezoomt");
