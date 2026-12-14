@@ -484,8 +484,9 @@
       [...g.classList].filter((c) => c.startsWith("ps-c-")).forEach((c) => g.classList.remove(c));
       if (paint && paint.colour) g.classList.add("ps-c-" + paint.colour);
     }
-    // the priority of a sign of a proof graph among the candidates for room, before importance (todo B1250; user, 14 December
-    // 2026, S550: "Gelb hat Vorrang vor Rot"): the order of the signs (green, yellow, blue, red, grey) of AREA_INFOCARD_PROOF;
+    // the priority of a sign of a proof graph among the candidates for room of equal importance (todo B1252; user, 14 December
+    // 2026, S550: "Gelb hat Vorrang vor Rot"; "Es hätte schon vorher nicht sein dürfen, dass Wichtigkeit 4 Knoten der Wichtigkeit
+    // 5 verdrängen"): the order of the signs (green, yellow, blue, red, grey) of AREA_INFOCARD_PROOF;
     // every other node counts as yellow, so that it ranks with the signs of read texts by its importance
     const SIGN_RANK = { green: 5, yellow: 4, blue: 3, red: 2, grey: 1 };
     const signRank = (it) => (it.paint && it.paint.colour ? SIGN_RANK[it.paint.colour] || 1 : 4);
