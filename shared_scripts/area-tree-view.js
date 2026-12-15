@@ -26,7 +26,7 @@
 //     cards the short idea, "Used results" and the short statement; off, the boxes show their head and the cards the number
 //     and name of the step and the name of the result. Every opening of a proof graph starts compact (todo B900; user,
 //     3 December 2026: "Am Anfang immer compact"); the switch holds until the window closes or shows another proof, not
-//     kept in the browser or the address. The entries of "Proven results" and "Used results" are plain text (todo B906).
+//     kept in the browser or the address. The entries of "Proven results" with a node of the data are names of entities (todo B1315), the others and "Used results" plain text (todo B906).
 //   - The window has no list of premises of its own (user, 25 November 2026: "Aber warum kann es Abweichungen geben. Das sollte
 //     nicht sein!"); the mouse over a premise on the info card highlights nothing in the window (todo B907, decision 4).
 //   - The S-Graph does as the P-Graph (todo B907; user, 4 December 2026: "es soll einheitlich mit den P-Graphen sein"): a click
@@ -96,8 +96,9 @@
     const CV = window.AREA_PROOF_CARDS_VIEW.create({ treeModel, TZ, richHtml, esc, idea: ideaHtml }), DR = window.PROOF_CARDS_DRAW;
     // kind "parts", "steps" (key the part) or "all"; the cards are measured in the proof window; extended the switch "Extended cards"
     // compact at every opening (todo B900): extendedFor the tree for which the switch was last set
-    let extended = false, extendedFor = null;
-    const pictureFor = (p, model, C, P, kind, key, marks) => { const tk = treeKey(p, model.rec); if (extendedFor !== tk) { extended = false; extendedFor = tk; } return arranged(p, model, kind + ":" + (key || "") + ":" + (extended ? "x" : "") + viewKey(p), () => CV.picture(WIN.element, model, C, P, kind, key, { extended, marks })); };
+    // the switch is part of the state (pw.extended, todo B1316)
+    const extOn = () => !!(pw() && pw().extended);
+    const pictureFor = (p, model, C, P, kind, key, marks) => { const extended = !!p.extended; return arranged(p, model, kind + ":" + (key || "") + ":" + (extended ? "x" : "") + viewKey(p), () => CV.picture(WIN.element, model, C, P, kind, key, { extended, marks })); };
     const WIN = window.AREA_PROOF_WINDOW.create({ host: svg.parentNode, el,
       onClose: () => close(), onBack: () => set(RULES.back(pw())), onResize: () => resized(WIN),
       // the button "Maximize" (todo B559.23): a change by hand
@@ -140,7 +141,7 @@
     // written again, so that the ideas show their formulas (the only part of the window with KaTeX; todo B687: before, the
     // whole graph was drawn again, about 0.8 s after the first picture)
     // the extended cards show the proof ideas too (todo B883): then the picture is drawn again
-    if (!window.katex) window.addEventListener("load", () => { if (window.katex && pw() && pw().view === "tree") { if (extended) { cache.clear(); draw(); } else rewriteColumn(); } }, { once: true });
+    if (!window.katex) window.addEventListener("load", () => { if (window.katex && pw() && pw().view === "tree") { if (extOn()) { cache.clear(); draw(); } else rewriteColumn(); } }, { once: true });
     // a new size of the picture fits the tree again; the size the tree was last drawn at is no new size (todo B687: the first
     // report of the ResizeObserver after opening drew the graph a second time, about 0.3 s after the first picture)
     const drawnSize = new Map();
@@ -183,7 +184,7 @@
       api.tip.hidden = true;
       if (INERT) INERT.draw();
       // a closed window: the next graph is fitted anew (fit at every opening)
-      if (!p) { loadingProof = null; stopWheel(); view = null; fitted.clear(); extendedFor = null; AB.reset(); WIN.hide(); CMP.hide(); return; }
+      if (!p) { loadingProof = null; stopWheel(); view = null; fitted.clear(); AB.reset(); WIN.hide(); CMP.hide(); return; }
       WIN.show();
       WIN.setMode(p.min ? "min" : p.max ? "max" : "custom");
       if (render(p) !== false) drawCompare(p);
@@ -279,7 +280,11 @@
       const L = window.AREA_DATA.get().lookupAny(key);
       if (!L) return;
       api.tip.hidden = true;
-      menu.open({ kind: "node", key }, ev, [{ section: "", items: [{ label: "Show info card", run: () => IK.openAdditional(key) }] }], L.e.name);
+      // only "Show info card", without the name as title; it opens a new tab on the info card as the menu of a name in the card
+      // (todo B1315 quickfix, user, 15 December 2026: "ohne Wiederholung des Namens, nur Show info card. Das soll wie sonst auch
+      // einen neuen Reiter auf der vorhandenen Info-Karte öffnen, keine neue Infokarte"); without selecting the node on the map,
+      // which would close the proof window (user: "Show info card darf beweisgraph nicht schließen!")
+      menu.open({ kind: "node", key }, ev, [{ section: "", items: [{ label: "Show info card", plain: true, run: () => IK.openTarget({ kind: "node", key }, { from: "card" }) }] }], " ");
     }
     function cardHandlers(win, model, C) {
       return {
@@ -308,11 +313,13 @@
     // S-Graph; boxes and lines have no tooltip
     function boxHandlers(model, P, p) {
       return {
+        // the names of entities in "Proven results" as on the cards (todo B1315, S573; replaces the plain text of todo B906)
+        onEnt: (key, ev) => { if (!WIN.moved()) entMenu(key, ev); }, onEntTip: (key, ev) => entTip(key, ev),
         cardClass: (id) => (CV.sectionOfBox(id) === p.chosen ? "pk-offen" : ""),
         onClick: (id, ev) => {
           ev.stopPropagation(); if (ev.detail > 1 || WIN.moved()) return; api.tip.hidden = true; const k = CV.sectionOfBox(id); if (!k) return;
-          // the entries of "Proven results" are plain text: a click on them chooses the part like any click on the box (todo
-          // B906; user, 3 December 2026: "JA" to removing their links)
+          // an entry of "Proven results" without a node of the data is plain text: a click on it chooses the part like any click
+          // on the box (todo B906); a name of an entity opens its menu (onEnt, todo B1315)
           // "+n more" of "Proven results" (todo B895): the part chosen and its entry in the right column unfolded, where all its
           // steps stand; never ends the choice
           const more = ev.target.closest && ev.target.closest(".pk-mehr");
@@ -382,7 +389,7 @@
       head({ refText, about: AB.headHtml(info), read: readOf(t0, p, ref) });
       AB.draw(info);
       // a new picture kind, part, the switch "Extended cards" or size fits the picture anew (todo B699.2, B699.4, B853)
-      fitWindow(WIN, CL, [treeKey(p, model.rec), kind, sec || "", extended ? "x" : ""].join("|"));
+      fitWindow(WIN, CL, [treeKey(p, model.rec), kind, sec || "", p.extended ? "x" : ""].join("|"));
     }
     // the picture of a window fitted when it is new or the window has a new size. The size counts also when it changed in
     // the same step as the drawing (the column closed or opened, the window maximized: the svg takes its new size at once, so
@@ -542,7 +549,7 @@
       return {
         steps: { on: has, pressed: shown, label: (model.steps || []).length === 1 ? "Proof idea" : "Steps", run: () => set(RULES.setSteps(pw(), !shown, WIN.bodyWidth() < WIDE)) },
         // the switch "Extended cards" (E9, todos B878, B883, B900): a new arrangement and a new fit; compact at every opening
-        extended: { on: true, pressed: extended, run: () => { extended = !extended; cache.clear(); draw(); } },
+        extended: { on: true, pressed: extOn(), run: () => set(RULES.setExtended(pw(), !extOn())) },
       };
     }
     // The picture at its opening (todo B900; user, 3 December 2026: "Seitenbreite als default", "nur bis zu maximaler sinnvoller
@@ -568,15 +575,15 @@
       const WP = window.WRITTEN_PROOFS || {};
       return SRC.proofReference({ key: ck, e: t0, pre: m[1], written: (WP.items || {})[ck] || [], variants: { [m[1] + ":" + q.id]: { B: it.variant } }, sources: WP.sources || [] }, p.proof);
     }
-    // the sign of the pill "Proof graph as PDF": an arrow down onto a line, drawn like the sign of "Read here" (area-reading.js)
+    // the sign of the pill "Annotated proof graph as PDF": an arrow down onto a line, drawn like the sign of "Read here" (area-reading.js)
     const DOWNLOAD_SIGN = `<svg class="ik-lese-zeichen" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 1.5v6.5M3.2 5.4 6 8.2l2.8-2.8M2 10.5h8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     // the PDF of this graph, when tests/export-proof-graph-pdf.js --publish has made one (todo B1193; user, 13 December 2026:
     // "Download link für Proof graph PDF"): a pill that opens the file in a new tab (todo B1226), on the right under "About this
-    // proof graph", labelled "Proof graph as PDF", without the sign of an external link (todo B1259; user, 15 December 2026, S554:
+    // proof graph", labelled "Annotated proof graph as PDF" (todo B1311), without the sign of an external link (todo B1259; user, 15 December 2026, S554:
     // "Sie sollte rechts stehen (unter About) und beschriftet sein mit "Proof graph as PDF" ohne extern-Pfeil (download ist ok)")
     function pdfPill(p, rec) {
       const ck = /^t\|(.+)$/.exec(treeModel.cardKeyOf(p.root) || ""), pdf = ck && rec && window.PROOF_GRAPH_PDFS ? window.PROOF_GRAPH_PDFS.files[ck[1] + "|" + p.proof + "|" + rec] : null;
-      return pdf ? `<a class="ik-graph-link bf-pdf" href="${esc(pdf)}" target="_blank" rel="noopener">${DOWNLOAD_SIGN}Proof graph as PDF</a>` : "";
+      return pdf ? `<a class="ik-graph-link bf-pdf" href="${esc(pdf)}" target="_blank" rel="noopener">${DOWNLOAD_SIGN}Annotated proof graph as PDF</a>` : "";
     }
     function subLine(t0, p, refText, part, read) {
       // persons and year as on the card, the year only together with persons (AREA_INFOCARD_PROOF.byline; user, 23 November 2026:
@@ -621,8 +628,8 @@
       set(RULES.open(p, { card: tkey, root, proof: j, rec }));
     }
     // the card shows another target (F3 B; called by area-infocard.js at the one place where its target changes)
-    function cardChanged(target) {
-      const p = pw(), next = RULES.cardChanged(p, target);
+    function cardChanged(target, tabs) {
+      const p = pw(), next = RULES.cardChanged(p, target, tabs);
       if (next !== p) set(next);
     }
     // the numbered steps of proof j of the theorem tkey after B (PROOF_TREE_RECON.steps): the card shows the idea of a proof of
@@ -652,7 +659,7 @@
     // for the tests: the state, the box of the window, the nodes of the tree drawn, the box of the comparison window
     const box = () => { const r = WIN.rect(); return r ? { left: r.left, top: r.top, width: r.width, height: r.height } : null; };
     const info = () => ({ state: pw() ? JSON.parse(JSON.stringify(pw())) : null, rect: box(), nodes: view ? view.model.nodes.map((n) => ({ id: n.id, type: n.type, folder: n.folder })) : null, layout: waiting ? { wheel: true } : null, level: view ? view.kind : null, boxes: view && view.boxEls ? [...view.boxEls.keys()].map((id) => CV.sectionOfBox(id)) : null,
-      cards: view && view.CL ? view.CL.pos.size : null, section: view ? view.sec || null : null, chosen: pw() && pw().view === "tree" ? pw().chosen : null, extended, picture: view ? { w: view.W, h: view.H } : null, rec: view ? view.model.rec || null : null, scale: WIN.T().k,
+      cards: view && view.CL ? view.CL.pos.size : null, section: view ? view.sec || null : null, chosen: pw() && pw().view === "tree" ? pw().chosen : null, extended: extOn(), picture: view ? { w: view.W, h: view.H } : null, rec: view ? view.model.rec || null : null, scale: WIN.T().k,
       compare: CMP.rect() ? (({ left, top, width, height }) => ({ left, top, width, height }))(CMP.rect()) : null });
     // The proof graph on the map ends the diagram (todo B977; user, 6 December 2026: "Beide sollten immer alternativ
     // nebeneinander angeboten werden"): a selection with rec (AREA_SELECTION.proofGraphTarget, by the switch of the card or the

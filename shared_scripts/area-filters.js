@@ -78,9 +78,14 @@
   // coordinator, 9 December 2026: "Proven in Lean", rows "Awarded", "Video", "AI proof", "In Wikipedia"; no name begins with "With")
   const LABELS = { person: "By person", prize: "Awarded", site: "Encyclopedia", video: "Video", proofdiff: "Proof difficulty",
     orig: "Original paper", pgraph: "Proof graph", ai: "AI proof", fstate: "Stated in", formal: "Proven in", anyLibrary: "Any library", anyLean: "Any Lean library",
-    oread: "Original paper readable here", pstatus: "Proof status", proofs: "Number of proofs", used: "Used by", mkind: "Kind of method", ykind: "Kind of theory",
+    oread: "Original paper readable here", adhoc: "Ad hoc", pstatus: "Proof status", proofs: "Number of proofs", used: "Used by", mkind: "Kind of method", ykind: "Kind of theory",
     anyPrize: "Any prize", anyChannel: "Any channel", anySite: "Any source", prizes: { fields: "Fields Medal", abel: "Abel Prize", wolf: "Wolf Prize", shaw: "Shaw Prize" } };
   const ALL = ["concept", "statement", "conjecture", "method", "theory"];
+  // the sets of the facet "Ad hoc" (todo B1312): keys of statements chosen by hand. for-andreas: the statements with a proof graph
+  // after B (yellow) or from a blueprint (blue) among the showcases for Andreas Holmström (todo B744)
+  const AD_HOC = {
+    "for-andreas": { name: "For Andreas", keys: ["t|ar:prime-number-theorem", "t|ar:dirichlet-primes-in-progressions", "t|ar:zeta-no-zeros-on-re1",
+      "t|ag:weil-rationality", "t|ag:lefschetz-trace-formula", "t|ag:deligne-riemann-hypothesis", "t|ag:hasse-weil-bound", "t|dio:apery-theorem"] } };
   const FACETS = [
     // the person (todo B360.8; user, 17 November 2026: "Einbau der Personensuche im Filter, als Autocomplete", "Personensuche für
     // alle Entities"; plan reports/B360 2026-11-16 Personen/plan.md, task 9): the id of a person of the register, "" without a
@@ -166,6 +171,12 @@
     // a paper of the section "Original paper" of the card that the reading panel shows (n.origRead of facetNode, area-model.js)
     { key: "oread", name: LABELS.oread, section: "experimental", applies: ["statement"], control: "switch", def: "",
       tip: "Statements whose original paper can be read right here, in the panel that the button Read here of the info card opens", test: (v, n) => !!n.origRead, chip: () => "on" },
+    // "Ad hoc" (todo B1312; user, 15 December 2026: "Ad-hoc-Filter, der genau obige Sätze anzeigt (nenne ihn "for-andreas" oder
+    // so), der nicht in Filters steht, nur in Experimental, den Du aber in der URL setzen kannst"): a fixed set of statements
+    // chosen by hand for one reader, in AD_HOC; address &adhoc=<id>. Not in the panel Filters
+    { key: "adhoc", name: LABELS.adhoc, section: "experimental", applies: ALL, control: "pick",
+      options: [["", ""]].concat(Object.keys(AD_HOC).map((id) => [id, AD_HOC[id].name])), def: "",
+      tip: "Statements chosen by hand for one reader", test: (v, n) => !!AD_HOC[v] && AD_HOC[v].keys.includes(n.key), chip: (v) => (AD_HOC[v] ? AD_HOC[v].name : v) },
     { key: "proofs", name: LABELS.proofs, section: "experimental", applies: ["statement"], control: "atleast", options: [2, 3, 4, 5], def: 0,
       tip: "Statements with at least this many proofs", test: (v, n) => (n.proofs || 0) >= v },
     { key: "used", name: LABELS.used, section: "experimental", applies: ["concept", "statement", "conjecture", "method"], control: "atleast", options: [5, 10, 20, 50], def: 0,

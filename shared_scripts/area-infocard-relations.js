@@ -55,7 +55,9 @@
           if (!title || (side === null) === !!K[k].directed) return;
           const xs = all.filter((x) => x.kind === k && x.side === side);
           if (!xs.length) return;
-          html += section(counts ? `${esc(title)} (${xs.length})` : esc(title), `<div class="ik-liste ik-beziehungen">${xs.map((x, i) => entry(x, side || "u", i, key)).join("")}</div>`, false, "ik-folgen", "rel-" + k + "-" + (side || "u"));
+          // the singular for one entry (todo B1317, S574), as the other headings of the card
+          const t1 = xs.length === 1 ? ({ "Special cases": "Special case", Analogies: "Analogy" })[title] || title : title;
+          html += section(counts ? `${esc(t1)} (${xs.length})` : esc(t1), `<div class="ik-liste ik-beziehungen">${xs.map((x, i) => entry(x, side || "u", i, key)).join("")}</div>`, false, "ik-folgen", "rel-" + k + "-" + (side || "u"));
         });
       });
       return html;

@@ -896,6 +896,8 @@ header.leiste .filter-panel.vorn { box-shadow: 0 4px 16px rgba(0, 0, 0, .2); }
 .graph .infokarte .ik-kopf { cursor: move; }
 /* over text a head shows the text cursor and selects instead of moving (todo B965; AREA_FLOATING.overText) */
 .ueber-text, .ueber-text * { cursor: text !important; }
+/* the names of entities in the proof window keep the pointing hand over text (todo B1315; user: "Mauszeigefinger fehlt immer noch") */
+.ueber-text .pk-ent, .ueber-text .pk-ent * { cursor: pointer !important; }
 .graph .infokarte .ik-kopf button { cursor: pointer; }
 body.karte-ziehen, body.karte-ziehen * { cursor: move !important; user-select: none !important; }
 /* difficulty ●●○○○ after the stars (todo B144, B697) */
@@ -1484,9 +1486,10 @@ html:has(header.leiste .kanten-segmente .seg.an) .area-graph:not(.roadmap) g.kar
    points and the window of a prompt (sketch skizzen/B957 2026-12-07 0920 about-proof-graph.html, variant a with the line of d) */
 .graph .beweis-fenster .bf-about-kopf { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; margin-top: 2px; }
 .graph .beweis-fenster .bf-about-kopf[hidden] { display: none; }
-.graph .beweis-fenster .ab-knopf { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--c-control-edge); border-left: 3px solid var(--c-warn-edge);
-  border-radius: 4px; padding: 4px 12px 4px 10px; font: 13px/1.35 Georgia, "Times New Roman", serif; color: var(--c-control); cursor: pointer; white-space: nowrap; }
-.graph .beweis-fenster .ab-knopf:hover { border-color: var(--c-line); border-left-color: var(--c-warn-edge); }
+/* todo B1310: a pill with an info sign, as the pill "Annotated proof graph as PDF" below it (a.bf-pdf) */
+.graph .beweis-fenster .ab-knopf { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1px solid var(--c-control-edge);
+  border-radius: 999px; padding: 1px 10px 1px 8px; font: 13px/1.5 Georgia, "Times New Roman", serif; color: var(--c-control); cursor: pointer; white-space: nowrap; }
+.graph .beweis-fenster .ab-knopf:hover { background: #f3eee6; }
 .graph .beweis-fenster .ab-knopf.an { background: var(--karte-grund); }
 .graph .beweis-fenster .ab-i { flex: none; color: var(--c-sub); }
 .graph .beweis-fenster .ab-zahl { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--c-sub); }
@@ -1926,12 +1929,14 @@ header.leiste #controls .inhalt-panel .z1 > .alledges-schalter + .orphans-schalt
 header.leiste #controls .inhalt-panel .show-knopf:not(.knoten-knopf) { height: auto; min-height: 24px; padding-top: 6px; padding-bottom: 2px; margin: 4px 0 0; border-bottom: none; border-top: 1px solid var(--c-rule); border-radius: 0; line-height: 1.25; }
 /* the switch of "Show all …" in the middle of the row below the line (6 px above, 2 px below) */
 header.leiste #controls .inhalt-panel .show-knopf:not(.knoten-knopf)::after { margin-top: -2.5px; }
-/* the proofs under "Proofs" of the card without the triangle of a fold (todo B835; user, 30 November 2026: "Beweise unter Proofs
-   nicht als Rubriken mit Aufklapppfeil (kostet nur Platz, Klick auf Name genügt)"): a click on the name opens and closes */
-.infokarte .ik-beweisliste details.ik-beweis > summary { list-style: none; }
-.infokarte .ik-beweisliste details.ik-beweis > summary::-webkit-details-marker { display: none; }
-.infokarte .ik-beweisliste details.ik-beweis > summary::before { content: none !important; display: none !important; }
-.infokarte .ik-beweisliste details.ik-beweis > summary .ik-beweismeta { margin-left: 0; }
+/* the proofs under "Proofs" of the card with the triangle of a fold before the name (todo B1319; user, 15 December 2026: "vor
+   dem Namen eines Beweises ►▼ einfügen, ansonsten aber nichts ändern: keinerlei Einrückungen"; replaces B835): the triangle stands
+   where the name stood, flush with the ▼ of "Proofs"; name and the line of authors begin after it; the content of the proof
+   stays where it was. The line of the name is inline, so that the triangle of the summary stands on its first line */
+.infokarte .ik-beweisliste details.ik-beweis > summary { display: list-item; list-style: disclosure-closed inside; }
+.infokarte .ik-beweisliste details.ik-beweis[open] > summary { list-style-type: disclosure-open; }
+.infokarte .ik-beweisliste details.ik-beweis > summary .ik-beweiszeile { display: inline-flex; width: calc(100% - var(--tri)); vertical-align: top; }
+.infokarte .ik-beweisliste details.ik-beweis > summary .ik-beweismeta { margin-left: var(--tri); }
 /* the kind of edge chosen keeps the colour of its sign (todo B837; the rule for the chosen entry above set the text colour) */
 header.leiste #controls .inhalt-panel .seg.an:not(.schraffiert) { color: var(--f); }
 /* the names of the areas in their regions beside entities (todo B840; user, 30 November 2026: "Show names der Areas auch, wenn
@@ -1966,7 +1971,8 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
 /* the legend cannot be resized (S495; user, 10 December 2026: "Panel muss nicht vergrößert werden können") */
 .graph .legende-gruppen.schwebe-karte { resize: none; min-width: 0; }
 /* the line of authors and year stands flush below the name of the proof (todo B852; user, 1 December 2026, S339: "Autor nicht
-   eingerückt (-> Styleguide!)"; STYLEGUIDE.md I8): the summaries of the proofs have no triangle since B835, so no hanging indent */
+   eingerückt (-> Styleguide!)"; STYLEGUIDE.md I8): no hanging indent of the summary; the name and the line of authors stand
+   after the triangle by their own margins (todo B1319) */
 .infokarte .ik-beweisliste li > details.ik-beweis > summary { padding-left: 0 !important; text-indent: 0; }
 /* the head of the legend more compact, so that the legend can be narrower (todo B860; user, 1 December 2026, S341: "kompakter,
    damit Legende schmaler werden kann"): smaller gaps and paddings; in a narrow legend the tabs move to a line of their own */
@@ -2042,7 +2048,8 @@ header.leiste #c-timeline.an { background: #e8efe3; border-color: #6b8f5e; }
 /* todo B1060: the raster picture lies under the regions of the subareas; once it is there they are clear (they keep mouse and
    outlines), in the focus of a subarea the others are covered with paper as they are dimmed without the landscape */
 .area-graph.landschaft-an.lt-karte g.karten-klassen > g.tg-flaechen .zoom-klasse,
-.area-graph.landschaft-an.lt-fokus g.zoom-sektoren .zoom-klasse { fill: transparent !important; }
+.area-graph.landschaft-an.lt-fokus g.zoom-sektoren .zoom-klasse,
+.area-graph.landschaft-an.lt-multi g.multi-grund g.zoom-sektoren .zoom-klasse { fill: transparent !important; }  /* pairs and triples side by side (todo B1308) */
 .area-graph.landschaft-an.lt-fokus.teilgebiet-fokus g.zoom-sektoren .zoom-klasse:not(.im-fokus) { fill: #faf7f0 !important; fill-opacity: .7; }
 /* the watercolour washes (todo B1063): no tone strokes of the landscape round the regions; with "Show borders" the borders of
    the areas as a fine line, drawn with the pictures of the workers only up to a middle zoom (class aq-nah beyond it,

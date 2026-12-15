@@ -1,10 +1,10 @@
-// The card "About this proof graph" of the proof window of areas.html and the floating window of a prompt (todo B957; plan
+// The card "About this reconstruction" (before todo B1310 "About this proof graph") of the proof window of areas.html and the floating window of a prompt (todo B957; plan
 // reports/B957 2026-12-05 Offene Punkte anzeigen/plan.md; target picture graphs/skizzen/B957 2026-12-07 0920
 // about-proof-graph.html, variant a with the line of the verdict of variant d). It replaces the status box of the head.
-//   - headHtml(info): the button "About this proof graph" with the count of the points of the groups A and B ("1 open question",
+//   - headHtml(info): the pill "About this reconstruction" with an info sign (todo B1310) with the count of the points of the groups A and B ("1 open question",
 //     "2 possible errors"; none when nothing is recorded) and below it the grey line of the verdict (PROOF_OPEN_POINTS.verdict).
 //   - The card floats over the window (div.bf-about, 420 px wide), opened directly below the button "About this proof graph",
-//     its right edge under the right edge of the button (it covers the pill "Proof graph as PDF"), and moves by its head like
+//     its right edge under the right edge of the button (it covers the pill "Annotated proof graph as PDF"), and moves by its head like
 //     every panel (AREA_FLOATING; todo B1271; user, 15 December 2026: "About proof graph panel direkt unter "About this proof
 //     graph" (verdeckt download pill) und verschiebbar wie alle Panels"); moved, it keeps its place until it is closed: the verdict with the line on
 //     the check, "Possible errors" (red "!"), "Open questions" (ochre "?"), "Notes" folded to one grey line (its points by sub:
@@ -23,6 +23,8 @@
 //     template of shared_scripts/prompt-texts.js (tests/make-prompt-texts.js) with its blocks expanded.
 //   - Whether the card is open, the point it shows, whether "Notes" is unfolded and the prompt shown are state of this module,
 //     not of the address, like the open "Details" of the former status box; a new graph closes the card.
+//   window.AREA_ABOUT_CARD.contentOf(info, o): the content of the card without DOM (verdict, groups, rows of "How it was derived",
+//     origin, foot), used by the card and by the last page of the PDF of a proof graph (todo B1309); .shown() the info drawn last.
 //   window.AREA_ABOUT_CARD.create({ win (AREA_PROOF_WINDOW), host, esc, onPlace(located), onChange() }) ->
 //     { headHtml(info), draw(info), signsHtml(list), reset(key) }
 //   Every graph shows the same parts and rows (todo B1031): verdict, the three groups of points ("n/a" without recorded open
@@ -41,14 +43,155 @@
   const word = (n) => WORDS[n] || String(n);
   const rounds = (n) => word(n) + (n === 1 ? " round" : " rounds");
   const CHECK = { agree: "same proof", disagree: "not the same proof", unclear: "undecided", mixed: "the lines differ" };
-  window.AREA_ABOUT_CARD = { create(deps) {
+  // ---- the content of the card, without DOM and without state of its own (todo B1309): the card in the proof window and the
+  // last page "About this proof reconstruction" of the PDF of a proof graph (tests/export-proof-graph-pdf.js) draw it with this
+  // one code. o = { esc, prompts (the steps of the run as links to the windows of their prompts; default true), notes ("Notes"
+  // unfolded; the PDF keeps it folded to its grey line), target (the id of the point shown), promptKey (the prompt shown) }
+  const ESC = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const G = () => window.PROOF_OPEN_POINTS;
+  // text with <sub> and <sup> kept (the texts of the points and the names of the data)
+  const rich = (o, s) => o.esc(String(s == null ? "" : s)).replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>");
+  // the place of a point: "Proof step 8 · §21.3 Positive …", "Result of step 8 · …", "Step 7, used result Exercise 6.7 · …"
+  function placeOf(x) {
+    if (!x.card) return "";
+    const part = x.part ? " · " + String(x.part).replace(/^Proof of /, "") : "";
+    if (x.n == null) return "The statement" + part;
+    if (x.entry) return `Step ${x.n}, used result ${x.p.at.entry}` + part;
+    return (x.zone === "step" ? "Proof step " : "Result of step ") + x.n + part;
+  }
+  const pointHtml = (o, x, cls) => `<div class="${cls}${o.target === x.p.id ? " ziel" : ""}" data-pkt="${o.esc(x.p.id)}">` + (cls === "ab-pkt" ? `<span class="pk-mk pk-mk-${x.p.group}">${SIGN[x.p.group]}</span>` : "") +
+    `<div><div class="ab-t">${rich(o, x.p.title)}</div>` + (text(x.p.text) ? `<div class="ab-x">${rich(o, x.p.text)}</div>` : "") +
+    (x.card ? `<div class="ab-ort" data-ort="${o.esc(x.p.id)}">${rich(o, placeOf(x))}</div>` : "") + `</div></div>`;
+  function pointsHtml(info, o) {
+    // the same groups for every graph (todo B1031): without recorded open points each group says "n/a"
+    if (!info.recorded) return ["A", "B", "C"].map((g) => `<div class="ab-rubrik" data-g="${g}"><div class="ab-r-kopf">${G().GROUPS[g]}</div><div class="ab-leer">n/a</div></div>`).join("");
+    const of = (g) => info.located.filter((x) => x.p.group === g), group = (g) => {
+      const xs = of(g);
+      return `<div class="ab-rubrik" data-g="${g}"><div class="ab-r-kopf">${G().GROUPS[g]}${xs.length ? ` <span class="ab-anz">${xs.length}</span>` : ""}</div>` +
+        (xs.length ? xs.map((x) => pointHtml(o, x, "ab-pkt")).join("") : `<div class="ab-leer">None known.</div>`) + `</div>`;
+    };
+    let h = group("A") + group("B");
+    const c = of("C");
+    if (!c.length) h += `<div class="ab-rubrik" data-g="C"><div class="ab-r-kopf">${G().GROUPS.C}</div><div class="ab-leer">None known.</div></div>`;
+    else {
+      h += `<div class="ab-rubrik" data-g="C"><div class="ab-r-kopf ab-klapp" data-notes="1"><span class="ab-pf">${o.notes ? "▼" : "►"}</span>${G().GROUPS.C} <span class="ab-anz">${c.length}</span></div>`;
+      if (o.notes) ["rule", "link", "meta"].forEach((k) => { const xs = c.filter((x) => (x.p.sub || "meta") === k); if (xs.length) h += `<div class="ab-gruppe">${G().SUBS[k]}</div>` + xs.map((x) => pointHtml(o, x, "ab-notiz")).join(""); });
+      else h += `<div class="ab-grau">About how the proof is divided into sections, how it links to the map, and small data issues. None concerns the mathematics.</div>`;
+      h += `</div>`;
+    }
+    return h;
+  }
+  // the date and times of the run from its steps (tokens.jsonl), in the time of Berlin
+  const fmt = (d, o) => new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "Europe/Berlin" }, o)).format(d);
+  function dateRow(steps) {
+    const t0 = new Date(Math.min(...steps.map((s) => Date.parse(s.started)).filter(isFinite))), t1 = new Date(Math.max(...steps.map((s) => Date.parse(s.ended || s.started)).filter(isFinite)));
+    if (!isFinite(t0) || !isFinite(t1)) return null;
+    const day = (d) => fmt(d, { day: "numeric", month: "long" }), year = fmt(t1, { year: "numeric" }), hm = (d) => fmt(d, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const same = day(t0) === day(t1);
+    return { label: "Date", text: same ? `${day(t0)} ${year}` : `${day(t0)} to ${day(t1)} ${year}`, sub: same ? `Run from ${hm(t0)} to ${hm(t1)}` : `Run from ${day(t0)}, ${hm(t0)} to ${day(t1)}, ${hm(t1)}` };
+  }
+  // the template of "How it was derived" (todo B1031; user, 7 December 2026: "Template für dieses Panel! … Überall die
+  // gleichen Felder, wenn not available "n/a""): the same rows in the same order for every reconstruction; a row without a
+  // value says "n/a". Extra facts of a way (the target in Lean of a blueprint, the Lean check) follow the template.
+  const TEMPLATE = ["Origin", "Text read", "Written by", "Checked by", "Explained by", "Linked by", "Approved by", "Date", "Steps"];
+  // the labels of the details of PROOF_GRAPH_STATUS.statusOf, mapped onto the template; "Open points" and "Blueprint" stand elsewhere
+  const ALIAS = { "Derived by": "Written by", "Generated by": "Written by", "Read by": "Written by", "Linked to the nodes by": "Linked by", Prompt: "Steps" };
+  const DROP = new Set(["Open points", "Blueprint", ""]);
+  const NONE = /^not recorded\b/i;
+  // a model id of the data in the form of the runs ("claude-opus-5-5" -> "Opus 5.5"), a day "2026-11-25" as "25 November 2026"
+  const model = (t) => String(t).replace(/\bclaude-([a-z]+)-(\d+)-(\d+)\b/g, (m, n, a, b) => cap(n) + " " + a + "." + b);
+  const day = (t) => (/^\d{4}-\d\d-\d\d$/.test(t) ? fmt(new Date(t + "T12:00:00Z"), { day: "numeric", month: "long", year: "numeric" }) : t);
+  // the row "Steps": what happens in the pipeline, one understandable line per step, each a link to the window of its prompt;
+  // no abbreviations and no version numbers (todo B1032, S435; user, 7 December 2026: "Statt Kürzel: eine Liste von
+  // verständlichen Schritten in Kurzfassung: was passiert in der Pipeline, Versionsnummern sind irrelevant"); without o.prompts
+  // the same lines without links (the PDF, todo B1309: "ausser den Prompts")
+  const STEP_TEXT = { A1: "Names the premises from general knowledge", B0: "Prepares the reading: the source text and the places to read",
+    B1: "Reads the text and reconstructs the logical structure of the proof", B2: "Checks the graph against the text",
+    "B2-blind": "Checks the graph against the text without seeing the first reading", B1c: "Corrects the graph after the check",
+    B3: "Writes the texts of the steps", B4: "Checks these texts against the text", L1: "Links the used results to the nodes of the map",
+    C1: "Reads the Lean proof and reconstructs the logical structure of the proof", C2: "Checks the graph against the Lean proof" };
+  // step 0, the preparation, stands before the reading of a text (B1); its version is not recorded, the window shows the newest
+  const stepsHtml = (o, keys, pipe) => `<ol class="ab-schritte">` + (keys.some((k) => /^B1 /.test(k)) ? ["B0"] : []).concat(keys).map((k) => { const step = k.split(" ")[0];
+    return o.prompts ? `<li><a class="ab-p-link${o.promptKey === k ? " an" : ""}" data-prompt="${o.esc(k)}" data-pipe="${o.esc(pipe)}">${o.esc(STEP_TEXT[step] || step)}</a></li>` : `<li>${o.esc(STEP_TEXT[step] || step)}</li>`; }).join("") + `</ol>`;
+  function madeRows(info, o) {
+    const st = info.status, by = {}, extra = [];
+    list(st && st.details).forEach((d) => {
+      const label = ALIAS[d.label] || d.label;
+      if (DROP.has(d.label) || !d.label) return;
+      const row = Object.assign({}, d, { label }, text(d.text) ? { text: label === "Date" ? day(d.text) : model(d.text) } : {}, text(d.sub) ? { sub: model(d.sub) } : {});
+      // the prompts of an older run (links to the prompt files) as the same list of steps
+      if (label === "Steps") { const ks = list(d.links).map((x) => promptKeyOf(x.href)).filter(Boolean); if (ks.length) { by.Steps = { label, html: stepsHtml(o, ks, "") }; return; } }
+      if (TEMPLATE.includes(label)) { if (!by[label]) by[label] = row; } else extra.push(row);
+    });
+    if (st) by.Origin = { label: "Origin", text: st.head, sub: st.sub || "" };
+    Object.assign(by, runRows(info, by, o));
+    return TEMPLATE.map((label) => { const r = by[label]; return r && (r.html || r.links || (text(r.text) && !NONE.test(r.text))) ? r : { label, text: "n/a" }; }).concat(extra);
+  }
+  // the rows that the facts of a run (origin.steps) give: the model of each step, the date and the prompts
+  function runRows(info, by, o) {
+    const og = info.origin || {}, steps = list(og.steps), rows = {};
+    if (!steps.length) return rows;
+    const models = (name) => [...new Set(steps.filter((s) => s.step === name).map((s) => cap(s.model)))].join(", ");
+    const has = (name) => steps.some((s) => s.step === name), V = og.verdicts || {};
+    const push = (r) => { rows[r.label] = r; };
+    if (has("B1")) push({ label: "Written by", text: models("B1"), sub: "Step B1: reads the text and writes the graph" });
+    if (has("B2")) {
+      const n2 = steps.filter((s) => s.step === "B2").length, nc = steps.filter((s) => s.step === "B1c").length, tail = steps.filter((s) => s.step === "B2" || s.step === "B1c").slice(-1)[0];
+      const fix = nc ? (tail && tail.step === "B1c" ? `, then ${rounds(nc)} of corrections (B1c) without a further check` : ` with ${rounds(nc)} of corrections (B1c) between them`) : "";
+      const verdict = V.check ? `. Verdict of the last round: ${CHECK[V.check] || V.check}` + (V.ruleUnclear ? `, ${word(V.ruleUnclear)} ${V.ruleUnclear === 1 ? "entry" : "entries"} “rule unclear”` : "") : "";
+      push({ label: "Checked by", text: models("B2") + ", in a separate run", sub: `Step B2, ${rounds(n2)}${fix}${verdict}` });
+    }
+    if (has("B3")) {
+      const n4 = steps.filter((s) => s.step === "B4").length, E = { confirmed: "confirmed", corrections: "corrections asked", unclear: "undecided" }[V.explanation];
+      push({ label: "Explained by", text: models("B3"), sub: "Step B3 writes the texts of the steps" + (n4 ? `, step B4 checks them` + (E ? `: ${E} after ${rounds(n4)}` : "") : "") });
+    }
+    if (has("L1")) push({ label: "Linked by", text: models("L1"), sub: "Step L1 links the used results to the nodes of the data" });
+    const d = dateRow(steps);
+    if (d) push(d);
+    const P = og.prompts || {}, pipe = /^(B\.\d+)/.exec(String(og.prompt || "")), keys = STEP_ORDER.filter((k) => P[k]);
+    if (keys.length) push({ label: "Steps", html: stepsHtml(o, keys.map((k) => k + " " + P[k]), pipe ? pipe[1] : "") });
+    return rows;
+  }
+  // the line on the check below the verdict: checked by a second AI when the origin names step B2 or a review by an AI is
+  // entered, as for the line "Origin" (PROOF_GRAPH_STATUS; todo B1261, S555: before, FLT showed "Not checked by a second AI"
+  // above "Confirmed against the reference by another AI"); "a human" as the counterpart of the AI (user, 15 December 2026)
+  function checkLine(info) {
+    const steps = list((info.origin || {}).steps), reviews = list(info.reviews), human = reviews.filter((r) => r && r.kind === "human").slice(-1)[0];
+    const checked = steps.some((s) => s.step === "B2") || reviews.some((r) => r && r.kind === "ai");
+    const second = checked ? "Checked against the source text by a second AI" : "Not checked by a second AI";
+    return second + (human ? `; reviewed by ${text(human.by) ? human.by : "an expert"}.` : "; not yet reviewed by a human.");
+  }
+  // the value of a row: its text, its links, the list of steps or the grey line below. A link to a prompt file opens the window
+  // of the prompt, not the file in a new tab (todo B1029; user, 7 December 2026: "Noch öffnen sich in neuem Browsertab
+  // MD-Prompts"); without o.prompts it is left out
+  function valueHtml(o, d) {
+    const link = (x) => { const k = promptKeyOf(x.href); return k ? (o.prompts ? ` <a class="ab-p-link${o.promptKey === k ? " an" : ""}" data-prompt="${o.esc(k)}" data-pipe="">${o.esc(x.label)}</a>` : "") : " " + window.AREA_INFOCARD_REFS.externalLink(x.href, o.esc(x.label)); }; // STYLEGUIDE.md H5 (todo B1132)
+    return (d.text ? o.esc(d.text) : "") + (d.links ? list(d.links).map((x) => (x.href ? link(x) : "")).join("") : "") +
+      (d.html ? `<div class="ab-g">${d.html}</div>` : d.sub ? `<div class="ab-g">${o.esc(d.sub)}</div>` : "");
+  }
+  // contentOf(info, o) -> { red, verdictHtml (the verdict with the line on the check), pointsHtml (the three groups), rows
+  //   ([{ label, html (the value), list (the list of steps alone, or ""), na }] of "How it was derived"), origin ({ head, sub,
+  //   colour } of PROOF_GRAPH_STATUS, or null), foot (text, or "") }
+  function contentOf(info, opts) {
+    const o = Object.assign({ esc: ESC, prompts: true, notes: false, target: null, promptKey: null }, opts);
+    const red = !!(info.recorded && info.counts.A > 0), st = info.status;
+    return {
+      red,
+      verdictHtml: `<div class="ab-urteil${red ? " ab-rot" : ""}">${o.esc(info.recorded ? info.verdict : "No open points are recorded for this graph.")}<div class="ab-g">${o.esc(checkLine(info))}</div></div>`,
+      pointsHtml: pointsHtml(info, o),
+      rows: madeRows(info, o).map((d) => ({ label: d.label, html: valueHtml(o, d), list: d.html || "", na: d.text === "n/a" })),
+      origin: st ? { head: st.head || "", sub: st.sub || "", colour: st.colour || "" } : null,
+      foot: info.recorded ? "The open points are collected from the files of the last round of the run." : "",
+    };
+  }
+  // the info of the graph drawn last in the proof window (draw), read by the export of the PDF (todo B1309)
+  let shown = null;
+  window.AREA_ABOUT_CARD = { contentOf, shown: () => shown, create(deps) {
     const { win, host, esc } = deps;
-    // text with <sub> and <sup> kept (the texts of the points and the names of the data)
-    const rich = (s) => esc(String(s == null ? "" : s)).replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>");
     const card = document.createElement("div");
     card.className = "bf-about schwebe-karte";
     card.hidden = true;
-    card.innerHTML = `<div class="ab-kopf schwebe-kopf"><div class="ab-titel">About this proof graph</div><button type="button" class="ab-zu zu-knopf" data-zu="1">×</button></div><div class="ab-inhalt"></div>`;
+    card.innerHTML = `<div class="ab-kopf schwebe-kopf"><div class="ab-titel">About this reconstruction</div><button type="button" class="ab-zu zu-knopf" data-zu="1">×</button></div><div class="ab-inhalt"></div>`;
     win.element.appendChild(card);
     const inner = card.querySelector(".ab-inhalt");
     const FL = window.AREA_FLOATING.attach({ box: card, head: card.querySelector(".ab-kopf"), host: win.element });
@@ -69,7 +212,7 @@
       const c = info.counts, n = info.recorded ? window.PROOF_OPEN_POINTS.buttonCount(c) : [];
       const count = (c.A && info.recorded ? `<span class="ab-zahl ab-rot"><span class="pk-mk pk-mk-A">!</span>${n[0]}</span>` : "") +
         (c.B && info.recorded ? `<span class="ab-zahl"><span class="pk-mk pk-mk-B">?</span>${n[n.length - 1]}</span>` : "");
-      return `<button type="button" class="ab-knopf${open ? " an" : ""}" data-about="1"><svg class="ab-i" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor"/><circle cx="8" cy="4.7" r="1" fill="currentColor"/><path d="M8 7.2v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About this proof graph${count}</button>` +
+      return `<button type="button" class="ab-knopf${open ? " an" : ""}" data-about="1"><svg class="ab-i" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor"/><circle cx="8" cy="4.7" r="1" fill="currentColor"/><path d="M8 7.2v4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About this reconstruction${count}</button>` +
         (info.recorded ? `<div class="ab-urteil-kurz">${esc(info.verdict)}</div>` : "");
     }
     // ---- the signs of a card, a box or an entry: the points of A and B, in this order
@@ -77,137 +220,17 @@
       const ps = list(items).filter((x) => x.p.group === "A" || x.p.group === "B");
       return ps.length ? `<span class="pk-mks">` + ps.map((x) => `<span class="pk-mk pk-mk-${x.p.group}" data-mk="${esc(x.p.id)}">${SIGN[x.p.group]}</span>`).join("") + `</span>` : "";
     }
-    // ---- the card
-    // the place of a point: "Proof step 8 · §21.3 Positive …", "Result of step 8 · …", "Step 7, used result Exercise 6.7 · …"
-    function placeOf(x) {
-      if (!x.card) return "";
-      const part = x.part ? " · " + String(x.part).replace(/^Proof of /, "") : "";
-      if (x.n == null) return "The statement" + part;
-      if (x.entry) return `Step ${x.n}, used result ${x.p.at.entry}` + part;
-      return (x.zone === "step" ? "Proof step " : "Result of step ") + x.n + part;
-    }
-    const pointHtml = (x, cls) => `<div class="${cls}${target === x.p.id ? " ziel" : ""}" data-pkt="${esc(x.p.id)}">` + (cls === "ab-pkt" ? `<span class="pk-mk pk-mk-${x.p.group}">${SIGN[x.p.group]}</span>` : "") +
-      `<div><div class="ab-t">${rich(x.p.title)}</div>` + (text(x.p.text) ? `<div class="ab-x">${rich(x.p.text)}</div>` : "") +
-      (x.card ? `<div class="ab-ort" data-ort="${esc(x.p.id)}">${rich(placeOf(x))}</div>` : "") + `</div></div>`;
-    const G = () => window.PROOF_OPEN_POINTS;
-    function pointsHtml(info) {
-      // the same groups for every graph (todo B1031): without recorded open points each group says "n/a"
-      if (!info.recorded) return ["A", "B", "C"].map((g) => `<div class="ab-rubrik"><div class="ab-r-kopf">${G().GROUPS[g]}</div><div class="ab-leer">n/a</div></div>`).join("");
-      const of = (g) => info.located.filter((x) => x.p.group === g), group = (g) => {
-        const xs = of(g);
-        return `<div class="ab-rubrik"><div class="ab-r-kopf">${G().GROUPS[g]}${xs.length ? ` <span class="ab-anz">${xs.length}</span>` : ""}</div>` +
-          (xs.length ? xs.map((x) => pointHtml(x, "ab-pkt")).join("") : `<div class="ab-leer">None known.</div>`) + `</div>`;
-      };
-      let h = group("A") + group("B");
-      const c = of("C");
-      if (!c.length) h += `<div class="ab-rubrik"><div class="ab-r-kopf">${G().GROUPS.C}</div><div class="ab-leer">None known.</div></div>`;
-      else {
-        h += `<div class="ab-rubrik"><div class="ab-r-kopf ab-klapp" data-notes="1"><span class="ab-pf">${notes ? "▼" : "►"}</span>${G().GROUPS.C} <span class="ab-anz">${c.length}</span></div>`;
-        if (notes) ["rule", "link", "meta"].forEach((k) => { const xs = c.filter((x) => (x.p.sub || "meta") === k); if (xs.length) h += `<div class="ab-gruppe">${G().SUBS[k]}</div>` + xs.map((x) => pointHtml(x, "ab-notiz")).join(""); });
-        else h += `<div class="ab-grau">About how the proof is divided into sections, how it links to the map, and small data issues. None concerns the mathematics.</div>`;
-        h += `</div>`;
-      }
-      return h;
-    }
-    // the date and times of the run from its steps (tokens.jsonl), in the time of Berlin
-    const fmt = (d, o) => new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "Europe/Berlin" }, o)).format(d);
-    function dateRow(steps) {
-      const t0 = new Date(Math.min(...steps.map((s) => Date.parse(s.started)).filter(isFinite))), t1 = new Date(Math.max(...steps.map((s) => Date.parse(s.ended || s.started)).filter(isFinite)));
-      if (!isFinite(t0) || !isFinite(t1)) return null;
-      const day = (d) => fmt(d, { day: "numeric", month: "long" }), year = fmt(t1, { year: "numeric" }), hm = (d) => fmt(d, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-      const same = day(t0) === day(t1);
-      return { label: "Date", text: same ? `${day(t0)} ${year}` : `${day(t0)} to ${day(t1)} ${year}`, sub: same ? `Run from ${hm(t0)} to ${hm(t1)}` : `Run from ${day(t0)}, ${hm(t0)} to ${day(t1)}, ${hm(t1)}` };
-    }
-    // the template of "How it was derived" (todo B1031; user, 7 December 2026: "Template für dieses Panel! … Überall die
-    // gleichen Felder, wenn not available "n/a""): the same rows in the same order for every reconstruction; a row without a
-    // value says "n/a". Extra facts of a way (the target in Lean of a blueprint, the Lean check) follow the template.
-    const TEMPLATE = ["Origin", "Text read", "Written by", "Checked by", "Explained by", "Linked by", "Approved by", "Date", "Steps"];
-    // the labels of the details of PROOF_GRAPH_STATUS.statusOf, mapped onto the template; "Open points" and "Blueprint" stand elsewhere
-    const ALIAS = { "Derived by": "Written by", "Generated by": "Written by", "Read by": "Written by", "Linked to the nodes by": "Linked by", Prompt: "Steps" };
-    const DROP = new Set(["Open points", "Blueprint", ""]);
-    const NONE = /^not recorded\b/i;
-    // a model id of the data in the form of the runs ("claude-opus-5-5" -> "Opus 5.5"), a day "2026-11-25" as "25 November 2026"
-    const model = (t) => String(t).replace(/\bclaude-([a-z]+)-(\d+)-(\d+)\b/g, (m, n, a, b) => cap(n) + " " + a + "." + b);
-    const day = (t) => (/^\d{4}-\d\d-\d\d$/.test(t) ? fmt(new Date(t + "T12:00:00Z"), { day: "numeric", month: "long", year: "numeric" }) : t);
-    // the row "Steps": what happens in the pipeline, one understandable line per step, each a link to the window of its prompt;
-    // no abbreviations and no version numbers (todo B1032, S435; user, 7 December 2026: "Statt Kürzel: eine Liste von
-    // verständlichen Schritten in Kurzfassung: was passiert in der Pipeline, Versionsnummern sind irrelevant")
-    const STEP_TEXT = { A1: "Names the premises from general knowledge", B0: "Prepares the reading: the source text and the places to read",
-      B1: "Reads the text and reconstructs the logical structure of the proof", B2: "Checks the graph against the text",
-      "B2-blind": "Checks the graph against the text without seeing the first reading", B1c: "Corrects the graph after the check",
-      B3: "Writes the texts of the steps", B4: "Checks these texts against the text", L1: "Links the used results to the nodes of the map",
-      C1: "Reads the Lean proof and reconstructs the logical structure of the proof", C2: "Checks the graph against the Lean proof" };
-    // step 0, the preparation, stands before the reading of a text (B1); its version is not recorded, the window shows the newest
-    const stepsHtml = (keys, pipe) => `<ol class="ab-schritte">` + (keys.some((k) => /^B1 /.test(k)) ? ["B0"] : []).concat(keys).map((k) => { const step = k.split(" ")[0];
-      return `<li><a class="ab-p-link${promptKey === k ? " an" : ""}" data-prompt="${esc(k)}" data-pipe="${esc(pipe)}">${esc(STEP_TEXT[step] || step)}</a></li>`; }).join("") + `</ol>`;
-    function madeRows(info) {
-      const st = info.status, by = {}, extra = [];
-      list(st && st.details).forEach((d) => {
-        const label = ALIAS[d.label] || d.label;
-        if (DROP.has(d.label) || !d.label) return;
-        const row = Object.assign({}, d, { label }, text(d.text) ? { text: label === "Date" ? day(d.text) : model(d.text) } : {}, text(d.sub) ? { sub: model(d.sub) } : {});
-        // the prompts of an older run (links to the prompt files) as the same list of steps
-        if (label === "Steps") { const ks = list(d.links).map((x) => promptKeyOf(x.href)).filter(Boolean); if (ks.length) { by.Steps = { label, html: stepsHtml(ks, "") }; return; } }
-        if (TEMPLATE.includes(label)) { if (!by[label]) by[label] = row; } else extra.push(row);
-      });
-      if (st) by.Origin = { label: "Origin", text: st.head, sub: st.sub || "" };
-      Object.assign(by, runRows(info, by));
-      return TEMPLATE.map((label) => { const r = by[label]; return r && (r.html || r.links || (text(r.text) && !NONE.test(r.text))) ? r : { label, text: "n/a" }; }).concat(extra);
-    }
-    // the rows that the facts of a run (origin.steps) give: the model of each step, the date and the prompts
-    function runRows(info, by) {
-      const o = info.origin || {}, steps = list(o.steps), rows = {};
-      if (!steps.length) return rows;
-      const models = (name) => [...new Set(steps.filter((s) => s.step === name).map((s) => cap(s.model)))].join(", ");
-      const has = (name) => steps.some((s) => s.step === name), V = o.verdicts || {};
-      const push = (r) => { rows[r.label] = r; };
-      if (has("B1")) push({ label: "Written by", text: models("B1"), sub: "Step B1: reads the text and writes the graph" });
-      if (has("B2")) {
-        const n2 = steps.filter((s) => s.step === "B2").length, nc = steps.filter((s) => s.step === "B1c").length, tail = steps.filter((s) => s.step === "B2" || s.step === "B1c").slice(-1)[0];
-        const fix = nc ? (tail && tail.step === "B1c" ? `, then ${rounds(nc)} of corrections (B1c) without a further check` : ` with ${rounds(nc)} of corrections (B1c) between them`) : "";
-        const verdict = V.check ? `. Verdict of the last round: ${CHECK[V.check] || V.check}` + (V.ruleUnclear ? `, ${word(V.ruleUnclear)} ${V.ruleUnclear === 1 ? "entry" : "entries"} “rule unclear”` : "") : "";
-        push({ label: "Checked by", text: models("B2") + ", in a separate run", sub: `Step B2, ${rounds(n2)}${fix}${verdict}` });
-      }
-      if (has("B3")) {
-        const n4 = steps.filter((s) => s.step === "B4").length, E = { confirmed: "confirmed", corrections: "corrections asked", unclear: "undecided" }[V.explanation];
-        push({ label: "Explained by", text: models("B3"), sub: "Step B3 writes the texts of the steps" + (n4 ? `, step B4 checks them` + (E ? `: ${E} after ${rounds(n4)}` : "") : "") });
-      }
-      if (has("L1")) push({ label: "Linked by", text: models("L1"), sub: "Step L1 links the used results to the nodes of the data" });
-      const d = dateRow(steps);
-      if (d) push(d);
-      const P = o.prompts || {}, pipe = /^(B\.\d+)/.exec(String(o.prompt || "")), keys = STEP_ORDER.filter((k) => P[k]);
-      if (keys.length) push({ label: "Steps", html: stepsHtml(keys.map((k) => k + " " + P[k]), pipe ? pipe[1] : "") });
-      return rows;
-    }
-    // the line on the check below the verdict: checked by a second AI when the origin names step B2 or a review by an AI is
-    // entered, as for the line "Origin" (PROOF_GRAPH_STATUS; todo B1261, S555: before, FLT showed "Not checked by a second AI"
-    // above "Confirmed against the reference by another AI"); "a human" as the counterpart of the AI (user, 15 December 2026)
-    function checkLine(info) {
-      const steps = list((info.origin || {}).steps), reviews = list(info.reviews), human = reviews.filter((r) => r && r.kind === "human").slice(-1)[0];
-      const checked = steps.some((s) => s.step === "B2") || reviews.some((r) => r && r.kind === "ai");
-      const second = checked ? "Checked against the source text by a second AI" : "Not checked by a second AI";
-      return second + (human ? `; reviewed by ${text(human.by) ? human.by : "an expert"}.` : "; not yet reviewed by a human.");
-    }
-    function madeHtml(info) {
-      const rows = madeRows(info);
-      if (!rows.length) return "";
-      // a link to a prompt file opens the window of the prompt, not the file in a new tab (todo B1029; user, 7 December 2026:
-      // "Noch öffnen sich in neuem Browsertab MD-Prompts")
-      const link = (x) => { const k = promptKeyOf(x.href); return k ? ` <a class="ab-p-link${promptKey === k ? " an" : ""}" data-prompt="${esc(k)}" data-pipe="">${esc(x.label)}</a>` : " " + window.AREA_INFOCARD_REFS.externalLink(x.href, esc(x.label)); }; // STYLEGUIDE.md H5 (todo B1132)
-      const td = (d) => (d.text ? esc(d.text) : "") + (d.links ? list(d.links).map((x) => (x.href ? link(x) : "")).join("") : "") +
-        (d.html ? `<div class="ab-g">${d.html}</div>` : d.sub ? `<div class="ab-g">${esc(d.sub)}</div>` : "");
-      return `<div class="ab-rubrik"><div class="ab-r-kopf">How it was derived</div><table>` + rows.map((d) => `<tr><td class="ab-l">${esc(d.label)}</td><td>${td(d)}</td></tr>`).join("") + `</table></div>`;
-    }
+    // ---- the card: the content of contentOf with the state of this module (the point shown, "Notes" unfolded, the prompt shown)
     function cardHtml(info) {
-      const red = info.recorded && info.counts.A > 0;
-      return `<div class="ab-urteil${red ? " ab-rot" : ""}">${esc(info.recorded ? info.verdict : "No open points are recorded for this graph.")}<div class="ab-g">${esc(checkLine(info))}</div></div>` +
-        pointsHtml(info) + madeHtml(info) +
-        (info.recorded ? `<div class="ab-fuss">The open points are collected from the files of the last round of the run.</div>` : "");
+      const c = contentOf(info, { esc, notes, target, promptKey });
+      return c.verdictHtml + c.pointsHtml +
+        `<div class="ab-rubrik"><div class="ab-r-kopf">How it was derived</div><table>` + c.rows.map((d) => `<tr><td class="ab-l">${esc(d.label)}</td><td>${d.html}</td></tr>`).join("") + `</table></div>` +
+        (c.foot ? `<div class="ab-fuss">${esc(c.foot)}</div>` : "");
     }
     // draws the card and the prompt window from the state of this module; a new tree closes both
     function draw(info) {
       if (!info || info.key !== key) { key = info ? info.key : null; open = false; target = null; notes = false; promptKey = null; }
-      last = info;
+      last = info; shown = info;
       const was = !card.hidden;
       card.hidden = !open || !info;
       if (!card.hidden) {
@@ -302,7 +325,7 @@
       if (t.dataset.ort) { target = t.dataset.ort; const x = last && last.located.find((y) => y.p.id === target); redraw(); if (x && deps.onPlace) deps.onPlace(x); }
     });
     // the window of the proof graph closed: the prompt window too
-    function reset() { open = false; target = null; notes = false; promptKey = null; key = null; card.hidden = true; if (pwin) pwin.hidden = true; }
+    function reset() { shown = null; open = false; target = null; notes = false; promptKey = null; key = null; card.hidden = true; if (pwin) pwin.hidden = true; }
     return { headHtml, draw, signsHtml, reset, isOpen: () => open, openAt };
   } };
 })();

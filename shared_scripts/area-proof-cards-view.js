@@ -142,7 +142,7 @@
     // results of the part (its results no other result of the part uses) and the results other parts use, in the order of
     // their numbers, at most five, "+k more", each with its sign (grey for an intermediate result, decision 11), also the one
     // named like the part (todo B926; user, 4 December 2026, S388: "darf das proven result den Namen des parts wiederholen");
-    // a click on one opens the S-Graph with its card held. Compact only the head.
+    // a name with a node of the data is an entity as on the cards (entHtml; todo B1315, S573), otherwise plain text. Compact only the head.
     const LIST_MAX = 5;
     function boxMarkup(k, ctx) {
       const head = headOf(k, ctx);
@@ -152,7 +152,7 @@
       const users = (id) => ctx.C.edges.filter(([a]) => a === id).map(([, b]) => b);
       const proven = own.filter((c) => c.proof && (c.id === ctx.model.root || users(c.id).some((u) => !ids.has(u)) || !users(c.id).some((u) => ids.has(u))))
         .sort((a, b) => (a.step || 0) - (b.step || 0));
-      const list = proven.slice(0, LIST_MAX).map((c) => ({ name: richHtml(nameOf(c.n)), sign: signOf(ctx.model, c.n, ctx.colour) }));
+      const list = proven.slice(0, LIST_MAX).map((c) => ({ name: entHtml(c.n, richHtml(nameOf(c.n))), sign: signOf(ctx.model, c.n, ctx.colour) }));
       const root = own.find((c) => c.id === ctx.model.root), T = sectionText(ctx.model, k, ctx.within);
       const body = root ? richHtml(statementOf(root.n, false)) : T && T.text ? richHtml(T.text) : "";
       return PC.sectionHtml(Object.assign(head, { list, more: Math.max(0, proven.length - LIST_MAX), body }));

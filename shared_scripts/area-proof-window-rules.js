@@ -63,7 +63,7 @@
   const RECS = ["A", "B", "BP", "Bp", "Ap"];
   const recOf = (r) => (RECS.includes(r) ? r : null);
   const keys = (xs) => [...new Set((xs || []).filter((k) => typeof k === "string" && k))].sort();
-  const tree = (o) => ({ view: "tree", root: o.root, proof: Number.isInteger(o.proof) && o.proof > 0 ? o.proof : 0, rec: recOf(o.rec), open: keys(o.open), closed: keys(o.closed), back: (o.back || []).slice(), card: o.card || null, compare: !!o.compare, steps: stepsOf(o.steps), step: Number.isInteger(o.step) && o.step >= 1 ? o.step : null, node: typeof o.node === "string" && o.node ? o.node : null, max: !!o.max, maxAuto: !!o.max && !!o.maxAuto, min: !!o.min, sections: sectionsOf(o.sections), chosen: titleOf(o.chosen) });
+  const tree = (o) => ({ view: "tree", root: o.root, proof: Number.isInteger(o.proof) && o.proof > 0 ? o.proof : 0, rec: recOf(o.rec), open: keys(o.open), closed: keys(o.closed), back: (o.back || []).slice(), card: o.card || null, compare: !!o.compare, steps: stepsOf(o.steps), step: Number.isInteger(o.step) && o.step >= 1 ? o.step : null, node: typeof o.node === "string" && o.node ? o.node : null, max: !!o.max, maxAuto: !!o.max && !!o.maxAuto, min: !!o.min, sections: sectionsOf(o.sections), chosen: titleOf(o.chosen), extended: !!o.extended });
   const CORE_PART = "*";
   // the path of a section (todo B896; PROOF_GRAPH_SECTIONS.pathOf): a part "<title>", a section of the second level
   // "<part>" PATH "<section>"; sections holds its titles, at most two, in this order
@@ -82,7 +82,9 @@
       steps: o.steps != null ? o.steps : pw ? stepsOf(pw.steps) : null, step: o.step != null ? o.step : sameProof ? pw.step : null, node: o.node != null ? o.node : sameProof ? pw.node : null,
       max: o.max != null ? o.max : !!(pw && pw.max), maxAuto: o.max != null ? !!o.maxAuto : !!(pw && pw.maxAuto),
       // a link of another proof shows its graph: the mini head opens again (todo B680.1)
-      min: o.min != null ? o.min : sameProof && pw.min });
+      min: o.min != null ? o.min : sameProof && pw.min,
+      // the switch "Extended cards" (todo B1316): kept by the same window, compact for another proof (todo B900)
+      extended: o.extended != null ? o.extended : sameProof && !!pw.extended });
   }
   const close = () => null;
   // a double click on the box of a part (todo B853; user, 1 December 2026: "S-Graph öffnet sich nur durch Doppelklick auf
@@ -116,6 +118,12 @@
   // caller knows whether the default shows it). Switching it on in a narrow window (narrow: the body is too small for the
   // column by default) maximizes the window (maxAuto); switching it off restores the size only when that maximizing is still in
   // force (todo B559.23; graphs/CLAUDE.md, Grundsatzentscheidungen: undoing an action restores the settings it changed)
+  // the switch "Extended cards" of the bar (todo B1316; user, 15 December 2026: "Back soll sich merken, ob Proof graph
+  // extended"): part of the state and of the address (extended=1), so "↶ Back" restores it
+  function setExtended(pw, on) {
+    if (!isTree(pw) || !!pw.extended === !!on) return pw;
+    return tree(Object.assign({}, pw, { extended: !!on }));
+  }
   function setSteps(pw, on, narrow) {
     if (!isTree(pw) || pw.steps === !!on) return pw;
     const m = on ? (pw.max || !narrow ? { max: pw.max, maxAuto: pw.maxAuto } : { max: true, maxAuto: true }) : pw.maxAuto ? { max: false, maxAuto: false } : { max: pw.max, maxAuto: false };
@@ -179,10 +187,13 @@
     if (!isTree(pw) || typeof key !== "string" || !key) return pw;
     return changed(pw, on ? unfoldKeys(pw, [key]) : foldKeys(pw, [key]));
   }
-  // the card shows another target (F3 B): the window closes unless the card still shows the theorem it was opened from
-  function cardChanged(pw, target) {
+  // the card shows another target (F3 B): the window closes unless the card still shows the theorem it was opened from, as its
+  // active tab or as another of its tabs (tabs; todo B1315: "Show info card" of a name in the window adds a tab, user,
+  // 15 December 2026: "Show info card darf beweisgraph nicht schließen!")
+  function cardChanged(pw, target, tabs) {
     if (!pw) return pw;
-    return target && target.kind === "node" && target.key === pw.card ? pw : null;
+    const has = (t) => !!t && t.kind === "node" && t.key === pw.card;
+    return has(target) || (tabs || []).some(has) ? pw : null;
   }
   // the reconstruction of the tree among those its proof has (recs: their keys): an unknown or missing one gives the default
   // best; without reconstructions null
@@ -228,7 +239,7 @@
     if (!isTree(pw)) return [];
     const ref = refOf(pw.root), part = (name, ks) => (ks.length ? [name + "=" + ks.map((k) => encodeURIComponent(shortKey(k, pw.root, refOf))).join(",")] : []);
     return ["theorem=" + encodeURIComponent(ref)].concat(pw.proof > 0 ? ["proofs=" + encodeURIComponent(ref + ":" + (pw.proof + 1))] : [], pw.rec ? ["rec=" + pw.rec] : [], part("unfold", pw.open), part("fold", pw.closed), sectionsPart(pw),
-      pw.compare ? ["compare=1"] : [], pw.steps !== null && pw.steps !== undefined ? ["steps=" + (pw.steps ? "1" : "0")] : [], pw.step ? ["step=" + pw.step] : [], pw.node ? ["hold=" + encodeURIComponent(anyShort(pw.node, pw.root, refOf))] : [], pw.max ? ["max=" + (pw.maxAuto ? "auto" : "1")] : [], pw.min ? ["mini=1"] : []);
+      pw.compare ? ["compare=1"] : [], pw.steps !== null && pw.steps !== undefined ? ["steps=" + (pw.steps ? "1" : "0")] : [], pw.step ? ["step=" + pw.step] : [], pw.node ? ["hold=" + encodeURIComponent(anyShort(pw.node, pw.root, refOf))] : [], pw.max ? ["max=" + (pw.maxAuto ? "auto" : "1")] : [], pw.min ? ["mini=1"] : [], pw.extended ? ["extended=1"] : []);
   }
   // the tree of an address, { root, proof, rec, open, closed } or null. deps.resolve(ref, home) -> "<folder>:<id>" of a theorem or null
   // (a ref without prefix is resolved in the area of focus= of an older address, home; without it null); deps.proofCount(key)
@@ -259,7 +270,7 @@
     const chosenOf = (v) => titleOf(String(v || "").split("|").filter(Boolean).join(PATH));
     const read = (name) => keys(String(q.get(name) || "").split(",").filter(Boolean).map((s) => longKey(s, root, deps.resolve, home)));
     return { root, proof, rec: recOf(q.get("rec")), open: read("unfold"), closed: read("fold"), sections, chosen: chosenOf(q.get("chosen")) || titleOf(sections.join(PATH)),
-      compare: q.get("compare") === "1", steps: q.get("steps") === "1" ? true : q.get("steps") === "0" ? false : null, step: /^[1-9][0-9]*$/.test(q.get("step") || "") ? +q.get("step") : null, node: q.get("hold") ? anyLong(q.get("hold"), root, deps.resolve, home) : null, max: q.get("max") === "1" || q.get("max") === "auto", maxAuto: q.get("max") === "auto", min: q.get("mini") === "1" || q.get("mini") === "auto" };
+      extended: q.get("extended") === "1", compare: q.get("compare") === "1", steps: q.get("steps") === "1" ? true : q.get("steps") === "0" ? false : null, step: /^[1-9][0-9]*$/.test(q.get("step") || "") ? +q.get("step") : null, node: q.get("hold") ? anyLong(q.get("hold"), root, deps.resolve, home) : null, max: q.get("max") === "1" || q.get("max") === "auto", maxAuto: q.get("max") === "auto", min: q.get("mini") === "1" || q.get("mini") === "auto" };
   }
   // multi=proofs~<prefix>:<id>~<k1>,<k2>: the first proof named (its id ends in "/<k>"); multi=recons~<prefix>:<proof
   // id>~<r1>,<r2>: that proof with the first reconstruction named. deps.proofIds(root): the ids of the proofs of the theorem
@@ -283,7 +294,7 @@
     if (!root) return null;
     return { root, proof, rec, open: [], closed: [], sections: [], chosen: null, compare: false, steps: null, step: null, node: null, max: false, maxAuto: false, min: false };
   }
-  const api = { RECS, CORE_PART, open, close, openPart, closePart, choosePart, back, resolveCore, setCompare, setSteps, setMax, setMin, setStep, setNode, setRoot, backRoot, canBack, setRec, toggle, cardChanged, withRec, same, hashParts, fromAddress };
+  const api = { RECS, CORE_PART, setExtended, open, close, openPart, closePart, choosePart, back, resolveCore, setCompare, setSteps, setMax, setMin, setStep, setNode, setRoot, backRoot, canBack, setRec, toggle, cardChanged, withRec, same, hashParts, fromAddress };
   if (typeof window !== "undefined") window.AREA_PROOF_WINDOW_RULES = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();

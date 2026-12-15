@@ -250,7 +250,7 @@
       // div.ik-sub of RF.groupsHtml (R3), the other entries after the groups without caption
       // no section "References" any more: original papers stand under "Original paper(s)", the text read and the source of a
       // claimed proof as the "Reference" of their proof (todo B1194; user, 13 December 2026: "Ja, wie vorgeschlagen umsetzen")
-      const S = SRC.sections(input), seeAlso = RF.groupsHtml(S.seeAlso, fold);
+      const S = SRC.sections(input), seeAlso = RF.groupsHtml(S.seeAlso.map((g) => Object.assign({}, g, { caption: countTitle(g.caption, (g.cites || []).length) })), fold);
       return seeAlso ? section("See also", seeAlso, false, "ik-siehe", "see-also") : "";
     };
     // the links to the reference works of COLLECTIONS.elsewhere for one place ("theorem" or "concept"): only to the page of the
@@ -284,6 +284,13 @@
     // (not the class: "ik-folgen" stands on several sections). Drawn open as CARD.open says for its key, else as by default
     // (todo B255).
     const isOpen = (k, dflt) => (CARD && CARD.open && Object.prototype.hasOwnProperty.call(CARD.open, k) ? CARD.open[k] : !!dflt);
+    // the heading of a section or group in the singular when it holds one entry (todo B1317, S574; user, 15 December 2026:
+    // "Wenn es nur einen Beweis gibt -> Proof, genauso wie für alles andere: Video, Encyc, Formalized proofs etc."); the plural
+    // stays the key of its open state
+    const SINGULAR = { Proofs: "Proof", "Formalized proofs": "Formalized proof", "Used concepts": "Used concept", "Main statements": "Main statement",
+      "Main concepts": "Main concept", Methods: "Method", Theories: "Theory", Conjectures: "Conjecture", Subareas: "Subarea",
+      Encyclopedias: "Encyclopedia", Surveys: "Survey", Videos: "Video", "Lecture notes and textbooks": "Lecture notes or textbook" };
+    const countTitle = (plural, n) => (n === 1 && SINGULAR[plural] ? SINGULAR[plural] : plural);
     const secKey = (title, id) => id || String(title).replace(/<[^>]*>/g, "").replace(/[\d,]/g, "").trim();
     const section = (title, body, open, cls, id) => { const k = secKey(title, id); return `<details class="ik-abschnitt${cls ? " " + cls : ""}" data-sec="${esc(k)}"${isOpen(k, open) ? " open" : ""}><summary>${title}</summary><div class="ik-inhalt">${body}</div></details>`; };
     // a block on the second level of a section (the concepts of a statement; premises, idea and references of a proof; a
@@ -396,9 +403,9 @@
     // there are some)
     function listsOf(folder, ci, split) {
       const I = importantOf(folder, ci, split);
-      return section("Main statements", nodeList(I.theorems), true) + (split ? section("Conjectures", nodeList(I.conjectures), I.conjectures.length > 0) : "") +
-        section("Main concepts", nodeList(I.concepts), true) + section("Methods", nodeList(I.methods), I.methods.length > 0) +
-        (I.theories.length ? section("Theories", nodeList(I.theories), true) : "");
+      return section(countTitle("Main statements", I.theorems.length), nodeList(I.theorems), true, "", "Main statements") + (split ? section(countTitle("Conjectures", I.conjectures.length), nodeList(I.conjectures), I.conjectures.length > 0, "", "Conjectures") : "") +
+        section(countTitle("Main concepts", I.concepts.length), nodeList(I.concepts), true, "", "Main concepts") + section(countTitle("Methods", I.methods.length), nodeList(I.methods), I.methods.length > 0, "", "Methods") +
+        (I.theories.length ? section(countTitle("Theories", I.theories.length), nodeList(I.theories), true, "", "Theories") : "");
     }
     // ------------------------------------------------------------ the card of each kind
     // The card of a theory or program (todo B305, stage 1): what it is and where, its authors, for a program its goal and
@@ -458,7 +465,7 @@
       // in such a proof is not shown elsewhere): a graph is what "Proof graph" or "On the map" of the proof shows
       // (AREA_INFOCARD_PROOF.diagram, the one rule of the card), a trivial graph included
       const withGraph = (q, j) => q.formalOnly !== true && !!window.AREA_INFOCARD_PROOF.diagram(key, j, recs(j)).rec;
-      let written = "";
+      let written = "", nWritten = 0;
       if (proofs.length) {
         // every proof with its name, difficulty, persons and year, folded on its own and closed at first (todos B380,
         // B584: a click on the name only unfolds); the one whose graph the window shows highlighted (todo B162)
@@ -485,18 +492,20 @@
         };
         // the best graph first (yellow before blue before red, todo B1238), else in the order of the data
         const rank = proofs.map((_q, j) => window.AREA_INFOCARD_PROOF.graphRank(key, j));
-        written = proofs.map((q, j) => j).sort((a, b) => rank[a] - rank[b] || a - b).map((j) => (withGraph(proofs[j], j) ? one(proofs[j], j) : "")).join("");
+        const shownJ = proofs.map((q, j) => j).filter((j) => withGraph(proofs[j], j)).sort((a, b) => rank[a] - rank[b] || a - b);
+        nWritten = shownJ.length;
+        written = shownJ.map((j) => one(proofs[j], j)).join("");
       }
-      if (written) main.push(section("Proofs", /* not "Written proofs": a proof may have no text linked (user, 23 November 2026, S206: "A wie empfohlen") */ `<ul class="ik-beweisliste">${written}</ul>`, true, "", "written-proofs"));
+      if (written) main.push(section(countTitle("Proofs", nWritten), /* not "Written proofs": a proof may have no text linked (user, 23 November 2026, S206: "A wie empfohlen") */ `<ul class="ik-beweisliste">${written}</ul>`, true, "", "written-proofs"));
       // a refuted conjecture says so under "Proof"; an open one, with partial results or not, gets no section "Proof" (todo B1217;
       // user, 13 December 2026, S528: "WEG"): its symbol says it is open, "Partly proved by" lists the partial results
       else if (e.kind === "conjecture" && REL.refutedLine(key)) main.push(section("Proof", REL.refutedLine(key), true));
       // the formalizations that prove the statement at least in part; every entry of the data, none merged, each a closed fold
       // of its own (todo B625)
       const F = FORMAL.entries(e, key);
-      if (F.length) main.push(section("Formalized proofs", FORMAL.listHtml(F), false, "", "formalized-proofs"));
+      if (F.length) main.push(section(countTitle("Formalized proofs", F.length), FORMAL.listHtml(F), false, "", "formalized-proofs"));
       // "Used concepts" after "Formalized proofs" (todo B1077; user, 9 December 2026: "Used concepts nach Formalized proofs")
-      if (cs.length) main.push(section("Used concepts", nodeList(cs), false, "ik-begriffe", "concepts"));
+      if (cs.length) main.push(section(countTitle("Used concepts", cs.length), nodeList(cs), false, "ik-begriffe", "concepts"));
       // "Used in proofs of" always after the statement and its proofs (user, 17 November 2026, S159): the statements one of
       // whose proofs uses it, the reverse of "Proof uses" over all proofs (AREA_DATA.usersOf, todo B678)
       const used = AD.usersOf(key);
@@ -566,7 +575,7 @@
       const folder = u.folder.folder, msc = window.GRAPH_AREA_MSC_LINE(u.folder), cls = classesOf(folder) || [];
       let html = head(esc(u.label), u.F ? `Area in "${link({ kind: "group", key: u.F.key })}"` : "Area", "", msc ? esc(msc) : "");
       if (u.note) html += `<div class="ik-meta">${esc(u.note)}</div>`;
-      html += section("Subareas", targets(cls.map((c, ci) => ({ kind: "subarea", key: folder + "|" + ci }))), true);
+      html += section(countTitle("Subareas", cls.length), targets(cls.map((c, ci) => ({ kind: "subarea", key: folder + "|" + ci }))), true, "", "Subareas");
       return html + listsOf(folder, null, true);
     }
     function renderSubarea() {
@@ -765,7 +774,7 @@
     function put(next) {
       if (additionalCard && !sameTarget(CARD && CARD.target, next && next.target)) additionalCard.closeCard(false);
       CARD = next;
-      if (!additional && deps.cardChanged) deps.cardChanged(CARD ? CARD.target : null);
+      if (!additional && deps.cardChanged) deps.cardChanged(CARD ? CARD.target : null, CARD ? CARD.tabs || [] : []);
     }
     // ------------------------------------------------------------ events
     const targetOf = (a) => ({ kind: a.dataset.kind || "node", key: a.dataset.key });

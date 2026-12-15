@@ -42,6 +42,13 @@
 // there, AREA_SURFACE_REGIONS.flatToneOf, so that neighbouring areas of a group differ) or in the landscape that covers the
 // largest part of the area. The area in focus shows its subareas only when they are shown there (Z.subs, todo B1169; user,
 // 12 December 2026, S508: "Doppelklick zeigt Subareas NICHT an, wenn Show subareas OFF"); else one region in the tone of the area.
+// The areas side by side (area-multi-areas.js; a pair or triple of "Strongly related areas" in Explore, todo B1308; user,
+// 15 December 2026: "können die strongly related triples auch watercolor hintergrund haben?", "auch Paare"): every area shown
+// side by side gets a picture of its own from the regions of its inside, made by the same drawer as the picture of the area in
+// focus (make: the worker of the surface, the regions read by AREA_SURFACE_REGIONS.collect), lying first in the layer of its
+// regions (g.multi-grund > g.zoom-sektoren, moved with the area); once all are there the class lt-multi on the <svg> makes the
+// regions clear (area-graph.css). The map behind them stays faded with its plain tones; WebGL is off meanwhile, because its
+// canvas lies under the whole <svg> and so under the faded map.
 // Loaded after landscape-raster.js, watercolour-raster.js, hatch-raster.js and area-mountains.js and before area-zoom.js.
 (function () {
   "use strict";
@@ -120,7 +127,7 @@
     const MT = window.AREA_MOUNTAINS.create(deps);
     const warned = new Set(), focusPics = new Map();
     let layer = null, defs = null, pending = 0, world = null, worldImg = null, focusImg = null, clip = null, clipFor = null, genMs = 0, retry = 0;
-    const on = () => !!(state.landscape || state.paint) && api.isMap() && !roadmapOn() && !multiOn();
+    const on = () => !!(state.landscape || state.paint) && api.isMap() && !roadmapOn();
     const style = () => state.paint || "";
     const hatching = () => HATCHES.includes(state.paint);
     // what a picture depends on besides the regions: the style; for a hatching also the borders, which it draws itself
@@ -162,6 +169,7 @@
     function dropPic(P) { P.gone = true; if (P.url) URL.revokeObjectURL(P.url); if (P.set && hatcher) hatcher.postMessage({ cmd: "drop", key: P.set }); }
     function dropView(name) { const V = views[name]; if (!V) return; clearTimeout(V.timer); V.gone = true; if (V.url) URL.revokeObjectURL(V.url); if (V.img) V.img.remove(); views[name] = null; const B = name === "map" ? worldImg : focusImg; if (B) B.style.visibility = ""; }
     function dropAll() {
+      dropMulti();
       if (world) dropPic(world);
       focusPics.forEach(dropPic);
       focusPics.clear();
@@ -380,6 +388,40 @@
         if (V && V.img) { if (Z.folder) V.img.setAttribute("clip-path", "url(#lt-um-fokus)"); else V.img.removeAttribute("clip-path"); }
       }
     }
+    // ---- the pictures of the areas side by side (todo B1308): one per area, from the regions of its inside, as in focus
+    const multiPics = new Map();
+    function dropMultiPic(folder) { const P = multiPics.get(folder); if (!P) return; dropPic(P); if (P.img) P.img.remove(); multiPics.delete(folder); }
+    function dropMulti() { [...multiPics.keys()].forEach(dropMultiPic); svg.classList.remove("lt-multi"); }
+    function syncMulti() {
+      // the map without its picture (faded behind the areas side by side, area-graph.css), no WebGL, no picture of a focus
+      glOff();
+      svg.classList.remove("lt-karte", "lt-fokus", "aq-nah");
+      if (worldImg) worldImg.style.display = "none";
+      if (views.map && views.map.img) views.map.img.style.display = "none";
+      if (views.focus) dropView("focus");
+      const grounds = [...svg.querySelectorAll("g.multi-ebene > g.multi-grund")], shown = new Set(grounds.map((g) => g.dataset.folder));
+      [...multiPics.keys()].forEach((f) => { if (!shown.has(f)) dropMultiPic(f); });
+      let all = grounds.length > 0;
+      grounds.forEach((g) => {
+        const folder = g.dataset.folder, gs = g.querySelector(":scope > g.zoom-sektoren");
+        const paths = gs ? [...gs.querySelectorAll("path.zoom-klasse")] : [];
+        if (!paths.length) { all = false; later(); return; }
+        // the regions of the subareas as the inside draws them (their tones; a flat tone of the whole area would be read from
+        // the map under the place the area had there, not where it stands side by side)
+        const key = look() + "|" + sigOf(paths);
+        let P = multiPics.get(folder);
+        if (P && P.key !== key) { dropMultiPic(folder); P = null; }
+        if (!P) {
+          P = { key, style: style(), status: "pending", box: null, url: "", gone: false, img: null };
+          multiPics.set(folder, P);
+          make(P, [{ folder, paths, whole: false }], FOCUS, SCALE.focus, gs);
+        }
+        if (P.status !== "ready") { all = false; return; }
+        P.img = image(P.img, P);
+        if (P.img.parentNode !== gs || gs.firstChild !== P.img) gs.insertBefore(P.img, gs.firstChild);
+      });
+      svg.classList.toggle("lt-multi", all);
+    }
     function later() { if (!retry) retry = setTimeout(() => { retry = 0; schedule(); }, RETRY_MS); }
 
     // the time of the last drawing and the longest one (ms); the times of the last 400 drawings for info()
@@ -398,6 +440,8 @@
       if (!isOn) { clear(); return; }
       if (!MN.areas || !MN.areas.length || !MN.gc) return;
       ensureDefs();
+      if (multiOn()) { syncMulti(); return; }
+      if (multiPics.size) dropMulti();
       // WebGL or the pictures of the workers (todo B1068): with WebGL no pictures; without it the canvas hidden
       const mode = glMode();
       if (mode === "gl" && (world || worldImg || focusPics.size)) dropAll();

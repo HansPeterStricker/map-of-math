@@ -157,7 +157,7 @@
       areaOfNode: (k) => late.of("select").info.areaOfNode(k), classesOf: (f) => classesOf(f), classTipOf: (f, ci) => classTipOf(f, ci), classMscOf: (f, ci) => classMscOf(f, ci), select: late.fn("select", "select"),
       // the window of the proof graph (todo B584): a link "Proof graph"; the one place where the target of the card changes
       // (F3 B); the reconstruction whose graph is shown (its link highlighted)
-      openGraph: (tk, j, rec) => TREE.openGraph(tk, j, rec), closeGraph: () => { if (TREE) TREE.close(); }, cardChanged: (t) => { if (TREE) TREE.cardChanged(t); }, shownRec: (tk, j) => (TREE ? TREE.shownRec(tk, j) : null),
+      openGraph: (tk, j, rec) => TREE.openGraph(tk, j, rec), closeGraph: () => { if (TREE) TREE.close(); }, cardChanged: (t, tabs) => { if (TREE) TREE.cardChanged(t, tabs); }, shownRec: (tk, j) => (TREE ? TREE.shownRec(tk, j) : null),
       // the numbered steps of a proof and the step highlighted in the window (todo B509.12.9)
       stepsOf: (tk, j) => (TREE ? TREE.stepsOf(tk, j) : []),
       // v.1 / v.2 switched (todo B989): the proof graph shown, in the window or on the map, drawn again from the data

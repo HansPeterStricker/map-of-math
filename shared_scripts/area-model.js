@@ -480,7 +480,7 @@
       const aiProof = thm && f.ai === "1" ? !!window.FORMAL_AI.summary(e).aiProof : false;
       const sites = f && f.site ? X.sitesOf(key) : null;
       const videos = f && f.video ? X.videosOf(key) : null;
-      return { aiProof, sites, videos, type, kind: e.kind, proofs: (e.proofs || []).length, proofStatus, year: e.year, stated: e.stated, size: e.size, formalSystem: !!e.formal, used, easiestProof, persons, firstUse, proofYears, origProof, origRead, proofGraph, statedIn, provenIn, lists, listAll };
+      return { key, aiProof, sites, videos, type, kind: e.kind, proofs: (e.proofs || []).length, proofStatus, year: e.year, stated: e.stated, size: e.size, formalSystem: !!e.formal, used, easiestProof, persons, firstUse, proofYears, origProof, origRead, proofGraph, statedIn, provenIn, lists, listAll };
     }
     function statusOfProofs(e, lean) {
       const F = window.AREA_DATA.factsOf(e, "theorem", lean);
