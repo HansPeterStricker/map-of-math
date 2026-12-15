@@ -1494,7 +1494,6 @@ html:has(header.leiste .kanten-segmente .seg.an) .area-graph:not(.roadmap) g.kar
 .graph .beweis-fenster .ab-i { flex: none; color: var(--c-sub); }
 .graph .beweis-fenster .ab-zahl { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--c-sub); }
 .graph .beweis-fenster .ab-zahl.ab-rot { color: var(--c-bad); }
-.graph .beweis-fenster .ab-urteil-kurz { font: 12px/1.35 Georgia, "Times New Roman", serif; color: var(--c-grey-line); max-width: 360px; text-align: right; }
 .pk-mk { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font: 700 11px/1 system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
 .pk-mk-A { width: 16px; height: 16px; background: var(--c-bad); }
 .pk-mk-B { width: 13px; height: 13px; font-size: 9px; background: var(--c-warn); }
@@ -1699,9 +1698,10 @@ sup.pt-still { font-size: 10px; font-weight: 400; font-style: italic; color: #8a
    a triangle of 12/14 of --tri. */
 .infokarte .ik-abschnitt details:not(.ik-beweis):not(.ik-formal) { margin-left: var(--tri) !important; }
 .infokarte .ik-abschnitt details > :not(summary):not(details) { margin-left: var(--tri) !important; }
-/* a proof under "Proofs" has no triangle (todo B835): its content and the triangles of its folds (References, Proof idea …) stand
-   under the first letter of its name, which begins one step in like a title under "References" (todo B987, decision 1 a) */
-.infokarte .ik-abschnitt .ik-beweisliste li > details.ik-beweis > :not(summary) { margin-left: 0 !important; }
+/* a proof under "Proofs" has the triangle of a fold before its name (todo B1319): its content and the triangles of its folds
+   (Reference, Proof idea …) stand under the first letter of its name, one step in, as rule I0 asks (user, 15 December 2026,
+   S578: "Level 3 muss doch eingerückt sein") */
+.infokarte .ik-abschnitt .ik-beweisliste li > details.ik-beweis > :not(summary) { margin-left: var(--tri) !important; }
 /* the folds of a proof have a summary of 13 px, so their triangle is 13/14 of --tri wide; their content begins where their name
    begins (I0) */
 .infokarte .ik-beweisliste li > details.ik-beweis > details { --tri: calc(15px * 13 / 14); }
@@ -2144,3 +2144,26 @@ a.lp-stelle-link:hover { text-decoration: underline; }
 .graph .infokarte a.ik-extra-link:hover { text-decoration: underline dotted; text-decoration-color: var(--c-quiet, #8a8072); }
 .graph .infokarte .ik-sprung { background: #fff3c4; transition: background .4s; }
 .graph .infokarte [data-sec] { transition: background .6s; }
+
+/* while the timeline is shown the names of the areas are out, whatever "Show names" says (todo B1328; user, 15 December 2026:
+   "Alles zurück: Gebietsnamen vollständig ausblenden für Timeline!!"; class zeitleiste-an from area-timeline.js) */
+.area-graph.zeitleiste-an g.knoten-alle .knoten > text:not(.symbol), .area-graph.zeitleiste-an :is(.zmarke-name, .zmarke-halo, .insel-name) { display: none !important; }
+/* the names of the groups too (user, 15 December 2026: "gruppennamen auch weg") */
+.area-graph.zeitleiste-an g.gruppen-schrift { display: none !important; }
+
+/* the locator map (todo B1318, area-locator-map.js; sketch skizzen/2026-12-15 2030 locator-map-c.html): at the lower left above
+   the count of the nodes shown (--lk-unten, its height), under the legend; the head smaller and quieter than "Legend" (12 px,
+   semibold, grey; user, 15 December 2026: "kleiner geschrieben als Legend, Filters etc."); it only covers (todo B1148) */
+.graph .lokator-karte { position: absolute; left: 12px; bottom: calc(12px + var(--zl-h, 0px) + var(--lk-unten, 0px)); z-index: 6; padding: 5px 8px 8px; }
+.graph .lokator-karte[hidden] { display: none; }
+.graph .lokator-karte.zu { padding-bottom: 5px; }
+.graph .lokator-karte .lk-kopf { font-size: 12px; font-weight: 600; color: #6f665b; cursor: pointer; margin-bottom: 4px; }
+.graph .lokator-karte.zu .lk-kopf { margin-bottom: 0; }
+.graph .lokator-karte .lk-pfeil { display: inline-block; width: 13px; font-size: 9px; vertical-align: 1px; }
+.graph .lokator-karte .lk-bild { display: block; border-radius: 3px; background: #fbfaf6; }
+.graph .lokator-karte :is(.lk-zell-grenze, .lk-karte-gruppe-linie) { fill: none; stroke: #5c554c; stroke-opacity: .45; stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.graph .lokator-karte .lk-karte-gruppe-linie { stroke-opacity: .6; stroke-width: .7px; }
+.graph .lokator-karte .lk-kueste { fill: none; stroke: #4f5a66; stroke-opacity: .55; stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.graph .lokator-karte .lk-schleier { fill: rgba(251, 248, 242, .55); }
+.graph .lokator-karte .lk-rahmen { fill: none; stroke: #3b342c; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.graph .lokator-karte .lk-umriss { fill: none; stroke: #3b342c; stroke-width: 1.3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }

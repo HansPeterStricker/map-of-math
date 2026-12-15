@@ -157,16 +157,18 @@
   const yearOf = (y) => (y != null && y !== "" ? String(y) : "");
   const pageOf = (u) => String(u || "").replace(/#.*$/, "");
   const cite = (c) => Object.assign({ title: "", who: "", year: "", classic: "", loc: "", url: "", page: "", tip: "", quote: "" }, c);
-  const tipOf = (A, what) => (A.how ? `${what}, at the ${A.how}` : what);
+  // a source has no tooltip that only names its kind or its address ("The text", "The paper", "The page …", the address; todo
+  // B1325; user, 15 December 2026: "Tooltip \"The text\" überall entfernen!", "Ja, alle entfernen"): only where the link opens
+  const textTip = (A) => (A.how ? `Opens at the ${A.how}` : null);
   function citeWork(works, key, loc, quote) {
     const w = (works || {})[key];
     if (!w) return cite({ title: key || "", loc: shortLoc(loc, ""), quote: quote || "" });
     const site = siteOf(w.authors), A = anchorOf(w.url, loc);
     return cite({ title: w.title, who: surnames(w.authors), year: site ? "" : yearOf(w.year), loc: shortLoc(loc, w.url), url: A.url, page: pageOf(w.url),
-      tip: tipOf(A, site ? `The page “${w.title}” in ${site}` : "The text"), quote: quote || "" });
+      tip: textTip(A), quote: quote || "" });
   }
   function citeOriginal(o, journals) {
-    return cite({ title: o.title, who: surnames(o.authors), year: yearOf(o.year), classic: classicOf(o, journals), url: o.url || "", page: pageOf(o.url), tip: "The paper",
+    return cite({ title: o.title, who: surnames(o.authors), year: yearOf(o.year), classic: classicOf(o, journals), url: o.url || "", page: pageOf(o.url), tip: null,
       // where the paper stands (journal, volume, pages): the reading panel names it for a scan of a whole volume (S515)
       where: o.where || [o.journal, o.volume, o.pages, o.publisher].filter(Boolean).join(", "), authors: str(o.authors) ? o.authors : "" });
   }
@@ -180,13 +182,13 @@
     const loc = isWeb(url) ? [...new Set(locs.map((l) => shortLoc(l, url)).filter(Boolean))].join(", ") : shortLoc(locs.filter(str).join("; "), url);
     const A = anchorOf(url, locs.find(str) || "");
     return cite({ title: (at && at.title) || (w ? w.title : e.title), who, year: site || !str(authors) ? "" : yearOf(w ? w.year : e.year), loc, url: A.url, page: pageOf(url),
-      tip: tipOf(A, "The text"), quote: e.quote || "" });
+      tip: textTip(A), quote: e.quote || "" });
   }
   // a video or interactive page: the channel as the author, the length as the place (F4)
   function citeExposition(x, sources) {
     const s = (sources || []).find((y) => y.id === x.source);
     return cite({ title: x.title, who: s ? s.name : x.source || "", year: yearOf(x.year), loc: x.minutes ? Math.round(x.minutes) + " min" : "", url: x.url || "", page: pageOf(x.url),
-      tip: x.note || (x.kind === "video" ? "The video" : "The page"), format: x.kind === "video" ? "video" : "" });
+      tip: x.note || null, format: x.kind === "video" ? "video" : "" });
   }
   // a page of a reference work: the site as the author, the section of its anchor as the place; null without a page of its own (no
   // search: todo B1306, S572; user, 15 December 2026: "entweder konkreter Link oder gar nicht - kein Search");
@@ -195,7 +197,7 @@
     const plain = String(name || "").replace(/<[^>]*>/g, "").trim();
     if (!own) return null;
     const T = titleFromUrl(own);
-    return cite({ title: T ? T.title : plain, who: site.name, loc: T && T.loc ? `“${T.loc}”` : "", url: own, page: pageOf(own), tip: `The page on “${plain}” in ${site.name}`, site: site.id });
+    return cite({ title: T ? T.title : plain, who: site.name, loc: T && T.loc ? `“${T.loc}”` : "", url: own, page: pageOf(own), tip: null, site: site.id });
   }
   // the field source { work, url?, loc? } of formal, ai, acceptance and the lists (F7): the work, at the more exact address
   function citeSource(src, works) {
@@ -252,7 +254,7 @@
     const title = capLine(c.title), f = fmt || "html";
     if (f === "text") return title + paren(c);
     if (f === "markdown") return `*${c.title}*${paren(c)}.` + (str(c.url) ? ` <${c.url}>` : "");
-    const head = str(c.url) ? externalLink(c.url, esc(title), { cls: "ik-ref-titel", tip: c.tip || c.url }) + formatMark(c)
+    const head = str(c.url) ? externalLink(c.url, esc(title), { cls: "ik-ref-titel", tip: c.tip || "" }) + formatMark(c)
       : `<span class="ik-ref-titel ik-leise">${esc(title)}</span>`;
     const p = parts(c), labels = (c.labels || []).filter(str).concat(str(c.access) ? [c.access] : []);
     const marks = labels.map((l, i) => `<span class="ik-ref-marke">${esc(!p && !i ? capLine(l) : l)}</span>`).join(" · ");

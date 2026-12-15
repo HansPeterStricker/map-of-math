@@ -110,19 +110,19 @@
       // every address in its order: links, trees, source; the same address only once
       const seen = [], fresh = (u) => str(u) && !seen.some((v) => RF.sameUrl(u, v)) && seen.push(u);
       const more = [];
-      FA.linksOf(f).forEach((l) => { if (fresh(l.url)) more.push({ label: cap(nameIn(FA.LINK_KINDS, l.kind)), text: RF.whereOf(l.url), url: l.url, tip: cap(nameIn(FA.LINK_KINDS, l.kind)) + ": " + l.url }); });
+      FA.linksOf(f).forEach((l) => { if (fresh(l.url)) more.push({ label: cap(nameIn(FA.LINK_KINDS, l.kind)), text: RF.whereOf(l.url), url: l.url }); });
       // a tree at the same address as a link gives no second line (Metamath: the statement page is the proof step list)
-      (Array.isArray(f.trees) ? f.trees : []).forEach((x) => { if (x && fresh(x.url)) more.push({ label: cap(nameIn(FA.TREE_KINDS, x.kind)), text: x.scope ? nameIn(FA.SCOPES, x.scope) : RF.whereOf(x.url), url: x.url, tip: cap(nameIn(FA.TREE_KINDS, x.kind)) + ": " + x.url }); });
+      (Array.isArray(f.trees) ? f.trees : []).forEach((x) => { if (x && fresh(x.url)) more.push({ label: cap(nameIn(FA.TREE_KINDS, x.kind)), text: x.scope ? nameIn(FA.SCOPES, x.scope) : RF.whereOf(x.url), url: x.url }); });
       // "Found in": the source, a work of references.js, in the compact form with the link to the more exact address of the
       // source or to the work (todo B639, F3, F7); foundBy is no source and is not shown (Q3)
       const fc = f.source ? RF.citeSource(f.source, (typeof window !== "undefined" && window.GRAPH_REFERENCES) || {}) : null;
-      if (fc && fresh(fc.url)) more.push({ label: "Found in", text: RF.compact(fc), url: fc.url, tip: "Where this formalization was found: " + fc.url });
+      if (fc && fresh(fc.url)) more.push({ label: "Found in", text: RF.compact(fc), url: fc.url });
       // the page with the code of the formalization for the line of "Formalized proofs" (todo B804)
       const byKind = (k) => FA.linksOf(f).find((l) => l.kind === k && str(l.url));
       const entryLink = byKind("statement") || byKind("document") || byKind("project") || byKind("source") || null;
       const entry = entryLink ? entryLink.url : more.length ? more[0].url : "";
       const first = more.shift() || null;
-      const button = first ? { url: first.url, text: "Open in " + siteOf(first.url, f), tip: first.url } : null;
+      const button = first ? { url: first.url, text: "Open in " + siteOf(first.url, f) } : null;
       const match = f.match && f.match !== "same" ? MATCH_WORDS[f.match] || f.match : "";
       const aiLine = q && q.formalOnly === true ? FA.aiLine(q) : null;
       const rows = [
@@ -196,8 +196,8 @@
     };
     const breakable = (t) => esc(t).replace(/([./])(?=\S)/g, "$1<wbr>");
     // an external address through the one drawer of external links (STYLEGUIDE.md H5, H7; todo B1132)
-    const linkHtml = (r, cls) => /^(?:https?:)?\/\//i.test(r.url) ? RF.externalLink(r.url, breakable(r.text), { cls, tip: r.tip || r.url })
-      : `<a${cls ? ' class="' + cls + '"' : ""} href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.tip || r.url)}">${breakable(r.text)}</a>`;
+    const linkHtml = (r, cls) => /^(?:https?:)?\/\//i.test(r.url) ? RF.externalLink(r.url, breakable(r.text), { cls, tip: r.tip || "" })
+      : `<a${cls ? ' class="' + cls + '"' : ""} href="${esc(r.url)}" target="_blank" rel="noopener"${r.tip ? ` title="${esc(r.tip)}"` : ""}>${breakable(r.text)}</a>`;
     const rowHtml = (r) => {
       if (r.note) return `<div class="ik-formal-notiz"><div class="ik-leise">Note: ${esc(r.note)}</div></div>`; // todo B871: no fold
       const value = r.url ? linkHtml(r) : breakable(r.text);
@@ -209,7 +209,7 @@
     // Note"); only the link to the web page of the blueprint, which links to its dependency graph ("wenn der eine über den anderen
     // erreichbar ist, genügt einer")
     const blueprintRows = (x) => (Array.isArray(x.blueprints) ? x.blueprints : []).map((b) => ({ label: b.related ? "Related blueprint" : x.inProgress ? "Blueprint (in progress)" : "Blueprint",
-      text: b.short, url: b.url, tip: "The blueprint: " + b.url }));
+      text: b.short, url: b.url }));
     function foldHtml(x, key, caption) {
       const own = (x.decl ? [{ label: "Declaration", text: x.decl }] : []).concat(x.rows), at = own.findIndex((r) => r.note);
       const rows = at < 0 ? own.concat(blueprintRows(x)) : own.slice(0, at).concat(blueprintRows(x), own.slice(at));
@@ -237,7 +237,7 @@
         labels: sublineOf(x), pill }] : [];
       // the sub-line of a blueprint: the place of the entry of its project, else its short name
       const bps = (Array.isArray(x.blueprints) ? x.blueprints : []).map((b) => ({ title: b.related ? "Related blueprint" : "Blueprint", url: b.url, page: b.url,
-        tip: "The blueprint: " + b.url, labels: [(!x.inProgress && F.place) || b.short].filter(Boolean) }));
+        labels: [(!x.inProgress && F.place) || b.short].filter(Boolean) }));
       return own.concat(bps);
     }
     const listHtml = (E) => RF.listHtml(E.map((x, i) => [RANK(x), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).flatMap((y) => citesOf(y[2])));

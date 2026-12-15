@@ -3,7 +3,8 @@
 // levels (R3). PROOF_TREE_RECON.numberSteps uses it for the parts of the graph (the first level, todo B699.2) and, within a part
 // with more than MAX_STEPS steps, for its sections of the second level (subParts; user, 4 December 2026: "Alles wie
 // empfohlen"). Glossary "Abschnitt": a group of steps from the same section of the text read; on the page "Section".
-//   MAX_STEPS 12  a part with more steps is split by the field section of the results of its steps (plan 2.5, F3 b)
+//   MAX_STEPS 15  a part with more steps is split by the field section of the results of its steps (plan 2.5, F3 b; 15 instead
+//                 of 12 since todo B1324, user, 15 December 2026)
 //   MIN_STEPS 3   a section of the second level with fewer steps joins the section of its first user (plan 2.1, rule 2)
 //   secOf(k), bySec(a, b)  the place of a section in the text by its number ("6 Entropy version of PFR", "18.2 Dirichlet
 //                          characters", "Appendix B …" after the numbered ones); a title without a number sorts last
@@ -27,7 +28,7 @@
 // Classic script (window.PROOF_TREE_PARTS), no DOM; also module.exports. Loaded before proof-tree-recon.js.
 (function () {
   "use strict";
-  const MAX_STEPS = 12, MIN_STEPS = 3;
+  const MAX_STEPS = 15, MIN_STEPS = 3;
   const secOf = (k) => { const d = /^(\d+(?:\.\d+)*)[.\s]/.exec(k + " "), a = /^Appendix ([A-Z])\b/.exec(k); return d ? d[1].split(".").map(Number) : a ? [1e4 + a[1].charCodeAt(0)] : [Infinity]; };
   const bySec = (a, b) => { const x = secOf(a), y = secOf(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const u = x[i] === undefined ? -1 : x[i], v = y[i] === undefined ? -1 : y[i]; if (u !== v) return u < v ? -1 : 1; } return 0; };
   function order(names, prem, cmp, prefer) {

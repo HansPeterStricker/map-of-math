@@ -34,8 +34,8 @@
     const anaLink = (k, text) => `<a href="#" data-kind="analogy" data-key="${esc(k)}">${text}</a>`;
     // the key of the card of an analogy entry: the dictionary an analogy between two theories carries, else the pair
     const anaKey = (r) => { const AI = D().analogyIndex(), pk = AI.pairKey(r.a, r.b); if (!Array.isArray(r.pairs)) return pk; const k = (AI.ofTheory.get("y|" + r.a) || []).find((d) => AI.byKey.get(d).ends.some((E) => E.key === "y|" + r.b)); return k || pk; };
-    // one entry: the partner, then the lines of the relation; the text of the relation in the tooltip of the entry, no fold "Note"
-    // (user, 24 November 2026: "Note für Is special case of in den Tooltip"); node the key of the card
+    // one entry: the partner, then the lines of the relation; no fold "Note" and, until todo B1326, no tooltip with the text of the
+    // relation (todo B1327); node the key of the card
     function entry(x, key, i, node) {
       const r = x.rel || {}, lines = [];
       if (x.kind === "equivalence" && r.over) lines.push(`<div class="ik-zeile ik-leise">over ${nodeEntry("y|" + r.over)}</div>`);
@@ -43,8 +43,9 @@
       if (x.kind === "well-defined" && r.role) lines.push(`<div class="ik-zeile ik-leise">${esc(ROLE[r.role] || r.role)}</div>`);
       if (r.analogy) lines.push(`<div class="ik-zeile ik-leise">Part of: ${anaLink(r.analogy, esc(analogyName(r.analogy)))}</div>`);
       if (x.kind === "analogy" && r.a && r.b && !r.analogy && (Array.isArray(r.pairs) || D().analogyShown(node, x.partner))) lines.push(`<div class="ik-zeile ik-leise">${anaLink(anaKey(r), "Open")}</div>`);
-      const tip = x.text ? ` title="${esc(String(x.text).replace(/<[^>]+>/g, ""))}"` : "";
-      return `<div class="ik-eintrag"${tip}>${nodeEntry(x.partner)}${lines.join("")}</div>`;
+      // the text of the relation is not shown as a second tooltip over the tooltip of the partner (todo B1327; user, 15 December
+      // 2026: "zwei konkurrierende Tooltips sind unerwünscht. Bis dahin das zweite (erklärende) nicht anzeigen"; concept B1326)
+      return `<div class="ik-eintrag">${nodeEntry(x.partner)}${lines.join("")}</div>`;
     }
     function sections(key, o) {
       const counts = !(o && o.counts === false);

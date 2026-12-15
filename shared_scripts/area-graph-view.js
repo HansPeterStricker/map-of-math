@@ -86,12 +86,13 @@
     // whole map of the areas; the circle, the change of layout and a map not yet drawn keep the frame
     const sec = state.level === "areas" && (mix == null ? state.mix : mix) >= 1 ? svg.querySelector(":scope > g.sektoren") : null, bb = sec && sec.getBBox ? sec.getBBox() : null;
     if (bb && bb.width > 0 && bb.height > 0) {
-      // with the timeline at the bottom the map fits into the picture above it (todo B834; user, 30 November 2026: "Timeline ON
-      // -> Karte leicht verkleinern, damit sie passt")
-      const W = SZ.width(), H = SZ.height(), t = timelineHeight(), HA = H - t > 100 ? H - t : H;
+      // the timeline at the bottom may cover the map; the map keeps its size and place when it opens or closes (todo B1329;
+      // user, 15 December 2026: "Karte wieder wie vorher, Zeitleiste darf sie überdecken - ENTSCHIEDEN"; replaces the shrinking
+      // of todo B834)
+      const W = SZ.width(), H = SZ.height(), HA = H;
       let v = { x: bb.x - 0.025 * bb.width, y: bb.y - 0.025 * bb.height, w: 1.05 * bb.width, h: 1.05 * bb.height };
       if (W > 0 && H > 0) {
-        // one pixel of the screen is s units of the map; the centre of the box in the centre of the picture above the timeline
+        // one pixel of the screen is s units of the map; the centre of the box in the centre of the picture
         const s = Math.max(bb.height / (0.95 * HA), bb.width / (0.95 * W)), cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
         v = { x: cx - (W / 2) * s, y: cy - (HA / 2) * s, w: W * s, h: H * s };
       }
@@ -109,16 +110,6 @@
   // the whole map for the new size once the size rests (150 ms); a view the user has zoomed or moved stays as it is.
   let lastHome = null, resizeT = 0, resizeAtHome = false;
   const sameView = (a, b) => !!a && !!b && ["x", "y", "w", "h"].every((k) => Math.abs(a[k] - b[k]) <= 1e-3 * Math.max(1, Math.abs(b.w)));
-  // the height of the timeline at the bottom (--zl-h of area-timeline.js, 0 without it); when it appears or goes, the view of the
-  // whole map follows, as on a change of the size of the window (todo B834)
-  function timelineHeight() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zl-h")) || 0; }
-  let lastZl = timelineHeight();
-  new MutationObserver(() => {
-    const z = timelineHeight();
-    if (z === lastZl) return;
-    lastZl = z;
-    if (sameView(view, lastHome) && state.layout !== "matrix") setView(home());
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
   window.addEventListener("resize", () => {
     if (!resizeT) resizeAtHome = sameView(view, lastHome);
     clearTimeout(resizeT);

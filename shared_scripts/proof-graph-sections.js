@@ -9,7 +9,8 @@
 //     sections use; every such section shows a node of its own for it and no line between sections arises from it. Order of
 //     the boxes: by the smallest number (PROOF_TREE_RECON.steps numbers section by section in the order of their
 //     dependencies), sections without a number by the rows of the section graph, "Theorem" last.
-//   shown(model) -> P or null: the parts as a P-Graph only with at least two parts besides "Theorem" (todo B1305)
+//   shown(model) -> P or null: the parts as a P-Graph only with at least two parts besides "Theorem" (todo B1305) and more
+//                   than 15 numbered steps (todo B1324)
 //   crossing(model, P) -> Map "a\u0001b" -> { a, b, nodes: [ids of a used in b, by number], edges: [[x, y]] }: the one source of
 //     the lines between boxes and of the copies in the first row of an open section (the line a -> b means "these n nodes of a
 //     are used in b")
@@ -150,8 +151,11 @@
   }
   // the parts the window shows as a P-Graph, or null: at least two parts besides "Theorem" ("Final step(s)"); one section of
   // the text with the final step alone is one graph of steps (todo B1305, S570; user, 15 December 2026: "In diesem Fall macht
-  // die Part-Ansicht keinen Sinn, es würde EINE Step-Ansicht genügen")
+  // die Part-Ansicht keinen Sinn, es würde EINE Step-Ansicht genügen"), and so is a graph of at most MAX_SHOWN numbered steps
+  // (todo B1324, S577; user, 15 December 2026: "Weniger als X Steps passen doch i.a. in einen Step-Graphen", "auch 15 Schritte")
+  const MAX_SHOWN = 15;
   function shown(model) {
+    if (!model || new Set(model.nodes.filter((n) => Number.isInteger(n.step)).map((n) => n.step)).size <= MAX_SHOWN) return null;
     const P = parts(model);
     return P && P.names.filter((k) => k !== "Theorem").length >= 2 ? P : null;
   }

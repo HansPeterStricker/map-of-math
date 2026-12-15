@@ -155,7 +155,7 @@
       const vt = verdictText(check), vsub = vt ? "Verdict: " + vt + (ai ? ", " + ai.date : "") : ai ? "Review entered, " + ai.date : "";
       details.push(Object.assign({ label: "Checked by", text: checker }, vsub ? { sub: vsub } : {}));
       // the open points only in the details (todo B647; user, 23 November 2026: "Open: Lemma kann in Details")
-      if (level === "Bfix" || level === "Bunclear") open.points.forEach((p, i) => details.push(Object.assign({ label: i ? "" : "Open points", text: p.text }, p.sub ? { sub: p.sub } : {})));
+      if (level === "Bfix" || level === "Bunclear") open.points.forEach((p, i) => details.push(Object.assign({ label: i ? "" : "Open issues", text: p.text }, p.sub ? { sub: p.sub } : {})));
       if (models.link) details.push({ label: "Linked to the nodes by", text: models.link });
       details.push(human ? { label: "Approved by", text: text(human.by) ? human.by : "An expert", sub: human.date } : { label: "Approved by", text: "None" });
       details.push({ label: "Date", text: date }, promptRow(run));

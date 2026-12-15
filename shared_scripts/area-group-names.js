@@ -12,7 +12,8 @@
 // of all places with its middle inside the regions of the group the one is chosen whose letters are covered least by the nodes
 // and names shown (the boxes on the screen, counted in a grid of buckets) and lie inside the group (a letter outside it costs
 // as much as a strongly covered one; a group of small regions such as Applications may reach beyond them). The places are found anew after every placement of the names of the map (declutter
-// of area-graph-view.js), once per frame.
+// of area-graph-view.js), once per frame. While the timeline is shown, the nodes and names do not count (the names stand still
+// as the years run; todo B1328).
 //   AREA_GROUP_NAMES.create({ svg }) → { update(show) }: show true places the names in the layer of the regions
 //   (g.zoom-regionen), false hides them; the size of the letters is 28 px on the screen.
 (function () {
@@ -84,9 +85,17 @@
       planned = 0;
       const host = svg.querySelector(":scope > g.zoom-regionen");
       if (!host || !layer || !lastShow) return;
-      const S = svg.getBoundingClientRect(), G = groupGrid(host, S), cover = obstacles();
+      // while the timeline is shown the names do not jump (todo B1328; user, 15 December 2026: "dann sollen sie wenigstens nicht
+      // springen!"): their places depend only on the regions and the view, not on the nodes that come and go with the years
+      // the timeline is open when the address has "until" (the state, R1); the class zeitleiste-an of area-timeline.js comes only
+      // after the first drawing, so that the first places would be found with the nodes and the names would jump once
+      const still = /[#&]until=/.test(location.hash) || svg.classList.contains("zeitleiste-an");
       const m = layer.getScreenCTM();
       if (!m || !m.a) return;
+      // with the timeline open the names keep the places they have on the map, also those found just before it opened (the map
+      // only grows smaller to make room for the timeline); only the size of the letters follows the view
+      if (still && layer.querySelector("text")) { layer.style.fontSize = (PX / m.a).toFixed(3) + "px"; return; }
+      const S = svg.getBoundingClientRect(), G = groupGrid(host, S), cover = still ? () => 0 : obstacles();
       const inv = m.inverse(), toLayer = ([x, y]) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(inv); return q.x.toFixed(1) + "," + q.y.toFixed(1); };
       layer.textContent = "";
       layer.style.fontSize = (PX / m.a).toFixed(3) + "px";

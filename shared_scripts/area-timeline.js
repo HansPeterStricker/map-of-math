@@ -230,6 +230,10 @@
       if (u !== last.until || from() !== last.from) { stop(); last.until = u; last.from = from(); }
       syncButton(on, off);
       if (!field && on) build();
+      // while the timeline is shown, the names of the areas are out (todo B1328; user, 15 December 2026: "Für die Timeline die
+      // Area-Namen ausblenden"); the setting "Show names" stays as it is
+      const map = document.querySelector(".area-graph");
+      if (map) map.classList.toggle("zeitleiste-an", on);
       const root = document.documentElement.style;
       if (on) { if (root.getPropertyValue("--zl-h") !== H) root.setProperty("--zl-h", H); }
       else if (root.getPropertyValue("--zl-h")) root.removeProperty("--zl-h");

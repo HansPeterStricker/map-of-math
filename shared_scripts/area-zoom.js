@@ -137,6 +137,7 @@
     function multiChanged(prev, next) {
       if (card()) IK.renderCard();
       if (AREAS) AREAS.sync({ instant: multiFromAddress });
+      LOC.sync();
       if (api.redrawLegend && ((prev && prev.list === "areas") || (next && next.list === "areas"))) api.redrawLegend();
       // the cards of the related areas in the panel "Explore" (todo B276)
       if ((prev && prev.list === "areas") || (next && next.list === "areas")) EXP.sync();
@@ -191,6 +192,7 @@
       // the picture of the selection follows the view: only its layer is drawn again (todo B164)
       redrawSelection();
       LAND.frame(false);
+      LOC.sync();
       if (!contents() || Z.anim || Z.trans) return;
       // the shapes of the inside at once, their names a frame later (todo B484: the end of an animation without a jump)
       sizeInside();
@@ -350,6 +352,8 @@
     }));
     // the timeline at the lower border, the facet until (area-timeline.js, todo B470); no effect in Circle and Matrix
     const TL = window.AREA_TIMELINE.create({ Z, setFacet, layoutIsMap: () => !["circle", "matrix"].includes(state.layout) });
+    // the locator map at the lower left (area-locator-map.js, todo B1318): follows every view
+    const LOC = window.AREA_LOCATOR_MAP.create({ svg, host: svg.closest(".graph") || svg.parentNode, multiFolders: () => (AREAS && AREAS.open() ? AREAS.folders() : null), focusFolder: () => Z.folder, outlineOf: (f) => GM.areaOutlineD(geoFor(f)), layoutIsMap: () => !["circle", "matrix"].includes(state.layout) });
     // listeners of the toolbar for the nodes and the area in focus: shared_scripts/area-toolbar-*.js (todo B150)
     const TBH = window.AREA_TOOLBAR.zoomHandlers({
       api, Z, state, applyChoice, setChoice, syncNodeBoxes, util: U, model: MD, geometry: GM, inner: INNER, mapNodes: MAPN, zoom: TBZ, filters: () => FILT,
@@ -709,6 +713,7 @@
         drawMapNodes(opts);
         // the areas side by side again in the new svg (todo B102)
         if (AREAS) AREAS.afterDraw();
+        LOC.sync();
         if (!Z.geo) return;
         drawMorph();
         // a drawing of the page during an animation (fonts loaded, address) dropped the inside of the area in focus; it is
@@ -753,7 +758,7 @@
       },
       onView,
       // every frame of the view, also a provisional one: the surfaces drawn with WebGL follow it (todo B1068)
-      onViewBox: (provisional) => LAND.frame(provisional),
+      onViewBox: (provisional) => { LAND.frame(provisional); LOC.sync(); },
       // the sizes on the screen of the map at the rest of a gesture, in the frame of the view box (todo B1061)
       onViewStyle: () => { if (MN.g) MAPN.zoomStyle(); },
       zoomPanels: () => ({ filters: FILT.isOpen(), explore: EXP.folds() }),

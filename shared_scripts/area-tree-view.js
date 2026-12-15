@@ -351,7 +351,7 @@
       const sub = Q && p.sections[1] && Q.names.includes(p.sections[1]) ? p.sections[1] : null, sec = top ? SC.pathOf(top, sub) : null;
       const OPS = pointsOf(model, C, P);
       const kind = !P ? "all" : !top || (Q && !sub) ? "parts" : "steps", pic = pictureFor(p, model, C, P, kind, sec, OPS.marks);
-      const head = (lv) => WIN.head({ title: richHtml(t0.name), sub: subLine(t0, p, lv ? lv.refText : "", top ? "Section: " + [P.title(top)].concat(sub ? [Q.title(sub)] : []).join(" › ") : "", lv ? lv.read : null), about: lv ? (lv.about || "") + pdfPill(p, model.rec) : "", back: RULES.canBack(p),
+      const head = (lv) => WIN.head({ title: richHtml(t0.name), sub: subLine(t0, p, lv ? lv.refText : "", top ? "Section: " + [P.title(top)].concat(sub ? [Q.title(sub)] : []).join(" › ") : "", lv ? lv.read : null, lv ? lv.cite : null), about: lv ? (lv.about || "") + pdfPill(p, model.rec) : "", back: RULES.canBack(p),
         tools: lv ? toolsOf(p, model) : null, legend: lv && window.PROOF_GRAPH_LEGEND ? legendOf(model, kind, P, OPS) : "" });
       // the arrangement is not yet there: the head and an empty picture under the progress wheel
       if (!pic) { view = null; WIN.world.innerHTML = ""; WIN.steps(null); head(null); return; }
@@ -386,7 +386,7 @@
       const PS = window.PROOF_GRAPH_STATUS, st = PS ? window.AREA_DATA.get().proofStatus(treeModel.cardKeyOf(p.root), p.proof, model.rec, refText) : null;
       const shown = (treeModel.recsOf(model.root, model.proof || 0) || []).find((x) => x.key === model.rec), v = (shown && shown.variant) || {};
       const info = Object.assign({ key: treeKey(p, model.rec), way: model.rec, status: st, origin: v.origin && typeof v.origin === "object" ? v.origin : null, reviews: v.reviews }, OPS);
-      head({ refText, about: AB.headHtml(info), read: readOf(t0, p, ref) });
+      head({ refText, cite: ref && ref.cite, about: AB.headHtml(info), read: readOf(t0, p, ref) });
       AB.draw(info);
       // a new picture kind, part, the switch "Extended cards" or size fits the picture anew (todo B699.2, B699.4, B853)
       fitWindow(WIN, CL, [treeKey(p, model.rec), kind, sec || "", p.extended ? "x" : ""].join("|"));
@@ -585,7 +585,7 @@
       const ck = /^t\|(.+)$/.exec(treeModel.cardKeyOf(p.root) || ""), pdf = ck && rec && window.PROOF_GRAPH_PDFS ? window.PROOF_GRAPH_PDFS.files[ck[1] + "|" + p.proof + "|" + rec] : null;
       return pdf ? `<a class="ik-graph-link bf-pdf" href="${esc(pdf)}" target="_blank" rel="noopener">${DOWNLOAD_SIGN}Annotated proof graph as PDF</a>` : "";
     }
-    function subLine(t0, p, refText, part, read) {
+    function subLine(t0, p, refText, part, read, cite) {
       // persons and year as on the card, the year only together with persons (AREA_INFOCARD_PROOF.byline; user, 23 November 2026:
       // "Jahreszahl nur, wenn auch Author")
       const by = window.AREA_INFOCARD_PROOF.byline(t0, p.proof, treeModel.cardKeyOf(p.root));
@@ -594,10 +594,20 @@
       // 23 November 2026: "Reference im Kopf des Graphen mit Autor und ggf. Jahr in Klammern dahinter")
       // in the S-Graph the title of its part after "›" (todo B853, E2)
       const ver = window.PROOF_VERSIONS ? window.PROOF_VERSIONS.headLabel(treeModel.cardKeyOf(p.root), p.proof) : "";
-      // the button that opens the text read, else the original paper (todo B1075, answer 3 a): in the reading panel when it can show
-      // it, else as a link to a new tab
-      const btn = read && window.AREA_READING ? " " + window.AREA_READING.buttonHtml(read, read.label) : "";
-      return `<div class="bf-beweis">Proof: ${richHtml(proofName(t0, p.proof))}${ver ? " " + esc(ver) : ""}${part ? " › " + esc(part) : ""}${btn}</div>` + (by ? `<div class="bf-meta">${esc(by)}</div>` : "") + (refText ? `<div class="bf-meta">Reference: ${esc(refText)}</div>` : "");
+      // the text read is opened by the title of the reference itself, without persons and year, followed by the sign of an external
+      // link, or by the sign of the reading panel when the panel can show it (todo B1322; user, 15 December 2026, S575: "Read the
+      // text weg", "den Titel der Reference (ohne Autor)" "mit extern-Pfeil dahinter"); without a reference with an address the
+      // button "Read the original" opens the original paper (todo B1075, answer 3 a)
+      const RD = window.AREA_READING, RF = window.AREA_INFOCARD_REFS;
+      const linked = !!(read && read.fromRef && cite && cite.title && RD);
+      const btn = read && RD && !linked ? " " + RD.buttonHtml(read, read.label) : "";
+      let refHtml = esc(refText);
+      if (linked) {
+        const title = RF.capLine(cite.title), rest = refText.slice(title.length);
+        const a = RD.readerOf(read.url) ? `<a class="lp-stelle-link"${RD.attrs(read)} href="#">${RF.glue(esc(title), RD.READ_SIGN)}</a>` : RF.externalLink(read.url, esc(title), { cls: "lp-stelle-link" });
+        refHtml = a + esc(rest);
+      }
+      return `<div class="bf-beweis">Proof: ${richHtml(proofName(t0, p.proof))}${ver ? " " + esc(ver) : ""}${part ? " › " + esc(part) : ""}${btn}</div>` + (by ? `<div class="bf-meta">${esc(by)}</div>` : "") + (refText ? `<div class="bf-meta">Reference: ${refHtml}</div>` : "");
     }
     // what the button of the head opens (todo B1075): the text read by B (label "Read the original" when it is an original paper,
     // else "Read the text"), without one the first original paper of the proof with an address; null without either. The button
@@ -607,7 +617,7 @@
       const RF = window.AREA_INFOCARD_REFS, whole = (u) => String(u).replace(/#.*$/, "");
       const papers = ((t0.proofs || [])[p.proof] || {}).originalPaper || [];
       const isOriginal = (c) => c.original || papers.some((o) => window.AREA_READING.samePaper(o.title, c.cite.title));
-      if (ref && ref.cite && ref.cite.url) return { url: whole(ref.cite.url), title: RF.compact(ref.cite), label: isOriginal(ref) ? "Read the original" : "Read the text" };
+      if (ref && ref.cite && ref.cite.url) return { url: whole(ref.cite.url), title: RF.compact(ref.cite), label: isOriginal(ref) ? "Read the original" : "Read the text", fromRef: true };
       const o = papers.find((x) => x && x.url);
       return o ? { url: whole(o.url), title: RF.compact(RF.citeOriginal(o, window.JOURNAL_ABBREVIATIONS || {})), label: "Read the original" } : null;
     }
