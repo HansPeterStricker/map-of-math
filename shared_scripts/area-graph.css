@@ -217,6 +217,10 @@ header.leiste .toggle i.farbe { width: 12px; height: 6px; border-radius: 3px; }
    names of the groups semibold with slightly wider spacing, the areas medium, the classes small and paler */
 .area-graph text.gruppe-name.aussen, .area-graph text.gruppe-name.innen { stroke: none; paint-order: normal; letter-spacing: .03em; font-weight: 600; }
 .area-graph text.gruppe-name.innen { fill-opacity: .5; }
+/* the names of the groups on the world map (area-group-names.js; todo B1262, answer 3 b): large, pale, small capitals, behind
+   the nodes, without the mouse; they fade when the names of the areas appear */
+#areas g.gruppen-schrift { pointer-events: none; transition: opacity .6s ease-in-out; }
+#areas g.gruppen-schrift text { font-variant: small-caps; letter-spacing: .14em; font-weight: 600; fill-opacity: .5; }
 .area-graph .gruppe-linie { fill: none; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-opacity: .55; pointer-events: none; }
 .area-graph.ohne-gruppennamen .gruppe-linie { display: none; }
 .area-graph.zoom-blass text.gruppe-name, .area-graph.zoom-blass .gruppe-linie { opacity: 0; pointer-events: none; }
@@ -540,6 +544,8 @@ header.leiste #controls .show-knopf { width: 124px; padding: 0 6px; flex: none; 
 /* the icons of the whole map and of the goal, and the goal greyed without a selection (todo B225) */
 .graph :is(.zoom-knoepfe, .bf-werkzeuge) button svg { display: block; margin: auto; }
 .graph .zoom-knoepfe button[aria-disabled="true"] { color: #b8b0a4; cursor: default; }
+/* + and − as one group, the three views as a second group (todo B1262, answer 10 b) */
+.graph .zoom-knoepfe button[data-zstep="map"] { margin-left: 8px; }
 /* the switch of the road map view pressed (todo B490.7) */
 /* the zoom buttons in one row at the lower right; card and panel "Filters" end above them (todos B232, B300, B306):
    --uk-rechts is the room of the zoom buttons at the lower right; --zl-h the height of the timeline with its gap while it is shown (area-timeline.js,
@@ -1796,6 +1802,10 @@ sup.pt-still { font-size: 10px; font-weight: 400; font-style: italic; color: #8a
    with gaps of 6 px and no separators. The tabs "Areas · Nodes · Edges" float at the upper right of the map; the panel below
    them holds the rows "Nodes" (with the filters ★ and ●) or "Edges", one at a time; nothing reserves room on the map. */
 header.leiste .leiste-zeile.z0 { gap: 6px; }
+/* Back, Forward and Reset as small sign buttons, Back and Forward joined (todo B1262, answer 4 b) */
+header.leiste .knopf.knopf-pfeil { width: 32px; padding: 0; font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+header.leiste #c-back { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+header.leiste .leiste-zeile.z0 > #c-forward { margin-left: -7px; border-left: 1px solid var(--linie); border-top-left-radius: 0; border-bottom-left-radius: 0; }
 header.leiste .leiste-zeile.z0 > * + * { border-left: 0; }
 header.leiste .inhalt-wahl { position: fixed; top: calc(var(--leiste-h, 50px) + 12px); right: 12px; z-index: 6; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: calc(100vw - 24px); }
 /* the tabs in the look of the tab bar of the legend (reiter-leiste, R3), larger; the open tab closes again */

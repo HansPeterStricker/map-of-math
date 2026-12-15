@@ -755,19 +755,28 @@
     }
     // The names of the nodes and methods of the map written at the places of the decision (MN.names of updateMapNodes;
     // todo B260: one decision of nodes and names, no placement of its own); a name without a place stays hidden. The whole
-    // name or its short form (cutName, 30 characters; todo B181) as decided.
+    // name or its short form (cutName, 30 characters; todo B181) as decided. On the world map (no focus, the first level of the
+    // growth, below the zoom √2) a name stands only whole and whole in the picture: a short form and a name that crosses the
+    // border of the picture are left out, the node stays (todo B1262, answer 6 b; user, 15 December 2026; on the world map only,
+    // so the decision of B1146 "names at the border may be cut" stays for every closer view)
     function writeMapNames() {
       if (!MN.g || svg.classList.contains("gezoomt")) return;
       const items = MN.items.filter((it) => it.vis).concat(MN.methodItems || []);
+      const world = !Z.folder && zoomGrowth().z < Math.SQRT2 - 1e-9, written = [];
       items.forEach((it) => {
         const got = MN.names && MN.names.get((it.A ? it.A.folder : it.folder) + "|" + it.key), pl = got && got.place;
-        if (!pl) { if (it.text) it.text.style.visibility = "hidden"; return; }
+        if (!pl || (world && got.short && (it.shortName || cutName(it.name, 30)) !== it.name)) { if (it.text) it.text.style.visibility = "hidden"; return; }
         if (!it.text) it.text = window.NODE_DRAW.nodeName(it.lift || it.g, it.name, { cls: "mk-name", node: it.g });
         const nm = got.short ? it.shortName || cutName(it.name, 30) : it.name;
         if (it.shownName !== nm) { richText(it.text, nm); it.shownName = nm; }
         const t = it.text;
         t.setAttribute("x", pl[0]); t.setAttribute("y", pl[1]); t.setAttribute("text-anchor", pl[2]); t.style.visibility = "";
+        written.push(t);
       });
+      if (world && written.length) {
+        const B = svg.getBoundingClientRect();
+        written.map((t) => [t, t.getBoundingClientRect()]).forEach(([t, r]) => { if (r.width && (r.left < B.left || r.right > B.right || r.top < B.top || r.bottom > B.bottom)) t.style.visibility = "hidden"; });
+      }
       // the names of the hexagons of the subareas (todo B552)
       if (deps.subareas) deps.subareas().writeHexNames(MN.names, MN.nameScale || api.scale());
       window.NODE_DRAW.syncNames();

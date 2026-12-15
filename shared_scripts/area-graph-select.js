@@ -179,7 +179,7 @@
       const n = [...G.edges.areas.values()].filter((e) => e.kind === k.key).reduce((s, e) => s + strength(e), 0);
       return `<span class="summe"><i style="background:${k.color}"></i>${k.name}: ${fmtN(n)}</span>`;
     }).join("");
-    return `<h2>The world of mathematics</h2>
+    return `<h2>A map of mathematics</h2>
       <p class="meta">${G.folders.length} areas${AL ? "" : `, ${grayList("areas").length} MSC classes without a folder (grey)`}. Single edges between different areas of the kinds shown:</p><p>${totals}</p>
       <h3>From row to column</h3>
       <p class="meta">Row X, column Y: how often Y uses X. A click on a number marks these edges; a click on a name selects the area.</p>

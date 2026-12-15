@@ -128,6 +128,7 @@
   // Names by zoom level, as on the maps (user, 4 November 2026): names keep their size on the screen; a name is shown
   // only where it has room, the names of the groups first, then the larger points; the points are always shown
   let declutterPending = false;
+  const groupNames = window.AREA_GROUP_NAMES.create({ svg });
   // the names placed again in the next frame, once (todo B164, stage 20: the transition for the other parts)
   function scheduleDeclutter() { if (!declutterPending) { declutterPending = true; requestAnimationFrame(declutter); } }
   // a highlight that begins or ends (class hover-solo, set by area-pin.js and area-analogy.js) and "Show all nodes" (class
@@ -149,7 +150,9 @@
     // only keep the names of the points away
     groups.forEach((t) => { const r = t.getBoundingClientRect(); if (t.classList.contains("kreis")) { if (r.width) taken.push(r); } else if (r.width && free(r)) taken.push(r); else t.style.visibility = "hidden"; });
     // on the circle of the areas the names have their places from the rules of the circle (circleNames, todo B163)
-    if (state.level === "areas") { if (state.mix > 0.5) placeAreaNames(names, taken); return; }
+    // the names of the groups on the world map stand while the names of the areas do not (AREA_GROUP_NAMES; todo B1262)
+    if (state.level === "areas") { const all = state.mix > 0.5 ? placeAreaNames(names, taken) : undefined; groupNames.update(all === false && !svg.classList.contains("zoom-blass")); return; }
+    groupNames.update(false);
     names.forEach(([u, t]) => {
       if (u.g.classList.contains("hell")) { taken.push(t.getBoundingClientRect()); return; } // marked points keep their names
       const r = t.getBoundingClientRect();
@@ -387,7 +390,7 @@
         x.t.classList.add("name-blass");
         x.t.style.visibility = "";
       });
-      return;
+      return areaNamesAll;
     }
     const order = names.slice().sort((a, b) => (b[0].g.classList.contains("hell") ? 1 : 0) - (a[0].g.classList.contains("hell") ? 1 : 0));
     // Two passes of measuring (todo B169; until then every name was measured after each write, 186 layouts per placement):

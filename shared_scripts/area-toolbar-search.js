@@ -165,7 +165,7 @@
       if (!h1) return;
       const w = document.createElement("span");
       w.className = "suche suchfeld";
-      w.innerHTML = `<span class="sw-lupe" aria-hidden="true">⌕</span><input type="search" id="suche-feld" placeholder="Search areas, statements, concepts, methods, theories, proofs" autocomplete="off"><div class="sw-liste" hidden></div>`;
+      w.innerHTML = `<span class="sw-lupe" aria-hidden="true">⌕</span><input type="search" id="suche-feld" placeholder="Search …" autocomplete="off" aria-label="Search areas, statements, concepts, methods, theories, proofs"${window.AREA_TIP ? window.AREA_TIP.rich('<div class="edge-tip"><b>Search</b><div>Areas, statements, concepts, methods, theories, proofs</div></div>') : ""}><div class="sw-liste" hidden></div>`;
       h1.appendChild(w);
       searchBox = w.querySelector("input"); searchList = w.querySelector(".sw-liste");
       let timer = 0;
