@@ -165,11 +165,14 @@
       if (keys.length) push({ label: "Steps", html: stepsHtml(keys.map((k) => k + " " + P[k]), pipe ? pipe[1] : "") });
       return rows;
     }
-    // the line on the check below the verdict
+    // the line on the check below the verdict: checked by a second AI when the origin names step B2 or a review by an AI is
+    // entered, as for the line "Origin" (PROOF_GRAPH_STATUS; todo B1261, S555: before, FLT showed "Not checked by a second AI"
+    // above "Confirmed against the reference by another AI"); "a human" as the counterpart of the AI (user, 15 December 2026)
     function checkLine(info) {
-      const steps = list((info.origin || {}).steps), human = list(info.reviews).filter((r) => r && r.kind === "human").slice(-1)[0];
-      const second = steps.some((s) => s.step === "B2") ? "Checked against the source text by a second AI" : "Not checked by a second AI";
-      return second + (human ? `; reviewed by ${text(human.by) ? human.by : "an expert"}.` : "; not yet reviewed by a person.");
+      const steps = list((info.origin || {}).steps), reviews = list(info.reviews), human = reviews.filter((r) => r && r.kind === "human").slice(-1)[0];
+      const checked = steps.some((s) => s.step === "B2") || reviews.some((r) => r && r.kind === "ai");
+      const second = checked ? "Checked against the source text by a second AI" : "Not checked by a second AI";
+      return second + (human ? `; reviewed by ${text(human.by) ? human.by : "an expert"}.` : "; not yet reviewed by a human.");
     }
     function madeHtml(info) {
       const rows = madeRows(info);
