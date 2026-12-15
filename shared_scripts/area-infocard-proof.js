@@ -142,15 +142,17 @@
   function bestGraph(tkey) {
     if (BEST.has(tkey)) return BEST.get(tkey);
     const AD = window.AREA_DATA && window.AREA_DATA.get(), L = AD && tkey ? AD.lookup(tkey) : null;
-    let best = null;
+    let best = null, n = 0;
     if (L && L.t) (L.e.proofs || []).forEach((_q, j) => {
       const items = AD.reconstructionsOf(tkey, j), d = diagram(tkey, j, items);
       if (!d.rec || d.trivial) return;
+      n++;
       const st = graphStatus(AD, tkey, j, items), i = SIGN_ORDER.indexOf(st && st.colour);
       const r = i < 0 ? SIGN_ORDER.length : i;
       if (!best || r < best.r) best = { j, r, colour: SIGN_ORDER[r] || "" };
     });
-    const out = best ? { j: best.j, colour: best.colour } : null;
+    // n: the number of proofs with a graph (todo B1303: "Proof graphs" in the line of AREA_EXTRAS when several)
+    const out = best ? { j: best.j, colour: best.colour, n } : null;
     if (AD) BEST.set(tkey, out);
     return out;
   }

@@ -434,6 +434,6 @@
       if (k === "fit") { if (g && deps.fitHighlight) deps.fitHighlight(); return; }
       if (g && g.view) animate(g.view, () => {}, () => { if (api.userMoved) api.userMoved(); }, 450);
     }
-    return { outlinePaths, syncSmall, setSubareas, focusByDouble, setFocusSub, leaveSub, onPoint: pointHit, morphLayer, drawMorph, redrawRegions, drawRegions, layerOrder, afterMark, markOwnPoint, removeInterior, focusOn, forgetFocusLayers, zoomOut, setInner, syncZoomButtons, zoomStep, stopAnimation };
+    return { outlinePaths, syncSmall, setSubareas, focusByDouble, setFocusSub, leaveSub, onPoint: pointHit, morphLayer, drawMorph, redrawRegions, drawRegions, layerOrder, afterMark, markOwnPoint, removeInterior, focusOn, forgetFocusLayers, zoomOut, setInner, syncZoomButtons, zoomStep, stopAnimation, showMap };
   } };
 })();

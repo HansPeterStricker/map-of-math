@@ -9,6 +9,7 @@
 //     sections use; every such section shows a node of its own for it and no line between sections arises from it. Order of
 //     the boxes: by the smallest number (PROOF_TREE_RECON.steps numbers section by section in the order of their
 //     dependencies), sections without a number by the rows of the section graph, "Theorem" last.
+//   shown(model) -> P or null: the parts as a P-Graph only with at least two parts besides "Theorem" (todo B1305)
 //   crossing(model, P) -> Map "a\u0001b" -> { a, b, nodes: [ids of a used in b, by number], edges: [[x, y]] }: the one source of
 //     the lines between boxes and of the copies in the first row of an open section (the line a -> b means "these n nodes of a
 //     are used in b")
@@ -147,7 +148,14 @@
     const k = P.partOf.get(id), Q = P.inner && P.inner.get(k), q = Q ? Q.partOf.get(id) : null;
     return q && outerOf(q) === null ? pathOf(k, q) : k;
   }
-  const API = { parts, crossing, firstPart, facts, factsAt, groups, pathOf, pathAt, splitPath, outerKey, outerOf };
+  // the parts the window shows as a P-Graph, or null: at least two parts besides "Theorem" ("Final step(s)"); one section of
+  // the text with the final step alone is one graph of steps (todo B1305, S570; user, 15 December 2026: "In diesem Fall macht
+  // die Part-Ansicht keinen Sinn, es würde EINE Step-Ansicht genügen")
+  function shown(model) {
+    const P = parts(model);
+    return P && P.names.filter((k) => k !== "Theorem").length >= 2 ? P : null;
+  }
+  const API = { parts, shown, crossing, firstPart, facts, factsAt, groups, pathOf, pathAt, splitPath, outerKey, outerOf };
   W.PROOF_GRAPH_SECTIONS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })();

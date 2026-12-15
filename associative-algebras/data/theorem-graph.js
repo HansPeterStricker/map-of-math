@@ -58,7 +58,7 @@ window.AA_THEOREMS = {
     // ------------------------------------------------------------ 16D Modules, simple and semisimple modules
     { id: "module-isomorphism-theorems", name: "Isomorphism theorems for modules", kind: "theorem", types: ["formula", "correspondence"], importance: 2, statementComplexity: 3, subarea: "16D", field: [16], msc: ["16D"], msc5: "16D10",
       proofs: [
-        { id: "module-isomorphism-theorems/from-the-abelian-groups", name: "From the abelian groups", premises: ["gt:first-isomorphism-theorem", "gt:correspondence-theorem"], idea: "Apply the isomorphism and correspondence theorems to the underlying abelian groups; the bijections obtained are R-linear because f and the projections are.", complexity: 2 },
+        { id: "module-isomorphism-theorems/from-the-abelian-groups", name: "Via the abelian groups", premises: ["gt:first-isomorphism-theorem", "gt:correspondence-theorem"], idea: "Apply the isomorphism and correspondence theorems to the underlying abelian groups; the bijections obtained are R-linear because f and the projections are.", complexity: 2 },
       ],
       formula: String.raw`M / \ker f \cong \operatorname{im} f,\quad (M/L)/(N/L) \cong M/N`,
       text: "For a linear map f of modules over a ring, M/ker f ≅ im f; for submodules L ⊆ N ⊆ M, (M/L)/(N/L) ≅ M/N, and the submodules of M/L correspond to the submodules of M containing L.",
@@ -76,7 +76,7 @@ window.AA_THEOREMS = {
       year: 1905, people: ["issai-schur"] },
     { id: "semisimple-module-characterization", name: "Characterisation of semisimple modules", shortName: "Every submodule direct summand iff sum of simple submodules", kind: "theorem", types: ["characterization"], importance: 2, statementComplexity: 3, subarea: "16D", field: [16], msc: ["16D"], msc5: "16D60",
       proofs: [
-        { id: "semisimple-module-characterization/a-maximal-direct-sum-of-simple", name: "Via A maximal direct sum of simple submodules", year: "19XX", yearNote: "Later proof with Zorn's lemma; the characterisation goes back to Noether and van der Waerden (about 1929).", premises: ["st:zorn-lemma"], methods: ["st:zorn-argument"], idea: "If $M = \\Sigma S_{i}$ and N is a submodule, Zorn's lemma gives a family J maximal with $N + \\Sigma_{J} S_{j}$ direct; each $S_{i}$ meets this sum non-trivially and so lies in it by simplicity, hence $M = N \\oplus \\oplus_{J}$ $S_{j}$. Conversely, if every submodule is a summand, every non-zero cyclic submodule contains a simple one, and the sum of all simple submodules has a complement that must be 0.", complexity: 3 },
+        { id: "semisimple-module-characterization/a-maximal-direct-sum-of-simple", name: "Via a maximal direct sum of simple submodules", year: "19XX", yearNote: "Later proof with Zorn's lemma; the characterisation goes back to Noether and van der Waerden (about 1929).", premises: ["st:zorn-lemma"], methods: ["st:zorn-argument"], idea: "If $M = \\Sigma S_{i}$ and N is a submodule, Zorn's lemma gives a family J maximal with $N + \\Sigma_{J} S_{j}$ direct; each $S_{i}$ meets this sum non-trivially and so lies in it by simplicity, hence $M = N \\oplus \\oplus_{J}$ $S_{j}$. Conversely, if every submodule is a summand, every non-zero cyclic submodule contains a simple one, and the sum of all simple submodules has a complement that must be 0.", complexity: 3 },
       ],
       formula: String.raw`M = \sum_i S_i \iff M = \bigoplus_{j} S_j \iff N \oplus N' = M`,
       text: "For a module M over a ring the following are equivalent: M is a sum of simple submodules; M is a direct sum of simple submodules; every submodule of M is a direct summand. Submodules and quotients of semisimple modules are semisimple.",
@@ -116,7 +116,7 @@ window.AA_THEOREMS = {
       year: 1929, yearNote: "Hölder (1889) proved the theorem for groups.", people: ["emmy-noether", "otto-schreier"] },
     { id: "fitting-lemma", name: "Fitting's lemma", kind: "theorem", types: ["structure"], importance: 2, statementComplexity: 3, subarea: "16D", field: [16], msc: ["16D"], msc5: "16D70",
       proofs: [
-        { id: "fitting-lemma/stabilising-chains-of-kernels", name: "Stabilising chains of kernels and images", premises: [], idea: "The chains $\\ker f \\subseteq \\ker f^{2} \\subseteq \\ldots$ and im f ⊇ im $f^{2} \\supseteq \\ldots$ become stationary by finite length, say from n on. If x ∈ ker f<sup>n</sup> ∩ im $f^{n}$, $x = f^{n}(y)$ with $f^{2n}(y) = 0$, so $y \\in \\ker f^{2n} = \\ker f^{n}$ and $x = 0$; for any x, $f^{n}(x) = f^{2n}(y)$, and $x = (x - f^{n}(y)) + f^{n}(y)$ is the decomposition.", complexity: 2, fromDefinitions: true },
+        { id: "fitting-lemma/stabilising-chains-of-kernels", name: "By stabilising chains of kernels and images", premises: [], idea: "The chains $\\ker f \\subseteq \\ker f^{2} \\subseteq \\ldots$ and im f ⊇ im $f^{2} \\supseteq \\ldots$ become stationary by finite length, say from n on. If x ∈ ker f<sup>n</sup> ∩ im $f^{n}$, $x = f^{n}(y)$ with $f^{2n}(y) = 0$, so $y \\in \\ker f^{2n} = \\ker f^{n}$ and $x = 0$; for any x, $f^{n}(x) = f^{2n}(y)$, and $x = (x - f^{n}(y)) + f^{n}(y)$ is the decomposition.", complexity: 2, fromDefinitions: true },
       ],
       formula: String.raw`M = \ker f^n \oplus \operatorname{im} f^n`,
       text: "For an endomorphism f of a module M of finite length there is n with M = ker f<sup>n</sup> ⊕ im f<sup>n</sup>; f is nilpotent on the first summand and bijective on the second.",
@@ -135,7 +135,7 @@ window.AA_THEOREMS = {
     { id: "krull-schmidt", name: "Krull–Schmidt theorem", aliases: ["Krull–Remak–Schmidt theorem"], kind: "theorem", types: ["structure", "uniqueness"], importance: 3, statementComplexity: 3, subarea: "16D", field: [16], msc: ["16D"], msc5: "16D70",
       proofs: [
         { id: "krull-schmidt/exchange-using-local", name: "Via exchange using local endomorphism rings", year: "19XX", yearNote: "Fitting (1933); Azumaya (1950).", premises: ["indecomposable-local-endomorphisms"], idea: "Existence by induction on the length. For uniqueness, the identity of $M_{1}$ is the sum of the maps $M_{1} \\to N_{j} \\to M_{1}$; since $\\operatorname{End}(M_{1})$ is local, one of them is an automorphism, so $M_{1} \\cong N_{j}$ and $N_{j}$ can replace $M_{1}$ in the first decomposition. Induction on the number of summands.", complexity: 3 },
-        { id: "krull-schmidt/azumaya-s-exchange-property", name: "Azumaya's exchange property", year: 1950, people: ["goro-azumaya"], yearNote: "Azumaya (1950).", premises: ["indecomposable-local-endomorphisms"], idea: "Azumaya (1950) proves uniqueness for arbitrary direct sums of modules with local endomorphism rings, without finite length: a summand with local endomorphism ring can be exchanged into any other decomposition.", complexity: 4 },
+        { id: "krull-schmidt/azumaya-s-exchange-property", name: "Via Azumaya's exchange property", year: 1950, people: ["goro-azumaya"], yearNote: "Azumaya (1950).", premises: ["indecomposable-local-endomorphisms"], idea: "Azumaya (1950) proves uniqueness for arbitrary direct sums of modules with local endomorphism rings, without finite length: a summand with local endomorphism ring can be exchanged into any other decomposition.", complexity: 4 },
       ],
       formula: String.raw`M = M_1 \oplus \dots \oplus M_m = N_1 \oplus \dots \oplus N_n \;\Rightarrow\; m = n,\ M_i \cong N_{\pi(i)}`,
       text: "Every module of finite length is a finite direct sum of indecomposable modules, and any two such decompositions agree up to the order and isomorphism of the summands.",
@@ -166,7 +166,7 @@ window.AA_THEOREMS = {
     // ------------------------------------------------------------ 16S Matrix rings and endomorphism rings
     { id: "endomorphisms-of-free-module", name: "Endomorphism ring of a free module", shortName: "End<sub>R</sub>(R) ≅ R<sup>op</sup>, endomorphisms of S<sup>n</sup> are matrices", kind: "theorem", types: ["formula"], importance: 1, statementComplexity: 3, subarea: "16S", field: [16], msc: ["16S"], msc5: "16S50",
       proofs: [
-        { id: "endomorphisms-of-free-module/matrices-of-linear-maps", name: "In: Via R ≅ End_R(R)^op and Schur's lemma", premises: [], idea: "A linear map f : $R \\to R$ is determined by $f(1) = a$, since $f(r) = r$ f(1) = ra; composition reverses the order of the a. A linear map of $S^n$ is given by its components $S \\to S$, composed like matrices.", complexity: 1, fromDefinitions: true },
+        { id: "endomorphisms-of-free-module/matrices-of-linear-maps", name: "Via matrices of linear maps", premises: [], idea: "A linear map f : $R \\to R$ is determined by $f(1) = a$, since $f(r) = r$ f(1) = ra; composition reverses the order of the a. A linear map of $S^n$ is given by its components $S \\to S$, composed like matrices.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`\operatorname{End}_R(R) \cong R^{\mathrm{op}},\quad \operatorname{End}_R(R^n) \cong M_n(R^{\mathrm{op}}),\quad \operatorname{End}_R(S^n) \cong M_n(\operatorname{End}_R S)`,
       text: "For a ring R, the endomorphisms of R as a left module over itself are the right multiplications, so End<sub>R</sub>(R) ≅ R<sup>op</sup>; more generally the endomorphisms of a direct sum Sⁿ of n copies of a module are the n × n matrices over End<sub>R</sub>(S).",
@@ -184,7 +184,7 @@ window.AA_THEOREMS = {
       year: 1907, people: ["joseph-wedderburn"] },
     { id: "matrix-ring-semisimple", name: "Matrix rings over division rings are simple and semisimple", shortName: "M<sub>n</sub>(D) simple and direct sum of isomorphic simple columns", kind: "theorem", types: ["structure"], importance: 1, statementComplexity: 3, subarea: "16S", field: [16], msc: ["16S"], msc5: "16S50",
       proofs: [
-        { id: "matrix-ring-semisimple/columns-are-simple-modules", name: "In: Via R ≅ End_R(R)^op and Schur's lemma", premises: ["matrix-ring-ideals"], idea: "Simplicity is the case $I = 0$ or D of the description of the ideals. The j-th column $C_{j} = M_{n}(D)e_{jj}$ is a left ideal; for a non-zero column vector v, the matrices send v to any other vector of $D^n$, so $C_{j}$ is simple.", complexity: 2 },
+        { id: "matrix-ring-semisimple/columns-are-simple-modules", name: "Via columns as simple modules", premises: ["matrix-ring-ideals"], idea: "Simplicity is the case $I = 0$ or D of the description of the ideals. The j-th column $C_{j} = M_{n}(D)e_{jj}$ is a left ideal; for a non-zero column vector v, the matrices send v to any other vector of $D^n$, so $C_{j}$ is simple.", complexity: 2 },
       ],
       formula: String.raw`M_n(D) = C_1 \oplus \dots \oplus C_n,\quad C_j \cong D^n`,
       text: "For a division ring D, M<sub>n</sub>(D) is a simple ring and, as a left module over itself, the direct sum of its n columns, which are isomorphic simple modules.",
@@ -210,7 +210,7 @@ window.AA_THEOREMS = {
       year: 1927, tags: { wiki: true, "thousand-plus": true }, yearNote: "Wedderburn (1908) proved the case of finite-dimensional algebras; Artin (1927) extended it to rings with the descending chain condition.", people: ["emil-artin"] },
     { id: "simple-artinian-wedderburn", name: "Wedderburn's theorem on simple artinian rings", kind: "theorem", types: ["structure", "uniqueness"], importance: 2, statementComplexity: 3, subarea: "16K", field: [16], msc: ["16K"], msc5: "16K20",
       proofs: [
-        { id: "simple-artinian-wedderburn/a-minimal-left-ideal-generates", name: "Via A minimal left ideal generates R", premises: ["artin-wedderburn"], idea: "R has a minimal left ideal L. The sum of the right translates La is a non-zero two-sided ideal, hence R; so R is a sum of simple left ideals and semisimple. By the Artin–Wedderburn theorem it is a product of matrix rings, and simplicity leaves one factor.", complexity: 2 },
+        { id: "simple-artinian-wedderburn/a-minimal-left-ideal-generates", name: "Via a minimal left ideal generates R", premises: ["artin-wedderburn"], idea: "R has a minimal left ideal L. The sum of the right translates La is a non-zero two-sided ideal, hence R; so R is a sum of simple left ideals and semisimple. By the Artin–Wedderburn theorem it is a product of matrix rings, and simplicity leaves one factor.", complexity: 2 },
       ],
       formula: String.raw`R \text{ simple, left artinian} \;\Rightarrow\; R \cong M_n(D)`,
       text: "A simple left artinian ring is isomorphic to a matrix ring M<sub>n</sub>(D) over a division ring D; n and D are unique. In particular every finite-dimensional simple algebra over a field is a matrix algebra over a division algebra.",
@@ -273,7 +273,7 @@ window.AA_THEOREMS = {
       year: 1878, tags: { wiki: true, "thousand-plus": true }, yearNote: "Charles Sanders Peirce proved it independently (1881).", people: ["ferdinand-georg-frobenius"] },
     { id: "cartan-brauer-hua", name: "Cartan–Brauer–Hua theorem", kind: "theorem", types: ["property"], importance: 2, statementComplexity: 3, subarea: "16K", field: [16], msc: ["16K"], msc5: "16K40",
       proofs: [
-        { id: "cartan-brauer-hua/hua-s-identity", name: "Hua's identity", premises: [], idea: "If $K \\ne D$, take $d \\notin K$ and $k \\in K$; computing with the conjugates of k by d and by $1 + d$, which lie in K, and comparing coefficients over K shows dk = kd. Elements of K commute with every element outside K, and an element of K is the difference of two elements outside K, so K is central.", complexity: 2, fromDefinitions: true },
+        { id: "cartan-brauer-hua/hua-s-identity", name: "Via Hua's identity", premises: [], idea: "If $K \\ne D$, take $d \\notin K$ and $k \\in K$; computing with the conjugates of k by d and by $1 + d$, which lie in K, and comparing coefficients over K shows dk = kd. Elements of K commute with every element outside K, and an element of K is the difference of two elements outside K, so K is central.", complexity: 2, fromDefinitions: true },
       ],
       formula: String.raw`K \subseteq D,\ xKx^{-1} \subseteq K \;\Rightarrow\; K = D \text{ or } K \subseteq Z(D)`,
       text: "If a division subring K of a division ring D is mapped into itself by every inner automorphism x ↦ dxd<sup>−1</sup> of D, then K = D or K lies in the centre of D.",
@@ -329,7 +329,7 @@ window.AA_THEOREMS = {
       year: 1932, people: ["richard-brauer", "emmy-noether"] },
     { id: "maximal-subfield-degree", name: "Maximal subfields of a division algebra", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 3, subarea: "16K", field: [16], msc: ["16K"], msc5: "16K20",
       proofs: [
-        { id: "maximal-subfield-degree/a-maximal-subfield-is-its-own", name: "Via A maximal subfield is its own centralizer", premises: ["double-centralizer-csa", "dimension-is-square"], idea: "A maximal subfield equals its centralizer, so the dimension formula gives [L : K]<sup>2</sup> = dim D = n<sup>2</sup>. The centralizer of $L \\otimes 1$ in $D \\otimes D^{\\mathrm{op}} \\cong M_{n^{2}}(K)$ is $D \\otimes L$, which the double centralizer theorem identifies with a matrix algebra over L.", complexity: 2 },
+        { id: "maximal-subfield-degree/a-maximal-subfield-is-its-own", name: "Via a maximal subfield is its own centralizer", premises: ["double-centralizer-csa", "dimension-is-square"], idea: "A maximal subfield equals its centralizer, so the dimension formula gives [L : K]<sup>2</sup> = dim D = n<sup>2</sup>. The centralizer of $L \\otimes 1$ in $D \\otimes D^{\\mathrm{op}} \\cong M_{n^{2}}(K)$ is $D \\otimes L$, which the double centralizer theorem identifies with a matrix algebra over L.", complexity: 2 },
       ],
       formula: String.raw`[L : K] = n,\quad \dim_K D = n^2,\quad D \otimes_K L \cong M_n(L)`,
       text: "For a central division algebra D of degree n over K, every maximal subfield L has degree n over K and splits D. More generally a field of degree n contained in a central simple algebra of degree n splits it.",
@@ -428,7 +428,7 @@ window.AA_THEOREMS = {
     // ------------------------------------------------------------ 16N Radicals
     { id: "maximal-left-ideals-exist", name: "Existence of maximal left ideals", kind: "theorem", types: ["existence"], importance: 1, statementComplexity: 3, subarea: "16N", field: [16], msc: ["16N", "16D"], msc5: "16N20",
       proofs: [
-        { id: "maximal-left-ideals-exist/zorn-s-lemma-on-proper-left", name: "Zorn's lemma on proper left ideals", year: "19XX", yearNote: "Later standard proof with Zorn's lemma (1935); the first proof was given by Krull in 1929 with the well-ordering theorem.", premises: ["st:zorn-lemma"], methods: ["st:zorn-argument"], idea: "The proper left ideals containing I, ordered by inclusion, form a set in which the union of a chain is again proper, because it does not contain 1; Zorn's lemma gives a maximal element.", complexity: 2 },
+        { id: "maximal-left-ideals-exist/zorn-s-lemma-on-proper-left", name: "Via Zorn's lemma on proper left ideals", year: "19XX", yearNote: "Later standard proof with Zorn's lemma (1935); the first proof was given by Krull in 1929 with the well-ordering theorem.", premises: ["st:zorn-lemma"], methods: ["st:zorn-argument"], idea: "The proper left ideals containing I, ordered by inclusion, form a set in which the union of a chain is again proper, because it does not contain 1; Zorn's lemma gives a maximal element.", complexity: 2 },
       ],
       formula: String.raw`I \ne R \;\Rightarrow\; I \subseteq \mathfrak m`,
       text: "Every proper left ideal of a ring is contained in a maximal left ideal. Hence every non-zero ring has simple modules.",
@@ -758,7 +758,7 @@ window.AA_THEOREMS = {
     // ------------------------------------------------------------ 16E Homological methods
     { id: "bar-resolution-exact", name: "The bar resolution is exact", kind: "theorem", types: ["existence"], importance: 1, statementComplexity: 4, subarea: "16E", field: [16], msc: ["16E"], msc5: "16E40",
       proofs: [
-        { id: "bar-resolution-exact/contracting-homotopy", name: "Contracting homotopy", premises: [], idea: "$s(x) = 1 \\otimes x$ is a k-linear contracting homotopy: b′s + sb′ = id, checked term by term. The terms $A \\otimes V \\otimes A$ are free bimodules because $V = A^{{\\otimes}n}$ is a vector space.", complexity: 2, fromDefinitions: true },
+        { id: "bar-resolution-exact/contracting-homotopy", name: "Via contracting homotopy", premises: [], idea: "$s(x) = 1 \\otimes x$ is a k-linear contracting homotopy: b′s + sb′ = id, checked term by term. The terms $A \\otimes V \\otimes A$ are free bimodules because $V = A^{{\\otimes}n}$ is a vector space.", complexity: 2, fromDefinitions: true },
       ],
       formula: String.raw`\cdots \to A^{\otimes (n+2)} \xrightarrow{b'} A^{\otimes (n+1)} \to \cdots \to A \otimes A \to A \to 0`,
       text: "For an algebra A over a field k, the bar complex with b′(a<sub>0</sub> ⊗ … ⊗ a<sub>n+1</sub>) = Σ (−1)<sup>i</sup> a<sub>0</sub> ⊗ … ⊗ a<sub>i</sub>a<sub>i+1</sub> ⊗ … ⊗ a<sub>n+1</sub> is a resolution of A by free A-bimodules.",
@@ -776,7 +776,7 @@ window.AA_THEOREMS = {
       year: 1945, yearNote: "Cartan and Eilenberg (1956) gave the form as an Ext group.", people: ["gerhard-hochschild"] },
     { id: "hochschild-low-degrees", name: "Hochschild cohomology in low degrees", kind: "theorem", types: ["formula", "correspondence"], importance: 2, statementComplexity: 4, subarea: "16E", field: [16], msc: ["16E", "16S"], msc5: "16E40",
       proofs: [
-        { id: "hochschild-low-degrees/reading-off-cocycles", name: "Reading off cocycles", premises: [], idea: "A 0-cocycle is an m with am − ma = 0; a 1-cocycle f satisfies f(ab) = af(b) + f(a)b, a derivation, and coboundaries are inner. For an extension $E = A \\oplus M$ with product (a, m)(b, n) = (ab, an + mb + f(a, b)), associativity is the 2-cocycle condition and isomorphic extensions differ by coboundaries; a deformation ab + tμ<sub>1</sub>(a, b) is associative modulo $t^{2}$ exactly when $\\mu_{1}$ is a cocycle.", complexity: 3, fromDefinitions: true },
+        { id: "hochschild-low-degrees/reading-off-cocycles", name: "By reading off cocycles", premises: [], idea: "A 0-cocycle is an m with am − ma = 0; a 1-cocycle f satisfies f(ab) = af(b) + f(a)b, a derivation, and coboundaries are inner. For an extension $E = A \\oplus M$ with product (a, m)(b, n) = (ab, an + mb + f(a, b)), associativity is the 2-cocycle condition and isomorphic extensions differ by coboundaries; a deformation ab + tμ<sub>1</sub>(a, b) is associative modulo $t^{2}$ exactly when $\\mu_{1}$ is a cocycle.", complexity: 3, fromDefinitions: true },
       ],
       formula: String.raw`HH^0(A, M) = M^A,\quad HH^1(A, M) = \operatorname{Der}(A, M)/\operatorname{Inn},\quad HH^2(A, A) \supseteq \{ \text{infinitesimal deformations} \}`,
       text: "HH<sup>0</sup>(A, M) is the set of m with am = ma whenever a ∈ A (for M = A the centre); HH<sup>1</sup> is the derivations modulo inner derivations; HH<sup>2</sup>(A, M) classifies extensions of A by the square-zero ideal M, and HH<sup>2</sup>(A, A) the first-order deformations of the multiplication.",
@@ -794,7 +794,7 @@ window.AA_THEOREMS = {
       year: 1945, people: ["gerhard-hochschild"] },
     { id: "wedderburn-principal-theorem", name: "Wedderburn principal theorem", kind: "theorem", types: ["structure", "existence", "uniqueness"], importance: 2, statementComplexity: 3, subarea: "16N", field: [16], msc: ["16N", "16E"], msc5: "16N20",
       proofs: [
-        { id: "wedderburn-principal-theorem/splitting-a-square-zero", name: "Splitting a square-zero extension", premises: ["separable-hochschild-vanishing", "artinian-semiprimitive-semisimple", "artinian-radical-nilpotent"], methods: ["radical-reduction"], idea: "$J(A)$ is nilpotent, so by induction on its nilpotency index one may assume $J(A)^{2} = 0$. Then A is an extension of the separable algebra $A/J$ by the bimodule J, classified by HH<sup>2</sup>(A/J, J) = 0, so it splits. Conjugacy follows in the same way from HH<sup>1</sup> = 0.", complexity: 3 },
+        { id: "wedderburn-principal-theorem/splitting-a-square-zero", name: "By splitting a square-zero extension", premises: ["separable-hochschild-vanishing", "artinian-semiprimitive-semisimple", "artinian-radical-nilpotent"], methods: ["radical-reduction"], idea: "$J(A)$ is nilpotent, so by induction on its nilpotency index one may assume $J(A)^{2} = 0$. Then A is an extension of the separable algebra $A/J$ by the bimodule J, classified by HH<sup>2</sup>(A/J, J) = 0, so it splits. Conjugacy follows in the same way from HH<sup>1</sup> = 0.", complexity: 3 },
       ],
       formula: String.raw`A = S \oplus J(A),\quad S \cong A/J(A)`,
       text: "Let A be a finite-dimensional algebra over a field such that A/J(A) is separable (always over a perfect field). Then A contains a subalgebra S mapping isomorphically onto A/J(A), so A = S ⊕ J(A) as vector spaces; any two such S are conjugate by a unit 1 + j with j ∈ J(A) (Malcev).",
@@ -803,7 +803,7 @@ window.AA_THEOREMS = {
       year: 1908, yearNote: "Malcev (1942) proved that the complements are conjugate.", people: ["joseph-wedderburn"] },
     { id: "gerstenhaber-rigidity", name: "Gerstenhaber's rigidity theorem", kind: "theorem", types: ["property"], importance: 2, statementComplexity: 4, subarea: "16S", field: [16], msc: ["16S", "16E"], msc5: "16S80",
       proofs: [
-        { id: "gerstenhaber-rigidity/removing-the-deformation-order", name: "Removing the deformation order by order", premises: ["hochschild-low-degrees"], idea: "If the deformation agrees with the product up to order $n - 1$, its n-th coefficient $\\mu_{n}$ is a Hochschild 2-cocycle; with HH<sup>2</sup> = 0 it is a coboundary $\\delta\\varphi$, and the change of variables $a \\mapsto a - t^{n}\\varphi(a)$ removes it. The infinite composition of these changes converges t-adically.", complexity: 3 },
+        { id: "gerstenhaber-rigidity/removing-the-deformation-order", name: "By removing the deformation order by order", premises: ["hochschild-low-degrees"], idea: "If the deformation agrees with the product up to order $n - 1$, its n-th coefficient $\\mu_{n}$ is a Hochschild 2-cocycle; with HH<sup>2</sup> = 0 it is a coboundary $\\delta\\varphi$, and the change of variables $a \\mapsto a - t^{n}\\varphi(a)$ removes it. The infinite composition of these changes converges t-adically.", complexity: 3 },
       ],
       formula: String.raw`HH^2(A, A) = 0 \;\Rightarrow\; A \text{ rigid}`,
       text: "If HH<sup>2</sup>(A, A) = 0, every formal deformation of the algebra A is trivial. The obstructions to extending a deformation from order n to order n + 1 lie in HH<sup>3</sup>(A, A).",
@@ -830,7 +830,7 @@ window.AA_THEOREMS = {
       year: 1955, people: ["maurice-auslander"] },
     { id: "rickard-derived-morita", name: "Rickard's Morita theorem for derived categories", kind: "theorem", types: ["characterization"], importance: 2, statementComplexity: 5, foundation: true, subarea: "16E", field: [16], msc: ["16E", "18G"], msc5: "16E35",
       proofs: [
-        { id: "rickard-derived-morita/tilting-complexes", name: "Tilting complexes", premises: ["morita-theorem", "ha:derived-category-triangulated"], idea: "A derived equivalence sends B to a tilting complex. Conversely Rickard builds a complex of bimodules from T and shows that the derived tensor product with it is an equivalence, as Morita's progenerator gives the tensor functor; the construction uses triangulated categories and homotopy limits outside these graphs.", complexity: 4 },
+        { id: "rickard-derived-morita/tilting-complexes", name: "Via tilting complexes", premises: ["morita-theorem", "ha:derived-category-triangulated"], idea: "A derived equivalence sends B to a tilting complex. Conversely Rickard builds a complex of bimodules from T and shows that the derived tensor product with it is an equivalence, as Morita's progenerator gives the tensor functor; the construction uses triangulated categories and homotopy limits outside these graphs.", complexity: 4 },
       ],
       formula: String.raw`D^b(A) \simeq D^b(B) \iff B \cong \operatorname{End}_{D^b(A)}(T)^{\mathrm{op}},\ T \text{ tilting complex}`,
       text: "Two rings A and B are derived equivalent exactly when B is the opposite endomorphism ring of a tilting complex T over A: a bounded complex of finitely generated projective modules without self-extensions in non-zero degrees that generates the perfect complexes. Derived equivalent algebras share centre, Hochschild cohomology and number of simple modules.",
@@ -890,7 +890,7 @@ window.AA_THEOREMS = {
       year: 1972, people: ["pierre-gabriel"] },
     { id: "positive-definite-graphs-ade", name: "Graphs with positive definite quadratic form", kind: "theorem", types: ["characterization", "classification"], importance: 2, statementComplexity: 3, subarea: "16G", field: [16, 5], msc: ["16G", "05C"], msc5: "16G20",
       proofs: [
-        { id: "positive-definite-graphs-ade/excluding-the-extended-dynkin", name: "Excluding the extended Dynkin graphs", premises: [], idea: "For each extended Dynkin graph $\\tilde{A}_{n}$, $\\tilde{D}_{n}$, $\\tilde{E}_{6,7,8}$ an explicit positive vector $\\delta$ has $q(\\delta) = 0$. A connected graph not of Dynkin type contains one of them as a subgraph, and q of the extension of $\\delta$ by zero is ≤ 0. For the Dynkin graphs positive definiteness is checked by completing squares or leading minors.", complexity: 2, fromDefinitions: true },
+        { id: "positive-definite-graphs-ade/excluding-the-extended-dynkin", name: "By excluding the extended Dynkin graphs", premises: [], idea: "For each extended Dynkin graph $\\tilde{A}_{n}$, $\\tilde{D}_{n}$, $\\tilde{E}_{6,7,8}$ an explicit positive vector $\\delta$ has $q(\\delta) = 0$. A connected graph not of Dynkin type contains one of them as a subgraph, and q of the extension of $\\delta$ by zero is ≤ 0. For the Dynkin graphs positive definiteness is checked by completing squares or leading minors.", complexity: 2, fromDefinitions: true },
       ],
       formula: String.raw`q_Q > 0 \iff Q \in \{ A_n, D_n, E_6, E_7, E_8 \}`,
       text: "The Tits form of a connected quiver is positive definite exactly when its underlying graph is a simply-laced Dynkin diagram A<sub>n</sub>, D<sub>n</sub>, E<sub>6</sub>, E<sub>7</sub> or E<sub>8</sub>; for the extended Dynkin diagrams it is positive semidefinite with a one-dimensional radical.",
@@ -918,7 +918,7 @@ window.AA_THEOREMS = {
       year: 1972, people: ["pierre-gabriel"] },
     { id: "kac-theorem", name: "Kac's theorem", kind: "theorem", types: ["correspondence", "uniqueness"], importance: 2, statementComplexity: 4, foundation: true, subarea: "16G", field: [16, 17], msc: ["16G", "17B"], msc5: "16G20",
       proofs: [
-        { id: "kac-theorem/counting-over-finite-fields", name: "Counting over finite fields", premises: ["reflection-functors", "lie:kac-moody-root-system"], idea: "Reflection functors reduce real roots to simple ones. For imaginary roots Kac counts absolutely indecomposable representations over finite fields, shows that their number is a polynomial in q independent of the orientation, and uses dimension estimates of algebraic varieties (Weil conjectures and invariant theory, outside these graphs).", complexity: 5 },
+        { id: "kac-theorem/counting-over-finite-fields", name: "By counting over finite fields", premises: ["reflection-functors", "lie:kac-moody-root-system"], idea: "Reflection functors reduce real roots to simple ones. For imaginary roots Kac counts absolutely indecomposable representations over finite fields, shows that their number is a polynomial in q independent of the orientation, and uses dimension estimates of algebraic varieties (Weil conjectures and invariant theory, outside these graphs).", complexity: 5 },
       ],
       formula: String.raw`\{ \underline{\dim}\, M : M \text{ indecomposable} \} = \Phi^+(Q)`,
       text: "For any quiver Q without loops, the dimension vectors of the indecomposable representations over an algebraically closed field are exactly the positive roots of the Kac–Moody algebra of the underlying graph; for a real root there is exactly one indecomposable, for an imaginary root infinitely many families.",
@@ -1002,7 +1002,7 @@ window.AA_THEOREMS = {
       year: 1953, people: ["beno-eckmann", "andreas-schopf"] },
     { id: "bass-papp", name: "Bass–Papp theorem", kind: "theorem", types: ["characterization"], importance: 2, statementComplexity: 3, subarea: "16D", field: [16], msc: ["16D", "16P"], msc5: "16D50",
       proofs: [
-        { id: "bass-papp/baer-s-criterion", name: "Baer's criterion and ascending chains", premises: ["baer-criterion", "injective-hull-existence"], idea: "If R is left noetherian, every left ideal is finitely generated, so a map from a left ideal into a direct sum of injectives lands in a finite subsum, which is injective; Baer's criterion gives the extension. Conversely, for a strictly ascending chain $I_{1} \\subset I_{2} \\subset \\ldots$ the direct sum of the injective hulls of $R/I_{k}$ receives a map from $\\bigcup I_{k}$ that does not extend to R.", complexity: 3 },
+        { id: "bass-papp/baer-s-criterion", name: "Via Baer's criterion and ascending chains", premises: ["baer-criterion", "injective-hull-existence"], idea: "If R is left noetherian, every left ideal is finitely generated, so a map from a left ideal into a direct sum of injectives lands in a finite subsum, which is injective; Baer's criterion gives the extension. Conversely, for a strictly ascending chain $I_{1} \\subset I_{2} \\subset \\ldots$ the direct sum of the injective hulls of $R/I_{k}$ receives a map from $\\bigcup I_{k}$ that does not extend to R.", complexity: 3 },
       ],
       formula: String.raw`R \text{ left noetherian} \iff \bigl(E_i \text{ injective} \Rightarrow \textstyle\bigoplus_i E_i \text{ injective}\bigr)`,
       text: "A ring R is left noetherian if and only if every direct sum of injective left R-modules is injective.",
@@ -1029,7 +1029,7 @@ window.AA_THEOREMS = {
       year: 1953, yearNote: "Dubnov and Ivanov proved the theorem earlier (1943); their work remained unnoticed.", people: ["masayoshi-nagata", "graham-higman"] },
     { id: "razmyslov-formanek-central-polynomials", name: "Existence of central polynomials", kind: "theorem", types: ["existence"], importance: 2, statementComplexity: 3, subarea: "16R", field: [16], msc: ["16R"], msc5: "16R30",
       proofs: [
-        { id: "razmyslov-formanek-central-polynomials/formanek-s-construction", name: "Formanek's construction", premises: [], idea: "Formanek takes the commutative polynomial $g(t_{1}, \\ldots, t_{n+1}) = \\Pi_{i=2}^{n} (t_{1} - t_{i})(t_{n+1} - t_{i})$ $\\Pi_{2{\\le}i<j{\\le}n} (t_{i} - t_{j})^{2}$ and forms the non-commutative polynomial $\\Sigma g_{\\nu}$ $x^{\\nu_{1}}$ $y_{1}$ $x^{\\nu_{2}} \\cdots y_{n}$ $x^{\\nu_{n+1}}$. Evaluating at a diagonal matrix x and matrix units $y_{j}$ shows that its values are scalar and not all zero.", complexity: 4, fromDefinitions: true },
+        { id: "razmyslov-formanek-central-polynomials/formanek-s-construction", name: "Via Formanek's construction", premises: [], idea: "Formanek takes the commutative polynomial $g(t_{1}, \\ldots, t_{n+1}) = \\Pi_{i=2}^{n} (t_{1} - t_{i})(t_{n+1} - t_{i})$ $\\Pi_{2{\\le}i<j{\\le}n} (t_{i} - t_{j})^{2}$ and forms the non-commutative polynomial $\\Sigma g_{\\nu}$ $x^{\\nu_{1}}$ $y_{1}$ $x^{\\nu_{2}} \\cdots y_{n}$ $x^{\\nu_{n+1}}$. Evaluating at a diagonal matrix x and matrix units $y_{j}$ shows that its values are scalar and not all zero.", complexity: 4, fromDefinitions: true },
       ],
       formula: String.raw`f(A_1, \dots, A_m) \in K \cdot I_n,\quad f \not\equiv 0 \text{ on } M_n(K)`,
       text: "For every n there is a central polynomial for the n × n matrices over any field K: a non-commutative polynomial whose values on M<sub>n</sub>(K) are scalar matrices and not all zero. Central polynomials show that every non-zero ideal of a prime PI ring meets its centre.",

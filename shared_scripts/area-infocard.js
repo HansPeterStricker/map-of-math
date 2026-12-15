@@ -253,24 +253,21 @@
       const S = SRC.sections(input), seeAlso = RF.groupsHtml(S.seeAlso, fold);
       return seeAlso ? section("See also", seeAlso, false, "ik-siehe", "see-also") : "";
     };
-    // the links to the reference works of COLLECTIONS.elsewhere for one place ("theorem" or "concept"), searched by name
-    // Each link leads to the page of the node itself when it is known (COLLECTION_DATA.wikipedia and COLLECTION_DATA.pages,
-    // written by make-collections.js from the work lists and graphs/web-pages/; todo B444.4), otherwise to the search. Under
-    // "References" (theorem, concept) ProofWiki comes in only with a page of its own, PlanetMath only with a page (its search shows
-    // only the start page, report of B444.3)
+    // the links to the reference works of COLLECTIONS.elsewhere for one place ("theorem" or "concept"): only to the page of the
+    // node itself (COLLECTION_DATA.wikipedia and COLLECTION_DATA.pages, written by make-collections.js from the work lists and
+    // graphs/web-pages/; todo B444.4), a work without such a page is left out, no search (todo B1306, S572; user, 15 December
+    // 2026: "entweder konkreter Link oder gar nicht - kein Search")
     const pageOf = (id, key) => { const D = window.COLLECTION_DATA || {}; return key ? (id === "wikipedia" ? (D.wikipedia || {})[key] : ((D.pages || {})[id] || {})[key]) : null; };
     // The citations (RF.citeSite, todo B639) of the reference works for one place: "theorem" and "concept" the works of the
     // group "Encyclopedias" of "See also" (todo B607.6; the section "Formalizations" of a proof is gone, todo B540.7, E9); null (methods, theories,
-    // programs) only their own Wikipedia article, no search (todo B444.6). The tooltip says where the link leads, the page of
-    // the node or a search (todo B514).
-    const NO_SEARCH = new Set(["planetmath"]);
+    // programs) only their own Wikipedia article (todo B444.6).
     const siteEntries = (name, place, key) => {
       const plain = String(name || "").replace(/<[^>]*>/g, "").trim();
       const all = ((window.COLLECTIONS || {}).elsewhere || []).filter((w) => w.url);
       if (!plain) return [];
       if (!place) { const u = pageOf("wikipedia", key), w = all.find((x) => x.id === "wikipedia"); return u && w ? [RF.citeSite(w, plain, u)] : []; }
       const W = all.filter((w) => (w.for || []).includes(place) || (w.id === "proofwiki" && pageOf(w.id, key)));
-      return W.map((w) => { const own = pageOf(w.id, key); return !own && NO_SEARCH.has(w.id) ? null : RF.citeSite(w, plain, own); }).filter(Boolean);
+      return W.map((w) => { const own = pageOf(w.id, key); return own ? RF.citeSite(w, plain, own) : null; }).filter(Boolean);
     };
     // a number in the text with singular and plural (todo B205: "Used in proofs of 6 statements", "1 statement")
     const count = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
@@ -278,7 +275,11 @@
     const aliasRow = (e) => { const A = [].concat(e.aliases || []).filter(Boolean); return A.length ? `<div class="ik-meta ik-alias">Also known as: ${A.map((a) => esc(a)).join(" · ")}</div>` : ""; };
     // the lines of the persons (credits above; at an analogy textCredits) as grey lines
     const lineHtml = (L) => L.map((c) => `<div class="ik-meta ik-urheber">${esc(c.label)}${c.text ? " " + esc(c.text) : ""}</div>`).join("");
-    const creditRows = (e, type) => lineHtml(credits(e, type));
+    // the lines of the persons, then the line of the extra information of the tooltip with links into the card (todo B1291;
+    // user, 15 December 2026: "die Infoangaben im Tooltip der WeltKarte auf die Infokarte verlinken, so dass die entsprechenden
+    // Links in der Infokarte sichtbar sind", "wie empfohlen"): the same line, drawn by AREA_EXTRAS.lineHtml (R3)
+    const extrasRow = (e, type) => (window.AREA_EXTRAS && CARD && CARD.key ? window.AREA_EXTRAS.lineHtml(CARD.key, e, type, { links: true }) : "");
+    const creditRows = (e, type) => lineHtml(credits(e, type)) + extrasRow(e, type);
     // Every folded section has a key (data-sec): the parameter id, else its title without digits, HTML and spaces at the ends
     // (not the class: "ik-folgen" stands on several sections). Drawn open as CARD.open says for its key, else as by default
     // (todo B255).
@@ -470,14 +471,10 @@
           // origin by its colour, without letters (todo B559.27; user, 24 November 2026: "A B BP sind als kürzel nicht bekannt!
           // Besser die farben rot gelb blau und später grün"; since todo B987 the sign instead of a bar, AREA_INFOCARD_PROOF.nameSign)
           const st = window.AREA_INFOCARD_PROOF.graphStatus(AD, key, j, recs(j));
-          // a proof proved along the way in the text of another proof P of a theorem T (todo B682; user, 24 November 2026: "In
-          // der Infokarte wird der Beweis angezeigt durch in Doppelpunkt, gefolgt von vollem Beweis"): "In: ‹T›, ‹P›" in place
-          // of its own name (which stays in the tooltip), as plain text: a click on it unfolds this proof in the same card like a
-          // click on any other proof, with its own graph (todo B1059; user, 8 December 2026, S453: "Klick auf den In: Beweis soll
-          // nicht den anderen Satz und Beweis öffnen, sondern in derselben Infokarte aufklappen")
-          const co = AD.coProvedIn(key, j), coT = co && lookup(co.theorem);
-          const label = coT ? `<span class="ik-in" title="${esc(String(q.name || "Standard proof").replace(/<[^>]+>/g, ""))}: proved in the text of this proof">In: ${richHtml(nameOf(node(co.theorem)))}, ${richHtml(proofLabel(coT.e, co.proof))}</span>` : null;
-          return `<li${shownRec(j) != null ? ' class="an"' : ""}><details class="ik-beweis" data-sec="proof${j}"${isOpen(`proof${j}`, onMapOf(j)) ? " open" : ""}><summary><span class="ik-beweiszeile">${proofNameHtml((label || richHtml(q.name || "Standard proof")) + window.AREA_INFOCARD_PROOF.nameSign(key, j, recs(j), st) + (!additional && window.PROOF_VERSIONS ? window.PROOF_VERSIONS.html(key, j, esc) : ""))}${diff}</span>` +
+          // a proof proved along the way in the text of another proof P has its own name here as in the proof window and the
+          // context menu; the text read, shared with P, is its reference (todo B1294, S563; user, 15 December 2026: "Der Zusatz
+          // In: Prime number theorem kann eigentlich fehlen, die gemeinsame Referenz genügt"; replaces "In: ‹T›, ‹P›" of B682)
+          return `<li${shownRec(j) != null ? ' class="an"' : ""}><details class="ik-beweis" data-sec="proof${j}"${isOpen(`proof${j}`, onMapOf(j)) ? " open" : ""}><summary><span class="ik-beweiszeile">${proofNameHtml(window.AREA_INFOCARD_REFS.glue(richHtml(q.name || "Standard proof"), window.AREA_INFOCARD_PROOF.nameSign(key, j, recs(j), st) + (!additional && window.PROOF_VERSIONS ? window.PROOF_VERSIONS.html(key, j, esc) : "")))}${diff}</span>` +
             (by ? `<span class="ik-beweismeta">${esc(by)}</span>` : "") + `</summary>` +
             // the original papers, the reconstruction shown and the formalization (area-infocard-proof.js)
             PROOF_BLOCK.proofBody(key, e, q, j, recs(j), { pre: L.pre, originals: (q.originalPaper || []).map((x) => RF.citeOriginal(x, window.JOURNAL_ABBREVIATIONS || {})),
@@ -632,6 +629,20 @@
     // the one transition of the open sections (todo B255): called only from the event toggle of the card; changes only
     // CARD.open and draws nothing; a proof opened sets exactly one proof open (todo B941)
     function setSectionOpen(id, open) { if (CARD) { if (!CARD.open) CARD.open = {}; if (open && isProofKey(id)) oneProof(CARD.open, id); CARD.open[id] = !!open; } }
+    // an item of the line of the extra information (todo B1291, decisions 1 a, 2 a, 3 a): its section opened, the card drawn,
+    // the section (at "See also" the group) moved to the top below the head of the card and lit for about 1.5 s
+    function jumpTo(sec, group) {
+      if (!CARD) return;
+      setSectionOpen(sec, true);
+      renderCard();
+      const el = card.querySelector(`[data-sec="${group || sec}"]`);
+      if (!el) return;
+      const head = card.querySelector(".ik-kopf"), r = el.getBoundingClientRect(), c = card.getBoundingClientRect();
+      // through holdScroll, whose empty block at the end lets a section near the end come up to the head as well
+      holdScroll(Math.max(0, card.scrollTop + r.top - c.top - (head ? head.offsetHeight : 0) - 4));
+      el.classList.add("ik-sprung");
+      setTimeout(() => el.classList.remove("ik-sprung"), 1500);
+    }
     function beforeToggle(ev) {
       const s = ev.target.closest("summary"), d = s && s.parentNode;
       if (!d || d.tagName !== "DETAILS" || !d.open) return;
@@ -674,6 +685,8 @@
       const id = `${k}|${CARD.target.key}|${CARD.dir}`, same = !card.hidden && drawn === id;
       const scroll = same ? held : 0;
       card.innerHTML = html;
+      // an item of the line of the extra information whose section the card does not have stays text (todo B1291)
+      card.querySelectorAll("a[data-jump]").forEach((x) => { if (!card.querySelector(`[data-sec="${x.dataset.jump}"]`)) { const t = document.createElement("span"); t.innerHTML = x.innerHTML; x.replaceWith(t); } });
       if (pendingDetails?.card === CARD) {
         const status = document.createElement("p");
         status.setAttribute("role", "status");
@@ -761,6 +774,8 @@
       beforeToggle(ev);
       // a name of a target (group G1): its context menu, the card stays (todo B1132, STYLEGUIDE.md H2; user, 10 December 2026:
       // "Links auf Entitäten in Infokarte in Kontextmenü verstecken (rechte Maustaste), um Rabbitholes zu vermeiden")
+      const jx = ev.target.closest("a[data-jump]");
+      if (jx) { ev.preventDefault(); jumpTo(jx.dataset.jump, jx.dataset.jumpGroup); return; }
       const a = ev.target.closest("a[data-key]");
       if (a) {
         ev.preventDefault();
@@ -797,7 +812,7 @@
         if (t && !sameTarget(t, CARD.target)) (additional ? openTarget : returnTo)(t, { from: "tab", tabs: CARD.tabs });
         return;
       }
-      if (ev.target.closest(".ik-lean-knopf") && CARD) { ev.preventDefault(); setLean(CARD.lean != null ? null : 0); return; }
+      if (ev.target.closest(".ik-lean-knopf") && CARD) { ev.preventDefault(); if (CARD.lean == null && LEANW) LEANW.proofOff(); setLean(CARD.lean != null ? null : 0); return; }
       // the link "⊢ Proof" of a formalized proof in Mathlib (todo B1175; user, 12 December 2026: "Am Formalized proof soll ein
       // eigener Link + Panel hängen"): the Lean card at the tab of its declaration, with "Show proof" on
       const lp = ev.target.closest(".ik-lean-beweis");

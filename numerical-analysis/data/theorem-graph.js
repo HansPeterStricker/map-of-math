@@ -94,7 +94,7 @@ window.NUM_THEOREMS = {
       year: 1961, people: ["james-h-wilkinson"] },
     { id: "summation-error", name: "Error of recursive summation and inner products", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 2, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G50",
       proofs: [
-        { id: "summation-error/rounding-errors-as-relative", name: "Rounding errors as relative perturbations of the data", premises: ["rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "Each addition and multiplication contributes a factor $(1 + \\delta)$ by the rounding model; the term $x_{i}y_{i}$ passes through at most n operations, and the lemma on products of rounding factors collects them into $1 + \\theta_{i}$.", complexity: 2 },
+        { id: "summation-error/rounding-errors-as-relative", name: "Via rounding errors as relative perturbations of the data", premises: ["rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "Each addition and multiplication contributes a factor $(1 + \\delta)$ by the rounding model; the term $x_{i}y_{i}$ passes through at most n operations, and the lemma on products of rounding factors collects them into $1 + \\theta_{i}$.", complexity: 2 },
       ],
       formula: String.raw`\operatorname{fl}\Big(\sum_{i=1}^n x_i y_i\Big) = \sum_{i=1}^n x_i y_i (1 + \theta_i),\quad |\theta_i| \le \gamma_n`,
       text: "Recursive summation and the inner product of two vectors of length n are backward stable: the computed value is the exact sum of the terms each perturbed by a relative amount at most γ<sub>n</sub> ≈ nu.",
@@ -103,7 +103,7 @@ window.NUM_THEOREMS = {
       year: 1963, people: ["james-h-wilkinson"] },
     { id: "horner-backward-stable", name: "Backward stability of Horner's method", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G50",
       proofs: [
-        { id: "horner-backward-stable/perturbing-the-coefficients", name: "Perturbing the coefficients", premises: ["rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "The nested evaluation $q_{i} = x$ $q_{i+1} + a_{i}$ rounds one multiplication and one addition per step; the coefficient $a_{i}$ passes through at most 2n rounded operations, collected by the lemma on products of rounding factors.", complexity: 2 },
+        { id: "horner-backward-stable/perturbing-the-coefficients", name: "By perturbing the coefficients", premises: ["rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "The nested evaluation $q_{i} = x$ $q_{i+1} + a_{i}$ rounds one multiplication and one addition per step; the coefficient $a_{i}$ passes through at most 2n rounded operations, collected by the lemma on products of rounding factors.", complexity: 2 },
       ],
       formula: String.raw`\hat p(x) = \sum_{i=0}^{n} a_i (1 + \theta_{2i}) x^i,\quad |\theta_{2i}| \le \gamma_{2n}`,
       text: "Horner's scheme for evaluating a polynomial of degree n computes the exact value of a polynomial whose coefficients are perturbed by relative amounts at most γ<sub>2n</sub>.",
@@ -150,7 +150,7 @@ window.NUM_THEOREMS = {
       year: 1687, people: ["isaac-newton"] },
     { id: "interpolation-error", name: "Error formula of polynomial interpolation", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65, 41], msc: ["65D", "41A"], msc5: "65D05",
       proofs: [
-        { id: "interpolation-error/rolle-s-theorem-applied-n-1", name: "Rolle's theorem applied n + 1 times", premises: ["interpolation-existence-uniqueness", "ana:rolle-theorem"], idea: "For x not a node, choose c so that $g = f - p - c$ $\\prod (\\cdot - x_{i})$ vanishes at x. Then g has $n + 2$ zeros, and by Rolle's theorem $g^{(n+1)} = f^{(n+1)} - c (n + 1)!$ has a zero $\\xi$.", complexity: 2 },
+        { id: "interpolation-error/rolle-s-theorem-applied-n-1", name: "Via Rolle's theorem applied n + 1 times", premises: ["interpolation-existence-uniqueness", "ana:rolle-theorem"], idea: "For x not a node, choose c so that $g = f - p - c$ $\\prod (\\cdot - x_{i})$ vanishes at x. Then g has $n + 2$ zeros, and by Rolle's theorem $g^{(n+1)} = f^{(n+1)} - c (n + 1)!$ has a zero $\\xi$.", complexity: 2 },
       ],
       formula: String.raw`f(x) - p(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \prod_{i=0}^{n} (x - x_i)`,
       text: "If f is n + 1 times differentiable on an interval containing the nodes and x, the interpolation error at x has this form for some ξ in the interval.",
@@ -213,7 +213,7 @@ window.NUM_THEOREMS = {
       year: 1914, people: ["georg-faber"] },
     { id: "chebyshev-interpolation-convergence", name: "Convergence of Chebyshev interpolation", kind: "theorem", types: ["asymptotics"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D05",
       proofs: [
-        { id: "chebyshev-interpolation-convergence/lebesgue-s-inequality", name: "Lebesgue's inequality with Jackson's bound", premises: ["lebesgue-inequality", "lebesgue-constant-growth", "apt:jackson-theorem"], idea: "Lebesgue's inequality bounds the error by $(1 + \\Lambda_{n})$ times the best approximation error; $\\Lambda_{n} = O(\\log n)$ for Chebyshev nodes and the best approximation error is $O(1/n)$ by Jackson's theorem.", complexity: 2 },
+        { id: "chebyshev-interpolation-convergence/lebesgue-s-inequality", name: "Via Lebesgue's inequality with Jackson's bound", premises: ["lebesgue-inequality", "lebesgue-constant-growth", "apt:jackson-theorem"], idea: "Lebesgue's inequality bounds the error by $(1 + \\Lambda_{n})$ times the best approximation error; $\\Lambda_{n} = O(\\log n)$ for Chebyshev nodes and the best approximation error is $O(1/n)$ by Jackson's theorem.", complexity: 2 },
       ],
       formula: String.raw`\|f - I_n f\|_\infty = O\Big(\frac{\log n}{n}\Big)`,
       text: "For a Lipschitz continuous function on [−1, 1], the interpolants at the Chebyshev nodes converge uniformly, with error O(log n / n); for analytic functions the convergence is geometric.",
@@ -258,7 +258,7 @@ window.NUM_THEOREMS = {
       year: 1968, yearNote: "Garrett Birkhoff and de Boor (1964) gave earlier bounds.", people: ["charles-a-hall"] },
     { id: "b-spline-basis", name: "B-splines form a basis", kind: "theorem", types: ["structure"], importance: 2, statementComplexity: 3, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D07",
       proofs: [
-        { id: "b-spline-basis/counting-dimensions-and-linear", name: "Counting dimensions and linear independence", premises: ["la:rank-nullity"], methods: ["la:dimension-count"], idea: "The dimension of the spline space is the number of polynomial coefficients minus the number of independent smoothness conditions; the B-splines lie in it, and they are linearly independent because dual functionals (de Boor–Fix) or Marsden's identity recover each coefficient.", complexity: 2 },
+        { id: "b-spline-basis/counting-dimensions-and-linear", name: "By counting dimensions and linear independence", premises: ["la:rank-nullity"], methods: ["la:dimension-count"], idea: "The dimension of the spline space is the number of polynomial coefficients minus the number of independent smoothness conditions; the B-splines lie in it, and they are linearly independent because dual functionals (de Boor–Fix) or Marsden's identity recover each coefficient.", complexity: 2 },
       ],
       formula: String.raw`S_{k,t} = \operatorname{span}\{B_{1,k}, \dots, B_{n,k}\},\quad \dim S_{k,t} = n`,
       text: "For a knot sequence t with given multiplicities, the B-splines of order k form a basis of the space of splines of order k with the corresponding smoothness at the knots.",
@@ -278,7 +278,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65D Quadrature
     { id: "interpolatory-quadrature-exactness", name: "Interpolatory quadrature rules", kind: "theorem", types: ["characterization"], importance: 1, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D32",
       proofs: [
-        { id: "interpolatory-quadrature-exactness/integrating-the-interpolant", name: "Integrating the interpolant", premises: ["interpolation-existence-uniqueness"], idea: "A polynomial of degree at most n equals its interpolant $\\Sigma p(x_{i})$ $\\ell_{i}$, so integrating gives $\\Sigma w_{i}$ $p(x_{i})$; conversely apply the rule to $\\ell_{i}$. For even n the rule is exact for the odd function $(x - (a + b)/2)^{n+1}$.", complexity: 1 },
+        { id: "interpolatory-quadrature-exactness/integrating-the-interpolant", name: "By integrating the interpolant", premises: ["interpolation-existence-uniqueness"], idea: "A polynomial of degree at most n equals its interpolant $\\Sigma p(x_{i})$ $\\ell_{i}$, so integrating gives $\\Sigma w_{i}$ $p(x_{i})$; conversely apply the rule to $\\ell_{i}$. For even n the rule is exact for the odd function $(x - (a + b)/2)^{n+1}$.", complexity: 1 },
       ],
       formula: String.raw`w_i = \int_a^b \ell_i\, w \iff Q(p) = \int_a^b p\, w \quad (\deg p \le n)`,
       text: "A quadrature rule with n + 1 distinct nodes has degree of exactness at least n exactly when its weights are the integrals of the Lagrange basis polynomials; Newton–Cotes rules are of this kind, and for even n they are exact to degree n + 1 by symmetry.",
@@ -317,7 +317,7 @@ window.NUM_THEOREMS = {
       year: 1955, yearNote: "Richardson (1911) introduced extrapolation.", people: ["werner-romberg"] },
     { id: "trapezoidal-periodic", name: "Exponential accuracy of the trapezoidal rule for periodic functions", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D32",
       proofs: [
-        { id: "trapezoidal-periodic/aliasing-of-fourier", name: "Aliasing of Fourier coefficients", premises: ["ana:poisson-summation", "ana:cauchy-integral-theorem"], methods: ["ana:fourier-method", "ana:contour-integration"], idea: "The trapezoidal rule integrates $e^{ikx}$ exactly unless N divides k, so its error is $2\\pi$ times the sum of the Fourier coefficients f̂(jN), $j \\ne 0$ (Poisson summation). Shifting the contour of the coefficient integral to $\\operatorname{Im} z = \\pm\\alpha$ gives $|\\hat{f}(k)| \\le M$ $e^{-\\alpha|k|}$.", complexity: 2 },
+        { id: "trapezoidal-periodic/aliasing-of-fourier", name: "Via aliasing of Fourier coefficients", premises: ["ana:poisson-summation", "ana:cauchy-integral-theorem"], methods: ["ana:fourier-method", "ana:contour-integration"], idea: "The trapezoidal rule integrates $e^{ikx}$ exactly unless N divides k, so its error is $2\\pi$ times the sum of the Fourier coefficients f̂(jN), $j \\ne 0$ (Poisson summation). Shifting the contour of the coefficient integral to $\\operatorname{Im} z = \\pm\\alpha$ gives $|\\hat{f}(k)| \\le M$ $e^{-\\alpha|k|}$.", complexity: 2 },
       ],
       formula: String.raw`\Big|T_N(f) - \int_0^{2\pi} f\Big| \le \frac{4\pi M}{e^{\alpha N} - 1}`,
       text: "If f is 2π-periodic and analytic with |f| ≤ M in the strip |Im z| < α, the trapezoidal rule with N points has error at most 4πM/(e<sup>αN</sup> − 1).",
@@ -373,7 +373,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65B Acceleration
     { id: "aitken-acceleration", name: "Acceleration by Aitken's Δ² process", kind: "theorem", types: ["asymptotics"], importance: 2, statementComplexity: 2, subarea: "65B", field: [65], msc: ["65B"], msc5: "65B05",
       proofs: [
-        { id: "aitken-acceleration/expanding-the-error-ratio", name: "Expanding the error ratio", premises: ["ana:limit-laws"], idea: "Write $e_{n+1} = (\\lambda + \\delta_{n})$ $e_{n}$ with $\\delta_{n} \\to 0$, insert into the formula of $\\hat{x}_{n}$ and simplify: $\\hat{x}_{n} - x = e_{n} \\cdot o(1)/(\\lambda - 1)^{2} + o(1)$, with the limit laws.", complexity: 2 },
+        { id: "aitken-acceleration/expanding-the-error-ratio", name: "By expanding the error ratio", premises: ["ana:limit-laws"], idea: "Write $e_{n+1} = (\\lambda + \\delta_{n})$ $e_{n}$ with $\\delta_{n} \\to 0$, insert into the formula of $\\hat{x}_{n}$ and simplify: $\\hat{x}_{n} - x = e_{n} \\cdot o(1)/(\\lambda - 1)^{2} + o(1)$, with the limit laws.", complexity: 2 },
       ],
       formula: String.raw`\frac{\hat x_n - x}{x_n - x} \to 0`,
       text: "If x<sub>n</sub> → x linearly, with (x<sub>n+1</sub> − x)/(x<sub>n</sub> − x) → λ and |λ| < 1, λ ≠ 0, then Aitken's sequence x̂<sub>n</sub> converges to x faster than x<sub>n</sub>.",
@@ -393,7 +393,7 @@ window.NUM_THEOREMS = {
       year: 1817, people: ["bernard-bolzano"] },
     { id: "fixed-point-iteration-convergence", name: "Local convergence of fixed-point iteration", kind: "theorem", types: ["asymptotics", "estimate"], importance: 2, statementComplexity: 2, subarea: "65H", field: [65], msc: ["65H"], msc5: "65H10",
       proofs: [
-        { id: "fixed-point-iteration-convergence/a-contraction-near-the-fixed", name: "Via A contraction near the fixed point", premises: ["top:banach-fixed-point", "ana:mean-value-theorem"], idea: "By continuity $|g'| \\le q < 1$ on an interval around x*; there g is a contraction mapping the interval into itself by the mean value theorem, and the Banach fixed-point theorem applies.", complexity: 2 },
+        { id: "fixed-point-iteration-convergence/a-contraction-near-the-fixed", name: "Via a contraction near the fixed point", premises: ["top:banach-fixed-point", "ana:mean-value-theorem"], idea: "By continuity $|g'| \\le q < 1$ on an interval around x*; there g is a contraction mapping the interval into itself by the mean value theorem, and the Banach fixed-point theorem applies.", complexity: 2 },
       ],
       formula: String.raw`|g'(x^*)| < 1 \;\Rightarrow\; x_k \to x^*,\quad |x_{k+1} - x^*| \le q\, |x_k - x^*|`,
       text: "If g is continuously differentiable with fixed point x* and |g′(x*)| < 1 (in several variables: a norm of the Jacobian below 1), fixed-point iteration converges linearly to x* from every starting point close enough to x*.",
@@ -422,7 +422,7 @@ window.NUM_THEOREMS = {
       year: "1916/1948", yearNote: "Fine (1916); Ostrowski; Kantorovich (1948).", people: ["henry-burchard-fine"] },
     { id: "newton-kantorovich", name: "Newton–Kantorovich theorem", kind: "theorem", types: ["existence", "uniqueness", "estimate"], importance: 2, statementComplexity: 3, subarea: "65H", field: [65, 47], msc: ["65H", "47J"], msc5: "65H10",
       proofs: [
-        { id: "newton-kantorovich/majorizing-sequence", name: "Majorizing sequence", premises: ["fa:neumann-series", "ana:fundamental-theorem-of-calculus", "top:rn-complete"], methods: ["num:newton-iteration"], idea: "Compare the Newton steps with Newton's method for the scalar quadratic $t \\mapsto \\beta\\gamma$ $t^{2}/2 - t + \\eta$, whose iterates increase monotonically to its smallest root: by induction, the Neumann series and the integral form of the remainder, each step of $x_{k}$ is at most the corresponding scalar step. So the iterates form a Cauchy sequence, and completeness gives the limit.", complexity: 3 },
+        { id: "newton-kantorovich/majorizing-sequence", name: "Via majorizing sequence", premises: ["fa:neumann-series", "ana:fundamental-theorem-of-calculus", "top:rn-complete"], methods: ["num:newton-iteration"], idea: "Compare the Newton steps with Newton's method for the scalar quadratic $t \\mapsto \\beta\\gamma$ $t^{2}/2 - t + \\eta$, whose iterates increase monotonically to its smallest root: by induction, the Neumann series and the integral form of the remainder, each step of $x_{k}$ is at most the corresponding scalar step. So the iterates form a Cauchy sequence, and completeness gives the limit.", complexity: 3 },
       ],
       formula: String.raw`h = \beta \gamma \eta \le \tfrac12 \;\Rightarrow\; x_k \to x^*,\quad \|x^* - x_0\| \le \frac{1 - \sqrt{1 - 2h}}{\beta\gamma}`,
       text: "Let F be differentiable on a convex set with γ-Lipschitz Jacobian, F′(x<sub>0</sub>) invertible with ‖F′(x<sub>0</sub>)<sup>−1</sup>‖ ≤ β and first Newton step of length at most η. If βγη ≤ ½, the Newton iterates from x<sub>0</sub> stay in a ball around x<sub>0</sub>, converge to a zero x* there, and the zero is unique in a larger ball. The hypotheses concern only the starting point.",
@@ -451,7 +451,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65F Direct methods
     { id: "plu-existence", name: "LU decomposition with partial pivoting", kind: "theorem", types: ["existence", "estimate"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F05",
       proofs: [
-        { id: "plu-existence/a-non-zero-pivot-always-exists", name: "Via A non-zero pivot always exists", premises: ["la:determinant-multiplicative"], methods: ["la:row-reduction"], idea: "After $k - 1$ steps the remaining submatrix is invertible because the determinant of the transformed matrix equals $\\pm\\det A \\ne 0$ times the product of the earlier pivots; so its first column has a non-zero entry, the largest of which is chosen as pivot.", complexity: 1 },
+        { id: "plu-existence/a-non-zero-pivot-always-exists", name: "Via a non-zero pivot always exists", premises: ["la:determinant-multiplicative"], methods: ["la:row-reduction"], idea: "After $k - 1$ steps the remaining submatrix is invertible because the determinant of the transformed matrix equals $\\pm\\det A \\ne 0$ times the product of the earlier pivots; so its first column has a non-zero entry, the largest of which is chosen as pivot.", complexity: 1 },
       ],
       formula: String.raw`PA = LU,\quad |l_{ij}| \le 1`,
       text: "For every invertible matrix A Gaussian elimination with partial pivoting runs to the end and gives PA = LU with a permutation matrix P, unit lower triangular L with entries of absolute value at most 1, and invertible U.",
@@ -478,7 +478,7 @@ window.NUM_THEOREMS = {
       year: 1961, people: ["james-h-wilkinson"] },
     { id: "triangular-solve-backward-stable", name: "Backward stability of triangular solves", kind: "theorem", types: ["estimate"], importance: 1, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F05",
       proofs: [
-        { id: "triangular-solve-backward-stable/perturbing-the-matrix-entries", name: "Perturbing the matrix entries", premises: ["rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "Each component $x_{i} = (b_{i} - \\Sigma t_{ij}x_{j})/t_{ii}$ is an inner product followed by a division; its rounding errors are attributed to the entries $t_{ij}$ with the lemma on products of rounding factors.", complexity: 2 },
+        { id: "triangular-solve-backward-stable/perturbing-the-matrix-entries", name: "By perturbing the matrix entries", premises: ["rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "Each component $x_{i} = (b_{i} - \\Sigma t_{ij}x_{j})/t_{ii}$ is an inner product followed by a division; its rounding errors are attributed to the entries $t_{ij}$ with the lemma on products of rounding factors.", complexity: 2 },
       ],
       formula: String.raw`(T + \Delta T)\, \hat x = b,\quad |\Delta T| \le \gamma_n |T|`,
       text: "Forward and back substitution with a triangular matrix T are backward stable: the computed solution solves a system whose matrix is perturbed entrywise by a relative amount at most γ<sub>n</sub>.",
@@ -487,7 +487,7 @@ window.NUM_THEOREMS = {
       year: 1961, people: ["james-h-wilkinson"] },
     { id: "gepp-backward-stability", name: "Backward stability of Gaussian elimination with partial pivoting", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F05",
       proofs: [
-        { id: "gepp-backward-stability/combining-the-factorization", name: "Combining the factorization and the two triangular solves", premises: ["lu-backward-error", "triangular-solve-backward-stable", "pivoting-growth-bound"], methods: ["num:backward-error-analysis"], idea: "Combine the backward errors of the factorization and of the two triangular solves: $(\\hat{L} + {\\Delta}L)(\\hat{U} + {\\Delta}U) = A + {\\Delta}A + {\\Delta}L$ $\\hat{U} + \\hat{L}$ ${\\Delta}U + {\\Delta}L$ ${\\Delta}U$; with $|l_{ij}| \\le 1$ and $|u_{ij}| \\le \\rho_{n} \\max |a_{ij}|$ every term is bounded by a multiple of $\\rho_{n}$ u.", complexity: 3 },
+        { id: "gepp-backward-stability/combining-the-factorization", name: "By combining the factorization and the two triangular solves", premises: ["lu-backward-error", "triangular-solve-backward-stable", "pivoting-growth-bound"], methods: ["num:backward-error-analysis"], idea: "Combine the backward errors of the factorization and of the two triangular solves: $(\\hat{L} + {\\Delta}L)(\\hat{U} + {\\Delta}U) = A + {\\Delta}A + {\\Delta}L$ $\\hat{U} + \\hat{L}$ ${\\Delta}U + {\\Delta}L$ ${\\Delta}U$; with $|l_{ij}| \\le 1$ and $|u_{ij}| \\le \\rho_{n} \\max |a_{ij}|$ every term is bounded by a multiple of $\\rho_{n}$ u.", complexity: 3 },
       ],
       formula: String.raw`(A + \Delta A)\, \hat x = b,\quad \frac{\|\Delta A\|_\infty}{\|A\|_\infty} \le 3 n^3 \rho_n\, u + O(u^2)`,
       text: "Solving Ax = b by Gaussian elimination with partial pivoting gives the exact solution of a system whose matrix is perturbed by a relative amount bounded by a modest multiple of n<sup>3</sup> ρ<sub>n</sub> u. It is backward stable whenever the growth factor is small.",
@@ -557,7 +557,7 @@ window.NUM_THEOREMS = {
       year: 1948, yearNote: "Von Neumann and Goldstine (1947) gave an earlier error analysis.", people: ["alan-turing"] },
     { id: "distance-to-singularity", name: "Condition number and distance to singularity", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65, 15], msc: ["65F", "15A"], msc5: "65F35",
       proofs: [
-        { id: "distance-to-singularity/truncating-the-singular-value", name: "Truncating the singular value decomposition", premises: ["la:singular-value-decomposition"], methods: ["la:normal-form-method"], idea: "With the singular value decomposition $A = U{\\Sigma}V^{T}$, removing the smallest singular value $\\sigma_{n}$ gives a singular matrix at distance $\\sigma_{n} = 1/\\|A^{-1}\\|_{2}$. Conversely, if $A + {\\Delta}A$ is singular, $(A + {\\Delta}A)x = 0$ for a unit vector x and ‖ΔA‖ ≥ ‖Ax‖ ≥ σ<sub>n</sub>.", complexity: 2 },
+        { id: "distance-to-singularity/truncating-the-singular-value", name: "By truncating the singular value decomposition", premises: ["la:singular-value-decomposition"], methods: ["la:normal-form-method"], idea: "With the singular value decomposition $A = U{\\Sigma}V^{T}$, removing the smallest singular value $\\sigma_{n}$ gives a singular matrix at distance $\\sigma_{n} = 1/\\|A^{-1}\\|_{2}$. Conversely, if $A + {\\Delta}A$ is singular, $(A + {\\Delta}A)x = 0$ for a unit vector x and ‖ΔA‖ ≥ ‖Ax‖ ≥ σ<sub>n</sub>.", complexity: 2 },
       ],
       formula: String.raw`\min\Big\{ \frac{\|\Delta A\|_2}{\|A\|_2} : A + \Delta A \text{ singular} \Big\} = \frac{1}{\kappa_2(A)}`,
       text: "The relative distance of an invertible matrix to the nearest singular matrix in the 2-norm is the reciprocal of its condition number (Gastinel–Kahan theorem).",
@@ -743,7 +743,7 @@ window.NUM_THEOREMS = {
       year: 1805, yearNote: "Clairaut (1754) and Lagrange (1759) used discrete Fourier sums earlier.", people: ["carl-friedrich-gauss"] },
     { id: "danielson-lanczos-lemma", name: "Danielson–Lanczos lemma", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65T", field: [65], msc: ["65T"], msc5: "65T50",
       proofs: [
-        { id: "danielson-lanczos-lemma/splitting-the-sum-into-even", name: "Splitting the sum into even and odd indices", premises: [], idea: "Split the defining sum by the parity of j and use $\\omega_{n}^{2} = \\omega_{n/2}$; the transforms of length $n/2$ are periodic in k with period $n/2$.", complexity: 1, fromDefinitions: true },
+        { id: "danielson-lanczos-lemma/splitting-the-sum-into-even", name: "By splitting the sum into even and odd indices", premises: [], idea: "Split the defining sum by the parity of j and use $\\omega_{n}^{2} = \\omega_{n/2}$; the transforms of length $n/2$ are periodic in k with period $n/2$.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`\hat x_k = \sum_{j} x_{2j}\, \omega_{n/2}^{jk} + \omega_n^{k} \sum_{j} x_{2j+1}\, \omega_{n/2}^{jk}`,
       text: "For even n, the discrete Fourier transform of length n is obtained from the transforms of length n/2 of the even- and odd-indexed entries with n further multiplications by powers of ω<sub>n</sub> (twiddle factors).",
@@ -820,7 +820,7 @@ window.NUM_THEOREMS = {
       year: 1963, yearNote: "Merson (1957) used rooted trees earlier.", people: ["john-c-butcher"] },
     { id: "classical-rk4", name: "The classical Runge–Kutta method has order 4", kind: "theorem", types: ["property", "asymptotics"], importance: 3, statementComplexity: 2, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L06",
       proofs: [
-        { id: "classical-rk4/checking-the-eight-order", name: "Checking the eight order conditions", methods: ["stability-plus-consistency"], premises: ["runge-kutta-order-conditions", "one-step-convergence"], idea: "The coefficients satisfy the eight order conditions for trees with at most four vertices; convergence follows from consistency because the increment function is Lipschitz.", originalPaper: [{ authors: "Martin Kutta", title: "Beitrag zur näherungsweisen Integration totaler Differentialgleichungen", journal: "Zeitschrift für Mathematik und Physik", volume: "46", pages: "435–453", year: 1901, url: "https://archive.org/details/zeitschriftfrma12runggoog/page/434/", accessed: "2026-11-22" }], complexity: 2 },
+        { id: "classical-rk4/checking-the-eight-order", name: "By checking the eight order conditions", methods: ["stability-plus-consistency"], premises: ["runge-kutta-order-conditions", "one-step-convergence"], idea: "The coefficients satisfy the eight order conditions for trees with at most four vertices; convergence follows from consistency because the increment function is Lipschitz.", originalPaper: [{ authors: "Martin Kutta", title: "Beitrag zur näherungsweisen Integration totaler Differentialgleichungen", journal: "Zeitschrift für Mathematik und Physik", volume: "46", pages: "435–453", year: 1901, url: "https://archive.org/details/zeitschriftfrma12runggoog/page/434/", accessed: "2026-11-22" }], complexity: 2 },
       ],
       formula: String.raw`y_{n+1} = y_n + \tfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)`,
       text: "The four-stage method of Kutta with c = (0, ½, ½, 1) and b = (1/6, 1/3, 1/3, 1/6) has order 4 and therefore converges with global error O(h<sup>4</sup>); for f independent of y it is Simpson's rule.",
@@ -936,7 +936,7 @@ window.NUM_THEOREMS = {
       year: 1956, people: ["peter-lax", "robert-d-richtmyer"], tags: { wiki: true, "abel-prize": [2005], "wolf-prize": [1987] } },
     { id: "cfl-necessary", name: "Courant–Friedrichs–Lewy theorem", kind: "theorem", types: ["estimate", "property"], importance: 3, statementComplexity: 2, subarea: "65M", field: [65], msc: ["65M"], msc5: "65M12",
       proofs: [
-        { id: "cfl-necessary/changing-the-data-outside", name: "Changing the data outside the numerical domain of dependence", premises: [], idea: "The exact solution u(x, t) = u<sub>0</sub>(x − at) depends on the initial value at x − at (verified by differentiation). If this point lies outside the numerical domain of dependence for a fixed ratio $k/h$, changing $u_{0}$ near it changes the exact solution but not the numerical values, so the scheme cannot converge for both data.", originalPaper: [{ authors: "Richard Courant, Kurt Otto Friedrichs and Hans Lewy", title: "Über die partiellen Differenzengleichungen der mathematischen Physik", journal: "Mathematische Annalen", volume: "100", pages: "32–74", year: 1928, url: "https://doi.org/10.1007/BF01448839", accessed: "2026-11-22" }], complexity: 1, fromDefinitions: true },
+        { id: "cfl-necessary/changing-the-data-outside", name: "By changing the data outside the numerical domain of dependence", premises: [], idea: "The exact solution u(x, t) = u<sub>0</sub>(x − at) depends on the initial value at x − at (verified by differentiation). If this point lies outside the numerical domain of dependence for a fixed ratio $k/h$, changing $u_{0}$ near it changes the exact solution but not the numerical values, so the scheme cannot converge for both data.", originalPaper: [{ authors: "Richard Courant, Kurt Otto Friedrichs and Hans Lewy", title: "Über die partiellen Differenzengleichungen der mathematischen Physik", journal: "Mathematische Annalen", volume: "100", pages: "32–74", year: 1928, url: "https://doi.org/10.1007/BF01448839", accessed: "2026-11-22" }], complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`\text{convergent explicit scheme} \;\Rightarrow\; \frac{|a|\, k}{h} \le r`,
       text: "An explicit difference scheme for u<sub>t</sub> + a u<sub>x</sub> = 0 whose stencil reaches r grid points to each side can only converge if |a| k/h ≤ r: the numerical domain of dependence must contain the exact one.",
@@ -945,7 +945,7 @@ window.NUM_THEOREMS = {
       year: 1928, people: ["richard-courant", "kurt-otto-friedrichs", "hans-lewy"], tags: { "wolf-prize": [1984] } },
     { id: "von-neumann-stability", name: "Von Neumann stability criterion", kind: "theorem", types: ["characterization"], importance: 2, statementComplexity: 3, subarea: "65M", field: [65], msc: ["65M"], msc5: "65M12",
       proofs: [
-        { id: "von-neumann-stability/parseval-s-identity-for-grid", name: "Parseval's identity for grid functions", premises: ["ana:fourier-series-l2"], methods: ["ana:fourier-method"], idea: "The Fourier series of the grid function turns one step of the scheme into multiplication by $g(\\xi)$. By Parseval's identity the $\\ell^{2}$ norm of $u^{n}$ is the $L^{2}$ norm of $g(\\xi)^{n}$ $\\hat{u}^{0}$, which is bounded uniformly for nk ≤ T exactly under the stated condition.", complexity: 2 },
+        { id: "von-neumann-stability/parseval-s-identity-for-grid", name: "Via Parseval's identity for grid functions", premises: ["ana:fourier-series-l2"], methods: ["ana:fourier-method"], idea: "The Fourier series of the grid function turns one step of the scheme into multiplication by $g(\\xi)$. By Parseval's identity the $\\ell^{2}$ norm of $u^{n}$ is the $L^{2}$ norm of $g(\\xi)^{n}$ $\\hat{u}^{0}$, which is bounded uniformly for nk ≤ T exactly under the stated condition.", complexity: 2 },
       ],
       formula: String.raw`\text{stable in } \ell^2 \iff |g(\xi)| \le 1 + Ck`,
       text: "A one-step linear difference scheme with constant coefficients (scalar, on a periodic or infinite grid) is stable in the discrete L<sup>2</sup> norm exactly when its amplification factor satisfies |g(ξ)| ≤ 1 + Ck for all frequencies ξ and small k.",
@@ -954,7 +954,7 @@ window.NUM_THEOREMS = {
       year: 1947, yearNote: "Crank and Nicolson (1947) and Charney, Fjørtoft and von Neumann (1950) published early applications.", people: ["john-von-neumann"] },
     { id: "upwind-stability", name: "Stability of the upwind and Crank–Nicolson schemes", kind: "theorem", types: ["characterization"], importance: 1, statementComplexity: 2, subarea: "65M", field: [65], msc: ["65M"], msc5: "65M12",
       proofs: [
-        { id: "upwind-stability/computing-the-amplification", name: "Computing the amplification factors", premises: ["von-neumann-stability", "lax-equivalence-theorem"], idea: "Compute $g(\\xi)$ for each scheme and apply the von Neumann criterion; convergence follows from the Lax equivalence theorem because the schemes are consistent.", complexity: 2 },
+        { id: "upwind-stability/computing-the-amplification", name: "By computing the amplification factors", premises: ["von-neumann-stability", "lax-equivalence-theorem"], idea: "Compute $g(\\xi)$ for each scheme and apply the von Neumann criterion; convergence follows from the Lax equivalence theorem because the schemes are consistent.", complexity: 2 },
       ],
       formula: String.raw`g(\xi) = 1 - \nu (1 - e^{-i\xi}),\quad |g| \le 1 \iff 0 \le \nu = \frac{ak}{h} \le 1`,
       text: "The upwind scheme for u<sub>t</sub> + a u<sub>x</sub> = 0 (a > 0) is stable and convergent exactly under the CFL condition ak/h ≤ 1; the explicit scheme for the heat equation needs k/h<sup>2</sup> ≤ ½, the Crank–Nicolson scheme is stable for all k and h.",
@@ -1001,7 +1001,7 @@ window.NUM_THEOREMS = {
       year: 1964, people: ["jean-cea"] },
     { id: "strang-lemma", name: "First Strang lemma", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65N", field: [65], msc: ["65N"], msc5: "65N30",
       proofs: [
-        { id: "strang-lemma/cea-s-argument", name: "Céa's lemma with consistency errors", premises: ["de:lax-milgram"], idea: "The discrete problem has a unique solution by the Lax–Milgram theorem; estimate $a_{h}(u_{h} - v_{h}, w_{h})$ by inserting $a(u, w_{h}) = \\ell(w_{h})$ and use uniform coercivity with $w_{h} = u_{h} - v_{h}$.", complexity: 2 },
+        { id: "strang-lemma/cea-s-argument", name: "Via Céa's lemma with consistency errors", premises: ["de:lax-milgram"], idea: "The discrete problem has a unique solution by the Lax–Milgram theorem; estimate $a_{h}(u_{h} - v_{h}, w_{h})$ by inserting $a(u, w_{h}) = \\ell(w_{h})$ and use uniform coercivity with $w_{h} = u_{h} - v_{h}$.", complexity: 2 },
       ],
       formula: String.raw`\|u - u_h\| \le C \Big( \inf_{v_h} \Big(\|u - v_h\| + \sup_{w_h} \frac{|a(v_h, w_h) - a_h(v_h, w_h)|}{\|w_h\|}\Big) + \sup_{w_h} \frac{|\ell(w_h) - \ell_h(w_h)|}{\|w_h\|} \Big)`,
       text: "If the bilinear form and the right-hand side are replaced by approximations a<sub>h</sub>, ℓ<sub>h</sub> (numerical quadrature, \"variational crimes\") with a<sub>h</sub> uniformly coercive, the error is bounded by the best approximation error plus the consistency errors of a<sub>h</sub> and ℓ<sub>h</sub>.",
@@ -1019,7 +1019,7 @@ window.NUM_THEOREMS = {
       year: 1970, tags: { "lean-blueprint": ["numerics-dg-convection", "numerics-dg-elliptic"] }, yearNote: "Dupont and Scott (1980) gave a further version.", people: ["james-h-bramble", "stephen-hilbert"] },
     { id: "fem-interpolation-error", name: "Interpolation error on shape-regular triangulations", kind: "theorem", types: ["estimate"], importance: 1, statementComplexity: 4, subarea: "65N", field: [65], msc: ["65N"], msc5: "65N15",
       proofs: [
-        { id: "fem-interpolation-error/scaling-to-a-reference", name: "Scaling to a reference triangle", premises: ["bramble-hilbert-lemma"], methods: ["scaling-argument"], idea: "Transform each triangle affinely to a reference triangle, apply the Bramble–Hilbert lemma to the interpolation error there (interpolation reproduces polynomials of degree k), and transform back; shape regularity bounds the Jacobians of the transformations by powers of h.", complexity: 3 },
+        { id: "fem-interpolation-error/scaling-to-a-reference", name: "By scaling to a reference triangle", premises: ["bramble-hilbert-lemma"], methods: ["scaling-argument"], idea: "Transform each triangle affinely to a reference triangle, apply the Bramble–Hilbert lemma to the interpolation error there (interpolation reproduces polynomials of degree k), and transform back; shape regularity bounds the Jacobians of the transformations by powers of h.", complexity: 3 },
       ],
       formula: String.raw`\|u - I_h u\|_{H^m(\Omega)} \le C\, h^{k+1-m}\, |u|_{H^{k+1}(\Omega)} \quad (m = 0, 1)`,
       text: "For a shape-regular family of triangulations of a polygon, the Lagrange interpolant of degree k of a function in H<sup>k+1</sup> (k ≥ 1) has error O(h<sup>k+1−m</sup>) in the H<sup>m</sup> norm, with a constant depending only on k and the shape regularity.",
@@ -1028,7 +1028,7 @@ window.NUM_THEOREMS = {
       year: 1972, yearNote: "Zlámal (1968) proved an earlier version.", people: ["philippe-g-ciarlet", "pierre-arnaud-raviart"] },
     { id: "fem-energy-error", name: "Error estimate for linear finite elements", kind: "theorem", types: ["estimate"], importance: 1, statementComplexity: 4, subarea: "65N", field: [65], msc: ["65N"], msc5: "65N30",
       proofs: [
-        { id: "fem-energy-error/cea-s-lemma", name: "Céa's lemma with the interpolant", premises: ["cea-lemma", "fem-interpolation-error"], idea: "By Céa's lemma the error is at most a constant times the best approximation error, which is bounded by the interpolation error.", complexity: 3 },
+        { id: "fem-energy-error/cea-s-lemma", name: "Via Céa's lemma with the interpolant", premises: ["cea-lemma", "fem-interpolation-error"], idea: "By Céa's lemma the error is at most a constant times the best approximation error, which is bounded by the interpolation error.", complexity: 3 },
       ],
       formula: String.raw`\|u - u_h\|_{H^1(\Omega)} \le C\, h\, |u|_{H^2(\Omega)}`,
       text: "For the Poisson problem on a polygon with solution in H<sup>2</sup>, the linear finite element solution on a shape-regular triangulation has error O(h) in the H<sup>1</sup> norm.",
@@ -1046,7 +1046,7 @@ window.NUM_THEOREMS = {
       year: 1968, yearNote: "Aubin (1967) and Oganesyan and Rukhovets (1969) found it independently.", people: ["joachim-nitsche"] },
     { id: "multigrid-convergence", name: "Mesh-independent convergence of multigrid", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 4, subarea: "65N", field: [65], msc: ["65N"], msc5: "65N55",
       proofs: [
-        { id: "multigrid-convergence/smoothing-property", name: "Smoothing property and approximation property", premises: ["aubin-nitsche", "stationary-iteration-convergence"], idea: "The smoothing property (a damped Jacobi or Gauss–Seidel step reduces the high-frequency part of the error, which the spectral analysis of the stationary iteration quantifies) and the approximation property (the coarse-grid correction is accurate for smooth errors, an $L^{2}$ estimate of Aubin–Nitsche type) combine to a contraction of the two-grid method; recursion extends it to the multigrid cycle.", complexity: 4 },
+        { id: "multigrid-convergence/smoothing-property", name: "Via smoothing property and approximation property", premises: ["aubin-nitsche", "stationary-iteration-convergence"], idea: "The smoothing property (a damped Jacobi or Gauss–Seidel step reduces the high-frequency part of the error, which the spectral analysis of the stationary iteration quantifies) and the approximation property (the coarse-grid correction is accurate for smooth errors, an $L^{2}$ estimate of Aubin–Nitsche type) combine to a contraction of the two-grid method; recursion extends it to the multigrid cycle.", complexity: 4 },
       ],
       formula: String.raw`\|e^{\mathrm{new}}\|_A \le \rho\, \|e\|_A,\quad \rho < 1 \text{ independent of } h`,
       text: "For finite element discretizations of elliptic problems with H<sup>2</sup> regularity, the multigrid V- or W-cycle with enough smoothing steps reduces the error by a factor ρ < 1 independent of the mesh size, so the systems are solved to discretization accuracy in O(N) operations.",
@@ -1104,7 +1104,7 @@ window.NUM_THEOREMS = {
       year: 1974, people: ["pat-holmes-sterbenz"] },
     { id: "peano-kernel-theorem", name: "Peano kernel theorem", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65, 41], msc: ["65D"], msc5: "65D30",
       proofs: [
-        { id: "peano-kernel-theorem/taylor-with-integral-remainder", name: "Taylor's formula with integral remainder", premises: ["ana:taylor-theorem"], methods: ["ana:taylor-approximation"], year: 1913, people: ["giuseppe-peano"],
+        { id: "peano-kernel-theorem/taylor-with-integral-remainder", name: "Via Taylor's formula with integral remainder", premises: ["ana:taylor-theorem"], methods: ["ana:taylor-approximation"], year: 1913, people: ["giuseppe-peano"],
           idea: "Write f as its Taylor polynomial of degree n plus the remainder $\\int f^{(n+1)}(t)(x - t)_{+}^{n}/n! dt$; the error functional kills the polynomial, and applying it to the remainder under the integral sign gives the kernel $K(t) = E[(\\cdot - t)_{+}^{n}]/n!$.", complexity: 2 },
       ],
       formula: String.raw`E(f) = \int_a^b K(t)\, f^{(n+1)}(t)\, dt,\quad K(t) = \tfrac{1}{n!} E\big[(x - t)_+^n\big]`,
@@ -1162,7 +1162,7 @@ window.NUM_THEOREMS = {
       year: "1960/1961", yearNote: "Halton (1960); Hlawka (1961). Koksma (1942) proved the underlying inequality in one dimension.", people: ["john-h-halton"] },
     { id: "numerical-orbit-shadowing", name: "Numerical orbits of hyperbolic systems are shadowed by true orbits", kind: "theorem", types: ["existence", "estimate"], importance: 2, statementComplexity: 4, subarea: "65P", field: [65, 37], msc: ["65P", "37D"], msc5: "65P20",
       proofs: [
-        { id: "numerical-orbit-shadowing/rounding-errors-as-a-pseudo-orbit", name: "Rounding errors make a pseudo-orbit", premises: ["ds:shadowing-lemma", "num:rounding-model"], idea: "By the standard model of floating-point arithmetic each computed step differs from the exact image of the previous computed point by at most $\\delta$, a bound proportional to the unit roundoff and to the size of f and its derivative near $\\Lambda$; the computed orbit is therefore a δ-pseudo-orbit. The shadowing lemma for the hyperbolic set $\\Lambda$ gives, for $\\delta$ small enough, a true orbit within $\\varepsilon$ of it.", complexity: 3, refs: [{ work: "HYG1987", access: "memory" }] },
+        { id: "numerical-orbit-shadowing/rounding-errors-as-a-pseudo-orbit", name: "Via rounding errors as a pseudo-orbit", premises: ["ds:shadowing-lemma", "num:rounding-model"], idea: "By the standard model of floating-point arithmetic each computed step differs from the exact image of the previous computed point by at most $\\delta$, a bound proportional to the unit roundoff and to the size of f and its derivative near $\\Lambda$; the computed orbit is therefore a δ-pseudo-orbit. The shadowing lemma for the hyperbolic set $\\Lambda$ gives, for $\\delta$ small enough, a true orbit within $\\varepsilon$ of it.", complexity: 3, refs: [{ work: "HYG1987", access: "memory" }] },
       ],
       formula: String.raw`d\big(f(\tilde x_n), \tilde x_{n+1}\big) \le \delta \;\Rightarrow\; d\big(f^n(x), \tilde x_n\big) \le \varepsilon`,
       text: "Let Λ be a hyperbolic set of a diffeomorphism f. For every ε > 0 there is δ > 0 such that every orbit computed in floating-point arithmetic near Λ with a local error per step of at most δ, a δ-pseudo-orbit, is ε-close for all time to a true orbit of f, as shown. Numerical simulations of hyperbolic, in particular chaotic, systems are therefore meaningful although every single computed orbit diverges from the exact orbit with the same initial point. For non-hyperbolic systems such as the logistic and Hénon maps, Hammel, Yorke and Grebogi proved shadowing over long finite times by a computer-assisted refinement.",

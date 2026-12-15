@@ -148,7 +148,7 @@ window.AG_THEORIES = {
         theorems: ["homological-mirror-symmetry", "mirror-theorem-quintic", "quintic-curve-counts", "syz-conjecture"],
         methods: [],
       } },
-    { id: "field-with-one-element", name: "Geometry over the field with one element", kind: "program", state: "open", aliases: ["F1-geometry"], importance: 2, complexity: 5, subarea: "14A", field: [14, 11], msc: ["14A", "11G"], msc5: "14A23", year: 1957, yearNote: "Manin, Soulé, Deitmar, Connes, Consani and Borger developed the program.", period: "1957–", people: ["jacques-tits"],
+    { id: "field-with-one-element", name: "Geometry over the field with one element", kind: "program", state: "open", aliases: ["F1-geometry"], importance: 3, complexity: 5, subarea: "14A", field: [14, 11], msc: ["14A", "11G"], msc5: "14A23", year: 1957, yearNote: "Manin, Soulé, Deitmar, Connes, Consani and Borger developed the program.", period: "1957–", people: ["jacques-tits"],
       goal: "Find a geometry over a 'field with one element' 𝔽<sub>1</sub> in which Spec ℤ behaves like a curve over a finite field, so that an analogue of Weil's proof could prove the Riemann hypothesis.",
       text: "A program without a single precise conjecture, starting from Tits's observation that the symmetric group behaves like a Chevalley group over a field with one element. Several competing definitions have been proposed (Soulé, Deitmar, Connes–Consani, Borger), but none yet has the desired properties.",
       short: "Geometry over the field with one element seeks a geometry in which the symmetric group behaves like a Chevalley group over a field with one element.",

@@ -2,6 +2,9 @@
 // tests/export-proof-graph-pdf.js --publish; key "<prefix>:<id>|<index of the proof>|<reconstruction>", value the file relative to graphs/.
 window.PROOF_GRAPH_PDFS = { files: {
   "aa:artin-wedderburn|0|B": "proof-graph-pdfs/aa-artin-wedderburn-0-b.pdf",
+  "ag:deligne-riemann-hypothesis|0|B": "proof-graph-pdfs/ag-deligne-riemann-hypothesis-0-b.pdf",
+  "ag:hasse-weil-bound|1|B": "proof-graph-pdfs/ag-hasse-weil-bound-1-b.pdf",
+  "ag:weil-rationality|0|B": "proof-graph-pdfs/ag-weil-rationality-0-b.pdf",
   "ana:carleson-theorem|1|BP": "proof-graph-pdfs/ana-carleson-theorem-1-bp.pdf",
   "ana:fejer-theorem|0|B": "proof-graph-pdfs/ana-fejer-theorem-0-b.pdf",
   "ana:fundamental-theorem-of-calculus|0|B": "proof-graph-pdfs/ana-fundamental-theorem-of-calculus-0-b.pdf",
@@ -30,8 +33,10 @@ window.PROOF_GRAPH_PDFS = { files: {
   "co:polynomial-freiman-ruzsa|0|B": "proof-graph-pdfs/co-polynomial-freiman-ruzsa-0-b.pdf",
   "co:polynomial-freiman-ruzsa|1|BP": "proof-graph-pdfs/co-polynomial-freiman-ruzsa-1-bp.pdf",
   "ct:yoneda-lemma|0|B": "proof-graph-pdfs/ct-yoneda-lemma-0-b.pdf",
+  "dio:apery-theorem|1|BP": "proof-graph-pdfs/dio-apery-theorem-1-bp.pdf",
   "dio:fermat-last-theorem|0|B": "proof-graph-pdfs/dio-fermat-last-theorem-0-b.pdf",
   "dio:fermat-two-squares|3|B": "proof-graph-pdfs/dio-fermat-two-squares-3-b.pdf",
+  "dio:flt-exponent-3|0|BP": "proof-graph-pdfs/dio-flt-exponent-3-0-bp.pdf",
   "dio:gelfond-schneider|0|B": "proof-graph-pdfs/dio-gelfond-schneider-0-b.pdf",
   "dio:viazovska-e8|0|B": "proof-graph-pdfs/dio-viazovska-e8-0-b.pdf",
   "ds:kam-theorem|0|B": "proof-graph-pdfs/ds-kam-theorem-0-b.pdf",

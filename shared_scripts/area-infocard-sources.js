@@ -58,7 +58,7 @@
     const proofKey = (input, q) => input.pre + ":" + q.id;
     const proofsOf = (input) => list(input.e && input.e.proofs);
     // the own pages of the node in the reference works, for splitForCard
-    const workPages = (input) => list(input.siteEntries).filter((x) => x.site && x.url && !x.search).map((x) => ({ id: x.site, url: x.url }));
+    const workPages = (input) => list(input.siteEntries).filter((x) => x.site && x.url).map((x) => ({ id: x.site, url: x.url }));
     const split = (input) => WPR.splitForCard(input.key, list(input.written), WPR.usedWorks(input.key, input.variants || {}), workPages(input));
     // the group of "See also" of a page of written proofs: the kind of the source of its first entry; an unknown kind goes to the
     // encyclopedias when the entry comes from the five defaults, else to the lecture notes

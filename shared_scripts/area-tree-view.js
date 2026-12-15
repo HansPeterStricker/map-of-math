@@ -330,8 +330,8 @@
       const model = treeModel.modelOf(p.root, p.proof, p.rec, { open: p.open || [], closed: p.closed || [] }, record);
       if (model && loadProofData(p, needed, { title: richHtml(t0.name), sub: subLine(t0, p, "", ""), back: RULES.canBack(p) }, [model])) return false;
       if (!model) { stopWheel(); view = null; WIN.world.innerHTML = ""; WIN.steps(null); return; }
-      // the parts (E4): a graph with fewer than two parts has no P-Graph
-      const P0 = SC.parts(model), P = P0 && P0.names.length >= 2 ? P0 : null;
+      // the parts (E4): a graph with fewer than two parts besides the final step has no P-Graph (SC.shown, todo B1305)
+      const P = SC.shown(model);
       // Resolve an older graph=steps address once the complete proof is available.
       if (p.sections.includes(RULES.CORE_PART)) {
         set(RULES.resolveCore(p, P ? SC.firstPart(model, P) : null), { quiet: true });

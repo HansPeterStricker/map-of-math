@@ -122,7 +122,7 @@ window.HA_THEOREMS = {
       year: 1956, people: ["henri-cartan", "samuel-eilenberg"] },
     { id: "acyclic-resolutions-compute-derived-functors", name: "Acyclic resolutions compute derived functors", kind: "theorem", year: "1950/1957", yearNote: "Acyclic resolutions with Leray; Cartan and Eilenberg (1956), Grothendieck (1957).", types: ["formula"], importance: 2, statementComplexity: 4, subarea: "derived", field: [18], msc: ["18G"], msc5: "18G10",
       proofs: [
-        { id: "acyclic-resolutions-compute-derived-functors/dimension-shifting", name: "Via dimension shifting", premises: ["long-exact-sequence-derived-functors"], methods: ["ha:dimension-shifting"], idea: "Split the resolution into short exact sequences $0 \\to K^{i} \\to J^{i} \\to K^{i+1} \\to 0$. Their long exact sequences of derived functors, with $R^{j}F(J^{i}) = 0$ for $j > 0$, give $R^{j}F(K^{i+1}) \\cong R^{j+1}F(K^{i})$ for $j \\ge 1$ and identify $R^{1}F(K^{i})$ with the cokernel of $F(J^{i}) \\to F(K^{i+1})$; by induction this is the cohomology of $F(J^{\\bullet})$.", complexity: 3 },
+        { id: "acyclic-resolutions-compute-derived-functors/dimension-shifting", name: "By dimension shifting", premises: ["long-exact-sequence-derived-functors"], methods: ["ha:dimension-shifting"], idea: "Split the resolution into short exact sequences $0 \\to K^{i} \\to J^{i} \\to K^{i+1} \\to 0$. Their long exact sequences of derived functors, with $R^{j}F(J^{i}) = 0$ for $j > 0$, give $R^{j}F(K^{i+1}) \\cong R^{j+1}F(K^{i})$ for $j \\ge 1$ and identify $R^{1}F(K^{i})$ with the cokernel of $F(J^{i}) \\to F(K^{i+1})$; by induction this is the cohomology of $F(J^{\\bullet})$.", complexity: 3 },
       ],
       formula: String.raw`R^i F(A) \cong H^i\big(F(J^{\bullet})\big)`,
       text: "Let F be a left exact additive functor on an abelian category with enough injectives. For every resolution 0 → A → J<sup>0</sup> → J<sup>1</sup> → ⋯ of A by F-acyclic objects, the derived functors of F are the cohomology of F applied to it.",
@@ -140,7 +140,7 @@ window.HA_THEOREMS = {
       year: 1956, people: ["henri-cartan", "samuel-eilenberg"] },
     { id: "ext-classifies-extensions", name: "Ext<sup>1</sup> classifies extensions", kind: "theorem", year: "1942/1960", yearNote: "For abelian groups Eilenberg and Mac Lane (1942); for modules Cartan and Eilenberg (1956); in abelian categories Yoneda (1954) and Buchsbaum (1959).", types: ["correspondence", "classification"], importance: 3, statementComplexity: 4, subarea: "derived", field: [18], msc: ["18G"], msc5: "18G15",
       proofs: [
-        { id: "ext-classifies-extensions/connecting-morphism-of-hom-a", name: "Connecting morphism of Hom(−, A)", constructions: ["ct:pullback"], premises: ["long-exact-sequence-derived-functors"], methods: ["ha:long-exact-sequence-argument"], idea: "An extension gives, through the long exact sequence of $\\operatorname{Hom}(-, A)$, the element δ(id<sub>A</sub>) of $\\operatorname{Ext}^{1}(C, A)$; conversely an element is realised as a pullback of the extension $0 \\to A \\to I \\to I/A \\to 0$ with I injective.", complexity: 4 },
+        { id: "ext-classifies-extensions/connecting-morphism-of-hom-a", name: "Via connecting morphism of Hom(−, A)", constructions: ["ct:pullback"], premises: ["long-exact-sequence-derived-functors"], methods: ["ha:long-exact-sequence-argument"], idea: "An extension gives, through the long exact sequence of $\\operatorname{Hom}(-, A)$, the element δ(id<sub>A</sub>) of $\\operatorname{Ext}^{1}(C, A)$; conversely an element is realised as a pullback of the extension $0 \\to A \\to I \\to I/A \\to 0$ with I injective.", complexity: 4 },
       ],
       formula: String.raw`\operatorname{Ext}^{1}(C, A) \cong \{0 \to A \to E \to C \to 0\} / \cong`,
       text: "In an abelian category with enough injectives, the equivalence classes of extensions 0 → A → E → C → 0 correspond bijectively to the elements of Ext<sup>1</sup>(C, A); the split extension corresponds to 0.",
@@ -185,7 +185,7 @@ window.HA_THEOREMS = {
       people: ["jean-louis-verdier"] },
     { id: "derived-category-triangulated", name: "Derived category is triangulated", kind: "theorem", year: "196X", yearNote: "Verdier (1963).", types: ["existence"], importance: 2, statementComplexity: 5, subarea: "triangulated", field: [18], msc: ["18G"], msc5: "18G80",
       proofs: [
-        { id: "derived-category-triangulated/verdier-quotient", name: "Verdier quotient by the acyclic complexes", premises: ["homotopy-category-triangulated", "long-exact-homology-sequence"], idea: "A map is a quasi-isomorphism exactly when its cone is acyclic, by the long exact homology sequence; the acyclic complexes form a thick triangulated subcategory, and the Verdier quotient by it is $D(A)$.", complexity: 4, people: ["jean-louis-verdier"] },
+        { id: "derived-category-triangulated/verdier-quotient", name: "Via Verdier quotient by the acyclic complexes", premises: ["homotopy-category-triangulated", "long-exact-homology-sequence"], idea: "A map is a quasi-isomorphism exactly when its cone is acyclic, by the long exact homology sequence; the acyclic complexes form a thick triangulated subcategory, and the Verdier quotient by it is $D(A)$.", complexity: 4, people: ["jean-louis-verdier"] },
       ],
       text: "For an abelian category A, the derived category D(A), obtained from the homotopy category by inverting the quasi-isomorphisms, exists and is triangulated, and the localisation functor is exact. Every short exact sequence of complexes gives a distinguished triangle.",
       short: "The derived category of an abelian category is triangulated, its localization functor is exact, and short exact sequences give exact triangles.",
@@ -234,7 +234,7 @@ window.HA_THEOREMS = {
       year: 1952, people: ["william-s-massey"] },
     { id: "hypercohomology-spectral-sequences", name: "Hypercohomology spectral sequences", kind: "theorem", types: ["existence"], importance: 2, statementComplexity: 5, subarea: "triangulated", field: [18], msc: ["18G"], msc5: "18G40",
       proofs: [
-        { id: "hypercohomology-spectral-sequences/cartan-eilenberg-double-complex", name: "Cartan–Eilenberg double complex", premises: ["cartan-eilenberg-resolutions", "spectral-sequence-double-complex"], year: 1956, people: ["henri-cartan", "samuel-eilenberg"],
+        { id: "hypercohomology-spectral-sequences/cartan-eilenberg-double-complex", name: "Via Cartan–Eilenberg double complex", premises: ["cartan-eilenberg-resolutions", "spectral-sequence-double-complex"], year: 1956, people: ["henri-cartan", "samuel-eilenberg"],
           idea: "Apply F to a Cartan–Eilenberg resolution of the complex; the two filtrations of the resulting double complex give two spectral sequences converging to its total cohomology, which is the hypercohomology. The properties of Cartan–Eilenberg resolutions identify the $E_{2}$ and $E_{1}$ pages.", complexity: 4 },
       ],
       formula: String.raw`{}^{I}E_2^{p,q} = R^pF\big(H^q(C^\bullet)\big) \Rightarrow \mathbb R^{p+q}F(C^\bullet),\quad {}^{II}E_1^{p,q} = R^qF(C^p) \Rightarrow \mathbb R^{p+q}F(C^\bullet)`,
@@ -303,7 +303,7 @@ window.HA_THEOREMS = {
       year: 1953, people: ["samuel-eilenberg", "saunders-mac-lane"], tags: { wiki: true, "thousand-plus": true } },
     { id: "eilenberg-ganea-theorem", name: "Eilenberg–Ganea theorem", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 4, subarea: "derived", field: [18, 20, 55], msc: ["18G", "20J", "55P"], msc5: "18G20",
       proofs: [
-        { id: "eilenberg-ganea-theorem/killing-homotopy-in-the-top-dimension", name: "Building a K(G, 1) of dimension n", premises: ["top:hurewicz-theorem", "top:whitehead-theorem"], year: 1957, people: ["samuel-eilenberg", "tudor-ganea"],
+        { id: "eilenberg-ganea-theorem/killing-homotopy-in-the-top-dimension", name: "By building a K(G, 1) of dimension n", premises: ["top:hurewicz-theorem", "top:whitehead-theorem"], year: 1957, people: ["samuel-eilenberg", "tudor-ganea"],
           idea: "Take the $(n - 1)$-skeleton of a $K(G, 1)$ and attach n-cells to kill $\\pi_{n-1}$ of its universal cover, which by Hurewicz is $H_{n-1}$ of the cover; cohomological dimension n makes the resulting module of cycles projective, so after adding a free summand by an Eilenberg swindle the n-dimensional complex has no higher homology in its universal cover. By Hurewicz and Whitehead it is aspherical, a $K(G, 1)$.", originalPaper: [{ authors: "Samuel Eilenberg and Tudor Ganea", title: "On the Lusternik–Schnirelmann category of abstract groups", journal: "Annals of Mathematics", volume: "65", pages: "517–518", year: 1957, url: "https://doi.org/10.2307/1970062", accessed: "2026-11-22" }], complexity: 4 },
       ],
       formula: String.raw`\operatorname{cd} G = n \ge 3 \;\Rightarrow\; \operatorname{gd} G = n`,

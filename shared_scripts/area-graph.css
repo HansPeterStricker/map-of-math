@@ -803,12 +803,6 @@ header.leiste h1 .suche input { height: 26px; box-sizing: border-box; padding-to
 header.leiste h1 { height: 34px; flex: 1 1 auto; max-width: none; }
 header.leiste h1 .suche { margin-left: auto; }
 header.leiste h1 .suche .sw-liste { left: auto; right: 0; }
-/* the area or subarea of a selected entity in the legend: italics with a dot (weaker than a direct selection) */
-.graph .legende-gruppen .lg-gebiet.verwandt > span:last-child, .graph .legende-gruppen .lg-klasse.verwandt > span { font-style: italic; }
-.graph .legende-gruppen .lg-gebiet.verwandt > span:last-child::after, .graph .legende-gruppen .lg-klasse.verwandt > span::after { content: " •"; color: #b5541f; }
-/* the selected group (click rule, todo B189): as a selected area or subarea, in italics with a dot */
-.graph .legende-gruppen .lg-gruppe.verwandt > span { font-style: italic; }
-.graph .legende-gruppen .lg-gruppe.verwandt > span::after { content: " •"; color: #b5541f; }
 /* arrow heads of the bands of a selected point, and the sentence that explains them (7 November 2026) */
 .area-graph .band-spitze { stroke: none; fill-opacity: .9; pointer-events: none; }
 .area-graph .band-spitze.aus { display: none; }
@@ -2128,9 +2122,18 @@ a.lp-stelle-link:hover { text-decoration: underline; }
 /* a hatching draws the borders along the cells itself, with "Smooth borders" off (todo B1064; area-landscape.js ownBorders);
    with "Smooth borders" on the smoothed lines above are the borders */
 .area-graph.schraffur-an:not(.glatte-grenzen):not(.roadmap) :is(.zoom-klasse-linie, .zell-grenze, .karte-gruppe-linie, .gruppe-rand) { display: none; }
-/* the grey line of the extra information of an entity at the end of its tooltip (todo B1159, area-extras.js) */
-.knoten-tip .tip-extras { margin-top: 5px; }
+/* the grey line of the extra information of an entity at the end of its tooltip (todo B1159, area-extras.js) (a fine line before it, none after: todo B1301, S567, S568; user, 15 December 2026, answer 1 a, "Linie etwas
+   kräftiger, Schrift der neuen Zeile etwas kleiner") */
+.knoten-tip .tip-extras { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--c-edge); }
 .knoten-tip .tip-extra-zeichen { vertical-align: -1px; }
 /* a name of an area or subarea without room, shown because most names have room (all or none, todo B1246; user, 14 December
    2026): pale, in its region, the nodes over it */
 .area-graph text.name-blass { opacity: 0.45; }
+/* the line of the extra information in the info card (todo B1291, STYLEGUIDE.md H9): links within the card (a fine line before it, none after: todo B1301, S567, S568; user, 15 December 2026, answer 1 a, "Linie etwas
+   kräftiger, Schrift der neuen Zeile etwas kleiner") */
+.graph .infokarte .ik-extras { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--c-edge); font-size: var(--fs-grey); }
+.graph .infokarte .ik-extras .tip-extra-zeichen { vertical-align: -1px; }
+.graph .infokarte a.ik-extra-link { color: inherit; text-decoration: none; cursor: pointer; }
+.graph .infokarte a.ik-extra-link:hover { text-decoration: underline dotted; text-decoration-color: var(--c-quiet, #8a8072); }
+.graph .infokarte .ik-sprung { background: #fff3c4; transition: background .4s; }
+.graph .infokarte [data-sec] { transition: background .6s; }

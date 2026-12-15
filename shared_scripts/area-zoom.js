@@ -357,7 +357,9 @@
       focusOn: late.fn("select", "enterArea"),
     });
     // the panel "Filters" and the chips of the active filters: shared_scripts/area-filters.js (todo B334)
-    const FILT = window.AREA_FILTERS.create({ api, Z, util: U, setFacet, setLevels: TBH.setLevels, showCollection: (id) => EXP.showCollection(id), resetPage: () => api.resetPage() });
+    // a choice in the panel ends the focus and shows the whole map (todo B1293, S561; user, 15 December 2026: "Auswahl im Filter soll Weltkarte zeigen")
+    const wholeMap = () => { if (Z.folder) zoomOut(false, true); FOCUS.showMap(); };
+    const FILT = window.AREA_FILTERS.create({ api, Z, util: U, setFacet, setLevels: TBH.setLevels, showCollection: (id) => EXP.showCollection(id), resetPage: () => api.resetPage(), wholeMap });
 
     // the area in focus; registers the wheel listeners and the zoom buttons (area-focus.js, todo B164)
     const FOCUS = late.set("focus", window.AREA_FOCUS.create({ G, IK, INTER, TBZ, Z, allAreas, animate, cancelAnimation, api, areaBox, areaOutlineD: GM.areaOutlineD, smallD: GM.smallD, smallOn: GM.smallOn, smallLineD: GM.smallLineD, checkChoice, showInterior, clearInterior, contents, el, focusView, freeRect, geoFor, layer, regions, smoothUnits, state, stepFactor, svg, areaTones, unitOf, visible, card: (...a) => card(...a), neighbourhoodLayer: late.fn("pin", "neighbourhoodLayer"), click: late.fn("select", "click"), menu: late.fn("menu", "open"), hoverEnter: late.fn("select", "hoverEnter"), hoverLeave: late.fn("select", "hoverLeave"), openTarget: late.fn("select", "open"), unselect: late.fn("select", "unselect"), redrawSelection: () => redrawSelection(), updateMapNodes, endMulti: () => { if (AREAS) AREAS.end(); }, applyChoice: () => applyChoice(), classOutlines: () => classOutlines(),

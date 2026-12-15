@@ -1,16 +1,16 @@
 // The one citation format of every info card of areas.html (todo B639; plan reports/B639 2026-11-23 Zitationsformat/plan.md;
 // before it the one drawer of entries of todos B515, B607.5, B622, B633, which it replaces). Every source shown on the page or
 // in the export stands in one of two forms, full or compact, made only by the functions here (R3). No state and no DOM.
-//   Every form of a source in the data becomes the normal form Cite = { title, who, year, classic, loc, url, page, tip, quote,
-//   search } (who the authors in full or a site, classic the classical citation of an original paper, loc the short place, url the
+//   Every form of a source in the data becomes the normal form Cite = { title, who, year, classic, loc, url, page, tip, quote }
+//   (who the authors in full or a site, classic the classical citation of an original paper, loc the short place, url the
 //   link with anchor, page the address without anchor, tip the tooltip of the title, quote the quote of the entry):
 //     citeWork(works, key, loc?, quote?)   a work of GRAPH_REFERENCES
 //     citeOriginal(o, journals)            an entry of originalPaper (journals = window.JOURNAL_ABBREVIATIONS)
 //     citeWritten(e, works, sources, at?)  an entry of WRITTEN_PROOFS (E3: title, authors, year and address of its work);
 //                                          at { url?, locs? } for its page with the places of all entries of the same text
 //     citeExposition(x, sources)           a video or interactive page (the length as the place, F4)
-//     citeSite(site, name, own)            a reference work of COLLECTIONS.elsewhere: own the address of its own page, else
-//                                          the search of the site (search true, place "search"); site the id of the work
+//     citeSite(site, name, own)            a reference work of COLLECTIONS.elsewhere at own, the address of the page of the
+//                                          node; null without it (no search, todo B1306); site the id of the work
 //     citeSource(src, works)               the field source { work, url?, loc? } of formal, ai, acceptance and the lists
 //   with surnames(authors) (F1: names in full, "and", from three on "et al.", groups whole, "X contributors" the site X),
 //   shortLoc(raw, url) (pages or slides, else theorem or section, a heading in quotation marks on a web page), anchorOf(url,
@@ -156,7 +156,7 @@
   }
   const yearOf = (y) => (y != null && y !== "" ? String(y) : "");
   const pageOf = (u) => String(u || "").replace(/#.*$/, "");
-  const cite = (c) => Object.assign({ title: "", who: "", year: "", classic: "", loc: "", url: "", page: "", tip: "", quote: "", search: false }, c);
+  const cite = (c) => Object.assign({ title: "", who: "", year: "", classic: "", loc: "", url: "", page: "", tip: "", quote: "" }, c);
   const tipOf = (A, what) => (A.how ? `${what}, at the ${A.how}` : what);
   function citeWork(works, key, loc, quote) {
     const w = (works || {})[key];
@@ -188,13 +188,14 @@
     return cite({ title: x.title, who: s ? s.name : x.source || "", year: yearOf(x.year), loc: x.minutes ? Math.round(x.minutes) + " min" : "", url: x.url || "", page: pageOf(x.url),
       tip: x.note || (x.kind === "video" ? "The video" : "The page"), format: x.kind === "video" ? "video" : "" });
   }
-  // a page of a reference work: the site as the author, the section of its anchor as the place; without a page of its own the search;
+  // a page of a reference work: the site as the author, the section of its anchor as the place; null without a page of its own (no
+  // search: todo B1306, S572; user, 15 December 2026: "entweder konkreter Link oder gar nicht - kein Search");
   // site the id of the reference work (for WRITTEN_PROOF_RULES.splitForCard)
   function citeSite(site, name, own) {
     const plain = String(name || "").replace(/<[^>]*>/g, "").trim();
-    if (own) { const T = titleFromUrl(own); return cite({ title: T ? T.title : plain, who: site.name, loc: T && T.loc ? `“${T.loc}”` : "", url: own, page: pageOf(own), tip: `The page on “${plain}” in ${site.name}`, site: site.id }); }
-    const url = String(site.url || "").split("{q}").join(encodeURIComponent(plain));
-    return cite({ title: plain, who: site.name, loc: "search", url, page: url, search: true, site: site.id });
+    if (!own) return null;
+    const T = titleFromUrl(own);
+    return cite({ title: T ? T.title : plain, who: site.name, loc: T && T.loc ? `“${T.loc}”` : "", url: own, page: pageOf(own), tip: `The page on “${plain}” in ${site.name}`, site: site.id });
   }
   // the field source { work, url?, loc? } of formal, ai, acceptance and the lists (F7): the work, at the more exact address
   function citeSource(src, works) {
@@ -216,9 +217,30 @@
   const FORMAT_WORDS = { pdf: "PDF", video: "Video" };
   // the mark after an external link (H5): "PDF" or "Video", nothing for a web page
   const formatMark = (c) => { const k = formatOf(c); return FORMAT_WORDS[k] ? ` <span class="ik-art-marke">${FORMAT_WORDS[k]}</span>` : ""; };
-  // the one drawer of an external link (group G3 of STYLEGUIDE.md H1, H5): the text as the link in a new tab, the sign after it
+  // glue(html, tail): html with its last word and tail (a sign after it) kept on one line, so that a sign never stands alone
+  // at the start of a line (todo B1299, S566; user, 15 December 2026: "Kein verwaistes Symbol in eigener Zeile -> nbsp;
+  // davor, sodass letztes Wort mit umbrochen wird"). The last word is taken after the last blank outside of any tag, so
+  // that the span never cuts an element; without such a blank the whole html goes with the sign
+  function glue(html, tail) {
+    html = String(html == null ? "" : html);
+    if (!tail) return html;
+    let depth = 0, cut = -1;
+    for (let i = 0; i < html.length; i++) {
+      const ch = html[i];
+      if (ch === "<") {
+        const end = html.indexOf(">", i);
+        if (end < 0) break;
+        const tag = html.slice(i, end + 1);
+        if (/^<\//.test(tag)) depth--; else if (!/\/>$/.test(tag) && !/^<(br|img|wbr|hr|input)\b/i.test(tag)) depth++;
+        i = end;
+      } else if (depth === 0 && (ch === " " || ch === "\n")) cut = i;
+    }
+    return html.slice(0, cut + 1) + `<span class="ik-glue" style="white-space: nowrap">${html.slice(cut + 1)}${tail}</span>`;
+  }
+  // the one drawer of an external link (group G3 of STYLEGUIDE.md H1, H5): the text as the link in a new tab, the sign after it,
+  // bound to the last word (glue)
   function externalLink(url, html, o = {}) {
-    return `<a${o.cls ? ` class="${o.cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener"${o.tip ? ` title="${esc(o.tip)}"` : ""}>${html}${EXTERNAL_SIGN}</a>`;
+    return `<a${o.cls ? ` class="${o.cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener"${o.tip ? ` title="${esc(o.tip)}"` : ""}>${glue(html, EXTERNAL_SIGN)}</a>`;
   }
   // ---- the two drawers of a citation (task 6, E2): every place of the page draws a source only through these
   const parts = (c) => [c.who, c.year, c.classic, c.loc].filter(str).join(", ");
@@ -263,7 +285,7 @@
     if (!body) return "";
     return fold ? fold("see-also-" + (g.id || g.caption), "ik-gruppe", cap, body) : `<div class="ik-sub">${cap}</div>` + body;
   }).join("");
-  const API = { externalLink, formatOf, formatMark, full, compact, dedupe, listHtml, groupsHtml, proofRefs, EXTERNAL_SIGN, periodOf, surnames, shortLoc, anchorOf, classicOf, citeWork, citeOriginal, citeWritten, citeExposition, citeSite, citeSource, siteOf, capLine, titleFromUrl, sameUrl, urlOf, whereOf };
+  const API = { externalLink, glue, formatOf, formatMark, full, compact, dedupe, listHtml, groupsHtml, proofRefs, EXTERNAL_SIGN, periodOf, surnames, shortLoc, anchorOf, classicOf, citeWork, citeOriginal, citeWritten, citeExposition, citeSite, citeSource, siteOf, capLine, titleFromUrl, sameUrl, urlOf, whereOf };
   if (typeof window !== "undefined") window.AREA_INFOCARD_REFS = API;
   if (typeof module !== "undefined") module.exports = API;
 })();

@@ -11,11 +11,18 @@
 //     sitesOf(key)             the reference works with a page of the node of its own (wikipedia and the pages of
 //                              collections-data.js; todo B759.2.1)
 //     videosOf(key)            the sources of the links of the node in expositions.js
-//     lineHtml(key, e, type)   the grey line of the tooltip, "" when the entity has none of them
+//     lineHtml(key, e, type, o) the grey line of the tooltip, "" when the entity has none of them; with o.links the same line for
+//                              the info card (todo B1291): class ik-meta, each item a link a[data-jump] with the key of the
+//                              section of the card that holds it (data-jump-group: the group of "See also")
 // Loaded after formal-ai.js, collections-data.js, expositions.js and area-data.js, before area-model.js and area-nodes.js.
 (function () {
   "use strict";
   const hasOriginalPaper = (e) => (e.proofs || []).some((p) => p.hasOriginalPaper || (Array.isArray(p.originalPaper) ? p.originalPaper.length > 0 : !!p.originalPaper));
+  // the number of original papers of the proofs of e (an array counts its entries, a flag or an object one)
+  const originalPapers = (e) => (e.proofs || []).reduce((n, p) => n + (Array.isArray(p.originalPaper) ? p.originalPaper.length : p.originalPaper || p.hasOriginalPaper ? 1 : 0), 0);
+  // a word in the plural when n > 1 (todo B1303; user, 15 December 2026: "In der Zeile und im Tooltip: wenn es jeweils mehrere
+  // gibt auch den Plural verwenden!")
+  const many = (n, one, more) => (n > 1 ? more : one);
   function formalOf(key, e, type) {
     const DATA = window.AREA_DATA.get();
     const FE = (e.formal || []).filter((x) => x && typeof x === "object" && (x.match === undefined || x.match === "same" || x.match === "general"));
@@ -52,26 +59,43 @@
   // original paper, video, encyclopedia; each only when the entity has it. What lies outside the page (a library of a proof
   // assistant, the original paper unless it can be read here, a video, an encyclopedia) ends with the sign of an external link
   // (todo B1173; user, 12 December 2026: "Sachen, die extern sind durch -> markieren, wenn Original proof embeddable: ohne")
-  function lineHtml(key, e, type) {
+  // the section of the info card that holds each item (todo B1291; area-infocard.js, keys data-sec): the proofs with a graph,
+  // the formalizations or the statement with its button "⊢ Lean", the original papers, the groups of "See also"
+  const JUMP = { graph: ["written-proofs"], proven: ["formalized-proofs"], stated: ["Statement"], paper: ["original"],
+    video: ["see-also", "see-also-videos"], encyc: ["see-also", "see-also-encyclopedias"] };
+  function lineHtml(key, e, type, o = {}) {
     if (!e || !key) return "";
-    const ext = (window.AREA_INFOCARD_REFS && window.AREA_INFOCARD_REFS.EXTERNAL_SIGN) || "↗";
     const items = [];
+    // every item stays on one line with its sign, the line breaks only between the items (todo B1299, S566: no sign alone
+    // in a line)
+    const push = (what, html) => {
+      html = `<span class="ik-glue" style="white-space: nowrap">${html}</span>`;
+      if (!o.links) { items.push(html); return; }
+      const [sec, group] = JUMP[what];
+      items.push(`<a href="#" class="ik-extra-link" data-jump="${sec}"${group ? ` data-jump-group="${group}"` : ""}>${html}</a>`);
+    };
+    // no sign ↗ after the items of this line, though some lead out of the page (todo B1300; user, 15 December 2026: "die
+    // extern-Pfeile aus Tooltip und Infokarte (nur in der neuen Verweis-zeile!) herausnehmen"; STYLEGUIDE.md A7)
     if (type === "theorem") {
       const sign = window.AREA_INFOCARD_PROOF ? window.AREA_INFOCARD_PROOF.statementSign(key) : "";
-      if (sign) items.push(sign + " Proof graph");
+      const best = sign && window.AREA_INFOCARD_PROOF.bestGraph ? window.AREA_INFOCARD_PROOF.bestGraph(key) : null;
+      if (sign) push("graph", sign + " " + many(best && best.n, "Proof graph", "Proof graphs"));
     }
     if (type === "theorem" || type === "concept") {
       const F = formalOf(key, e, type);
       const other = (complete) => { const x = F.systems.find((s) => s.system !== "lean" && (!complete || window.FORMAL_AI.effectiveLevel(s) === "complete")); return x ? systemName(x.system) : ""; };
-      if (F.provenIn && F.provenIn.has("lean")) items.push(SIGN.leanStated + " Proven in Lean" + ext);
-      else if (F.provenIn && F.provenIn.has("any")) items.push(SIGN.leanStated + " Proven in " + (other(true) || "a proof assistant") + ext);
-      else if (F.statedIn.has("lean")) items.push(SIGN.leanStated + " Stated in Lean" + ext);
-      else if (F.statedIn.has("any")) items.push(SIGN.leanStated + " Stated in " + (other(false) || "a proof assistant") + ext);
+      if (F.provenIn && F.provenIn.has("lean")) push("proven", SIGN.leanStated + " Proven in Lean");
+      else if (F.provenIn && F.provenIn.has("any")) push("proven", SIGN.leanStated + " Proven in " + (other(true) || "a proof assistant"));
+      else if (F.statedIn.has("lean")) push("stated", SIGN.leanStated + " Stated in Lean");
+      else if (F.statedIn.has("any")) push("stated", SIGN.leanStated + " Stated in " + (other(false) || "a proof assistant"));
     }
-    if (type === "theorem" && hasOriginalPaper(e)) items.push(e.originalReadable ? SIGN.paper + " Original paper, readable here" : SIGN.paper + " Original paper" + ext);
-    if (videosOf(key).size) items.push(SIGN.video + " Video" + ext);
-    if (sitesOf(key).size) items.push(SIGN.encyc + " Encyclopedia" + ext);
-    return items.length ? `<div class="tip-grau tip-extras">${items.join(" · ")}</div>` : "";
+    if (type === "theorem" && hasOriginalPaper(e)) push("paper", e.originalReadable ? SIGN.paper + " " + many(originalPapers(e), "Original paper", "Original papers") + ", readable here" : SIGN.paper + " " + many(originalPapers(e), "Original paper", "Original papers"));
+    if (videosOf(key).size) push("video", SIGN.video + " " + many(((window.EXPOSITIONS && window.EXPOSITIONS.items[key]) || []).length, "Video", "Videos"));
+    if (sitesOf(key).size) // always "Encyclopedias", as the group of "See also" it leads to, which lists several works, besides the pages of the node
+    // searches (todo B1303; user, 15 December 2026: "Auch Encyclopedias im Plural")
+    push("encyc", SIGN.encyc + " Encyclopedias");
+    if (!items.length) return "";
+    return o.links ? `<div class="ik-meta ik-extras">${items.join(" · ")}</div>` : `<div class="tip-grau tip-extras">${items.join(" · ")}</div>`;
   }
   window.AREA_EXTRAS = { hasOriginalPaper, formalOf, sitesOf, videosOf, lineHtml };
 })();

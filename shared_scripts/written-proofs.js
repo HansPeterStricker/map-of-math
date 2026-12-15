@@ -143,6 +143,8 @@ window.WRITTEN_PROOFS = {
     {"id":"math-uni-bonn-de","name":"math.uni-bonn.de","url":"https://math.uni-bonn.de/","kind":"notes"},
     {"id":"websites-math-leidenuniv-nl","name":"websites.math.leidenuniv.nl","url":"https://websites.math.leidenuniv.nl/","kind":"notes"},
     {"id":"qjqqyy-github-io","name":"qjqqyy.github.io","url":"https://qjqqyy.github.io/","kind":"notes"},
+    {"id":"ahhwuhu-github-io","name":"ahhwuhu.github.io","url":"https://ahhwuhu.github.io/","kind":"notes"},
+    {"id":"pitmonticone-github-io","name":"pitmonticone.github.io","url":"https://pitmonticone.github.io/","kind":"notes"},
   ],
   items: {
     "c|cc:ackermann-function": [
@@ -2065,6 +2067,7 @@ window.WRITTEN_PROOFS = {
       {"source":"planetmath","url":"https://planetmath.org/abcconjecture","title":"ABC conjecture","lang":"en","accessed":"2026-11-25","extent":"statement","via":"index"},
     ],
     "t|dio:apery-theorem": [
+      {"source":"ahhwuhu-github-io","url":"https://ahhwuhu.github.io/zeta_3_irrational/blueprint.pdf","title":"Irrationality of ζ(3)","authors":"Junqi Liu and Jujian Zhang","year":2024,"lang":"en","accessed":"2026-12-15","proof":"dio:apery-theorem/beukers-integrals-lean-blueprint","extent":"complete","loc":"2 Proof, Theorem 2.30 (sect0002.html#zeta_3_irrational)","via":"b509","work":"Zeta3-Blueprint2024"},
       {"source":"wikipedia","url":"https://en.wikipedia.org/wiki/Ap%C3%A9ry's_theorem#Apéry's_proof","title":"Apéry's theorem","lang":"en","accessed":"2026-11-25","extent":"outline","loc":"section Apéry's proof","via":"index","note":"proof section, not checked"},
     ],
     "t|dio:baker-theorem": [
@@ -2136,6 +2139,9 @@ window.WRITTEN_PROOFS = {
       {"source":"wikipedia","url":"https://en.wikipedia.org/wiki/Fermat's_theorem_on_sums_of_two_squares#Proofs","title":"Fermat's theorem on sums of two squares","lang":"en","accessed":"2026-11-25","extent":"outline","loc":"section Proofs","via":"index","note":"proof section, not checked"},
       {"source":"mathworld","url":"https://mathworld.wolfram.com/Fermats4nPlus1Theorem.html","title":"Fermat's 4n+1 Theorem","lang":"en","accessed":"2026-11-25","extent":"statement","via":"index"},
       {"source":"planetmath","url":"https://planetmath.org/TheoremOnSumsOfTwoSquaresByFermat","title":"theorem on sums of two squares by Fermat","lang":"en","accessed":"2026-11-25","extent":"statement","via":"index"},
+    ],
+    "t|dio:flt-exponent-3": [
+      {"source":"pitmonticone-github-io","url":"https://pitmonticone.github.io/FLT3/blueprint.pdf","title":"Fermat's Last Theorem for Exponent 3","authors":"Pietro Monticone","year":2024,"lang":"en","accessed":"2026-12-15","proof":"dio:flt-exponent-3/descent-in-the-eisenstein","extent":"complete","loc":"3 Fermat’s Last Theorem for Exponent 3, Theorem 3.66 (sect0004.html#thm:fermatLastTheoremThree)","via":"b509","work":"FLT3-Blueprint2024"},
     ],
     "t|dio:four-exponentials-conjecture": [
       {"source":"wikipedia","url":"https://en.wikipedia.org/wiki/Four_exponentials_conjecture","title":"Four exponentials conjecture","lang":"en","accessed":"2026-11-25","extent":"statement","via":"index"},

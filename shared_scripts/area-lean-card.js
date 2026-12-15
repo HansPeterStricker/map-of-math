@@ -285,7 +285,11 @@
       proof = true;
       if (!window.LEAN_PROOFS) load(SRC_P, () => window.LEAN_PROOFS).then(() => { if (want) draw(); }, () => {});
     }
-    return { show, hide, proofOn, shown: () => !box.hidden, element: box };
+    // the button "⊢ Lean" of the statement opens the card with "Show proof" off: from the statement and from "Read here" the card
+    // is the same, only the switch differs (todo B1273; user, 15 December 2026: "Der show-Proof Schieber kann auch beim Statement
+    // erscheinen, nur AUS")
+    function proofOff() { proof = false; }
+    return { show, hide, proofOn, proofOff, shown: () => !box.hidden, element: box };
   }
   window.AREA_LEAN_CARD = { create, declsOf, noteOf, titleOf, EXPLANATIONS, leanText, highlight, buttonHtml, ensure, flatView };
 })();

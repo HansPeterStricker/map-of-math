@@ -29,7 +29,7 @@ function groups(deps) {
   // Which entries are highlighted is a function of the state alone (legendView of area-legend-view.js, rules L1–L5a of the
   // spec reports/B246 B160 2026-11-12 Legende fertig/spec.md); syncLegend is the one place that applies it. Entries open only
   // by their arrows and stay so (todo B1123: "Ausklappen aber nur bei Klick auf den Pfeil, nicht auf den Gruppennamen"); a
-  // highlighted entry inside a closed one marks the nearest row shown. Only the folding of the whole legend is kept in the
+  // bold entry inside a closed one makes the nearest row shown bold. Only the folding of the whole legend is kept in the
   // browser.
   const legend = document.createElement("div");
   legend.className = "legende-gruppen schwebe-karte";
@@ -80,20 +80,20 @@ function groups(deps) {
           (a.subs.length ? `<div class="lg-klassen"${open ? "" : " hidden"}>${a.subs.map((c) => `<div class="lg-klasse" data-folder="${a.folder}" data-ci="${c.ci}">${c.fill ? `<i style="background:${c.fill}"></i>` : ""}<span>${esc(c.title)}</span></div>`).join("")}</div>` : "");
       }).join("")}</div>`).join("") + `</div>${LK.shapesHtml(shapesOpen, used)}</div>`;
   }
-  // the classes of the highlighted entries (bold and underlaid; in italics with a dot), the selected group on the map, the
-  // small world map, and the first highlighted entry scrolled into the list. An entry inside a closed one gives its class to
-  // the nearest row shown (its area, else its group; todo B1123)
+  // the class of the bold entries (bold and underlaid), the selected group on the map, and the first bold entry scrolled into
+  // the list. An entry inside a closed one gives its class to the nearest row shown (its area, else its group; todo B1123).
+  // The area, subarea or group of a selected node is not highlighted (todo B1298)
   function paint(view) {
     sizes.invalidate();
     const key = (x) => (x.classList.contains("lg-klasse") ? "s:" + x.dataset.folder + "|" + x.dataset.ci : x.classList.contains("lg-gebiet") ? "a:" + x.dataset.unit : "g:" + x.dataset.group);
     const shownRow = (x) => { while (x && !x.getClientRects().length) { const box = x.parentElement.closest(".lg-klassen, .lg-gebiete"); x = box ? box.previousElementSibling : null; } return x; };
     const rows = [...legend.querySelectorAll(".lg-gruppe, .lg-gebiet, .lg-klasse")];
-    rows.forEach((x) => x.classList.remove("gewaehlt", "verwandt"));
-    rows.forEach((x) => { const k = key(x), b = view.bold.has(k), m = view.marked.has(k); if (!b && !m) return; const y = shownRow(x) || x; if (b) y.classList.add("gewaehlt"); else if (!y.classList.contains("gewaehlt")) y.classList.add("verwandt"); });
+    rows.forEach((x) => x.classList.remove("gewaehlt"));
+    rows.forEach((x) => { if (view.bold.has(key(x))) (shownRow(x) || x).classList.add("gewaehlt"); });
     const S = state.selection, sg = S && S.kind === "group" ? S.key : null;
     svg.querySelectorAll(".gruppe-flaeche").forEach((p) => p.classList.toggle("gewaehlt", !!sg && p.dataset.group === sg));
     groupOutlines();
-    const list = legend.querySelector(".lg-koerper"), first = legend.querySelector(".lg-liste .gewaehlt, .lg-liste .verwandt");
+    const list = legend.querySelector(".lg-koerper"), first = legend.querySelector(".lg-liste .gewaehlt");
     if (list && first) {
       const lr = list.getBoundingClientRect(), fr = first.getBoundingClientRect();
       if (fr.top < lr.top + 4) list.scrollTop -= lr.top + 4 - fr.top + 30;

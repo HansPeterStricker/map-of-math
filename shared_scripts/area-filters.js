@@ -46,7 +46,8 @@
 //                      Experimental, and only they count in "Filters · n" (todo B501, F1 B, F3 A); without groups every
 //                      facet is shown
 //   deps: api (controls), Z (facets, imp, diff), setFacet(key, value), setLevels(values) (importance and difficulty, the
-//         transition of area-toolbar-zoom-handlers.js; "Clear all"), showCollection(id), resetPage()
+//         transition of area-toolbar-zoom-handlers.js; "Clear all"), showCollection(id), resetPage(), wholeMap() (end of the
+//         focus and the whole map after every choice in the panel, todo B1293)
 // The panel has no facet of the types of statements, of the kinds of concepts or of the tags (todos B713, B714; user,
 // 25 November 2026: "Type(s) für Sätze und Konzepte: erst mal entfernen -> Backlog", "► Tags: erst mal entfernen -> Backlog
 // (sowohl Filter als auch Info-Karte)"); the parameters types=, kind= and tags= of older addresses are ignored. Filters have no chips (user, 16 November 2026: "Filter nicht als Pills"; todo B558, F4):
@@ -326,8 +327,12 @@
   }
 
   function create(deps) {
-    const { api, Z, setFacet } = (window.AREA_DEPS || ((d) => d))(deps, "area-filters.js");
-    const setLevels = deps.setLevels || (() => {});
+    const { api, Z } = (window.AREA_DEPS || ((d) => d))(deps, "area-filters.js");
+    // every choice in the panel (a facet, "Clear all") shows the whole map, out of a focus too (todo B1293, S561; user,
+    // 15 December 2026: "Auswahl im Filter soll Weltkarte zeigen"); the chip of a list keeps its own way (resetPage)
+    const wholeMap = deps.wholeMap || (() => {});
+    const setFacet = (key, value) => { deps.setFacet(key, value); wholeMap(); };
+    const setLevels = (values) => { if (deps.setLevels) deps.setLevels(values); wholeMap(); };
     // the panel "Explore" at its section of a list (showCollection of area-explore.js), for a click on the chip of a list (B620)
     const showCollection = deps.showCollection || (() => {});
     // closing a list leads to the whole start state, as "Reset" (todo B1212)
@@ -447,7 +452,7 @@
       // the chip of the list chosen (todo B620): × takes it away, a click elsewhere on it opens "Explore" at the list
       // and shows the whole start state as "Reset" (todo B1212; user, 13 December 2026: "Explore-Panel soll beim Schließen auch
       // zugehen", "Auch die Legende soll zugehen: der KOMPLETTE Startzustand!!!")
-      if (t.closest("[data-zlist-off]")) { setFacet("lists", ""); resetPage(); return; }
+      if (t.closest("[data-zlist-off]")) { deps.setFacet("lists", ""); resetPage(); return; }
       const lc = t.closest("[data-filter-list]");
       if (lc) { showCollection(lc.dataset.filterList); return; }
       const lv = t.closest("[data-facet-level]");

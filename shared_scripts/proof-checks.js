@@ -1625,6 +1625,112 @@ const PROOF_CHECKS = {
     "link": null
    }
   },
+  "2026-12-15 B1290 ag-deligne-riemann-hypothesis": {
+   "way": "B",
+   "date": "2026-12-15",
+   "proof": "ag:deligne-riemann-hypothesis/lefschetz-pencils-and-rankin",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-15 B1290 ag-hasse-weil-bound": {
+   "way": "B",
+   "date": "2026-12-15",
+   "proof": "ag:hasse-weil-bound/stepanov-bombieri",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-15 B1290 ag-weil-rationality": {
+   "way": "B",
+   "date": "2026-12-15",
+   "proof": "ag:weil-rationality/trace-formula-and-poincare",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": "fable",
+    "link": null
+   }
+  },
+  "2026-12-15 B1295 dio-apery-theorem blueprint": {
+   "way": "B",
+   "date": "2026-12-15",
+   "proof": "dio:apery-theorem/beukers-integrals-lean-blueprint",
+   "prompts": [],
+   "models": {
+    "derive": "none",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-15 B1296 dio-flt-exponent-3 blueprint": {
+   "way": "B",
+   "date": "2026-12-15",
+   "proof": "dio:flt-exponent-3/descent-in-the-eisenstein",
+   "prompts": [],
+   "models": {
+    "derive": "none",
+    "check": null,
+    "link": null
+   }
+  },
   "ref-v3-r3": {
    "way": "A",
    "date": "2026-11-22",
@@ -1965,6 +2071,657 @@ const PROOF_CHECKS = {
    ],
    "missing": []
   },
+  "ag:deligne-riemann-hypothesis/lefschetz-pencils-and-rankin": {
+   "run": "2026-12-15 B1290 ag-deligne-riemann-hypothesis",
+   "file": "check.jsonl",
+   "verdict": "corrections",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Théorème (2.3) (Cup product pairing of complementary degrees is perfect duality)",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Twisted constant sheaves are equivalent to representations of fundamental group",
+     "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Théorème (2.8) (Twisted constant sheaf cohomology is dual to compact support cohomology)",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Weyl, The Classical Groups, Chapter VI, Section 1 (Partition forms describe symplectic group coinvariants in even tensor power)",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(1.14.3) (Z function of sheaf is alternating product of Frobenius determinants)",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(1.5.3) (Logarithmic derivative of inverse determinant generates traces of powers)",
+     "at": "s6",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Radius of absolute convergence is smallest absolute value of pole",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(1.14.3) (Z function of sheaf is alternating product of Frobenius determinants)",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Théorème (2.12) (Cup product pairing for direct images on curve is perfect)",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Compact subgroup of ℓ-adic Lie group is analytic",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.8) (Direct images of Lefschetz pencil are constant outside middle degree)",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s13",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Symplectic Lie algebra is generated by endomorphisms N(δ)",
+     "at": "s13",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Stalk of direct image is cohomology of fibre",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(1.5.4) (Zeta function is alternating product of Frobenius determinants on cohomology)",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s21",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Théorème de densité de Čebotarev (Points with Frobenius in null closed set have density 0)",
+     "at": "s21",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s24",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Fubini (Subset with fibres of measure 0 has measure 0)",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.7) (General pencil of hyperplane sections is Lefschetz after re-embedding)",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Cohomology of X injects into cohomology of blow-up",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Suite spectrale de Leray (Spectral sequence from cohomology of direct images converges to cohomology)",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.8) (Direct images of Lefschetz pencil are constant outside middle degree)",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Théorème de Lefschetz faible (Cohomology below dimension injects into that of smooth hyperplane section)",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Théorème de Lefschetz faible (Cohomology below dimension injects into that of smooth hyperplane section)",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.8) (Direct images of Lefschetz pencil are constant outside middle degree)",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.8) (Direct images of Lefschetz pencil are constant outside middle degree)",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.8) (Direct images of Lefschetz pencil are constant outside middle degree)",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.8) (Direct images of Lefschetz pencil are constant outside middle degree)",
+     "at": "s31",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.8) (Direct images of Lefschetz pencil are constant outside middle degree)",
+     "at": "s32",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s34",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "First cohomology of constant sheaf on projective line is zero",
+     "at": "s34",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s35",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "First cohomology of constant sheaf on projective line is zero",
+     "at": "s35",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s36",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "First cohomology of constant sheaf on projective line is zero",
+     "at": "s36",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "First cohomology of constant sheaf on projective line is zero",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Formule de Künneth (Cohomology of k-fold product is tensor power of cohomology)",
+     "at": "s38",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s38",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s40",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Théorème de Lefschetz faible (Cohomology below dimension injects into that of smooth hyperplane section)",
+     "at": "s42",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": [
+    {
+     "name": "Open subgroup of ℓ-adic symplectic group is Zariski dense",
+     "note": "An open subgroup of the ℓ-adic symplectic group Sp(F_u, ψ_u) is Zariski dense in Sp; hence the coinvariants of the image of π_1(U, u) in the even tensor power of F_u are the coinvariants of the whole symplectic group. A leaf (stated in the text in parentheses, without proof), applied in (3.7) before the theorem of Weyl."
+    },
+    {
+     "name": "s14",
+     "note": "Silent entry with ref to s14 (Lemme (5.11), a), W is stable under homothety): step b) obtains from exp(λN(δ′)) only the vectors δ″ + λψ(δ″, δ′)δ′; that the whole vector subspace spanned by δ′ and δ″ lies in W needs the stability of W under homothety shown in a)."
+    },
+    {
+     "name": "(5.8) (Direct images of Lefschetz pencil are constant outside middle degree)",
+     "note": "Silent leaf, the same (5.8) as in the lists of s12 and s27: Lemme (6.4) needs sheaves whose inverse image on U is constant; that this holds for the direct images in degrees other than n, for the quotient of the direct image in degree n by the vanishing part and for the intersection of the vanishing part with its orthogonal is given by (5.8) a) 1) and 3) (constancy outside the middle degree, the orthogonal of E is the space of invariants, monodromy x ↦ x ± (x, δ_s)δ_s), which the text does not cite here."
+    },
+    {
+     "name": "Zeta function of variety over finite field is rational function with rational coefficients",
+     "note": "For a variety over a finite field the zeta function Z(X_x, t) lies in Q(t). A silent leaf: the text asserts it at p. 296 (file p. 25) (\"et qu'en particulier le second membre est dans\") and uses it in (6.9) to conclude that the family of the β_j is defined over Q; the argument for it stands outside the range (p. 276, file p. 5, in the proof of (1.7) ⇒ (1.6): the series has integer coefficients and is rational over Q_ℓ by (1.5.4))."
+    },
+    {
+     "name": "First cohomology of constant sheaf on projective line is zero",
+     "note": "Silent leaf with case \"vanishing cycles zero\", the same leaf as in the lists of s34 to s37: if the vanishing cycles are zero, the direct image in degree n is constant by (5.8) b), and the E_2 term H^1(D, R^nf_*Q_ℓ) is zero because the first cohomology of a constant sheaf on the projective line is zero (stated two sentences earlier in C))."
+    }
+   ]
+  },
+  "ag:hasse-weil-bound/stepanov-bombieri": {
+   "run": "2026-12-15 B1290 ag-hasse-weil-bound",
+   "file": "check.jsonl",
+   "verdict": "corrections",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": "The text constructs, with the Riemann-Roch theorem, a function that vanishes to high order at the fixed points of the Frobenius morphism and compares zeros and poles (pp. 238-239); this is the approach of \"Stepanov's method\". Only the lower bound differs (Galois covering of the projective line instead of extensions of the field and rationality of the zeta function).",
+   "entries": [
+    {
+     "name": "(1) (Number ν<sub>r</sub>(C) is q<sup>r</sup>+1 minus sum of ω<sub>i</sub><sup>r</sup>)",
+     "at": "s1",
+     "verdict": "usedIn wrong",
+     "note": "The proof applies (1), not only the statement: the two reductions of p. 239 (file p. 7), \"we may assume that q is an even power of p, by making a base field extension\" and \"it is sufficient to prove\" the bound for the number of points, pass between the numbers of points and the ω_i, which is possible only through (1). If both hold, usedIn is \"proof\"."
+    },
+    {
+     "name": "Bound ν<sub>1</sub> = q+O(√q) is sufficient for Riemann hypothesis",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Function field of C is separable over purely transcendental subfield",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Riemann-Roch theorem (Dimension of R<sub>m</sub> is at least m+1−g)",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(iii) (Dimension grows by at most 1 from R<sub>m</sub> to R<sub>m+1</sub>)",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(vi) (R<sub>ℓ</sub><sup>(p<sup>μ</sup>)</sup> and R<sub>m</sub>∘φ have same dimension as R<sub>ℓ</sub> and R<sub>m</sub>)",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 1 (Number ν<sub>1</sub> is less than q+(2g+1)√q+1 for even power q > (g+1)<sup>4</sup>)",
+     "at": "s12",
+     "verdict": "rule unclear",
+     "note": "The file has no entry and no block for Theorem 1 with (5), p. 236 (file p. 4), although its proof (pp. 238-239, file pp. 6-7, \"Proof of Theorem 1.\" to Q.E.D.) stands inside the range and applies the Lemma (\"By the lemma, the map\"), the Corollary and the Riemann-Roch theorem (\"By the Corollary of the lemma and by the Riemann-Roch theorem we have\"). Section III never applies the bound of Theorem 1; (8) repeats its argument (\"Arguing as before, but using\"). This is the first doubt of the first agent."
+    },
+    {
+     "name": "(v) (Every f∘φ with f in R<sub>m</sub> is q-th power with divisor qφ((f)))",
+     "at": "s9",
+     "verdict": "rule unclear",
+     "note": "The file has no entry. The proof of the Lemma, p. 237 (file p. 5), uses the divisor formula of (v) by its content, in the sentence after the chain of inequalities (the order of s_i∘φ at x_0 is q times the order of s_i), without its label. (v) is set out with a label on p. 236 (file p. 4) and derived in one sentence (\"Next, we note that since\"), but no place of the range uses it by its label. Second doubt of the first agent."
+    },
+    {
+     "name": "(iv) (R<sub>m</sub>∘φ is contained in R<sub>mq</sub>)",
+     "at": "s12",
+     "verdict": "rule unclear",
+     "note": "The file has no entry. The argument that (8) repeats uses (iv) by its content on p. 238 (file p. 6), where the product space is placed inside R with index ℓp^μ + mq to count the poles; the label (iv) is not named. Second doubt of the first agent."
+    },
+    {
+     "name": "(v) (Every f∘φ with f in R<sub>m</sub> is q-th power with divisor qφ((f)))",
+     "at": "s12",
+     "verdict": "rule unclear",
+     "note": "The file has no entry. The argument that (8) repeats uses (v) by its content on p. 238 (file p. 6): \"But since every\" element of the product space is a p^μ-th power; the label (v) is not named. Second doubt of the first agent."
+    }
+   ],
+   "missing": []
+  },
+  "ag:lefschetz-trace-formula/reduction-to-curves-sga-4": {
+   "run": "2026-12-15 B1290 ag-weil-rationality",
+   "file": "check.jsonl",
+   "verdict": "confirmed",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": "I share the doubt. The proof on p. 155 is the first half of the existing proof \"Reduction to curves\" (fixed points of Frobenius as the intersection of its graph with the diagonal, expressed by traces through the fixed-point formula 25.1); for a complete nonsingular variety this ends the proof, and the reduction to curves that gives the existing proof its name does not occur. It is the only existing proof and the closest one.",
+   "entries": [
+    {
+     "name": "",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 25.1 (Fixed points counted with multiplicities equal alternating sum of traces)",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
   "ag:riemann-roch-curves/special-case-of-hirzebruch": {
    "run": "2026-11-24 B ag-riemann-roch-curves",
    "file": "check-3.jsonl",
@@ -2009,6 +2766,180 @@ const PROOF_CHECKS = {
      "at": "s2",
      "verdict": "rule unclear",
      "note": "Not entered (inventory row: \"definition\"). The first line of the displayed computation cites the remark by number (\"by remark 10.4.3\"); the remark (p. 201, file p. 204, before Theorem 10.4.5) expands the definitions of ch and td as polynomials in the Chern classes, e.g. td(F) = 1 + 1/2 c1 + ..., which gives td(TX) = 1 + 1/2 c1(TX) at this place."
+    }
+   ],
+   "missing": []
+  },
+  "ag:weil-rationality/trace-formula-and-poincare": {
+   "run": "2026-12-15 B1290 ag-weil-rationality",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 25.1 (Fixed points counted with multiplicities equal alternating sum of traces)",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "20.5 (Betti numbers agree with those of lift to characteristic zero)",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 25.6 (Fixed point without eigenvalue 1 of differential has multiplicity 1)",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "24.2f (Pushforward after pullback along finite map multiplies by degree)",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Every endomorphism becomes upper triangular over some extension field",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "24.2f (Pushforward after pullback along finite map multiplies by degree)",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Bourbaki, Algèbre, IV.5, Exercise 3 (Power series is rational exactly if Hankel determinants eventually vanish)",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "FT 4.26 (Degree n extension has n or 0 homomorphisms into 𝔽<sub>q<sup>m</sup></sub>)",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 24.1 (Cup-product pairings into top cohomology are perfect)",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
     }
    ],
    "missing": []
