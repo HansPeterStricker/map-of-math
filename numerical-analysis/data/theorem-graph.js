@@ -58,7 +58,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65G Rounding error analysis
     { id: "rounding-model", name: "Standard model of floating-point arithmetic", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 2, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G50",
       proofs: [
-        { id: "rounding-model/distance-between-neighbouring", name: "Distance between neighbouring floating-point numbers", premises: [], idea: "Between $\\beta^{e-1}$ and $\\beta^{e}$ the floating-point numbers are spaced $\\beta^{e-t}$, so rounding to nearest moves a number by at most $\\tfrac{1}{2}$ $\\beta^{e-t} \\le \\tfrac{1}{2}$ $\\beta^{1-t} |x| = u |x|$. Floating-point arithmetic is defined as rounding the exact result.", complexity: 1, fromDefinitions: true },
+        { id: "rounding-model/distance-between-neighbouring", name: "Via distance between neighbouring floating-point numbers", premises: [], idea: "Between $\\beta^{e-1}$ and $\\beta^{e}$ the floating-point numbers are spaced $\\beta^{e-t}$, so rounding to nearest moves a number by at most $\\tfrac{1}{2}$ $\\beta^{e-t} \\le \\tfrac{1}{2}$ $\\beta^{1-t} |x| = u |x|$. Floating-point arithmetic is defined as rounding the exact result.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`\operatorname{fl}(x \ast y) = (x \ast y)(1 + \delta),\quad |\delta| \le u`,
       text: "If x ∗ y lies in the range of the floating-point system, its correctly rounded value has relative error at most the unit roundoff u; the same holds for fl(x).",
@@ -67,7 +67,7 @@ window.NUM_THEOREMS = {
       year: 1963, yearNote: "The IEEE 754 standard (1985) fixed the model in hardware.", people: ["james-h-wilkinson"] },
     { id: "gamma-n-lemma", name: "Products of rounding factors", kind: "theorem", types: ["estimate"], importance: 1, statementComplexity: 2, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G50",
       proofs: [
-        { id: "gamma-n-lemma/induction-on-n", name: "Induction on n", premises: [], methods: ["lo:mathematical-induction"], idea: "Induction on n with the elementary inequalities $(1 + \\theta_{k})(1 + \\delta) = 1 + \\theta_{k} + \\delta + \\theta_{k}\\delta$ and $1/(1 - u) = 1 + u/(1 - u)$, estimated term by term.", complexity: 1, fromDefinitions: true },
+        { id: "gamma-n-lemma/induction-on-n", name: "Via induction on n", premises: [], methods: ["lo:mathematical-induction"], idea: "Induction on n with the elementary inequalities $(1 + \\theta_{k})(1 + \\delta) = 1 + \\theta_{k} + \\delta + \\theta_{k}\\delta$ and $1/(1 - u) = 1 + u/(1 - u)$, estimated term by term.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`\prod_{i=1}^{n} (1 + \delta_i)^{\pm 1} = 1 + \theta_n,\quad |\theta_n| \le \gamma_n = \frac{nu}{1 - nu}`,
       text: "If |δ<sub>i</sub>| ≤ u and nu < 1, then a product of n factors (1 + δ<sub>i</sub>) or their inverses equals 1 + θ<sub>n</sub> with |θ<sub>n</sub>| ≤ γ<sub>n</sub> = nu/(1 − nu).",
@@ -76,7 +76,7 @@ window.NUM_THEOREMS = {
       year: 1963, yearNote: "The form used here is from Higham (1996).", people: ["james-h-wilkinson"] },
     { id: "condition-number-derivative", name: "Condition number of a differentiable problem", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G99",
       proofs: [
-        { id: "condition-number-derivative/linearization", name: "Linearization", premises: [], idea: "By the definition of the total derivative $f(x + {\\Delta}x) - f(x) = J(x){\\Delta}x + o(\\|{\\Delta}x\\|)$; insert this in the definition of $\\kappa$ and let $\\varepsilon \\to 0$; the supremum of $\\|J(x){\\Delta}x\\|$ over $\\|{\\Delta}x\\| \\le \\varepsilon\\|x\\|$ is $\\varepsilon \\|J(x)\\| \\|x\\|$ by definition of the operator norm.", complexity: 1, fromDefinitions: true },
+        { id: "condition-number-derivative/linearization", name: "Via linearization", premises: [], idea: "By the definition of the total derivative $f(x + {\\Delta}x) - f(x) = J(x){\\Delta}x + o(\\|{\\Delta}x\\|)$; insert this in the definition of $\\kappa$ and let $\\varepsilon \\to 0$; the supremum of $\\|J(x){\\Delta}x\\|$ over $\\|{\\Delta}x\\| \\le \\varepsilon\\|x\\|$ is $\\varepsilon \\|J(x)\\| \\|x\\|$ by definition of the operator norm.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`\kappa(x) = \frac{\|J(x)\|\, \|x\|}{\|f(x)\|}`,
       text: "If f is differentiable at x with Jacobian J(x) and f(x) ≠ 0, its relative condition number at x is ‖J(x)‖ ‖x‖ / ‖f(x)‖; for a function of one variable it is |x f′(x)/f(x)|. Subtraction of nearly equal numbers is ill-conditioned (cancellation).",
@@ -85,7 +85,7 @@ window.NUM_THEOREMS = {
       year: 1948, yearNote: "John R. Rice (1966) gave the form used here.", people: ["alan-turing"] },
     { id: "forward-error-bound", name: "Forward error ≲ condition number × backward error", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 2, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G50",
       proofs: [
-        { id: "forward-error-bound/definition-of-the-condition", name: "Definition of the condition number", premises: ["condition-number-derivative"], idea: "$\\hat{y} = f(x + {\\Delta}x)$ with $\\|{\\Delta}x\\|/\\|x\\| = \\eta(\\hat{y})$; the condition number bounds the relative change of f under this perturbation up to terms of higher order.", complexity: 1 },
+        { id: "forward-error-bound/definition-of-the-condition", name: "Via definition of the condition number", premises: ["condition-number-derivative"], idea: "$\\hat{y} = f(x + {\\Delta}x)$ with $\\|{\\Delta}x\\|/\\|x\\| = \\eta(\\hat{y})$; the condition number bounds the relative change of f under this perturbation up to terms of higher order.", complexity: 1 },
       ],
       formula: String.raw`\frac{\|\hat y - y\|}{\|y\|} \lesssim \kappa(x)\, \eta(\hat y)`,
       text: "To first order in the perturbation, the relative forward error of a computed result is at most the condition number of the problem times the backward error. A backward stable algorithm is therefore accurate on well-conditioned problems.",
@@ -112,7 +112,7 @@ window.NUM_THEOREMS = {
       year: 1963, yearNote: "Horner (1819) and Qin Jiushao (1247) described the scheme.", people: ["james-h-wilkinson"] },
     { id: "kahan-summation", name: "Compensated summation", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 2, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G50",
       proofs: [
-        { id: "kahan-summation/exact-error-of-a-rounded", name: "Exact error of a rounded addition", premises: ["rounding-model"], idea: "In binary arithmetic with $|a| \\ge |b|$ the error of s = fl($a + b$) is computed exactly by $(a - s) + b$ (Dekker's lemma, from the rounding model and Sterbenz's exact subtraction); the bound follows by tracking the corrections, as in Knuth's analysis.", originalPaper: [{ authors: "William Kahan", title: "Further remarks on reducing truncation errors", where: "Communications of the ACM 8 40", year: 1965, url: "https://doi.org/10.1145/363707.363723", accessed: "2026-11-22" }], complexity: 2 },
+        { id: "kahan-summation/exact-error-of-a-rounded", name: "Via exact error of a rounded addition", premises: ["rounding-model"], idea: "In binary arithmetic with $|a| \\ge |b|$ the error of s = fl($a + b$) is computed exactly by $(a - s) + b$ (Dekker's lemma, from the rounding model and Sterbenz's exact subtraction); the bound follows by tracking the corrections, as in Knuth's analysis.", originalPaper: [{ authors: "William Kahan", title: "Further remarks on reducing truncation errors", where: "Communications of the ACM 8 40", year: 1965, url: "https://doi.org/10.1145/363707.363723", accessed: "2026-11-22" }], complexity: 2 },
       ],
       formula: String.raw`\hat s = \sum_{i=1}^n x_i (1 + \mu_i),\quad |\mu_i| \le 2u + O(nu^2)`,
       text: "Kahan's compensated summation, which carries the rounding error of each addition along as a correction, computes a sum of n numbers with relative backward error 2u + O(nu<sup>2</sup>), independent of n to first order.",
@@ -121,7 +121,7 @@ window.NUM_THEOREMS = {
       year: 1965, yearNote: "Møller (1965) found the method independently; Knuth (1969) analysed it.", people: ["william-kahan"] },
     { id: "interval-inclusion", name: "Fundamental theorem of interval arithmetic", kind: "theorem", types: ["property"], importance: 2, statementComplexity: 2, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G30",
       proofs: [
-        { id: "interval-inclusion/induction-over-the-expression", name: "Induction over the expression", premises: [], methods: ["lo:structural-induction"], idea: "Each interval operation contains all results of the real operation on its operands, by definition; inclusion is preserved by every operation, so induction over the structure of the expression gives the claim.", complexity: 1, fromDefinitions: true },
+        { id: "interval-inclusion/induction-over-the-expression", name: "Via induction over the expression", premises: [], methods: ["lo:structural-induction"], idea: "Each interval operation contains all results of the real operation on its operands, by definition; inclusion is preserved by every operation, so induction over the structure of the expression gives the claim.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`f(X) \subseteq F(X)`,
       text: "If a rational expression F is evaluated in interval arithmetic (with outward rounding) on a box X, the result contains the range f(X) of the corresponding real function; verified bounds on computed results follow.",
@@ -132,7 +132,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65D Interpolation
     { id: "interpolation-existence-uniqueness", name: "Existence and uniqueness of the interpolation polynomial", kind: "theorem", types: ["existence", "uniqueness"], importance: 3, statementComplexity: 2, subarea: "65D", field: [65, 41], msc: ["65D", "41A"], msc5: "65D05",
       proofs: [
-        { id: "interpolation-existence-uniqueness/lagrange-basis-and-counting", name: "Lagrange basis and counting roots", premises: ["ca:polynomial-division"], idea: "The Lagrange form gives a polynomial with the required values. The difference of two interpolating polynomials has degree at most n and $n + 1$ zeros, so it vanishes.", originalPaper: [{ authors: "Edward Waring", title: "Problems concerning interpolations", journal: "Philosophical Transactions of the Royal Society", volume: "69", pages: "59–67", year: 1779, url: "https://doi.org/10.1098/rstl.1779.0008", accessed: "2026-11-22" }], complexity: 1 },
+        { id: "interpolation-existence-uniqueness/lagrange-basis-and-counting", name: "Via Lagrange basis and counting roots", premises: ["ca:polynomial-division"], idea: "The Lagrange form gives a polynomial with the required values. The difference of two interpolating polynomials has degree at most n and $n + 1$ zeros, so it vanishes.", originalPaper: [{ authors: "Edward Waring", title: "Problems concerning interpolations", journal: "Philosophical Transactions of the Royal Society", volume: "69", pages: "59–67", year: 1779, url: "https://doi.org/10.1098/rstl.1779.0008", accessed: "2026-11-22" }], complexity: 1 },
       ],
       formula: String.raw`p = \sum_{i=0}^{n} y_i\, \ell_i,\quad \deg p \le n`,
       text: "For n + 1 distinct nodes and arbitrary values there is exactly one polynomial of degree at most n that interpolates them.",
@@ -141,7 +141,7 @@ window.NUM_THEOREMS = {
       year: 1779, yearNote: "Euler (1783) and Lagrange (1795) found the formula independently.", people: ["edward-waring"] },
     { id: "newton-form-theorem", name: "Newton's divided difference formula", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D05",
       proofs: [
-        { id: "newton-form-theorem/induction-on-the-number", name: "Induction on the number of nodes", premises: ["interpolation-existence-uniqueness"], methods: ["lo:mathematical-induction"], idea: "By uniqueness the interpolant at $n + 1$ nodes equals $(x - x_{0})$ $q(x)/(x_{n} - x_{0})$ combined from the interpolants at $x_{1}$, …, $x_{n}$ and $x_{0}$, …, $x_{n-1}$ (Neville–Aitken); comparing leading coefficients gives the recursion of the divided differences.", complexity: 2 },
+        { id: "newton-form-theorem/induction-on-the-number", name: "Via induction on the number of nodes", premises: ["interpolation-existence-uniqueness"], methods: ["lo:mathematical-induction"], idea: "By uniqueness the interpolant at $n + 1$ nodes equals $(x - x_{0})$ $q(x)/(x_{n} - x_{0})$ combined from the interpolants at $x_{1}$, …, $x_{n}$ and $x_{0}$, …, $x_{n-1}$ (Neville–Aitken); comparing leading coefficients gives the recursion of the divided differences.", complexity: 2 },
       ],
       formula: String.raw`p_{0..n}(x) = p_{0..n-1}(x) + f[x_0, \dots, x_n] \prod_{j<n} (x - x_j)`,
       text: "The interpolation polynomial of f at x<sub>0</sub>, …, x<sub>n</sub> is the Newton form with the divided differences of f as coefficients; the leading coefficient of the interpolant is f[x<sub>0</sub>, …, x<sub>n</sub>].",
@@ -159,7 +159,7 @@ window.NUM_THEOREMS = {
       year: 1840, people: ["augustin-louis-cauchy"] },
     { id: "divided-difference-mean-value", name: "Mean value theorem for divided differences", kind: "theorem", types: ["formula", "existence"], importance: 1, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D05",
       proofs: [
-        { id: "divided-difference-mean-value/add-one-node", name: "Add one node", premises: ["newton-form-theorem", "interpolation-error"], idea: "The interpolant at $x_{0}$, …, $x_{n-1}$ plus the Newton term for $x_{n}$ interpolates f at $x_{n}$; comparing with the error formula at $x = x_{n}$ gives the claim.", complexity: 2 },
+        { id: "divided-difference-mean-value/add-one-node", name: "Via add one node", premises: ["newton-form-theorem", "interpolation-error"], idea: "The interpolant at $x_{0}$, …, $x_{n-1}$ plus the Newton term for $x_{n}$ interpolates f at $x_{n}$; comparing with the error formula at $x = x_{n}$ gives the claim.", complexity: 2 },
       ],
       formula: String.raw`f[x_0, \dots, x_n] = \frac{f^{(n)}(\xi)}{n!}`,
       text: "For an n times differentiable function, the n-th divided difference equals f<sup>(n)</sup>(ξ)/n! for some ξ between the smallest and the largest node.",
@@ -168,7 +168,7 @@ window.NUM_THEOREMS = {
       year: 1840, yearNote: "The Hermite–Genocchi formula (1878) gives an integral form.", people: ["augustin-louis-cauchy"] },
     { id: "lebesgue-inequality", name: "Lebesgue's inequality", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65, 41], msc: ["65D", "41A"], msc5: "65D05",
       proofs: [
-        { id: "lebesgue-inequality/interpolation-is-a-projection", name: "Interpolation is a projection", premises: ["interpolation-existence-uniqueness"], idea: "By uniqueness, interpolation reproduces every q of degree at most n, so $f - I_{n}f = (f - q) - I_{n}(f - q)$, and $\\|I_{n}g\\| \\le \\Lambda_{n} \\|g\\|$ by the definition of the Lebesgue constant.", complexity: 1 },
+        { id: "lebesgue-inequality/interpolation-is-a-projection", name: "Via interpolation is a projection", premises: ["interpolation-existence-uniqueness"], idea: "By uniqueness, interpolation reproduces every q of degree at most n, so $f - I_{n}f = (f - q) - I_{n}(f - q)$, and $\\|I_{n}g\\| \\le \\Lambda_{n} \\|g\\|$ by the definition of the Lebesgue constant.", complexity: 1 },
       ],
       formula: String.raw`\|f - I_n f\|_\infty \le (1 + \Lambda_n) \inf_{q \in \mathcal P_n} \|f - q\|_\infty`,
       text: "The interpolation error in the maximum norm is at most 1 + Λ<sub>n</sub> times the error of the best polynomial approximation of degree n.",
@@ -177,7 +177,7 @@ window.NUM_THEOREMS = {
       year: "1909/1910", yearNote: "Lebesgue (1909–10).", people: ["henri-lebesgue"] },
     { id: "runge-phenomenon", name: "Runge's phenomenon", kind: "theorem", types: ["asymptotics"], importance: 3, statementComplexity: 2, foundation: true, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D05",
       proofs: [
-        { id: "runge-phenomenon/contour-integral", name: "Contour integral for the interpolation error and potential theory", premises: ["ana:cauchy-integral-formula"], methods: ["ana:contour-integration"], idea: "Hermite's contour integral formula, from Cauchy's integral formula, writes the error as an integral of $f(t)$ ∏(x − x<sub>i</sub>)/($(t - x)$ $\\prod(t - x_{i})$); the n-th root of the node polynomial tends to the exponential of a logarithmic potential, and the poles ${\\pm}i/5$ lie inside the level curve through the end points. The asymptotics are potential theory, outside these graphs.", originalPaper: [{ authors: "Carl Runge", title: "Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten", journal: "Zeitschrift für Mathematik und Physik", volume: "46", pages: "224–243", year: 1901, url: "https://archive.org/details/zeitschriftfrma12runggoog", accessed: "2026-11-22" }], complexity: 3 },
+        { id: "runge-phenomenon/contour-integral", name: "Via contour integral for the interpolation error and potential theory", premises: ["ana:cauchy-integral-formula"], methods: ["ana:contour-integration"], idea: "Hermite's contour integral formula, from Cauchy's integral formula, writes the error as an integral of $f(t)$ ∏(x − x<sub>i</sub>)/($(t - x)$ $\\prod(t - x_{i})$); the n-th root of the node polynomial tends to the exponential of a logarithmic potential, and the poles ${\\pm}i/5$ lie inside the level curve through the end points. The asymptotics are potential theory, outside these graphs.", originalPaper: [{ authors: "Carl Runge", title: "Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten", journal: "Zeitschrift für Mathematik und Physik", volume: "46", pages: "224–243", year: 1901, url: "https://archive.org/details/zeitschriftfrma12runggoog", accessed: "2026-11-22" }], complexity: 3 },
       ],
       formula: String.raw`\max_{[-1,1]} \Big|\frac{1}{1 + 25x^2} - p_n(x)\Big| \to \infty`,
       text: "Interpolation of 1/(1 + 25x<sup>2</sup>) at n + 1 equidistant nodes in [−1, 1] diverges near the ends of the interval as n → ∞, although the function is analytic on the interval.",
@@ -186,7 +186,7 @@ window.NUM_THEOREMS = {
       year: 1901, people: ["carl-runge"] },
     { id: "chebyshev-node-polynomial", name: "Chebyshev nodes minimize the node polynomial", kind: "theorem", types: ["formula", "estimate"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D05",
       proofs: [
-        { id: "chebyshev-node-polynomial/the-node-polynomial", name: "The node polynomial is a scaled Chebyshev polynomial", premises: ["apt:chebyshev-minimal-norm", "interpolation-error"], idea: "The node polynomial of the Chebyshev nodes is $2^{-n}T_{n+1}$, the monic polynomial of minimal norm; inserted in the error formula it gives the best bound of this form.", complexity: 2 },
+        { id: "chebyshev-node-polynomial/the-node-polynomial", name: "Via the node polynomial is a scaled Chebyshev polynomial", premises: ["apt:chebyshev-minimal-norm", "interpolation-error"], idea: "The node polynomial of the Chebyshev nodes is $2^{-n}T_{n+1}$, the monic polynomial of minimal norm; inserted in the error formula it gives the best bound of this form.", complexity: 2 },
       ],
       formula: String.raw`\max_{[-1,1]} \Big|\prod_{k=0}^{n} (x - x_k)\Big| = 2^{-n}`,
       text: "For the n + 1 Chebyshev nodes the node polynomial in the error formula has maximum norm 2<sup>−n</sup>, the smallest possible for n + 1 nodes in [−1, 1].",
@@ -195,7 +195,7 @@ window.NUM_THEOREMS = {
       year: 1854, people: ["pafnuty-chebyshev"] },
     { id: "lebesgue-constant-growth", name: "Growth of Lebesgue constants", kind: "theorem", types: ["asymptotics", "estimate"], importance: 2, statementComplexity: 2, foundation: true, subarea: "65D", field: [65, 41], msc: ["65D", "41A"], msc5: "65D05",
       proofs: [
-        { id: "lebesgue-constant-growth/estimates-of-trigonometric", name: "Estimates of trigonometric sums", premises: [], idea: "For Chebyshev nodes the Lebesgue function is a sum of shifted Dirichlet-type kernels in $\\theta = \\arccos x$, estimated like the Lebesgue constants of Fourier series; the lower bound (Bernstein 1931, Erdős 1961) and the equidistant asymptotics (Turetskii 1940, Schönhage 1961) are estimates of approximation theory outside these graphs.", complexity: 3, foundation: true },
+        { id: "lebesgue-constant-growth/estimates-of-trigonometric", name: "Via estimates of trigonometric sums", premises: [], idea: "For Chebyshev nodes the Lebesgue function is a sum of shifted Dirichlet-type kernels in $\\theta = \\arccos x$, estimated like the Lebesgue constants of Fourier series; the lower bound (Bernstein 1931, Erdős 1961) and the equidistant asymptotics (Turetskii 1940, Schönhage 1961) are estimates of approximation theory outside these graphs.", complexity: 3, foundation: true },
       ],
       formula: String.raw`\Lambda_n^{\mathrm{Cheb}} = \frac{2}{\pi} \log n + O(1),\quad \Lambda_n \ge \frac{2}{\pi} \log n - C,\quad \Lambda_n^{\mathrm{equi}} \sim \frac{2^{n+1}}{e\, n \log n}`,
       text: "For Chebyshev nodes the Lebesgue constant grows like (2/π) log n, and no system of nodes does better than (2/π) log n − C; for equidistant nodes it grows exponentially.",
@@ -204,7 +204,7 @@ window.NUM_THEOREMS = {
       year: 1918, yearNote: "Erdős (1961) and Schönhage (1961) sharpened the bound.", people: ["sergei-bernstein"] },
     { id: "faber-theorem", name: "Faber's theorem", kind: "theorem", types: ["existence"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65, 41], msc: ["65D", "41A"], msc5: "65D05",
       proofs: [
-        { id: "faber-theorem/unbounded-norms", name: "Unbounded norms of the interpolation operators", premises: ["lebesgue-constant-growth", "fa:uniform-boundedness-principle"], idea: "The norm of the interpolation operator $I_{n}$ on C[a, b] is $\\Lambda_{n}$, which tends to infinity for every node system. By the uniform boundedness principle the $I_{n}f$ cannot be bounded for all f, so they cannot all converge.", complexity: 3 },
+        { id: "faber-theorem/unbounded-norms", name: "Via unbounded norms of the interpolation operators", premises: ["lebesgue-constant-growth", "fa:uniform-boundedness-principle"], idea: "The norm of the interpolation operator $I_{n}$ on C[a, b] is $\\Lambda_{n}$, which tends to infinity for every node system. By the uniform boundedness principle the $I_{n}f$ cannot be bounded for all f, so they cannot all converge.", complexity: 3 },
       ],
       formula: String.raw`\sup_n \|I_n f\|_\infty = \infty`,
       text: "For every triangular array of interpolation nodes in [a, b] there is a continuous function whose interpolation polynomials do not converge uniformly.",
@@ -222,7 +222,7 @@ window.NUM_THEOREMS = {
       year: 1911, yearNote: "Bernstein (1912) gave further estimates.", people: ["dunham-jackson"] },
     { id: "bernstein-erdos-conjecture", name: "Optimal interpolation nodes", aliases: ["Bernstein–Erdős conjecture"], kind: "theorem", types: ["characterization", "uniqueness"], importance: 2, statementComplexity: 3, foundation: true, subarea: "65D", field: [65, 41], msc: ["65D", "41A"], msc5: "65D05",
       proofs: [
-        { id: "bernstein-erdos-conjecture/equioscillation-of-the-local", name: "Equioscillation of the local maxima of the Lebesgue function", premises: [], idea: "Kilgore proved Bernstein's equioscillation conjecture and de Boor and Pinkus Erdős's uniqueness conjecture, with a careful analysis of how the local maxima depend on the nodes (implicit function theorem and a degree argument); the analysis is approximation theory outside these graphs.", complexity: 4, foundation: true },
+        { id: "bernstein-erdos-conjecture/equioscillation-of-the-local", name: "Via equioscillation of the local maxima of the Lebesgue function", premises: [], idea: "Kilgore proved Bernstein's equioscillation conjecture and de Boor and Pinkus Erdős's uniqueness conjecture, with a careful analysis of how the local maxima depend on the nodes (implicit function theorem and a degree argument); the analysis is approximation theory outside these graphs.", complexity: 4, foundation: true },
       ],
       formula: String.raw`\Lambda_n(x^*) = \min_{x} \Lambda_n(x) \iff \text{local maxima of } \textstyle\sum_i |\ell_i| \text{ equal}`,
       text: "The node systems in [−1, 1] (with end points as nodes) that minimize the Lebesgue constant are exactly those for which the n local maxima of the Lebesgue function between the nodes are all equal, and such a system is unique.",
@@ -231,7 +231,7 @@ window.NUM_THEOREMS = {
       year: 1978, stated: 1931, yearNote: "Conjectured by Bernstein (1931) and Erdős (1950).", statedBy: ["sergei-bernstein", "paul-erdos"], people: ["theodore-kilgore", "carl-r-de-boor", "allan-pinkus"] },
     { id: "cubic-spline-existence", name: "Existence and uniqueness of the cubic spline interpolant", kind: "theorem", types: ["existence", "uniqueness"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D07",
       proofs: [
-        { id: "cubic-spline-existence/tridiagonal-system", name: "Tridiagonal system for the second derivatives", premises: ["la:gershgorin-circle-theorem"], idea: "On each subinterval the spline is determined by the values and the moments $M_{i}$; continuity of $s'$ gives the tridiagonal system. Its matrix is strictly diagonally dominant $(2 > \\mu_{i} + \\lambda_{i})$, so by Gershgorin's theorem 0 is not an eigenvalue and the system has a unique solution.", complexity: 2 },
+        { id: "cubic-spline-existence/tridiagonal-system", name: "Via tridiagonal system for the second derivatives", premises: ["la:gershgorin-circle-theorem"], idea: "On each subinterval the spline is determined by the values and the moments $M_{i}$; continuity of $s'$ gives the tridiagonal system. Its matrix is strictly diagonally dominant $(2 > \\mu_{i} + \\lambda_{i})$, so by Gershgorin's theorem 0 is not an eigenvalue and the system has a unique solution.", complexity: 2 },
       ],
       formula: String.raw`\mu_i M_{i-1} + 2 M_i + \lambda_i M_{i+1} = 6\, f[x_{i-1}, x_i, x_{i+1}]`,
       text: "For given values at the nodes there is exactly one natural (also one clamped, one periodic) cubic spline interpolant; its second derivatives M<sub>i</sub> at the nodes solve a tridiagonal linear system with μ<sub>i</sub> + λ<sub>i</sub> = 1.",
@@ -240,7 +240,7 @@ window.NUM_THEOREMS = {
       year: 1946, yearNote: "Ahlberg, Nilson and Walsh (1967) gave the standard treatment.", people: ["isaac-jacob-schoenberg"] },
     { id: "spline-minimal-curvature", name: "Minimal curvature property of natural splines", kind: "theorem", types: ["estimate", "uniqueness"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D07",
       proofs: [
-        { id: "spline-minimal-curvature/integration-by-parts-on-each", name: "Integration by parts on each subinterval", premises: ["cubic-spline-existence", "ana:integration-by-parts"], methods: ["ana:integration-by-parts-method"], idea: "Integration by parts on each subinterval shows $\\int s'' (g - s)'' = 0$, because $s'''$ is constant there, $g - s$ vanishes at the nodes and $s''$ vanishes at the ends; hence $\\int (g'')^{2} = \\int (s'')^{2} + \\int ((g - s)'')^{2}$.", complexity: 2 },
+        { id: "spline-minimal-curvature/integration-by-parts-on-each", name: "Via integration by parts on each subinterval", premises: ["cubic-spline-existence", "ana:integration-by-parts"], methods: ["ana:integration-by-parts-method"], idea: "Integration by parts on each subinterval shows $\\int s'' (g - s)'' = 0$, because $s'''$ is constant there, $g - s$ vanishes at the nodes and $s''$ vanishes at the ends; hence $\\int (g'')^{2} = \\int (s'')^{2} + \\int ((g - s)'')^{2}$.", complexity: 2 },
       ],
       formula: String.raw`\int_a^b s''(x)^2\, dx \le \int_a^b g''(x)^2\, dx`,
       text: "Among all twice continuously differentiable functions g interpolating given values, the natural cubic spline s minimizes ∫ (g″)<sup>2</sup>, the linearized bending energy of an elastic beam; equality holds only for g = s.",
@@ -249,7 +249,7 @@ window.NUM_THEOREMS = {
       year: 1957, people: ["john-c-holladay"] },
     { id: "spline-error-bound", name: "Error bound for cubic spline interpolation", kind: "theorem", types: ["estimate"], importance: 1, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D07",
       proofs: [
-        { id: "spline-error-bound/estimate-of-the-moment-system", name: "Estimate of the moment system", premises: ["cubic-spline-existence", "ana:taylor-theorem"], methods: ["ana:taylor-approximation"], idea: "Taylor expansion shows that the exact second derivatives satisfy the moment system up to $O(h^{2})$; the diagonally dominant system has an inverse bounded in the maximum norm, so the moments are $O(h^{2})$ accurate, which gives $O(h^{4})$ for the values. The sharp constant is due to Hall.", complexity: 3 },
+        { id: "spline-error-bound/estimate-of-the-moment-system", name: "Via estimate of the moment system", premises: ["cubic-spline-existence", "ana:taylor-theorem"], methods: ["ana:taylor-approximation"], idea: "Taylor expansion shows that the exact second derivatives satisfy the moment system up to $O(h^{2})$; the diagonally dominant system has an inverse bounded in the maximum norm, so the moments are $O(h^{2})$ accurate, which gives $O(h^{4})$ for the values. The sharp constant is due to Hall.", complexity: 3 },
       ],
       formula: String.raw`\|f - s\|_\infty \le \frac{5}{384}\, h^4\, \|f^{(4)}\|_\infty`,
       text: "For f with four continuous derivatives and the clamped cubic spline interpolant s on a grid of mesh size h, the error is at most 5/384 · h<sup>4</sup> ‖f<sup>(4)</sup>‖<sub>∞</sub>, and the bound is sharp.",
@@ -267,7 +267,7 @@ window.NUM_THEOREMS = {
       year: 1966, yearNote: "De Boor and Fix (1973) added further properties.", people: ["haskell-curry", "isaac-jacob-schoenberg"] },
     { id: "central-difference-error", name: "Error of difference quotients", kind: "theorem", types: ["estimate"], importance: 1, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D25",
       proofs: [
-        { id: "central-difference-error/taylor-expansion-and-rounding", name: "Taylor expansion and rounding errors", premises: ["ana:taylor-theorem", "rounding-model"], methods: ["ana:taylor-approximation"], idea: "Taylor expansions of $f(x \\pm h)$ to third order; the even terms cancel. The computed values carry relative errors at most u by the rounding model, which are divided by 2h.", complexity: 1 },
+        { id: "central-difference-error/taylor-expansion-and-rounding", name: "Via Taylor expansion and rounding errors", premises: ["ana:taylor-theorem", "rounding-model"], methods: ["ana:taylor-approximation"], idea: "Taylor expansions of $f(x \\pm h)$ to third order; the even terms cancel. The computed values carry relative errors at most u by the rounding model, which are divided by 2h.", complexity: 1 },
       ],
       formula: String.raw`\Big|\frac{f(x+h) - f(x-h)}{2h} - f'(x)\Big| \le \frac{h^2}{6} \|f'''\|_\infty + \frac{u\, \|f\|_\infty}{h}`,
       text: "The central difference quotient has truncation error O(h<sup>2</sup>), the forward one O(h). In floating-point arithmetic the rounding error of the function values adds a term of order u/h, so the total error is smallest for h ≈ u<sup>1/3</sup> (central) resp. u<sup>1/2</sup> (forward).",
@@ -287,7 +287,7 @@ window.NUM_THEOREMS = {
       year: 1722, yearNote: "Newton (1676) gave the rules earlier.", people: ["roger-cotes"] },
     { id: "trapezoidal-simpson-error", name: "Error of the trapezoidal and Simpson rules", kind: "theorem", types: ["formula", "estimate"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D32",
       proofs: [
-        { id: "trapezoidal-simpson-error/integrated-interpolation-error", name: "Integrated interpolation error", year: "1840/1913", yearNote: "Later proof via Cauchy's interpolation error formula (1840); earliest source not determined.", premises: ["interpolation-error", "interpolatory-quadrature-exactness", "ana:intermediate-value-theorem"], idea: "Integrate the interpolation error; for the trapezoidal rule the node polynomial $(x - a)(x - b)$ does not change sign, so the weighted mean value property (intermediate value theorem) applies. For Simpson's rule use the cubic Hermite interpolant with a double middle node, which the rule integrates exactly. Summing over subintervals gives the composite errors.", complexity: 2 },
+        { id: "trapezoidal-simpson-error/integrated-interpolation-error", name: "Via integrated interpolation error", year: "1840/1913", yearNote: "Later proof via Cauchy's interpolation error formula (1840); earliest source not determined.", premises: ["interpolation-error", "interpolatory-quadrature-exactness", "ana:intermediate-value-theorem"], idea: "Integrate the interpolation error; for the trapezoidal rule the node polynomial $(x - a)(x - b)$ does not change sign, so the weighted mean value property (intermediate value theorem) applies. For Simpson's rule use the cubic Hermite interpolant with a double middle node, which the rule integrates exactly. Summing over subintervals gives the composite errors.", complexity: 2 },
       ],
       formula: String.raw`\int_a^b f - T(f) = -\frac{(b-a)^3}{12} f''(\xi),\quad \int_a^b f - S(f) = -\frac{(b-a)^5}{2880} f^{(4)}(\eta)`,
       text: "For sufficiently smooth f the trapezoidal and Simpson rules have these errors for some ξ, η in [a, b]; the composite rules with step h have errors O(h<sup>2</sup>) and O(h<sup>4</sup>).",
@@ -296,7 +296,7 @@ window.NUM_THEOREMS = {
       year: 1743, yearNote: "Peano kernels (1913) give the general form.", people: ["thomas-simpson"] },
     { id: "euler-maclaurin-formula", name: "Euler–Maclaurin formula", aliases: ["Euler's summation formula"], kind: "theorem", types: ["formula", "asymptotics"], importance: 3, statementComplexity: 2, subarea: "65D", field: [65, 41], msc: ["65D", "65B"], msc5: "65D32",
       proofs: [
-        { id: "euler-maclaurin-formula/repeated-integration-by-parts", name: "Repeated integration by parts with Bernoulli polynomials", year: "18XX", yearNote: "Later standard proof with a remainder term (Poisson 1823, Jacobi 1834); Euler (1736) and Maclaurin (1742) derived the formula without a remainder.", premises: ["ana:integration-by-parts"], methods: ["ana:integration-by-parts-method"], idea: "On each subinterval integrate by parts repeatedly against the periodic Bernoulli polynomials, whose derivatives are multiples of the previous ones; the interior boundary terms cancel when the subintervals are summed.", complexity: 2 },
+        { id: "euler-maclaurin-formula/repeated-integration-by-parts", name: "Via repeated integration by parts with Bernoulli polynomials", year: "18XX", yearNote: "Later standard proof with a remainder term (Poisson 1823, Jacobi 1834); Euler (1736) and Maclaurin (1742) derived the formula without a remainder.", premises: ["ana:integration-by-parts"], methods: ["ana:integration-by-parts-method"], idea: "On each subinterval integrate by parts repeatedly against the periodic Bernoulli polynomials, whose derivatives are multiples of the previous ones; the interior boundary terms cancel when the subintervals are summed.", complexity: 2 },
       ],
       formal: [
         { system: "isabelle", library: "afp", level: "complete", decl: "Euler_MacLaurin", links: [{ kind: "statement", url: "https://isa-afp.org/entries/Euler_MacLaurin.html" }], source: { work: "AFP", url: "https://isa-afp.org/entries/Euler_MacLaurin.html" }, accessed: "2026-11-15" },
@@ -308,7 +308,7 @@ window.NUM_THEOREMS = {
       year: 1736, yearNote: "Maclaurin (1742) found the formula independently.", people: ["leonhard-euler"] },
     { id: "romberg-integration", name: "Romberg integration", kind: "theorem", types: ["asymptotics", "formula"], importance: 2, statementComplexity: 2, subarea: "65B", field: [65], msc: ["65B", "65D"], msc5: "65B05",
       proofs: [
-        { id: "romberg-integration/richardson-extrapolation", name: "Richardson extrapolation of the error expansion", premises: ["euler-maclaurin-formula"], idea: "The Euler–Maclaurin expansion contains only even powers of h; each Richardson step is a linear combination that cancels the leading one, which is an algebraic identity.", complexity: 2 },
+        { id: "romberg-integration/richardson-extrapolation", name: "Via Richardson extrapolation of the error expansion", premises: ["euler-maclaurin-formula"], idea: "The Euler–Maclaurin expansion contains only even powers of h; each Richardson step is a linear combination that cancels the leading one, which is an algebraic identity.", complexity: 2 },
       ],
       formula: String.raw`R_{k,j} = \frac{4^j R_{k,j-1} - R_{k-1,j-1}}{4^j - 1} = \int_a^b f + O(h_k^{2j+2})`,
       text: "Repeated Richardson extrapolation of the composite trapezoidal rule with halved step sizes removes the terms of the Euler–Maclaurin expansion one by one; the j-th column has error O(h<sup>2j+2</sup>) for smooth f.",
@@ -326,7 +326,7 @@ window.NUM_THEOREMS = {
       year: 1959, yearNote: "Trefethen and Weideman (2014) surveyed the phenomenon.", people: ["philip-j-davis"] },
     { id: "gauss-quadrature-exactness", name: "Exactness of Gaussian quadrature", kind: "theorem", types: ["formula", "nonexistence"], importance: 3, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D32",
       proofs: [
-        { id: "gauss-quadrature-exactness/division-by-the-orthogonal", name: "Division by the orthogonal polynomial", people: ["carl-gustav-jacob-jacobi"], year: 1826, yearNote: "Later standard proof by division by the orthogonal polynomial (Jacobi 1826); Gauss (1814) gave the first proof with continued fractions.", premises: ["ana:orthogonal-polynomial-zeros", "interpolatory-quadrature-exactness", "ca:polynomial-division"], idea: "Divide $p = q$ $p_{n} + r$ with $\\deg q$, $\\deg r < n$. The integral of q $p_{n}$ w vanishes by orthogonality, and the rule gives 0 for q $p_{n}$ because the nodes are the zeros of $p_{n}$; r is integrated exactly by the interpolatory rule. For degree 2n take $\\prod (x - x_{i})^{2}$.", originalPaper: [{"authors":"C. G. J. Jacobi", "title":"Ueber Gauß' neue Methode, die Werthe der Integrale näherungsweise zu finden", "journal":"Journal für die reine und angewandte Mathematik", "volume":"1", "pages":"301–308", "year":1826,"url":"https://doi.org/10.1515/crll.1826.1.301", "accessed":"2026-11-29"}], complexity: 2 },
+        { id: "gauss-quadrature-exactness/division-by-the-orthogonal", name: "Via division by the orthogonal polynomial", people: ["carl-gustav-jacob-jacobi"], year: 1826, yearNote: "Later standard proof by division by the orthogonal polynomial (Jacobi 1826); Gauss (1814) gave the first proof with continued fractions.", premises: ["ana:orthogonal-polynomial-zeros", "interpolatory-quadrature-exactness", "ca:polynomial-division"], idea: "Divide $p = q$ $p_{n} + r$ with $\\deg q$, $\\deg r < n$. The integral of q $p_{n}$ w vanishes by orthogonality, and the rule gives 0 for q $p_{n}$ because the nodes are the zeros of $p_{n}$; r is integrated exactly by the interpolatory rule. For degree 2n take $\\prod (x - x_{i})^{2}$.", originalPaper: [{"authors":"C. G. J. Jacobi", "title":"Ueber Gauß' neue Methode, die Werthe der Integrale näherungsweise zu finden", "journal":"Journal für die reine und angewandte Mathematik", "volume":"1", "pages":"301–308", "year":1826,"url":"https://doi.org/10.1515/crll.1826.1.301", "accessed":"2026-11-29"}], complexity: 2 },
       ],
       formula: String.raw`Q_n(p) = \int_a^b p\, w \quad (\deg p \le 2n - 1)`,
       text: "The Gaussian rule with n nodes integrates all polynomials of degree at most 2n − 1 exactly; no rule with n nodes is exact for all polynomials of degree 2n.",
@@ -335,7 +335,7 @@ window.NUM_THEOREMS = {
       year: 1814, yearNote: "Gauss gave the first proof, with continued fractions, in 'Methodus nova integralium valores per approximationem inveniendi' (dated 1814; Comm. Soc. Sci. Göttingen Math. 3, 1815, pp. 29–76). Jacobi (1826) and Christoffel (1858) gave the proof by orthogonal polynomials.", people: ["carl-friedrich-gauss"] },
     { id: "gauss-weights-positive", name: "Positivity of the Gaussian weights", kind: "theorem", types: ["property", "formula"], importance: 1, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D32",
       proofs: [
-        { id: "gauss-weights-positive/apply-the-rule-to-i", name: "Apply the rule to ℓ_i²", premises: ["gauss-quadrature-exactness"], idea: "$\\ell_{i}^{2}$ has degree $2n - 2$ and is integrated exactly; the rule gives $w_{i}$ because $\\ell_{i}^{2}$ is 1 at $x_{i}$ and 0 at the other nodes.", complexity: 1 },
+        { id: "gauss-weights-positive/apply-the-rule-to-i", name: "Via apply the rule to ℓ_i²", premises: ["gauss-quadrature-exactness"], idea: "$\\ell_{i}^{2}$ has degree $2n - 2$ and is integrated exactly; the rule gives $w_{i}$ because $\\ell_{i}^{2}$ is 1 at $x_{i}$ and 0 at the other nodes.", complexity: 1 },
       ],
       formula: String.raw`w_i = \int_a^b \ell_i(x)^2\, w(x)\, dx > 0`,
       text: "All weights of a Gaussian quadrature rule are positive, and they sum to ∫ w.",
@@ -344,7 +344,7 @@ window.NUM_THEOREMS = {
       year: 1884, people: ["thomas-joannes-stieltjes"] },
     { id: "gauss-quadrature-convergence", name: "Convergence of Gaussian quadrature", kind: "theorem", types: ["asymptotics", "estimate"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D32",
       proofs: [
-        { id: "gauss-quadrature-convergence/positive-weights", name: "Positive weights and polynomial approximation", premises: ["gauss-weights-positive", "apt:weierstrass-approximation-theorem"], idea: "Because the weights are positive and sum to $\\int w$, the error is at most 2 $\\int w$ times the distance of f to polynomials of degree $2n - 1$, which tends to 0 by the Weierstrass approximation theorem.", complexity: 2 },
+        { id: "gauss-quadrature-convergence/positive-weights", name: "Via positive weights and polynomial approximation", premises: ["gauss-weights-positive", "apt:weierstrass-approximation-theorem"], idea: "Because the weights are positive and sum to $\\int w$, the error is at most 2 $\\int w$ times the distance of f to polynomials of degree $2n - 1$, which tends to 0 by the Weierstrass approximation theorem.", complexity: 2 },
       ],
       formula: String.raw`\Big|\int_a^b f w - Q_n(f)\Big| \le 2 \int_a^b w \cdot \inf_{\deg p \le 2n-1} \|f - p\|_\infty \to 0`,
       text: "For every continuous function on a bounded interval, the Gaussian rules converge to the integral as the number of nodes tends to infinity.",
@@ -353,7 +353,7 @@ window.NUM_THEOREMS = {
       year: 1884, people: ["thomas-joannes-stieltjes"] },
     { id: "golub-welsch", name: "Golub–Welsch theorem", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D", "65F"], msc5: "65D32",
       proofs: [
-        { id: "golub-welsch/eigenvalues-of-the-jacobi", name: "Eigenvalues of the Jacobi matrix", premises: ["ana:three-term-recurrence", "gauss-quadrature-exactness", "la:spectral-theorem"], idea: "The three-term recurrence says that the vector $(p_{0}(x), \\ldots, p_{n-1}(x))$, suitably normalized, is an eigenvector of $J_{n}$ for every zero x of $p_{n}$. Orthogonality of the eigenvectors (spectral theorem) combined with exactness of the rule gives the weights.", complexity: 2 },
+        { id: "golub-welsch/eigenvalues-of-the-jacobi", name: "Via eigenvalues of the Jacobi matrix", premises: ["ana:three-term-recurrence", "gauss-quadrature-exactness", "la:spectral-theorem"], idea: "The three-term recurrence says that the vector $(p_{0}(x), \\ldots, p_{n-1}(x))$, suitably normalized, is an eigenvector of $J_{n}$ for every zero x of $p_{n}$. Orthogonality of the eigenvectors (spectral theorem) combined with exactness of the rule gives the weights.", complexity: 2 },
       ],
       formula: String.raw`J_n = \begin{pmatrix} \alpha_0 & \sqrt{\beta_1} & \\ \sqrt{\beta_1} & \alpha_1 & \ddots \\ & \ddots & \ddots \end{pmatrix},\quad x_i = \lambda_i(J_n),\quad w_i = \mu_0\, v_{i,1}^2`,
       text: "The nodes of the n-point Gaussian rule are the eigenvalues of the symmetric tridiagonal Jacobi matrix built from the recurrence coefficients, and the weights are μ<sub>0</sub> = ∫ w times the squared first components of the normalized eigenvectors.",
@@ -362,7 +362,7 @@ window.NUM_THEOREMS = {
       year: 1969, people: ["gene-h-golub", "john-h-welsch"] },
     { id: "monte-carlo-error", name: "Convergence rate of Monte Carlo integration", kind: "theorem", types: ["formula", "asymptotics"], importance: 3, statementComplexity: 2, subarea: "65C", field: [65], msc: ["65C"], msc5: "65C05",
       proofs: [
-        { id: "monte-carlo-error/law-of-large-numbers", name: "Law of large numbers and central limit theorem", premises: ["pr:strong-law-of-large-numbers", "pr:variance-of-independent-sum", "pr:central-limit-theorem"], idea: "$Q_{N}(f)$ is the mean of N independent copies of $f(X)$; the strong law gives almost sure convergence, the variance of the mean is $\\sigma^{2}/N$, and the central limit theorem gives the distribution of the error.", originalPaper: [{ authors: "Nicholas Metropolis and Stanisław Ulam", title: "The Monte Carlo Method", journal: "Journal of the American Statistical Association", volume: "44", pages: "335–341", year: 1949, url: "https://doi.org/10.1080/01621459.1949.10483310", accessed: "2026-11-22" }], complexity: 2 },
+        { id: "monte-carlo-error/law-of-large-numbers", name: "Via law of large numbers and central limit theorem", premises: ["pr:strong-law-of-large-numbers", "pr:variance-of-independent-sum", "pr:central-limit-theorem"], idea: "$Q_{N}(f)$ is the mean of N independent copies of $f(X)$; the strong law gives almost sure convergence, the variance of the mean is $\\sigma^{2}/N$, and the central limit theorem gives the distribution of the error.", originalPaper: [{ authors: "Nicholas Metropolis and Stanisław Ulam", title: "The Monte Carlo Method", journal: "Journal of the American Statistical Association", volume: "44", pages: "335–341", year: 1949, url: "https://doi.org/10.1080/01621459.1949.10483310", accessed: "2026-11-22" }], complexity: 2 },
       ],
       formula: String.raw`\Big(\mathbb E\, \big|Q_N(f) - \textstyle\int f\big|^2\Big)^{1/2} = \frac{\sigma(f)}{\sqrt N}`,
       text: "For square-integrable f, the Monte Carlo estimate converges to the integral almost surely, and its root mean square error is σ(f)/√N, independent of the dimension; the error is asymptotically normally distributed.",
@@ -384,7 +384,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65H Nonlinear equations
     { id: "bisection-convergence", name: "Convergence of bisection", kind: "theorem", types: ["asymptotics", "estimate"], importance: 1, statementComplexity: 2, subarea: "65H", field: [65], msc: ["65H"], msc5: "65H05",
       proofs: [
-        { id: "bisection-convergence/nested-intervals", name: "Nested intervals", premises: ["ana:intermediate-value-theorem"], methods: ["ana:bisection-method"], idea: "Every interval of the sequence has a sign change and therefore contains a zero by the intermediate value theorem; the lengths halve, so the midpoints are within half a length of that zero.", complexity: 1 },
+        { id: "bisection-convergence/nested-intervals", name: "Via nested intervals", premises: ["ana:intermediate-value-theorem"], methods: ["ana:bisection-method"], idea: "Every interval of the sequence has a sign change and therefore contains a zero by the intermediate value theorem; the lengths halve, so the midpoints are within half a length of that zero.", complexity: 1 },
       ],
       formula: String.raw`|m_k - x^*| \le \frac{b - a}{2^{k+1}}`,
       text: "If f is continuous on [a, b] with f(a) f(b) < 0, the bisection midpoints converge to a zero x* of f, and the error after k steps is at most (b − a)/2<sup>k+1</sup>.",
@@ -393,7 +393,7 @@ window.NUM_THEOREMS = {
       year: 1817, people: ["bernard-bolzano"] },
     { id: "fixed-point-iteration-convergence", name: "Local convergence of fixed-point iteration", kind: "theorem", types: ["asymptotics", "estimate"], importance: 2, statementComplexity: 2, subarea: "65H", field: [65], msc: ["65H"], msc5: "65H10",
       proofs: [
-        { id: "fixed-point-iteration-convergence/a-contraction-near-the-fixed", name: "A contraction near the fixed point", premises: ["top:banach-fixed-point", "ana:mean-value-theorem"], idea: "By continuity $|g'| \\le q < 1$ on an interval around x*; there g is a contraction mapping the interval into itself by the mean value theorem, and the Banach fixed-point theorem applies.", complexity: 2 },
+        { id: "fixed-point-iteration-convergence/a-contraction-near-the-fixed", name: "Via A contraction near the fixed point", premises: ["top:banach-fixed-point", "ana:mean-value-theorem"], idea: "By continuity $|g'| \\le q < 1$ on an interval around x*; there g is a contraction mapping the interval into itself by the mean value theorem, and the Banach fixed-point theorem applies.", complexity: 2 },
       ],
       formula: String.raw`|g'(x^*)| < 1 \;\Rightarrow\; x_k \to x^*,\quad |x_{k+1} - x^*| \le q\, |x_k - x^*|`,
       text: "If g is continuously differentiable with fixed point x* and |g′(x*)| < 1 (in several variables: a norm of the Jacobian below 1), fixed-point iteration converges linearly to x* from every starting point close enough to x*.",
@@ -402,8 +402,8 @@ window.NUM_THEOREMS = {
       year: 1922, yearNote: "Picard (1890) and Cauchy used successive approximations earlier.", people: ["stefan-banach"] },
     { id: "newton-quadratic-convergence", name: "Quadratic convergence of Newton's method", kind: "theorem", types: ["asymptotics", "estimate"], importance: 3, statementComplexity: 2, subarea: "65H", field: [65], msc: ["65H"], msc5: "65H05",
       proofs: [
-        { id: "newton-quadratic-convergence/taylor-expansion", name: "Taylor expansion at the iterate", premises: ["ana:taylor-theorem"], methods: ["ana:taylor-approximation"], idea: "Taylor's theorem at $x_{k}$: $0 = f(x*) = f(x_{k}) + f'(x_{k})(x* - x_{k}) + \\tfrac{1}{2}$ $f''(\\xi)(x* - x_{k})^{2}$; dividing by $f'(x_{k})$ gives $x_{k+1} - x* = f''(\\xi)/(2f'(x_{k})) \\cdot (x_{k} - x*)^{2}$.", complexity: 2 },
-        { id: "newton-quadratic-convergence/as-a-fixed-point-iteration", name: "As a fixed-point iteration", originalPaper: [{"authors":"E. Schröder", "title":"Ueber unendlich viele Algorithmen zur Auflösung der Gleichungen", "journal":"Mathematische Annalen", "volume":"2", "pages":"317–365", "year":1870,"url":"https://doi.org/10.1007/BF01444024", "accessed":"2026-11-29"}], people: ["ernst-schroder"], methods: ["ana:taylor-approximation"], year: 1870, yearNote: "Schröder (1870) viewed root-finding methods as iterations z' = F(z) and showed that the order is 2 for Newton's method because F'(z) = 0 at a simple root.", premises: ["fixed-point-iteration-convergence", "ana:taylor-theorem"],
+        { id: "newton-quadratic-convergence/taylor-expansion", name: "Via Taylor expansion at the iterate", premises: ["ana:taylor-theorem"], methods: ["ana:taylor-approximation"], idea: "Taylor's theorem at $x_{k}$: $0 = f(x*) = f(x_{k}) + f'(x_{k})(x* - x_{k}) + \\tfrac{1}{2}$ $f''(\\xi)(x* - x_{k})^{2}$; dividing by $f'(x_{k})$ gives $x_{k+1} - x* = f''(\\xi)/(2f'(x_{k})) \\cdot (x_{k} - x*)^{2}$.", complexity: 2 },
+        { id: "newton-quadratic-convergence/as-a-fixed-point-iteration", name: "Via as a fixed-point iteration", originalPaper: [{"authors":"E. Schröder", "title":"Ueber unendlich viele Algorithmen zur Auflösung der Gleichungen", "journal":"Mathematische Annalen", "volume":"2", "pages":"317–365", "year":1870,"url":"https://doi.org/10.1007/BF01444024", "accessed":"2026-11-29"}], people: ["ernst-schroder"], methods: ["ana:taylor-approximation"], year: 1870, yearNote: "Schröder (1870) viewed root-finding methods as iterations z' = F(z) and showed that the order is 2 for Newton's method because F'(z) = 0 at a simple root.", premises: ["fixed-point-iteration-convergence", "ana:taylor-theorem"],
           idea: "Newton's method is fixed-point iteration for $g(x) = x - f(x)/f'(x)$, and $g'(x*) = 0$; convergence follows from the local convergence of fixed-point iteration, the quadratic order from Taylor's theorem for g.", complexity: 2 },
       ],
       formula: String.raw`|x_{k+1} - x^*| \le \frac{\max |f''|}{2 \min |f'|}\, |x_k - x^*|^2`,
@@ -413,7 +413,7 @@ window.NUM_THEOREMS = {
       year: 1818, yearNote: "Newton (1669) and Raphson (1690) formulated the method; Cauchy (1829) gave further conditions.", people: ["joseph-fourier"] },
     { id: "newton-systems-convergence", name: "Local convergence of Newton's method for systems", kind: "theorem", types: ["asymptotics", "estimate"], importance: 2, statementComplexity: 3, subarea: "65H", field: [65], msc: ["65H"], msc5: "65H10",
       proofs: [
-        { id: "newton-systems-convergence/invertible-jacobians-nearby", name: "Invertible Jacobians nearby and the integral form of the remainder", premises: ["fa:neumann-series", "ana:fundamental-theorem-of-calculus"], idea: "By the Neumann series $F'(x)$ is invertible near x* with $\\|F'(x)^{-1}\\| \\le \\beta$. The fundamental theorem of calculus writes $F(x*) - F(x_{k})$ as the integral of $F'$ along the segment; subtracting $F'(x_{k})(x* - x_{k})$ leaves at most $\\gamma/2 \\|x_{k} - x*\\|^{2}$.", complexity: 2 },
+        { id: "newton-systems-convergence/invertible-jacobians-nearby", name: "Via invertible Jacobians nearby and the integral form of the remainder", premises: ["fa:neumann-series", "ana:fundamental-theorem-of-calculus"], idea: "By the Neumann series $F'(x)$ is invertible near x* with $\\|F'(x)^{-1}\\| \\le \\beta$. The fundamental theorem of calculus writes $F(x*) - F(x_{k})$ as the integral of $F'$ along the segment; subtracting $F'(x_{k})(x* - x_{k})$ leaves at most $\\gamma/2 \\|x_{k} - x*\\|^{2}$.", complexity: 2 },
       ],
       formula: String.raw`\|x_{k+1} - x^*\| \le \beta \gamma\, \|x_k - x^*\|^2`,
       text: "If F : ℝ<sup>n</sup> → ℝ<sup>n</sup> is continuously differentiable with Lipschitz continuous Jacobian (constant γ) and F′(x*) is invertible (‖F′(x*)<sup>−1</sup>‖ ≤ β/2), Newton's method converges quadratically to x* from every starting point close enough to x*.",
@@ -431,7 +431,7 @@ window.NUM_THEOREMS = {
       year: 1948, people: ["leonid-kantorovich"], tags: { wiki: true, "thousand-plus": true } },
     { id: "newton-convex-monotone", name: "Global convergence of Newton's method for convex functions", kind: "theorem", types: ["asymptotics", "property"], importance: 1, statementComplexity: 2, subarea: "65H", field: [65], msc: ["65H"], msc5: "65H05",
       proofs: [
-        { id: "newton-convex-monotone/the-tangent-lies-below", name: "The tangent lies below the graph", premises: ["ana:convexity-second-derivative", "ana:monotone-convergence-sequences"], idea: "The tangent of a convex function lies below its graph, so the zero of the tangent at $x_{k}$ lies between x* and $x_{k}$. The iterates decrease and are bounded below, so they converge, and the limit is a zero by continuity.", complexity: 1 },
+        { id: "newton-convex-monotone/the-tangent-lies-below", name: "Via the tangent lies below the graph", premises: ["ana:convexity-second-derivative", "ana:monotone-convergence-sequences"], idea: "The tangent of a convex function lies below its graph, so the zero of the tangent at $x_{k}$ lies between x* and $x_{k}$. The iterates decrease and are bounded below, so they converge, and the limit is a zero by continuity.", complexity: 1 },
       ],
       formula: String.raw`f' > 0,\ f'' \ge 0,\ f(x_0) > 0 \;\Rightarrow\; x_k \searrow x^*`,
       text: "If f is increasing and convex on an interval containing a zero x* and x<sub>0</sub> > x* lies in the interval, the Newton iterates decrease monotonically to x*; for example the Babylonian iteration for √a.",
@@ -440,7 +440,7 @@ window.NUM_THEOREMS = {
       year: 1818, people: ["joseph-fourier"] },
     { id: "secant-order", name: "Order of the secant method", kind: "theorem", types: ["asymptotics", "formula"], importance: 2, statementComplexity: 2, subarea: "65H", field: [65], msc: ["65H"], msc5: "65H05",
       proofs: [
-        { id: "secant-order/error-recursion-with-divided", name: "Error recursion with divided differences", premises: ["divided-difference-mean-value"], idea: "The Newton form of the linear interpolant at $x_{k-1}$, $x_{k}$ gives the error recursion; by the mean value theorem for divided differences the ratio tends to $f''(x*)/(2f'(x*))$. The recursion $e_{k+1} \\approx C$ $e_{k}e_{k-1}$ has order p with $p^{2} = p + 1$.", complexity: 2 },
+        { id: "secant-order/error-recursion-with-divided", name: "Via error recursion with divided differences", premises: ["divided-difference-mean-value"], idea: "The Newton form of the linear interpolant at $x_{k-1}$, $x_{k}$ gives the error recursion; by the mean value theorem for divided differences the ratio tends to $f''(x*)/(2f'(x*))$. The recursion $e_{k+1} \\approx C$ $e_{k}e_{k-1}$ has order p with $p^{2} = p + 1$.", complexity: 2 },
       ],
       formula: String.raw`e_{k+1} = \frac{f[x_{k-1}, x_k, x^*]}{f[x_{k-1}, x_k]}\, e_k\, e_{k-1},\quad p = \frac{1 + \sqrt 5}{2}`,
       text: "For a simple zero of a twice continuously differentiable function, the secant method converges locally with order (1 + √5)/2 ≈ 1.618, the golden ratio.",
@@ -451,7 +451,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65F Direct methods
     { id: "plu-existence", name: "LU decomposition with partial pivoting", kind: "theorem", types: ["existence", "estimate"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F05",
       proofs: [
-        { id: "plu-existence/a-non-zero-pivot-always-exists", name: "A non-zero pivot always exists", premises: ["la:determinant-multiplicative"], methods: ["la:row-reduction"], idea: "After $k - 1$ steps the remaining submatrix is invertible because the determinant of the transformed matrix equals $\\pm\\det A \\ne 0$ times the product of the earlier pivots; so its first column has a non-zero entry, the largest of which is chosen as pivot.", complexity: 1 },
+        { id: "plu-existence/a-non-zero-pivot-always-exists", name: "Via A non-zero pivot always exists", premises: ["la:determinant-multiplicative"], methods: ["la:row-reduction"], idea: "After $k - 1$ steps the remaining submatrix is invertible because the determinant of the transformed matrix equals $\\pm\\det A \\ne 0$ times the product of the earlier pivots; so its first column has a non-zero entry, the largest of which is chosen as pivot.", complexity: 1 },
       ],
       formula: String.raw`PA = LU,\quad |l_{ij}| \le 1`,
       text: "For every invertible matrix A Gaussian elimination with partial pivoting runs to the end and gives PA = LU with a permutation matrix P, unit lower triangular L with entries of absolute value at most 1, and invertible U.",
@@ -460,7 +460,7 @@ window.NUM_THEOREMS = {
       year: 1947, yearNote: "Wilkinson (1961) gave the backward error analysis.", people: ["john-von-neumann", "herman-goldstine"] },
     { id: "pivoting-growth-bound", name: "Growth factor of partial pivoting", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F05",
       proofs: [
-        { id: "pivoting-growth-bound/entries-at-most-double-in-each", name: "Entries at most double in each step", premises: ["plu-existence"], idea: "Since $|l_{ik}| \\le 1$, each elimination step $a_{ij} - l_{ik}$ $a_{kj}$ at most doubles the largest entry; for Wilkinson's matrix the last column doubles in every step.", complexity: 1 },
+        { id: "pivoting-growth-bound/entries-at-most-double-in-each", name: "Via entries at most double in each step", premises: ["plu-existence"], idea: "Since $|l_{ik}| \\le 1$, each elimination step $a_{ij} - l_{ik}$ $a_{kj}$ at most doubles the largest entry; for Wilkinson's matrix the last column doubles in every step.", complexity: 1 },
       ],
       formula: String.raw`\rho_n \le 2^{n-1}`,
       text: "With partial pivoting the growth factor is at most 2<sup>n−1</sup>, and this bound is attained (by a matrix with ones on the diagonal and in the last column and −1 below the diagonal). In practice growth is small.",
@@ -469,7 +469,7 @@ window.NUM_THEOREMS = {
       year: 1961, people: ["james-h-wilkinson"] },
     { id: "lu-backward-error", name: "Backward error of the LU decomposition", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F05",
       proofs: [
-        { id: "lu-backward-error/each-entry-of-lu-is-an-inner", name: "Each entry of LU is an inner product", premises: ["rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "Each entry of $\\hat{U}$ and $\\hat{L}$ is obtained from $a_{ij}$ by subtracting an inner product and possibly dividing; the error analysis of inner products in the rounding model, collected with the lemma on products of rounding factors, gives the bound entry by entry.", complexity: 2 },
+        { id: "lu-backward-error/each-entry-of-lu-is-an-inner", name: "Via each entry of LU is an inner product", premises: ["rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "Each entry of $\\hat{U}$ and $\\hat{L}$ is obtained from $a_{ij}$ by subtracting an inner product and possibly dividing; the error analysis of inner products in the rounding model, collected with the lemma on products of rounding factors, gives the bound entry by entry.", complexity: 2 },
       ],
       formula: String.raw`\hat L \hat U = A + \Delta A,\quad |\Delta A| \le \gamma_n\, |\hat L|\, |\hat U|`,
       text: "If Gaussian elimination runs to completion in floating-point arithmetic, the computed factors are the exact factors of a matrix A + ΔA with |ΔA| ≤ γ<sub>n</sub> |L̂| |Û| (entrywise).",
@@ -496,7 +496,7 @@ window.NUM_THEOREMS = {
       year: 1961, people: ["james-h-wilkinson"] },
     { id: "complete-pivoting-growth", name: "Growth factor of complete pivoting can exceed n", kind: "theorem", types: ["existence", "estimate"], importance: 2, statementComplexity: 2, foundation: true, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F05",
       proofs: [
-        { id: "complete-pivoting-growth/explicit-matrices-found", name: "Explicit matrices found by computer search", premises: [], idea: "Gould found $13 \\times 13$ matrices with growth factor 13.0205 in floating-point arithmetic by numerical optimization, and Edelman confirmed the value in exact arithmetic. The search is a computation outside these graphs.", complexity: 5, foundation: true },
+        { id: "complete-pivoting-growth/explicit-matrices-found", name: "Via explicit matrices found by computer search", premises: [], idea: "Gould found $13 \\times 13$ matrices with growth factor 13.0205 in floating-point arithmetic by numerical optimization, and Edelman confirmed the value in exact arithmetic. The search is a computation outside these graphs.", complexity: 5, foundation: true },
       ],
       formula: String.raw`\rho_{13}^{\mathrm{c}} > 13`,
       text: "Wilkinson's question whether the growth factor of complete pivoting is at most n has a negative answer: there are 13 × 13 matrices with growth factor about 13.02 (Edelman 1992), and growth at least 1.0045 n for large n (Bisain, Edelman and Urschel 2023). Wilkinson's upper bound is about n<sup>(1/4) log n</sup>.",
@@ -512,7 +512,7 @@ window.NUM_THEOREMS = {
       year: 1961, yearNote: "Wilkinson posed the question.", people: ["james-h-wilkinson"] },
     { id: "cholesky-backward-stable", name: "Backward stability of the Cholesky decomposition", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F05",
       proofs: [
-        { id: "cholesky-backward-stable/entries-of-l-are-bounded", name: "Entries of L are bounded by the diagonal of A", premises: ["la:cholesky-decomposition", "rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "The error analysis is that of the LU decomposition; the growth is harmless because $\\Sigma_{j} l_{ij}^{2} = a_{ii}$ bounds every entry of L by the square root of the largest diagonal entry of A.", complexity: 2 },
+        { id: "cholesky-backward-stable/entries-of-l-are-bounded", name: "Via entries of L are bounded by the diagonal of A", premises: ["la:cholesky-decomposition", "rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "The error analysis is that of the LU decomposition; the growth is harmless because $\\Sigma_{j} l_{ij}^{2} = a_{ii}$ bounds every entry of L by the square root of the largest diagonal entry of A.", complexity: 2 },
       ],
       formula: String.raw`\hat L \hat L^{\mathsf T} = A + \Delta A,\quad \|\Delta A\|_2 \le c_n u\, \|A\|_2`,
       text: "The Cholesky decomposition in floating-point arithmetic is backward stable without pivoting (if it does not break down, which is guaranteed when c<sub>n</sub> u κ(A) < 1).",
@@ -521,7 +521,7 @@ window.NUM_THEOREMS = {
       year: 1968, yearNote: "Demmel (1989) gave the breakdown criterion.", people: ["james-h-wilkinson"] },
     { id: "householder-reflection-lemma", name: "Householder reflections annihilate vectors", kind: "theorem", types: ["formula"], importance: 1, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F25",
       proofs: [
-        { id: "householder-reflection-lemma/direct-computation", name: "Direct computation", premises: [], idea: "$H^{T} = H$ and $H^{2} = I$ follow by expanding (I − 2vv<sup>T</sup>/v<sup>T</sup>v)<sup>2</sup>. For the chosen v one computes $v^{T}x = v^{T}v/2$, so Hx = x − v.", complexity: 1, fromDefinitions: true },
+        { id: "householder-reflection-lemma/direct-computation", name: "Via direct computation", premises: [], idea: "$H^{T} = H$ and $H^{2} = I$ follow by expanding (I − 2vv<sup>T</sup>/v<sup>T</sup>v)<sup>2</sup>. For the chosen v one computes $v^{T}x = v^{T}v/2$, so Hx = x − v.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`H x = \mp \|x\|_2\, e_1,\quad v = x \pm \|x\|_2\, e_1`,
       text: "For a non-zero vector x the Householder reflection with v = x + sign(x<sub>1</sub>) ‖x‖ e<sub>1</sub> is orthogonal and symmetric and maps x to a multiple of the first unit vector; the sign avoids cancellation.",
@@ -530,7 +530,7 @@ window.NUM_THEOREMS = {
       year: 1958, people: ["alston-scott-householder"] },
     { id: "householder-qr-backward-stable", name: "Backward stability of Householder QR", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F25",
       proofs: [
-        { id: "householder-qr-backward-stable/orthogonal-transformations-do", name: "Orthogonal transformations do not amplify errors", premises: ["householder-reflection-lemma", "rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "Each application of a computed reflection equals an exact orthogonal transformation of a slightly perturbed matrix (rounding model and products of rounding factors); since orthogonal matrices preserve 2-norms, the perturbations of the successive steps add up without amplification.", complexity: 3 },
+        { id: "householder-qr-backward-stable/orthogonal-transformations-do", name: "Via orthogonal transformations do not amplify errors", premises: ["householder-reflection-lemma", "rounding-model", "gamma-n-lemma"], methods: ["num:backward-error-analysis"], idea: "Each application of a computed reflection equals an exact orthogonal transformation of a slightly perturbed matrix (rounding model and products of rounding factors); since orthogonal matrices preserve 2-norms, the perturbations of the successive steps add up without amplification.", complexity: 3 },
       ],
       formula: String.raw`A + \Delta A = Q \hat R,\quad \|\Delta a_j\|_2 \le c\, m n\, u\, \|a_j\|_2`,
       text: "The R factor computed by Householder QR is the exact R factor of a matrix perturbed columnwise by relative amounts of order mnu, with an exactly orthogonal Q; least squares solutions computed with it are backward stable.",
@@ -539,7 +539,7 @@ window.NUM_THEOREMS = {
       year: 1965, people: ["james-h-wilkinson"] },
     { id: "least-squares-qr", name: "Least squares via QR", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F20",
       proofs: [
-        { id: "least-squares-qr/orthogonal-invariance", name: "Orthogonal invariance of the norm", premises: ["la:qr-decomposition", "la:least-squares-normal-equations"], idea: "Inserting $A = Q_{1}R_{1}$ in the normal equations gives $R_{1}^{T}R_{1}x = R_{1}^{T}Q_{1}^{T}b$, and $R_{1}^{T}$ is invertible.", complexity: 2 },
+        { id: "least-squares-qr/orthogonal-invariance", name: "Via orthogonal invariance of the norm", premises: ["la:qr-decomposition", "la:least-squares-normal-equations"], idea: "Inserting $A = Q_{1}R_{1}$ in the normal equations gives $R_{1}^{T}R_{1}x = R_{1}^{T}Q_{1}^{T}b$, and $R_{1}^{T}$ is invertible.", complexity: 2 },
       ],
       formula: String.raw`R_1 x = Q_1^{\mathsf T} b`,
       text: "If A = Q<sub>1</sub>R<sub>1</sub> is the reduced QR decomposition of a matrix of full column rank, the least squares solution solves the triangular system R<sub>1</sub>x = Q<sub>1</sub><sup>T</sup>b. This avoids forming A<sup>T</sup>A, whose condition number is κ(A)<sup>2</sup>.",
@@ -548,7 +548,7 @@ window.NUM_THEOREMS = {
       year: 1965, people: ["gene-h-golub"] },
     { id: "linear-system-perturbation", name: "Perturbation theorem for linear systems", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F35",
       proofs: [
-        { id: "linear-system-perturbation/neumann-series", name: "Neumann series for the perturbed matrix", premises: ["fa:neumann-series"], idea: "$A + {\\Delta}A = A(I + A^{-1}{\\Delta}A)$ is invertible with $\\|(I + A^{-1}{\\Delta}A)^{-1}\\| \\le 1/(1 - \\|A^{-1}\\| \\|{\\Delta}A\\|)$ by the Neumann series; solve for ${\\Delta}x$ and use $\\|b\\| \\le \\|A\\| \\|x\\|$.", complexity: 2 },
+        { id: "linear-system-perturbation/neumann-series", name: "Via Neumann series for the perturbed matrix", premises: ["fa:neumann-series"], idea: "$A + {\\Delta}A = A(I + A^{-1}{\\Delta}A)$ is invertible with $\\|(I + A^{-1}{\\Delta}A)^{-1}\\| \\le 1/(1 - \\|A^{-1}\\| \\|{\\Delta}A\\|)$ by the Neumann series; solve for ${\\Delta}x$ and use $\\|b\\| \\le \\|A\\| \\|x\\|$.", complexity: 2 },
       ],
       formula: String.raw`\frac{\|\Delta x\|}{\|x\|} \le \frac{\kappa(A)}{1 - \kappa(A) \frac{\|\Delta A\|}{\|A\|}} \Big(\frac{\|\Delta A\|}{\|A\|} + \frac{\|\Delta b\|}{\|b\|}\Big)`,
       text: "If Ax = b and (A + ΔA)(x + Δx) = b + Δb with κ(A)‖ΔA‖/‖A‖ < 1, the relative change of the solution is bounded by this expression; to first order it is κ(A) times the relative perturbation of the data.",
@@ -566,7 +566,7 @@ window.NUM_THEOREMS = {
       year: 1966, yearNote: "Gastinel found it independently; Eckart and Young (1936) proved the underlying approximation theorem.", people: ["william-kahan"] },
     { id: "rigal-gaches", name: "Normwise backward error of a linear system", kind: "theorem", types: ["formula"], importance: 1, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F", "65G"], msc5: "65F35",
       proofs: [
-        { id: "rigal-gaches/explicit-rank-one-perturbation", name: "Explicit rank-one perturbation", premises: ["ana:cauchy-schwarz-inequality"], idea: "Any such perturbation satisfies $r = {\\Delta}A$ $\\hat{x} - {\\Delta}b$ with r = b − Ax̂, so $\\|r\\| \\le \\varepsilon(\\|A\\|\\|\\hat{x}\\| + \\|b\\|)$. The bound is attained by ${\\Delta}A = (\\|A\\|\\|\\hat{x}\\|/(\\|A\\|\\|\\hat{x}\\| + \\|b\\|))$ r $\\hat{x}^{T}/\\|\\hat{x}\\|^{2}$ and a corresponding ${\\Delta}b$; the operator norm of this rank-one matrix is computed with the Cauchy–Schwarz inequality.", complexity: 2 },
+        { id: "rigal-gaches/explicit-rank-one-perturbation", name: "Via explicit rank-one perturbation", premises: ["ana:cauchy-schwarz-inequality"], idea: "Any such perturbation satisfies $r = {\\Delta}A$ $\\hat{x} - {\\Delta}b$ with r = b − Ax̂, so $\\|r\\| \\le \\varepsilon(\\|A\\|\\|\\hat{x}\\| + \\|b\\|)$. The bound is attained by ${\\Delta}A = (\\|A\\|\\|\\hat{x}\\|/(\\|A\\|\\|\\hat{x}\\| + \\|b\\|))$ r $\\hat{x}^{T}/\\|\\hat{x}\\|^{2}$ and a corresponding ${\\Delta}b$; the operator norm of this rank-one matrix is computed with the Cauchy–Schwarz inequality.", complexity: 2 },
       ],
       formula: String.raw`\eta(\hat x) = \frac{\|b - A\hat x\|_2}{\|A\|_2 \|\hat x\|_2 + \|b\|_2}`,
       text: "The smallest ε for which an approximate solution x̂ solves (A + ΔA)x̂ = b + Δb with ‖ΔA‖ ≤ ε‖A‖ and ‖Δb‖ ≤ ε‖b‖ is given by the residual; so the backward error of a computed solution can be computed after the fact.",
@@ -577,8 +577,8 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65F Iterative methods
     { id: "stationary-iteration-convergence", name: "Convergence of stationary iterations", kind: "theorem", types: ["characterization", "asymptotics"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F10",
       proofs: [
-        { id: "stationary-iteration-convergence/powers-of-the-iteration-matrix", name: "Powers of the iteration matrix", premises: ["la:matrix-power-convergence"], idea: "The error satisfies $e_{k} = G^{k}e_{0}$, and the powers of a matrix tend to 0 exactly when its spectral radius is below 1 (Jordan normal form); if $\\rho(G) \\ge 1$, an eigenvector as starting error does not decay.", complexity: 2 },
-        { id: "stationary-iteration-convergence/spectral-radius-formula", name: "Spectral radius formula", year: "19XX", yearNote: "Uses Gelfand's spectral radius formula (1941).", premises: ["fa:spectral-radius-formula"],
+        { id: "stationary-iteration-convergence/powers-of-the-iteration-matrix", name: "Via powers of the iteration matrix", premises: ["la:matrix-power-convergence"], idea: "The error satisfies $e_{k} = G^{k}e_{0}$, and the powers of a matrix tend to 0 exactly when its spectral radius is below 1 (Jordan normal form); if $\\rho(G) \\ge 1$, an eigenvector as starting error does not decay.", complexity: 2 },
+        { id: "stationary-iteration-convergence/spectral-radius-formula", name: "Via spectral radius formula", year: "19XX", yearNote: "Uses Gelfand's spectral radius formula (1941).", premises: ["fa:spectral-radius-formula"],
           idea: "By Gelfand's formula $\\|G^{k}\\|^{1/k} \\to \\rho(G)$, so $\\|G^{k}\\| \\le (\\rho(G) + \\varepsilon)^{k}$ for large k.", complexity: 2 },
       ],
       formula: String.raw`x_k \to A^{-1} b \iff \rho(G) < 1,\quad \|e_k\| \approx \rho(G)^k\, \|e_0\|`,
@@ -588,7 +588,7 @@ window.NUM_THEOREMS = {
       year: "1929/1954", yearNote: "Folklore; von Mises and Pollaczek-Geiringer (1929); Stein and Rosenberg (1948).", folklore: true },
     { id: "jacobi-diagonal-dominance", name: "Convergence of Jacobi and Gauss–Seidel for diagonally dominant matrices", kind: "theorem", types: ["asymptotics"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F10",
       proofs: [
-        { id: "jacobi-diagonal-dominance/maximum-norm-of-the-iteration", name: "Maximum norm of the iteration matrix", premises: ["stationary-iteration-convergence"], idea: "For Jacobi the maximum row sum of $G = -D^{-1}(L + U)$ is below 1, and $\\rho(G) \\le \\|G\\|_{\\infty}$. For Gauss–Seidel an induction over the components bounds $\\|G_{GS}\\|_{\\infty}$ by the same quantity.", complexity: 1 },
+        { id: "jacobi-diagonal-dominance/maximum-norm-of-the-iteration", name: "Via maximum norm of the iteration matrix", premises: ["stationary-iteration-convergence"], idea: "For Jacobi the maximum row sum of $G = -D^{-1}(L + U)$ is below 1, and $\\rho(G) \\le \\|G\\|_{\\infty}$. For Gauss–Seidel an induction over the components bounds $\\|G_{GS}\\|_{\\infty}$ by the same quantity.", complexity: 1 },
       ],
       formula: String.raw`\|D^{-1}(L + U)\|_\infty < 1`,
       text: "For a strictly diagonally dominant matrix the Jacobi and Gauss–Seidel methods converge for every starting vector.",
@@ -597,7 +597,7 @@ window.NUM_THEOREMS = {
       year: 1929, people: ["richard-von-mises", "hilda-geiringer"] },
     { id: "ostrowski-reich", name: "Ostrowski–Reich theorem", kind: "theorem", types: ["asymptotics", "estimate"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F10",
       proofs: [
-        { id: "ostrowski-reich/energy-norm-decreases", name: "Energy norm decreases", premises: ["stationary-iteration-convergence"], idea: "For an eigenvector x of $G_{\\omega}$ with eigenvalue $\\lambda$, a computation with $M = D/\\omega + L$ and the symmetry of A gives $(1 - |\\lambda|^{2})$ x*Ax = |1 − λ|<sup>2</sup> (2/ω − 1) x*Dx > 0, so $|\\lambda| < 1$. Kahan's bound: $\\det G_{\\omega} = (1 - \\omega)^{n}$ is the product of the eigenvalues.", complexity: 2 },
+        { id: "ostrowski-reich/energy-norm-decreases", name: "Via energy norm decreases", premises: ["stationary-iteration-convergence"], idea: "For an eigenvector x of $G_{\\omega}$ with eigenvalue $\\lambda$, a computation with $M = D/\\omega + L$ and the symmetry of A gives $(1 - |\\lambda|^{2})$ x*Ax = |1 − λ|<sup>2</sup> (2/ω − 1) x*Dx > 0, so $|\\lambda| < 1$. Kahan's bound: $\\det G_{\\omega} = (1 - \\omega)^{n}$ is the product of the eigenvalues.", complexity: 2 },
       ],
       formula: String.raw`A \text{ positive definite},\ 0 < \omega < 2 \;\Rightarrow\; \rho(G_\omega) < 1`,
       text: "For a symmetric positive definite matrix the SOR method converges for every relaxation parameter 0 < ω < 2, in particular Gauss–Seidel (ω = 1). Conversely ρ(G<sub>ω</sub>) ≥ |ω − 1| for every matrix (Kahan 1958), so 0 < ω < 2 is necessary.",
@@ -606,7 +606,7 @@ window.NUM_THEOREMS = {
       year: 1954, yearNote: "Reich (1949) proved an earlier case; Kahan (1958) extended the theorem.", people: ["alexander-ostrowski"] },
     { id: "young-optimal-sor", name: "Young's theorem on the optimal SOR parameter", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F10",
       proofs: [
-        { id: "young-optimal-sor/eigenvalue-relation", name: "Eigenvalue relation for consistently ordered matrices", premises: ["stationary-iteration-convergence", "la:determinant-multiplicative"], idea: "Consistent ordering allows a diagonal similarity that scales L and U by reciprocal factors without changing the characteristic polynomial; this turns $\\det({\\lambda}M - N)$ into a function of $(\\lambda + \\omega - 1)/(\\lambda^{1/2}\\omega)$, which yields the relation. Minimizing the largest $|\\lambda|$ over $\\omega$ gives $\\omega_{opt}$.", complexity: 3 },
+        { id: "young-optimal-sor/eigenvalue-relation", name: "Via eigenvalue relation for consistently ordered matrices", premises: ["stationary-iteration-convergence", "la:determinant-multiplicative"], idea: "Consistent ordering allows a diagonal similarity that scales L and U by reciprocal factors without changing the characteristic polynomial; this turns $\\det({\\lambda}M - N)$ into a function of $(\\lambda + \\omega - 1)/(\\lambda^{1/2}\\omega)$, which yields the relation. Minimizing the largest $|\\lambda|$ over $\\omega$ gives $\\omega_{opt}$.", complexity: 3 },
       ],
       formula: String.raw`(\lambda + \omega - 1)^2 = \lambda\, \omega^2 \mu^2,\quad \omega_{\mathrm{opt}} = \frac{2}{1 + \sqrt{1 - \rho_J^2}}`,
       text: "For consistently ordered matrices (such as the five-point Laplacian) with real Jacobi eigenvalues μ and ρ<sub>J</sub> < 1, the eigenvalues λ of SOR satisfy this relation; the optimal parameter ω<sub>opt</sub> gives ρ = ω<sub>opt</sub> − 1, an order of magnitude faster than Gauss–Seidel.",
@@ -615,7 +615,7 @@ window.NUM_THEOREMS = {
       year: 1950, yearNote: "Frankel (1950) found the method independently.", people: ["david-m-young-jr"] },
     { id: "cg-optimality", name: "Optimality and finite termination of conjugate gradients", kind: "theorem", types: ["formula", "finiteness"], importance: 3, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F10",
       proofs: [
-        { id: "cg-optimality/galerkin-condition", name: "Galerkin condition in the energy inner product", premises: ["fa:projection-theorem"], idea: "The residual orthogonality $r_{k} \\perp \\mathcal{K}_{k}$ says that $x - x_{k}$ is A-orthogonal to $\\mathcal{K}_{k}$, the characterization of the best approximation by the projection theorem in the energy inner product. The Krylov subspaces grow until they contain the solution, at the latest for $k = n$.", originalPaper: [{"authors":"M. R. Hestenes and E. Stiefel", "title":"Methods of Conjugate Gradients for Solving Linear Systems", "journal":"Journal of Research of the National Bureau of Standards", "volume":"49", "pages":"409–436", "year":1952,"url":"https://doi.org/10.6028/jres.049.044", "accessed":"2026-11-29"}], complexity: 2 },
+        { id: "cg-optimality/galerkin-condition", name: "Via Galerkin condition in the energy inner product", premises: ["fa:projection-theorem"], idea: "The residual orthogonality $r_{k} \\perp \\mathcal{K}_{k}$ says that $x - x_{k}$ is A-orthogonal to $\\mathcal{K}_{k}$, the characterization of the best approximation by the projection theorem in the energy inner product. The Krylov subspaces grow until they contain the solution, at the latest for $k = n$.", originalPaper: [{"authors":"M. R. Hestenes and E. Stiefel", "title":"Methods of Conjugate Gradients for Solving Linear Systems", "journal":"Journal of Research of the National Bureau of Standards", "volume":"49", "pages":"409–436", "year":1952,"url":"https://doi.org/10.6028/jres.049.044", "accessed":"2026-11-29"}], complexity: 2 },
       ],
       formula: String.raw`\|x - x_k\|_A = \min_{y \in x_0 + \mathcal K_k(A, r_0)} \|x - y\|_A`,
       text: "For symmetric positive definite A, the k-th conjugate gradient iterate minimizes the error in the energy norm ‖v‖<sub>A</sub> = (v<sup>T</sup>Av)<sup>1/2</sup> over x<sub>0</sub> + 𝒦<sub>k</sub>; equivalently, it solves the convex optimization problem of minimizing the strictly convex quadratic function φ(y) = ½y<sup>T</sup>Ay − b<sup>T</sup>y over this affine subspace, because φ(y) = ½‖x − y‖<sub>A</sub><sup>2</sup> − ½x<sup>T</sup>Ax for the solution x. In exact arithmetic the method terminates after at most n steps.",
@@ -624,7 +624,7 @@ window.NUM_THEOREMS = {
       year: 1952, people: ["magnus-hestenes", "eduard-stiefel"] },
     { id: "cg-convergence-bound", name: "Convergence bound for conjugate gradients", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F10",
       proofs: [
-        { id: "cg-convergence-bound/chebyshev-polynomials", name: "Chebyshev polynomials on the spectrum", premises: ["cg-optimality", "apt:chebyshev-minimal-norm", "la:spectral-theorem"], idea: "By optimality, $x - x_{k} = p(A)(x - x_{0})$ for the best polynomial p of degree k with $p(0) = 1$. Expanding in an orthonormal eigenbasis (spectral theorem) bounds the error by $\\max |p(\\lambda)|$ over the spectrum; the shifted and scaled Chebyshev polynomial on $[\\lambda_{\\min}, \\lambda_{\\max}]$ gives the bound.", complexity: 2 },
+        { id: "cg-convergence-bound/chebyshev-polynomials", name: "Via Chebyshev polynomials on the spectrum", premises: ["cg-optimality", "apt:chebyshev-minimal-norm", "la:spectral-theorem"], idea: "By optimality, $x - x_{k} = p(A)(x - x_{0})$ for the best polynomial p of degree k with $p(0) = 1$. Expanding in an orthonormal eigenbasis (spectral theorem) bounds the error by $\\max |p(\\lambda)|$ over the spectrum; the shifted and scaled Chebyshev polynomial on $[\\lambda_{\\min}, \\lambda_{\\max}]$ gives the bound.", complexity: 2 },
       ],
       formula: String.raw`\|x - x_k\|_A \le 2 \Big(\frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}\Big)^{k} \|x - x_0\|_A`,
       text: "For symmetric positive definite A with condition number κ = κ<sub>2</sub>(A), the energy norm of the conjugate gradient error decreases at least geometrically with rate (√κ − 1)/(√κ + 1); about √κ steps reduce the error by a constant factor.",
@@ -633,7 +633,7 @@ window.NUM_THEOREMS = {
       year: 1959, yearNote: "Named in connection with this result: Kaniel (1966); Daniel (1967); Stiefel (1958)." },
     { id: "gmres-minimal-residual", name: "Minimal residual property and termination of GMRES", kind: "theorem", types: ["formula", "finiteness", "estimate"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F10",
       proofs: [
-        { id: "gmres-minimal-residual/residual-polynomials", name: "Residual polynomials", premises: ["fa:projection-theorem", "la:cayley-hamilton-theorem"], idea: "The residuals b − Ax for $x \\in x_{0} + \\mathcal{K}_{k}$ are exactly $p(A)r_{0}$, and GMRES chooses the shortest by the projection theorem. By Cayley–Hamilton the minimal polynomial divided by its value at 0 has degree at most n and annihilates $r_{0}$.", complexity: 2 },
+        { id: "gmres-minimal-residual/residual-polynomials", name: "Via residual polynomials", premises: ["fa:projection-theorem", "la:cayley-hamilton-theorem"], idea: "The residuals b − Ax for $x \\in x_{0} + \\mathcal{K}_{k}$ are exactly $p(A)r_{0}$, and GMRES chooses the shortest by the projection theorem. By Cayley–Hamilton the minimal polynomial divided by its value at 0 has degree at most n and annihilates $r_{0}$.", complexity: 2 },
       ],
       formula: String.raw`\|r_k\|_2 = \min_{p \in \mathcal P_k,\, p(0) = 1} \|p(A)\, r_0\|_2`,
       text: "The GMRES residual norms do not increase, equal the minimum of ‖p(A)r<sub>0</sub>‖ over polynomials of degree k with p(0) = 1, and GMRES finds the exact solution in at most n steps; for diagonalizable A = VΛV<sup>−1</sup>, ‖r<sub>k</sub>‖ ≤ κ(V) min<sub>p</sub> max<sub>λ</sub> |p(λ)| ‖r<sub>0</sub>‖.",
@@ -642,7 +642,7 @@ window.NUM_THEOREMS = {
       year: 1986, people: ["yousef-saad", "martin-h-schultz"] },
     { id: "gmres-any-convergence-curve", name: "Any non-increasing convergence curve is possible for GMRES", kind: "theorem", types: ["existence"], importance: 2, statementComplexity: 3, foundation: true, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F10",
       proofs: [
-        { id: "gmres-any-convergence-curve/explicit-construction", name: "Explicit construction with a prescribed Krylov basis", premises: [], idea: "Choose an orthonormal basis and a vector $r_{0}$ whose components fix the residual norms, define A on the Krylov basis so that it is the companion matrix of the prescribed characteristic polynomial, and transform back. The construction is linear algebra (companion matrices), outside these graphs.", complexity: 3, foundation: true },
+        { id: "gmres-any-convergence-curve/explicit-construction", name: "Via explicit construction with a prescribed Krylov basis", premises: [], idea: "Choose an orthonormal basis and a vector $r_{0}$ whose components fix the residual norms, define A on the Krylov basis so that it is the companion matrix of the prescribed characteristic polynomial, and transform back. The construction is linear algebra (companion matrices), outside these graphs.", complexity: 3, foundation: true },
       ],
       formula: String.raw`\|r_k\|_2 = f_k \quad (k = 0, \dots, n-1)`,
       text: "For every non-increasing sequence f<sub>0</sub> ≥ f<sub>1</sub> ≥ … ≥ f<sub>n−1</sub> > 0 and every set of n non-zero eigenvalues there is a matrix with these eigenvalues and a right-hand side for which GMRES has exactly these residual norms. So the spectrum alone does not determine the convergence of GMRES for non-normal matrices.",
@@ -653,7 +653,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65F Eigenvalues
     { id: "eigenvalues-need-iteration", name: "Eigenvalue algorithms must be iterative", kind: "theorem", types: ["nonexistence"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F", "12F"], msc5: "65F15",
       proofs: [
-        { id: "eigenvalues-need-iteration/companion-matrices", name: "Companion matrices", premises: ["gal:abel-ruffini"], idea: "Every monic polynomial p is the characteristic polynomial of its companion matrix $C_{p}$. A finite algorithm of this kind would solve every polynomial equation of degree 5 by radicals, contradicting the Abel–Ruffini theorem.", complexity: 2 },
+        { id: "eigenvalues-need-iteration/companion-matrices", name: "Via companion matrices", premises: ["gal:abel-ruffini"], idea: "Every monic polynomial p is the characteristic polynomial of its companion matrix $C_{p}$. A finite algorithm of this kind would solve every polynomial equation of degree 5 by radicals, contradicting the Abel–Ruffini theorem.", complexity: 2 },
       ],
       formula: String.raw`\det(\lambda I - C_p) = p(\lambda)`,
       text: "For n ≥ 5 there is no algorithm that computes the eigenvalues of every n × n matrix exactly with finitely many arithmetic operations and root extractions; eigenvalue algorithms must be iterative.",
@@ -662,7 +662,7 @@ window.NUM_THEOREMS = {
       year: 1824, yearNote: "The consequence for eigenvalue algorithms is an observation of numerical linear algebra.", people: ["niels-henrik-abel"] },
     { id: "power-method-convergence", name: "Convergence of the power method", kind: "theorem", types: ["asymptotics"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F15",
       proofs: [
-        { id: "power-method-convergence/expansion-in-eigenvectors", name: "Expansion in eigenvectors", premises: ["la:jordan-normal-form"], methods: ["la:normal-form-method"], idea: "Write $x_{0}$ in the basis of the Jordan normal form; A<sup>k</sup>x<sub>0</sub>/λ<sub>1</sub><sup>k</sup> = c<sub>1</sub>v<sub>1</sub> + terms of size $O(k^{m} |\\lambda_{2}/\\lambda_{1}|^{k})$, with geometric decay if A is diagonalizable.", complexity: 1 },
+        { id: "power-method-convergence/expansion-in-eigenvectors", name: "Via expansion in eigenvectors", premises: ["la:jordan-normal-form"], methods: ["la:normal-form-method"], idea: "Write $x_{0}$ in the basis of the Jordan normal form; A<sup>k</sup>x<sub>0</sub>/λ<sub>1</sub><sup>k</sup> = c<sub>1</sub>v<sub>1</sub> + terms of size $O(k^{m} |\\lambda_{2}/\\lambda_{1}|^{k})$, with geometric decay if A is diagonalizable.", complexity: 1 },
       ],
       formula: String.raw`\|x_k - (\pm v_1)\| = O\Big(\Big|\frac{\lambda_2}{\lambda_1}\Big|^k\Big)`,
       text: "If A has an eigenvalue λ<sub>1</sub> of strictly largest absolute value, |λ<sub>1</sub>| > |λ<sub>2</sub>| ≥ …, and the starting vector has a component along its eigenvector v<sub>1</sub>, the power method converges to v<sub>1</sub> (up to sign) with rate |λ<sub>2</sub>/λ<sub>1</sub>|.",
@@ -671,7 +671,7 @@ window.NUM_THEOREMS = {
       year: 1929, people: ["richard-von-mises", "hilda-geiringer"] },
     { id: "inverse-iteration-convergence", name: "Convergence of inverse iteration", kind: "theorem", types: ["asymptotics", "formula"], importance: 1, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F15",
       proofs: [
-        { id: "inverse-iteration-convergence/power-method-for-the-shifted", name: "Power method for the shifted inverse", premises: ["power-method-convergence"], idea: "$(A - {\\sigma}I)^{-1}$ has the eigenvalues $1/(\\lambda - \\sigma)$, the largest in absolute value for $\\lambda = \\lambda_{j}$; apply the convergence of the power method.", complexity: 1 },
+        { id: "inverse-iteration-convergence/power-method-for-the-shifted", name: "Via power method for the shifted inverse", premises: ["power-method-convergence"], idea: "$(A - {\\sigma}I)^{-1}$ has the eigenvalues $1/(\\lambda - \\sigma)$, the largest in absolute value for $\\lambda = \\lambda_{j}$; apply the convergence of the power method.", complexity: 1 },
       ],
       formula: String.raw`\text{rate} = \frac{|\lambda_j - \sigma|}{|\lambda_i - \sigma|}`,
       text: "Inverse iteration with shift σ converges to the eigenvector of the eigenvalue λ<sub>j</sub> closest to σ, with rate the ratio of |λ<sub>j</sub> − σ| to the distance of σ to the next closest eigenvalue λ<sub>i</sub>; the closer the shift, the faster.",
@@ -680,7 +680,7 @@ window.NUM_THEOREMS = {
       year: 1944, people: ["helmut-wielandt"] },
     { id: "rayleigh-quotient-accuracy", name: "Quadratic accuracy of the Rayleigh quotient", kind: "theorem", types: ["asymptotics", "characterization"], importance: 1, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F15",
       proofs: [
-        { id: "rayleigh-quotient-accuracy/stationarity-at-eigenvectors", name: "Stationarity at eigenvectors", premises: ["la:spectral-theorem"], methods: ["la:normal-form-method"], idea: "Expand $x = v_{j} + \\Sigma_{i{\\ne}j} c_{i}v_{i}$ in an orthonormal eigenbasis (spectral theorem): $r(x) - \\lambda_{j} = \\Sigma c_{i}^{2}(\\lambda_{i} - \\lambda_{j})/(1 + \\Sigma c_{i}^{2})$.", complexity: 1 },
+        { id: "rayleigh-quotient-accuracy/stationarity-at-eigenvectors", name: "Via stationarity at eigenvectors", premises: ["la:spectral-theorem"], methods: ["la:normal-form-method"], idea: "Expand $x = v_{j} + \\Sigma_{i{\\ne}j} c_{i}v_{i}$ in an orthonormal eigenbasis (spectral theorem): $r(x) - \\lambda_{j} = \\Sigma c_{i}^{2}(\\lambda_{i} - \\lambda_{j})/(1 + \\Sigma c_{i}^{2})$.", complexity: 1 },
       ],
       formula: String.raw`|r(x) - \lambda_j| = O(\|x - v_j\|^2)`,
       text: "For a symmetric matrix, the Rayleigh quotient of a vector that approximates an eigenvector v<sub>j</sub> to first order approximates the eigenvalue λ<sub>j</sub> to second order; the eigenvectors are exactly the stationary points of r.",
@@ -689,7 +689,7 @@ window.NUM_THEOREMS = {
       year: 1877, people: ["john-william-strutt-3rd-baron-rayleigh"] },
     { id: "rayleigh-quotient-iteration", name: "Cubic convergence of Rayleigh quotient iteration", kind: "theorem", types: ["asymptotics"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F15",
       proofs: [
-        { id: "rayleigh-quotient-iteration/shift-error-quadratic-inverse", name: "Shift error quadratic, inverse iteration step linear in the shift error", premises: ["rayleigh-quotient-accuracy", "inverse-iteration-convergence"], idea: "The shift $\\sigma_{k} = r(x_{k})$ has error $O(\\varepsilon^{2})$ when $\\|x_{k} - v\\| = \\varepsilon$; one step of inverse iteration multiplies the error by a factor proportional to $|\\lambda - \\sigma_{k}|$, giving $O(\\varepsilon^{3})$.", complexity: 2 },
+        { id: "rayleigh-quotient-iteration/shift-error-quadratic-inverse", name: "Via shift error quadratic, inverse iteration step linear in the shift error", premises: ["rayleigh-quotient-accuracy", "inverse-iteration-convergence"], idea: "The shift $\\sigma_{k} = r(x_{k})$ has error $O(\\varepsilon^{2})$ when $\\|x_{k} - v\\| = \\varepsilon$; one step of inverse iteration multiplies the error by a factor proportional to $|\\lambda - \\sigma_{k}|$, giving $O(\\varepsilon^{3})$.", complexity: 2 },
       ],
       formula: String.raw`\|x_{k+1} - v\| = O(\|x_k - v\|^3)`,
       text: "For a symmetric matrix, inverse iteration with the Rayleigh quotient of the current vector as shift converges cubically to an eigenvector once it is close enough; for general matrices quadratically.",
@@ -698,7 +698,7 @@ window.NUM_THEOREMS = {
       year: 1958, people: ["alexander-ostrowski"] },
     { id: "hessenberg-reduction", name: "Orthogonal reduction to Hessenberg form", kind: "theorem", types: ["structure", "existence"], importance: 1, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F15",
       proofs: [
-        { id: "hessenberg-reduction/householder-reflections", name: "Householder reflections from both sides", premises: ["householder-reflection-lemma"], idea: "The reflection $H_{k}$ that annihilates the entries below the subdiagonal in column k acts on rows and columns $k + 1$, …, n; multiplying by $H_{k}$ from the right does not touch column k, so the zeros remain.", complexity: 1 },
+        { id: "hessenberg-reduction/householder-reflections", name: "Via Householder reflections from both sides", premises: ["householder-reflection-lemma"], idea: "The reflection $H_{k}$ that annihilates the entries below the subdiagonal in column k acts on rows and columns $k + 1$, …, n; multiplying by $H_{k}$ from the right does not touch column k, so the zeros remain.", complexity: 1 },
       ],
       formula: String.raw`Q^{\mathsf T} A Q = H,\quad h_{ij} = 0 \ (i > j + 1)`,
       text: "Every real square matrix is orthogonally similar to an upper Hessenberg matrix, computed with n − 2 Householder reflections in O(n<sup>3</sup>) operations; a symmetric matrix becomes tridiagonal.",
@@ -707,7 +707,7 @@ window.NUM_THEOREMS = {
       year: 1958, yearNote: "Givens (1954) used rotations earlier; Wilkinson analysed the reduction.", people: ["alston-scott-householder"] },
     { id: "implicit-q-theorem", name: "Implicit Q theorem", kind: "theorem", types: ["uniqueness"], importance: 2, statementComplexity: 2, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F15",
       proofs: [
-        { id: "implicit-q-theorem/column-by-column-comparison", name: "Column-by-column comparison", premises: ["la:qr-decomposition"], idea: "$W = V^{T}Q$ satisfies GW = WH and has first column $e_{1}$; comparing columns shows that W is upper triangular, and an orthogonal triangular matrix is diagonal with entries $\\pm1$ (uniqueness of the QR decomposition of the Krylov matrix).", complexity: 2 },
+        { id: "implicit-q-theorem/column-by-column-comparison", name: "Via column-by-column comparison", premises: ["la:qr-decomposition"], idea: "$W = V^{T}Q$ satisfies GW = WH and has first column $e_{1}$; comparing columns shows that W is upper triangular, and an orthogonal triangular matrix is diagonal with entries $\\pm1$ (uniqueness of the QR decomposition of the Krylov matrix).", complexity: 2 },
       ],
       formula: String.raw`Q^{\mathsf T} A Q = H,\ V^{\mathsf T} A V = G,\ q_1 = v_1 \;\Rightarrow\; v_j = \pm q_j`,
       text: "If two orthogonal similarity transformations bring A to unreduced upper Hessenberg form and have the same first column, then they agree up to signs of the columns, and the Hessenberg matrices agree up to signs. It allows the Francis double shift step to be done implicitly by bulge chasing.",
@@ -716,7 +716,7 @@ window.NUM_THEOREMS = {
       year: 1961, people: ["john-g-f-francis"] },
     { id: "qr-algorithm-convergence", name: "Convergence of the QR algorithm", kind: "theorem", types: ["asymptotics"], importance: 3, statementComplexity: 3, subarea: "65F", field: [65], msc: ["65F"], msc5: "65F15",
       proofs: [
-        { id: "qr-algorithm-convergence/qr-iteration-as-simultaneous", name: "QR iteration as simultaneous subspace iteration", premises: ["la:qr-decomposition", "power-method-convergence"], idea: "The accumulated factors form the QR decomposition of $A^{k}$, so the first j columns of $Q_{0}{\\cdots}Q_{k-1}$ span $A^{k}$ applied to the span of $e_{1}$, …, $e_{j}$: power iteration with subspaces. The convergence of the power method on each of these subspaces gives the rates.", complexity: 3 },
+        { id: "qr-algorithm-convergence/qr-iteration-as-simultaneous", name: "Via QR iteration as simultaneous subspace iteration", premises: ["la:qr-decomposition", "power-method-convergence"], idea: "The accumulated factors form the QR decomposition of $A^{k}$, so the first j columns of $Q_{0}{\\cdots}Q_{k-1}$ span $A^{k}$ applied to the span of $e_{1}$, …, $e_{j}$: power iteration with subspaces. The convergence of the power method on each of these subspaces gives the rates.", complexity: 3 },
       ],
       formula: String.raw`A^k = (Q_0 \cdots Q_{k-1})(R_{k-1} \cdots R_0),\quad (A_k)_{ij} = O\Big(\Big|\frac{\lambda_i}{\lambda_j}\Big|^k\Big) \ (i > j)`,
       text: "If the eigenvalues of A have distinct absolute values |λ<sub>1</sub>| > … > |λ<sub>n</sub>| and a mild condition on the eigenvectors holds, the unshifted QR iterates converge to an upper triangular matrix with the eigenvalues on the diagonal; the subdiagonal entry (i, j) decays like |λ<sub>i</sub>/λ<sub>j</sub>|<sup>k</sup>.",
@@ -725,7 +725,7 @@ window.NUM_THEOREMS = {
       year: 1961, yearNote: "Kublanovskaya (1961) found the algorithm independently; Rutishauser (1958) introduced the LR algorithm.", people: ["john-g-f-francis"] },
     { id: "bauer-fike", name: "Bauer–Fike theorem", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65F", field: [65, 15], msc: ["65F", "15A"], msc5: "65F15",
       proofs: [
-        { id: "bauer-fike/invertibility-via-the-neumann", name: "Invertibility via the Neumann series", premises: ["fa:neumann-series"], idea: "If $\\mu$ is not an eigenvalue of A, then A + E − μI = V(Λ − μI)(I + (Λ − μI)<sup>−1</sup>V<sup>−1</sup>EV)V<sup>−1</sup>. If $\\kappa(V)\\|E\\|$ were smaller than the distance of $\\mu$ to the spectrum, the last factor would be invertible by the Neumann series, a contradiction.", originalPaper: [{ authors: "Friedrich L. Bauer and Charles T. Fike", title: "Norms and Exclusion Theorems", journal: "Numer. Math.", volume: "2", pages: "137–141", year: 1960, url: "https://doi.org/10.1007/BF01386217", accessed: "2026-11-22" }], complexity: 2 },
+        { id: "bauer-fike/invertibility-via-the-neumann", name: "Via invertibility via the Neumann series", premises: ["fa:neumann-series"], idea: "If $\\mu$ is not an eigenvalue of A, then A + E − μI = V(Λ − μI)(I + (Λ − μI)<sup>−1</sup>V<sup>−1</sup>EV)V<sup>−1</sup>. If $\\kappa(V)\\|E\\|$ were smaller than the distance of $\\mu$ to the spectrum, the last factor would be invertible by the Neumann series, a contradiction.", originalPaper: [{ authors: "Friedrich L. Bauer and Charles T. Fike", title: "Norms and Exclusion Theorems", journal: "Numer. Math.", volume: "2", pages: "137–141", year: 1960, url: "https://doi.org/10.1007/BF01386217", accessed: "2026-11-22" }], complexity: 2 },
       ],
       formula: String.raw`\min_i |\mu - \lambda_i| \le \kappa(V)\, \|E\|`,
       text: "If A = VΛV<sup>−1</sup> is diagonalizable and μ is an eigenvalue of A + E, then μ is within κ(V)‖E‖ of an eigenvalue of A (p-norms). For normal matrices κ<sub>2</sub>(V) = 1, so eigenvalues are perfectly conditioned.",
@@ -734,7 +734,7 @@ window.NUM_THEOREMS = {
       year: 1960, people: ["friedrich-l-bauer", "charles-t-fike"], tags: { wiki: true, "thousand-plus": true } },
     { id: "dft-inversion", name: "Inversion of the discrete Fourier transform", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65T", field: [65], msc: ["65T"], msc5: "65T50",
       proofs: [
-        { id: "dft-inversion/orthogonality-of-the-roots", name: "Orthogonality of the roots of unity", premises: ["ana:exp-periodic"], idea: "$\\omega_{n}^{n} = 1$ by the periodicity of the exponential function, so the sum of $\\omega_{n}^{jk}$ over k is a finite geometric sum that vanishes unless n divides j; inserting gives the inversion formula.", complexity: 1 },
+        { id: "dft-inversion/orthogonality-of-the-roots", name: "Via orthogonality of the roots of unity", premises: ["ana:exp-periodic"], idea: "$\\omega_{n}^{n} = 1$ by the periodicity of the exponential function, so the sum of $\\omega_{n}^{jk}$ over k is a finite geometric sum that vanishes unless n divides j; inserting gives the inversion formula.", complexity: 1 },
       ],
       formula: String.raw`x_j = \frac1n \sum_{k=0}^{n-1} \hat x_k\, \omega_n^{-jk},\quad \sum_{k=0}^{n-1} \omega_n^{jk} = n\, [n \mid j]`,
       text: "The discrete Fourier transform is invertible, its inverse is 1/n times the transform with ω<sub>n</sub> replaced by its conjugate, and F/√n is unitary (discrete Parseval identity).",
@@ -752,7 +752,7 @@ window.NUM_THEOREMS = {
       year: 1942, yearNote: "Gauss used the idea earlier (about 1805).", people: ["g-c-danielson", "cornelius-lanczos"] },
     { id: "fft-complexity", name: "Cooley–Tukey: the FFT needs O(n log n) operations", kind: "theorem", types: ["estimate", "formula"], importance: 4, statementComplexity: 2, subarea: "65T", field: [65], msc: ["65T"], msc5: "65T50",
       proofs: [
-        { id: "fft-complexity/recursion-of-the-operation", name: "Recursion of the operation count", methods: ["cs:divide-and-conquer"], premises: ["danielson-lanczos-lemma"], idea: "Apply the Danielson–Lanczos lemma recursively m times; each level costs $O(n)$ operations.", originalPaper: [{"authors":"James W. Cooley and John W. Tukey", "title":"An algorithm for the machine calculation of complex Fourier series", "journal":"Mathematics of Computation", "volume":"19", "pages":"297–301", "year":1965,"url":"https://doi.org/10.1090/S0025-5718-1965-0178586-1", "accessed":"2026-11-28"}], complexity: 2, year: 1965, people: ["james-cooley", "john-tukey"] },
+        { id: "fft-complexity/recursion-of-the-operation", name: "Via recursion of the operation count", methods: ["cs:divide-and-conquer"], premises: ["danielson-lanczos-lemma"], idea: "Apply the Danielson–Lanczos lemma recursively m times; each level costs $O(n)$ operations.", originalPaper: [{"authors":"James W. Cooley and John W. Tukey", "title":"An algorithm for the machine calculation of complex Fourier series", "journal":"Mathematics of Computation", "volume":"19", "pages":"297–301", "year":1965,"url":"https://doi.org/10.1090/S0025-5718-1965-0178586-1", "accessed":"2026-11-28"}], complexity: 2, year: 1965, people: ["james-cooley", "john-tukey"] },
       ],
       formal: [
         { system: "isabelle", library: "afp", level: "complete", decl: "butterfly.log_lin_time", variants: [{ decl: "butterfly.log_lin_time_explicitly", matchNote: "The same bound written with floor_log of the input length." }], links: [{ kind: "statement", url: "https://isa-afp.org/entries/Number_Theoretic_Transform.html" }, { kind: "document", url: "https://isa-afp.org/browser_info/current/AFP/Number_Theoretic_Transform/document.pdf" }], trees: [{ kind: "import-graph", format: "pdf", url: "https://isa-afp.org/browser_info/current/AFP/Number_Theoretic_Transform/session_graph.pdf", scope: "project" }, { kind: "proof-outline", format: "pdf", url: "https://isa-afp.org/browser_info/current/AFP/Number_Theoretic_Transform/outline.pdf", scope: "project" }], match: "part", matchNote: "For the Cooley-Tukey butterfly algorithm of the number theoretic transform (the DFT over a finite field) on inputs of length 2^l it proves a running time of at most 30 l n + 1 counted operations; it neither treats complex numbers nor gives the exact count (n/2) log2 n of multiplications nor mixed radices.", year: 2022, who: "Thomas Ammer, Katharina Kreuzer", checkedBy: "kernel", accessed: "2026-11-25", foundBy: "Formalization search, run 2026-11-25 P1P2 collection-5-4/package-20 (B603.5)" },
@@ -764,7 +764,7 @@ window.NUM_THEOREMS = {
       year: 1965, yearNote: "Gauss (1805) and Good (1958) found related algorithms.", people: ["james-cooley", "john-tukey"] },
     { id: "fast-convolution", name: "Convolution theorem and fast convolution", kind: "theorem", types: ["formula", "estimate"], importance: 2, statementComplexity: 2, subarea: "65T", field: [65], msc: ["65T"], msc5: "65T50",
       proofs: [
-        { id: "fast-convolution/the-dft-diagonalizes-cyclic", name: "The DFT diagonalizes cyclic convolution", premises: ["dft-inversion", "fft-complexity"], methods: ["ana:fourier-method"], idea: "Insert the definition and use $\\omega_{n}^{(j+l)k} = \\omega_{n}^{jk}\\omega_{n}^{lk}$ with indices modulo n; transform, multiply and transform back with the FFT and the inversion formula. Products of polynomials are cyclic convolutions after padding with zeros.", complexity: 2 },
+        { id: "fast-convolution/the-dft-diagonalizes-cyclic", name: "Via the DFT diagonalizes cyclic convolution", premises: ["dft-inversion", "fft-complexity"], methods: ["ana:fourier-method"], idea: "Insert the definition and use $\\omega_{n}^{(j+l)k} = \\omega_{n}^{jk}\\omega_{n}^{lk}$ with indices modulo n; transform, multiply and transform back with the FFT and the inversion formula. Products of polynomials are cyclic convolutions after padding with zeros.", complexity: 2 },
       ],
       formula: String.raw`\widehat{x \ast y}_k = \hat x_k\, \hat y_k`,
       text: "The discrete Fourier transform turns cyclic convolution into componentwise multiplication; hence circulant systems and products of polynomials of degree n can be computed with O(n log n) operations.",
@@ -775,7 +775,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65L Ordinary differential equations
     { id: "discrete-gronwall", name: "Discrete Gronwall lemma", kind: "theorem", types: ["estimate"], importance: 1, statementComplexity: 2, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L70",
       proofs: [
-        { id: "discrete-gronwall/induction-and-1-x-e", name: "Induction and 1 + x ≤ eˣ", premises: ["ana:convexity-second-derivative"], methods: ["lo:mathematical-induction"], idea: "Induction gives e<sub>n</sub> ≤ (1 + hL)<sup>n</sup> e<sub>0</sub> + ((1 + hL)<sup>n</sup> $- 1$) $\\delta/L$ by the geometric sum, and 1 + hL ≤ e<sup>hL</sup> because the exponential function is convex and its tangent at 0 is $1 + x$.", complexity: 1 },
+        { id: "discrete-gronwall/induction-and-1-x-e", name: "Via induction and 1 + x ≤ eˣ", premises: ["ana:convexity-second-derivative"], methods: ["lo:mathematical-induction"], idea: "Induction gives e<sub>n</sub> ≤ (1 + hL)<sup>n</sup> e<sub>0</sub> + ((1 + hL)<sup>n</sup> $- 1$) $\\delta/L$ by the geometric sum, and 1 + hL ≤ e<sup>hL</sup> because the exponential function is convex and its tangent at 0 is $1 + x$.", complexity: 1 },
       ],
       formula: String.raw`e_{n+1} \le (1 + hL)\, e_n + h\, \delta \;\Rightarrow\; e_n \le e^{L t_n} e_0 + \frac{e^{L t_n} - 1}{L}\, \delta`,
       text: "If non-negative errors satisfy e<sub>n+1</sub> ≤ (1 + hL) e<sub>n</sub> + hδ with t<sub>n</sub> = nh, then they are bounded by e<sup>Lt<sub>n</sub></sup> e<sub>0</sub> + (e<sup>Lt<sub>n</sub></sup> − 1) δ / L.",
@@ -784,7 +784,7 @@ window.NUM_THEOREMS = {
       year: 1919, folklore: true },
     { id: "one-step-convergence", name: "Consistency implies convergence for one-step methods", kind: "theorem", types: ["asymptotics", "estimate"], importance: 2, statementComplexity: 2, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L20",
       proofs: [
-        { id: "one-step-convergence/lady-windermere-s-fan", name: "Lady Windermere's fan", year: "19XX", yearNote: "Later textbook proof, named Lady Windermere's fan by Hairer, Nørsett and Wanner (1987); Cauchy (1824) proved convergence for Euler's method, Henrici (1962) for general one-step methods.", premises: ["discrete-gronwall"], idea: "The global error satisfies e<sub>n+1</sub> ≤ (1 + hL) $e_{n} + h\\|\\tau\\|$: the local error of one step plus the propagated previous error, which the Lipschitz condition amplifies at most by 1 + hL. The discrete Gronwall lemma sums these contributions.", complexity: 2 },
+        { id: "one-step-convergence/lady-windermere-s-fan", name: "Via lady Windermere's fan", year: "19XX", yearNote: "Later textbook proof, named Lady Windermere's fan by Hairer, Nørsett and Wanner (1987); Cauchy (1824) proved convergence for Euler's method, Henrici (1962) for general one-step methods.", premises: ["discrete-gronwall"], idea: "The global error satisfies e<sub>n+1</sub> ≤ (1 + hL) $e_{n} + h\\|\\tau\\|$: the local error of one step plus the propagated previous error, which the Lipschitz condition amplifies at most by 1 + hL. The discrete Gronwall lemma sums these contributions.", complexity: 2 },
       ],
       formula: String.raw`\max_{t_n \le T} \|y(t_n) - y_n\| \le C\, h^p`,
       text: "If the increment function of a one-step method is Lipschitz continuous in y and the method has consistency order p, then it converges with order p on every finite interval: the global error is O(h<sup>p</sup>).",
@@ -793,7 +793,7 @@ window.NUM_THEOREMS = {
       year: 1824, yearNote: "Henrici (1962) proved the general theorem.", people: ["augustin-louis-cauchy"] },
     { id: "euler-consistency", name: "Consistency order of the Euler methods", kind: "theorem", types: ["property", "formula"], importance: 1, statementComplexity: 2, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L06",
       proofs: [
-        { id: "euler-consistency/taylor-expansion", name: "Taylor expansion of the solution", premises: ["ana:taylor-theorem"], methods: ["ana:taylor-approximation"], idea: "$y(t + h) = y(t) + h$ $y'(t) + \\tfrac{1}{2}$ $h^{2}$ $y''(\\xi)$ by Taylor's theorem, and $y'(t) = f(t, y(t))$; for the implicit method expand at $t + h$.", complexity: 1 },
+        { id: "euler-consistency/taylor-expansion", name: "Via Taylor expansion of the solution", premises: ["ana:taylor-theorem"], methods: ["ana:taylor-approximation"], idea: "$y(t + h) = y(t) + h$ $y'(t) + \\tfrac{1}{2}$ $h^{2}$ $y''(\\xi)$ by Taylor's theorem, and $y'(t) = f(t, y(t))$; for the implicit method expand at $t + h$.", complexity: 1 },
       ],
       formula: String.raw`\tau(t, h) = \frac{h}{2}\, y''(\xi)`,
       text: "The explicit and the implicit Euler methods have consistency order 1 for continuously differentiable f.",
@@ -802,7 +802,7 @@ window.NUM_THEOREMS = {
       year: 1824, people: ["augustin-louis-cauchy"] },
     { id: "euler-convergence", name: "Convergence of the Euler method", kind: "theorem", types: ["asymptotics", "estimate"], importance: 2, statementComplexity: 2, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L20",
       proofs: [
-        { id: "euler-convergence/consistency-plus-lipschitz", name: "Consistency plus Lipschitz increment", premises: ["one-step-convergence", "euler-consistency"], idea: "The increment function of the explicit Euler method is f itself, Lipschitz with constant L, and the method has consistency order 1.", complexity: 2 },
+        { id: "euler-convergence/consistency-plus-lipschitz", name: "Via consistency plus Lipschitz increment", premises: ["one-step-convergence", "euler-consistency"], idea: "The increment function of the explicit Euler method is f itself, Lipschitz with constant L, and the method has consistency order 1.", complexity: 2 },
       ],
       formula: String.raw`\|y(t_n) - y_n\| \le \frac{M}{2L} \big(e^{L(t_n - t_0)} - 1\big)\, h`,
       text: "For f Lipschitz continuous in y with constant L and a solution with |y″| ≤ M, the explicit Euler method converges with order 1. Cauchy used this to prove existence of solutions (Cauchy–Lipschitz).",
@@ -811,7 +811,7 @@ window.NUM_THEOREMS = {
       year: 1824, yearNote: "Lipschitz (1868) weakened the assumptions.", people: ["augustin-louis-cauchy"] },
     { id: "runge-kutta-order-conditions", name: "Butcher's order conditions", kind: "theorem", types: ["characterization"], importance: 2, statementComplexity: 3, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L06",
       proofs: [
-        { id: "runge-kutta-order-conditions/taylor-series-indexed", name: "Taylor series indexed by rooted trees", premises: ["ana:taylor-theorem"], methods: ["ana:taylor-approximation"], idea: "The Taylor expansions of the exact and the numerical solution in powers of h are sums over rooted trees of elementary differentials of f; the coefficients agree exactly when the order conditions hold.", complexity: 3 },
+        { id: "runge-kutta-order-conditions/taylor-series-indexed", name: "Via Taylor series indexed by rooted trees", premises: ["ana:taylor-theorem"], methods: ["ana:taylor-approximation"], idea: "The Taylor expansions of the exact and the numerical solution in powers of h are sums over rooted trees of elementary differentials of f; the coefficients agree exactly when the order conditions hold.", complexity: 3 },
       ],
       formula: String.raw`\sum_i b_i\, \Phi_i(\tau) = \frac{1}{\tau!} \quad (|\tau| \le p)`,
       text: "A Runge–Kutta method has order p exactly when, for every rooted tree τ with at most p vertices, the elementary weight Σ b<sub>i</sub>Φ<sub>i</sub>(τ) built from the coefficients equals 1/τ!, where τ! is the tree factorial. For p = 1, 2, 3, 4, 5 there are 1, 2, 4, 8, 17 conditions.",
@@ -829,7 +829,7 @@ window.NUM_THEOREMS = {
       year: 1901, people: ["martin-kutta"] },
     { id: "butcher-barriers", name: "Butcher's order barriers for explicit Runge–Kutta methods", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L06",
       proofs: [
-        { id: "butcher-barriers/incompatible-order-conditions", name: "Incompatible order conditions", premises: ["runge-kutta-order-conditions"], idea: "For the tall tree the elementary weight is a sum over strictly decreasing chains of indices and vanishes if $p > s$. For the higher barriers combinations of order conditions for bushy and tall trees are shown to contradict each other.", complexity: 3 },
+        { id: "butcher-barriers/incompatible-order-conditions", name: "Via incompatible order conditions", premises: ["runge-kutta-order-conditions"], idea: "For the tall tree the elementary weight is a sum over strictly decreasing chains of indices and vanishes if $p > s$. For the higher barriers combinations of order conditions for bushy and tall trees are shown to contradict each other.", complexity: 3 },
       ],
       formula: String.raw`p \le s,\quad p = s \text{ only if } s \le 4,\quad p = 7 \Rightarrow s \ge 9,\quad p = 8 \Rightarrow s \ge 11`,
       text: "An explicit s-stage Runge–Kutta method has order at most s; order s is possible only for s ≤ 4, order 5 needs 6 stages, order 7 needs 9 stages and order 8 needs 11 stages.",
@@ -844,7 +844,7 @@ window.NUM_THEOREMS = {
       year: 1985, yearNote: "Butcher posed the question.", people: ["john-c-butcher"] },
     { id: "rk-stability-function", name: "Stability function of Runge–Kutta methods", kind: "theorem", types: ["formula", "nonexistence"], importance: 1, statementComplexity: 2, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L20",
       proofs: [
-        { id: "rk-stability-function/apply-the-method-to-the-test", name: "Apply the method to the test equation", premises: [], idea: "Insert $f(y) = {\\lambda}y$ in the stage equations: they form the linear system (I − zA)k = λy<sub>n</sub>𝟏, solved by Cramer's rule. For an explicit method A is strictly lower triangular and det(I − zA) = 1; a non-constant polynomial is unbounded on the left half-plane.", complexity: 1, fromDefinitions: true },
+        { id: "rk-stability-function/apply-the-method-to-the-test", name: "Via apply the method to the test equation", premises: [], idea: "Insert $f(y) = {\\lambda}y$ in the stage equations: they form the linear system (I − zA)k = λy<sub>n</sub>𝟏, solved by Cramer's rule. For an explicit method A is strictly lower triangular and det(I − zA) = 1; a non-constant polynomial is unbounded on the left half-plane.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`R(z) = \frac{\det(I - zA + z\, \mathbf 1 b^{\mathsf T})}{\det(I - zA)}`,
       text: "Applied to y′ = λy, a Runge–Kutta method gives y<sub>n+1</sub> = R(hλ) y<sub>n</sub> with a rational function R whose numerator and denominator have degree at most s; for an explicit method R is a polynomial, so its stability region is bounded and no explicit Runge–Kutta method is A-stable. R(z) = 1/(1 − z) for the implicit Euler method, which is A-stable.",
@@ -853,7 +853,7 @@ window.NUM_THEOREMS = {
       year: 1963, yearNote: "Ehle (1969) studied the Padé approximations.", people: ["germund-dahlquist"] },
     { id: "gauss-runge-kutta", name: "Gauss–Runge–Kutta methods: order 2s and A-stability", kind: "theorem", types: ["formula", "property"], importance: 2, statementComplexity: 3, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L06",
       proofs: [
-        { id: "gauss-runge-kutta/collocation-at-gauss-points", name: "Collocation at Gauss points and the maximum principle", year: "19XX", yearNote: "Later proof via collocation (Guillou and Soulé 1969, Wright 1970); the first proof was given by Butcher in 1964.", premises: ["gauss-quadrature-exactness", "runge-kutta-order-conditions", "rk-stability-function", "ana:maximum-modulus-principle"], idea: "The simplifying assumptions $B(2s)$, $C(s)$, $D(s)$ follow from the exactness of Gaussian quadrature and imply all order conditions up to order 2s. R has its poles in the right half-plane and satisfies |R(iy)| = 1; the maximum modulus principle on the left half-plane gives $|R| \\le 1$ there.", complexity: 3 },
+        { id: "gauss-runge-kutta/collocation-at-gauss-points", name: "Via collocation at Gauss points and the maximum principle", year: "19XX", yearNote: "Later proof via collocation (Guillou and Soulé 1969, Wright 1970); the first proof was given by Butcher in 1964.", premises: ["gauss-quadrature-exactness", "runge-kutta-order-conditions", "rk-stability-function", "ana:maximum-modulus-principle"], idea: "The simplifying assumptions $B(2s)$, $C(s)$, $D(s)$ follow from the exactness of Gaussian quadrature and imply all order conditions up to order 2s. R has its poles in the right half-plane and satisfies |R(iy)| = 1; the maximum modulus principle on the left half-plane gives $|R| \\le 1$ there.", complexity: 3 },
       ],
       formula: String.raw`p = 2s,\quad |R(z)| \le 1 \ (\operatorname{Re} z \le 0)`,
       text: "The s-stage Runge–Kutta method of collocation at the Gauss–Legendre points has order 2s, the highest possible for s stages, and is A-stable; its stability function is the diagonal Padé approximation of e<sup>z</sup>.",
@@ -862,7 +862,7 @@ window.NUM_THEOREMS = {
       year: 1964, yearNote: "Ehle (1969) proved the A-stability.", people: ["john-c-butcher"] },
     { id: "ehle-conjecture", name: "A-stability of Padé approximations", aliases: ["Ehle's conjecture"], kind: "theorem", types: ["characterization"], importance: 2, statementComplexity: 3, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L20",
       proofs: [
-        { id: "ehle-conjecture/order-stars", name: "Order stars", premises: ["ana:argument-principle"], idea: "The order star {z : $|R(z)e^{-z}| > 1$} has $p + 1$ sectors at the origin for an approximation of order p; counting with the argument principle how many of them must contain poles or zeros gives the restriction on the degrees.", complexity: 4 },
+        { id: "ehle-conjecture/order-stars", name: "Via order stars", premises: ["ana:argument-principle"], idea: "The order star {z : $|R(z)e^{-z}| > 1$} has $p + 1$ sectors at the origin for an approximation of order p; counting with the argument principle how many of them must contain poles or zeros gives the restriction on the degrees.", complexity: 4 },
       ],
       formula: String.raw`R_{kj} \text{ A-stable} \iff k \le j \le k + 2`,
       text: "The Padé approximation R<sub>kj</sub> of e<sup>z</sup> with numerator degree k and denominator degree j is A-stable exactly when k ≤ j ≤ k + 2.",
@@ -871,7 +871,7 @@ window.NUM_THEOREMS = {
       year: 1978, stated: 1969, yearNote: "Conjectured by Ehle (1969).", statedBy: ["byron-l-ehle"], people: ["gerhard-wanner", "ernst-hairer", "syvert-p-norsett"] },
     { id: "root-condition-lemma", name: "Boundedness of solutions of linear recurrences", kind: "theorem", types: ["characterization"], importance: 1, statementComplexity: 2, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L20",
       proofs: [
-        { id: "root-condition-lemma/companion-matrix-of-rho", name: "Companion matrix of ρ", premises: ["la:jordan-normal-form"], methods: ["la:normal-form-method"], idea: "The recurrence is $y_{n+1} = C$ $y_{n}$ for the companion matrix C of $\\rho$; its powers are bounded exactly when all eigenvalues lie in the closed unit disc and those of absolute value 1 have only Jordan blocks of size 1, which for a companion matrix means simple roots.", complexity: 2 },
+        { id: "root-condition-lemma/companion-matrix-of-rho", name: "Via companion matrix of ρ", premises: ["la:jordan-normal-form"], methods: ["la:normal-form-method"], idea: "The recurrence is $y_{n+1} = C$ $y_{n}$ for the companion matrix C of $\\rho$; its powers are bounded exactly when all eigenvalues lie in the closed unit disc and those of absolute value 1 have only Jordan blocks of size 1, which for a companion matrix means simple roots.", complexity: 2 },
       ],
       formula: String.raw`\sum_{j=0}^{k} \alpha_j\, y_{n+j} = 0 \;\Rightarrow\; \sup_n |y_n| < \infty \iff \text{root condition}`,
       text: "All solutions of the linear recurrence Σ α<sub>j</sub> y<sub>n+j</sub> = 0 are bounded exactly when ρ satisfies the root condition.",
@@ -880,7 +880,7 @@ window.NUM_THEOREMS = {
       year: 1956, people: ["germund-dahlquist"] },
     { id: "dahlquist-equivalence", name: "Dahlquist's equivalence theorem", kind: "theorem", types: ["characterization"], importance: 2, statementComplexity: 3, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L20",
       proofs: [
-        { id: "dahlquist-equivalence/stability-of-the-error", name: "Stability of the error recurrence", methods: ["stability-plus-consistency"], premises: ["root-condition-lemma", "discrete-gronwall"], idea: "The global error satisfies a perturbed linear recurrence with the polynomial $\\rho$; written as a one-step recurrence with the companion matrix, the root condition bounds the powers of the companion matrix in a suitable norm, and a Gronwall argument sums the local errors. Necessity: apply the method to $y' = 0$ and $y' = 1$.", complexity: 3 },
+        { id: "dahlquist-equivalence/stability-of-the-error", name: "Via stability of the error recurrence", methods: ["stability-plus-consistency"], premises: ["root-condition-lemma", "discrete-gronwall"], idea: "The global error satisfies a perturbed linear recurrence with the polynomial $\\rho$; written as a one-step recurrence with the companion matrix, the root condition bounds the powers of the companion matrix in a suitable norm, and a Gronwall argument sums the local errors. Necessity: apply the method to $y' = 0$ and $y' = 1$.", complexity: 3 },
       ],
       formula: String.raw`\text{convergent} \iff \text{consistent} \wedge \text{zero-stable}`,
       text: "A linear multistep method is convergent (for every initial value problem with Lipschitz f and starting values converging to y<sub>0</sub>) exactly when it is consistent and satisfies the root condition; then the order of convergence equals the order of consistency.",
@@ -889,7 +889,7 @@ window.NUM_THEOREMS = {
       year: 1956, people: ["germund-dahlquist"] },
     { id: "dahlquist-first-barrier", name: "Dahlquist's first barrier", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L06",
       proofs: [
-        { id: "dahlquist-first-barrier/cayley-transform", name: "Cayley transform and coefficients of a power series", premises: ["root-condition-lemma", "ana:holomorphic-analytic"], idea: "The map $\\zeta = (1 + z)/(1 - z)$ takes the unit disc to the left half-plane; order p means that a certain function of z built from $\\rho$ and $\\sigma$ agrees with $z/\\log((1 + z)/(1 - z))$ to order p. The root condition forces sign patterns on the coefficients of the transformed $\\rho$, and comparing with the power series coefficients of $z/\\log((1 + z)/(1 - z))$, all negative beyond the constant term, bounds p.", complexity: 3 },
+        { id: "dahlquist-first-barrier/cayley-transform", name: "Via Cayley transform and coefficients of a power series", premises: ["root-condition-lemma", "ana:holomorphic-analytic"], idea: "The map $\\zeta = (1 + z)/(1 - z)$ takes the unit disc to the left half-plane; order p means that a certain function of z built from $\\rho$ and $\\sigma$ agrees with $z/\\log((1 + z)/(1 - z))$ to order p. The root condition forces sign patterns on the coefficients of the transformed $\\rho$, and comparing with the power series coefficients of $z/\\log((1 + z)/(1 - z))$, all negative beyond the constant term, bounds p.", complexity: 3 },
       ],
       formula: String.raw`p \le \begin{cases} k + 2 & k \text{ even} \\ k + 1 & k \text{ odd} \end{cases},\quad p \le k \text{ if } \beta_k / \alpha_k \le 0`,
       text: "A zero-stable linear k-step method has order at most k + 2 if k is even, at most k + 1 if k is odd, and at most k if it is explicit.",
@@ -898,7 +898,7 @@ window.NUM_THEOREMS = {
       year: 1956, people: ["germund-dahlquist"] },
     { id: "dahlquist-second-barrier", name: "Dahlquist's second barrier", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L20",
       proofs: [
-        { id: "dahlquist-second-barrier/positive-real-part", name: "Positive real part of a holomorphic function", premises: ["ana:maximum-modulus-principle"], idea: "A-stability is equivalent to $\\operatorname{Re}(\\sigma(\\zeta)/\\rho(\\zeta)) \\ge 0$ for $|\\zeta| > 1$. The function $g(\\zeta) = \\sigma(\\zeta)/\\rho(\\zeta) - (\\zeta + 1)/(2(\\zeta - 1))$, the difference to the trapezoidal rule, is holomorphic outside the unit disc for a consistent method, and the second term has real part 0 on the unit circle; by the minimum principle for the harmonic function $\\operatorname{Re} g$, $\\operatorname{Re} g \\ge 0$ there, including at $\\infty$. Expanding g at $\\zeta = 1$ for a method of order $p \\ge 2$ shows that this is incompatible with $p = 3$ and forces the error constant to be at most $-1/12$.", complexity: 3 },
+        { id: "dahlquist-second-barrier/positive-real-part", name: "Via positive real part of a holomorphic function", premises: ["ana:maximum-modulus-principle"], idea: "A-stability is equivalent to $\\operatorname{Re}(\\sigma(\\zeta)/\\rho(\\zeta)) \\ge 0$ for $|\\zeta| > 1$. The function $g(\\zeta) = \\sigma(\\zeta)/\\rho(\\zeta) - (\\zeta + 1)/(2(\\zeta - 1))$, the difference to the trapezoidal rule, is holomorphic outside the unit disc for a consistent method, and the second term has real part 0 on the unit circle; by the minimum principle for the harmonic function $\\operatorname{Re} g$, $\\operatorname{Re} g \\ge 0$ there, including at $\\infty$. Expanding g at $\\zeta = 1$ for a method of order $p \\ge 2$ shows that this is incompatible with $p = 3$ and forces the error constant to be at most $-1/12$.", complexity: 3 },
       ],
       formula: String.raw`\text{A-stable linear multistep method} \;\Rightarrow\; p \le 2`,
       text: "An A-stable linear multistep method has order at most 2, and among the A-stable methods of order 2 the trapezoidal rule has the smallest error constant (−1/12).",
@@ -907,7 +907,7 @@ window.NUM_THEOREMS = {
       year: 1963, people: ["germund-dahlquist"] },
     { id: "stormer-verlet-symplectic", name: "The Störmer–Verlet method is symplectic", kind: "theorem", types: ["property"], importance: 2, statementComplexity: 3, subarea: "65P", field: [65, 37], msc: ["65P", "37M"], msc5: "65P10",
       proofs: [
-        { id: "stormer-verlet-symplectic/composition-of-exact-flows", name: "Composition of exact flows of the kinetic and the potential part", premises: ["geo:hamiltonian-flow-symplectic"], idea: "Each of the three substeps is the exact flow of the Hamiltonian $U(q)$ or $\\tfrac{1}{2}|p|^{2}$ over a time step, hence symplectic; compositions of symplectic maps are symplectic. Symmetry of the composition gives time reversibility and even order.", complexity: 3 },
+        { id: "stormer-verlet-symplectic/composition-of-exact-flows", name: "Via composition of exact flows of the kinetic and the potential part", premises: ["geo:hamiltonian-flow-symplectic"], idea: "Each of the three substeps is the exact flow of the Hamiltonian $U(q)$ or $\\tfrac{1}{2}|p|^{2}$ over a time step, hence symplectic; compositions of symplectic maps are symplectic. Symmetry of the composition gives time reversibility and even order.", complexity: 3 },
       ],
       formula: String.raw`p_{n+1/2} = p_n - \tfrac h2 \nabla U(q_n),\quad q_{n+1} = q_n + h\, p_{n+1/2},\quad p_{n+1} = p_{n+1/2} - \tfrac h2 \nabla U(q_{n+1})`,
       text: "For a separable Hamiltonian H = ½|p|<sup>2</sup> + U(q), the Störmer–Verlet (leapfrog) method is a symplectic, time-reversible method of order 2.",
@@ -916,7 +916,7 @@ window.NUM_THEOREMS = {
       year: 1907, yearNote: "Named in connection with this result: Störmer; Verlet (1967); de Vogelaere (1956) for symplecticity." },
     { id: "symplectic-energy-conservation", name: "Long-time energy conservation of symplectic integrators", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 4, foundation: true, subarea: "65P", field: [65, 37], msc: ["65P", "37M"], msc5: "65P10",
       proofs: [
-        { id: "symplectic-energy-conservation/backward-error-analysis", name: "Backward error analysis: a modified Hamiltonian", premises: ["stormer-verlet-symplectic", "symplectic-modified-equation-hamiltonian"], methods: ["num:backward-error-analysis"], idea: "The modified equation of a symplectic method is Hamiltonian, with a modified Hamiltonian $\\tilde{H} = H + O(h^{p})$. Truncating its formal series optimally, the numerical solution is, up to an exponentially small error per step, the exact Hamiltonian flow of $\\tilde{H}$, which conserves $\\tilde{H}$ exactly; summing the local errors over exponentially many steps gives the bound. The estimates for the truncation are analysis outside these graphs.", complexity: 4, refs: [{ work: "HLW2006", access: "memory", loc: "Chapter IX" }] },
+        { id: "symplectic-energy-conservation/backward-error-analysis", name: "Via backward error analysis: a modified Hamiltonian", premises: ["stormer-verlet-symplectic", "symplectic-modified-equation-hamiltonian"], methods: ["num:backward-error-analysis"], idea: "The modified equation of a symplectic method is Hamiltonian, with a modified Hamiltonian $\\tilde{H} = H + O(h^{p})$. Truncating its formal series optimally, the numerical solution is, up to an exponentially small error per step, the exact Hamiltonian flow of $\\tilde{H}$, which conserves $\\tilde{H}$ exactly; summing the local errors over exponentially many steps gives the bound. The estimates for the truncation are analysis outside these graphs.", complexity: 4, refs: [{ work: "HLW2006", access: "memory", loc: "Chapter IX" }] },
       ],
       formula: String.raw`|H(y_n) - H(y_0)| = O(h^p) \quad (nh \le e^{c/h})`,
       text: "A symplectic method of order p applied to an analytic Hamiltonian system conserves the energy up to O(h<sup>p</sup>) over exponentially long times, as long as the numerical solution stays in a compact set: up to exponentially small errors it follows the Hamiltonian flow of a modified Hamiltonian close to H. Non-symplectic methods typically show a drift of the energy.",
@@ -927,7 +927,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65M Time-dependent PDE
     { id: "lax-equivalence-theorem", name: "Lax equivalence theorem", aliases: ["Lax–Richtmyer theorem"], kind: "theorem", types: ["characterization"], importance: 3, statementComplexity: 3, subarea: "65M", field: [65], msc: ["65M"], msc5: "65M12",
       proofs: [
-        { id: "lax-equivalence-theorem/stability-as-uniform", name: "Stability as uniform boundedness", premises: ["fa:uniform-boundedness-principle"], idea: "Sufficiency: the error is a telescoping sum of local errors propagated by powers of $C(k)$, which stability bounds. Necessity: convergence makes the family of operators $C(k)^{n}$, nk ≤ T, pointwise bounded on the Banach space of initial data, and the uniform boundedness principle makes it uniformly bounded.", originalPaper: [{ authors: "Peter Lax and Robert D. Richtmyer", title: "Survey of the Stability of Linear Finite Difference Equations", journal: "Comm. Pure Appl. Math.", volume: "9", pages: "267–293", year: 1956, url: "https://doi.org/10.1002/cpa.3160090206", accessed: "2026-11-22" }], complexity: 3 },
+        { id: "lax-equivalence-theorem/stability-as-uniform", name: "Via stability as uniform boundedness", premises: ["fa:uniform-boundedness-principle"], idea: "Sufficiency: the error is a telescoping sum of local errors propagated by powers of $C(k)$, which stability bounds. Necessity: convergence makes the family of operators $C(k)^{n}$, nk ≤ T, pointwise bounded on the Banach space of initial data, and the uniform boundedness principle makes it uniformly bounded.", originalPaper: [{ authors: "Peter Lax and Robert D. Richtmyer", title: "Survey of the Stability of Linear Finite Difference Equations", journal: "Comm. Pure Appl. Math.", volume: "9", pages: "267–293", year: 1956, url: "https://doi.org/10.1002/cpa.3160090206", accessed: "2026-11-22" }], complexity: 3 },
       ],
       formula: String.raw`\text{consistent scheme}:\ \text{convergent} \iff \text{stable}`,
       text: "For a consistent finite difference approximation of a well-posed linear initial value problem, stability (Lax–Richtmyer) is necessary and sufficient for convergence.",
@@ -963,7 +963,7 @@ window.NUM_THEOREMS = {
       year: 1947, yearNote: "Courant, Isaacson and Rees (1952) treated the upwind scheme.", people: ["john-crank", "phyllis-nicolson"] },
     { id: "lax-wendroff-theorem", name: "Lax–Wendroff theorem", kind: "theorem", types: ["property"], importance: 2, statementComplexity: 3, subarea: "65M", field: [65], msc: ["65M"], msc5: "65M08",
       proofs: [
-        { id: "lax-wendroff-theorem/summation-by-parts-against", name: "Summation by parts against test functions", premises: ["ana:dominated-convergence"], methods: ["ana:summation-by-parts-method"], idea: "Multiply the scheme by a smooth test function and sum by parts, moving the differences onto the test function; the numerical fluxes converge to $f(u)$ by consistency, and the dominated convergence theorem gives the weak form in the limit.", complexity: 3 },
+        { id: "lax-wendroff-theorem/summation-by-parts-against", name: "Via summation by parts against test functions", premises: ["ana:dominated-convergence"], methods: ["ana:summation-by-parts-method"], idea: "Multiply the scheme by a smooth test function and sum by parts, moving the differences onto the test function; the numerical fluxes converge to $f(u)$ by consistency, and the dominated convergence theorem gives the weak form in the limit.", complexity: 3 },
       ],
       formula: String.raw`u_h \to u \text{ in } L^1_{\mathrm{loc}} \;\Rightarrow\; u_t + f(u)_x = 0 \text{ weakly}`,
       text: "If the numerical solutions of a consistent scheme in conservation form for a conservation law u<sub>t</sub> + f(u)<sub>x</sub> = 0 converge boundedly almost everywhere as the grid is refined, the limit is a weak solution.",
@@ -972,7 +972,7 @@ window.NUM_THEOREMS = {
       year: 1960, people: ["peter-lax", "burton-wendroff"], tags: { wiki: true, "thousand-plus": true } },
     { id: "godunov-order-barrier", name: "Godunov's order barrier", kind: "theorem", types: ["estimate", "nonexistence"], importance: 2, statementComplexity: 3, subarea: "65M", field: [65], msc: ["65M"], msc5: "65M06",
       proofs: [
-        { id: "godunov-order-barrier/non-negative-coefficients", name: "Non-negative coefficients and second moments", premises: ["ana:taylor-theorem"], idea: "A linear scheme is monotone exactly when its coefficients $c_{j}$ are non-negative. Second order requires $\\Sigma c_{j} = 1$, $\\Sigma j$ $c_{j} = -\\nu$ and $\\Sigma j^{2}c_{j} = \\nu^{2}$ (Taylor expansion); with non-negative weights the last two conditions give a variance $\\Sigma (j + \\nu)^{2}c_{j} = 0$, which is impossible unless $\\nu$ is an integer.", complexity: 2 },
+        { id: "godunov-order-barrier/non-negative-coefficients", name: "Via non-negative coefficients and second moments", premises: ["ana:taylor-theorem"], idea: "A linear scheme is monotone exactly when its coefficients $c_{j}$ are non-negative. Second order requires $\\Sigma c_{j} = 1$, $\\Sigma j$ $c_{j} = -\\nu$ and $\\Sigma j^{2}c_{j} = \\nu^{2}$ (Taylor expansion); with non-negative weights the last two conditions give a variance $\\Sigma (j + \\nu)^{2}c_{j} = 0$, which is impossible unless $\\nu$ is an integer.", complexity: 2 },
       ],
       formula: String.raw`\text{linear monotone scheme} \;\Rightarrow\; \text{order} \le 1`,
       text: "A linear monotone scheme for the advection equation (one that preserves the order of initial data) is at most first-order accurate. High-resolution schemes are therefore necessarily non-linear (limiters, ENO, WENO).",
@@ -983,7 +983,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ 65N Finite elements
     { id: "galerkin-orthogonality", name: "Galerkin orthogonality", kind: "theorem", types: ["formula"], importance: 1, statementComplexity: 3, subarea: "65N", field: [65], msc: ["65N"], msc5: "65N30",
       proofs: [
-        { id: "galerkin-orthogonality/subtract-the-two-equations", name: "Subtract the two equations", premises: [], idea: "Both equations hold for test functions $v_{h}$ in $V_{h}$; subtract them and use the linearity of a in the first argument.", complexity: 1, fromDefinitions: true },
+        { id: "galerkin-orthogonality/subtract-the-two-equations", name: "Via subtract the two equations", premises: [], idea: "Both equations hold for test functions $v_{h}$ in $V_{h}$; subtract them and use the linearity of a in the first argument.", complexity: 1, fromDefinitions: true },
       ],
       formula: String.raw`a(u - u_h, v_h) = 0`,
       text: "If u solves a(u, v) = ℓ(v) on V and u<sub>h</sub> is the Galerkin approximation in V<sub>h</sub> ⊆ V, the error u − u<sub>h</sub> is a-orthogonal to every v<sub>h</sub> ∈ V<sub>h</sub>.",
@@ -992,7 +992,7 @@ window.NUM_THEOREMS = {
       year: 1915, yearNote: "Ritz (1908) used the variational form earlier.", people: ["boris-galerkin"] },
     { id: "cea-lemma", name: "Céa's lemma", kind: "theorem", types: ["estimate", "existence", "uniqueness"], importance: 2, statementComplexity: 3, subarea: "65N", field: [65], msc: ["65N"], msc5: "65N30",
       proofs: [
-        { id: "cea-lemma/coercivity-orthogonality", name: "Coercivity, orthogonality, boundedness", premises: ["galerkin-orthogonality", "de:lax-milgram"], idea: "Existence and uniqueness of u and $u_{h}$ follow from the Lax–Milgram theorem on V and $V_{h}$. Then $\\alpha\\|u - u_{h}\\|^{2} \\le a(u - u_{h}, u - u_{h}) = a(u - u_{h}, u - v_{h}) \\le M \\|u - u_{h}\\| \\|u - v_{h}\\|$ by Galerkin orthogonality.", originalPaper: [{ authors: "Jean Céa", title: "Approximation variationnelle des problèmes aux limites", journal: "Annales de l'Institut Fourier", volume: "14", pages: "345–444", year: 1964, url: "https://doi.org/10.5802/aif.181", accessed: "2026-11-24" }], complexity: 2 },
+        { id: "cea-lemma/coercivity-orthogonality", name: "Via coercivity, orthogonality, boundedness", premises: ["galerkin-orthogonality", "de:lax-milgram"], idea: "Existence and uniqueness of u and $u_{h}$ follow from the Lax–Milgram theorem on V and $V_{h}$. Then $\\alpha\\|u - u_{h}\\|^{2} \\le a(u - u_{h}, u - u_{h}) = a(u - u_{h}, u - v_{h}) \\le M \\|u - u_{h}\\| \\|u - v_{h}\\|$ by Galerkin orthogonality.", originalPaper: [{ authors: "Jean Céa", title: "Approximation variationnelle des problèmes aux limites", journal: "Annales de l'Institut Fourier", volume: "14", pages: "345–444", year: 1964, url: "https://doi.org/10.5802/aif.181", accessed: "2026-11-24" }], complexity: 2 },
       ],
       formula: String.raw`\|u - u_h\|_V \le \frac{M}{\alpha} \inf_{v_h \in V_h} \|u - v_h\|_V`,
       text: "For a bounded coercive bilinear form, the Galerkin approximation exists, is unique and is quasi-optimal: its error is at most M/α times the error of the best approximation in V<sub>h</sub>.",
@@ -1010,7 +1010,7 @@ window.NUM_THEOREMS = {
       year: 1972, people: ["gilbert-strang"] },
     { id: "bramble-hilbert-lemma", name: "Bramble–Hilbert lemma", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 4, subarea: "65N", field: [65], msc: ["65N", "46E"], msc5: "65N15",
       proofs: [
-        { id: "bramble-hilbert-lemma/compactness-of-the-sobolev", name: "Compactness of the Sobolev embedding", premises: ["fa:rellich-kondrachov"], methods: ["top:compactness-argument"], idea: "If not, a normalized sequence orthogonal to the polynomials would have seminorms tending to zero; by compactness of the embedding $H^{k+1} \\subset H^{k}$ (Rellich–Kondrachov) a subsequence converges to a function with vanishing highest derivatives, a polynomial, contradicting the normalization. A constructive proof uses averaged Taylor polynomials (Dupont and Scott 1980).", originalPaper: [{ authors: "James H. Bramble and Stephen Hilbert", title: "Estimation of linear functionals on Sobolev spaces with application to Fourier transforms and spline interpolation", journal: "SIAM J. Numer. Anal.", volume: "7", pages: "112–124", year: 1970, url: "https://doi.org/10.1137/0707006", accessed: "2026-11-22" }], complexity: 3 },
+        { id: "bramble-hilbert-lemma/compactness-of-the-sobolev", name: "Via compactness of the Sobolev embedding", premises: ["fa:rellich-kondrachov"], methods: ["top:compactness-argument"], idea: "If not, a normalized sequence orthogonal to the polynomials would have seminorms tending to zero; by compactness of the embedding $H^{k+1} \\subset H^{k}$ (Rellich–Kondrachov) a subsequence converges to a function with vanishing highest derivatives, a polynomial, contradicting the normalization. A constructive proof uses averaged Taylor polynomials (Dupont and Scott 1980).", originalPaper: [{ authors: "James H. Bramble and Stephen Hilbert", title: "Estimation of linear functionals on Sobolev spaces with application to Fourier transforms and spline interpolation", journal: "SIAM J. Numer. Anal.", volume: "7", pages: "112–124", year: 1970, url: "https://doi.org/10.1137/0707006", accessed: "2026-11-22" }], complexity: 3 },
       ],
       formula: String.raw`\inf_{p \in \mathcal P_{k}} \|u - p\|_{H^{k+1}(T)} \le C\, |u|_{H^{k+1}(T)}`,
       text: "On a bounded Lipschitz domain T, the distance in H<sup>k+1</sup> of a function to the polynomials of degree k is bounded by its highest-order Sobolev seminorm; a linear functional that vanishes on polynomials of degree k is bounded by that seminorm.",
@@ -1037,7 +1037,7 @@ window.NUM_THEOREMS = {
       year: 1968, yearNote: "It rests on Céa's lemma (1964).", people: ["milos-zlamal"] },
     { id: "aubin-nitsche", name: "Aubin–Nitsche lemma", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 4, foundation: true, subarea: "65N", field: [65], msc: ["65N"], msc5: "65N15",
       proofs: [
-        { id: "aubin-nitsche/duality-argument", name: "Duality argument", premises: ["fem-energy-error"], methods: ["aubin-nitsche-duality"], idea: "Let z solve the adjoint problem with right-hand side $e = u - u_{h}$; by $H^{2}$ regularity up to the boundary on convex polygons (Kadlec 1964, Grisvard 1985; elliptic theory outside these graphs) $\\|z\\|_{H^{2}} \\le C\\|e\\|_{L^{2}}$. Then $\\|e\\|^{2} = a(e, z) = a(e, z - I_{h}z)$ by Galerkin orthogonality, bounded by $C \\|e\\|_{H^{1}}$ $h \\|z\\|_{H^{2}}$.", complexity: 3 },
+        { id: "aubin-nitsche/duality-argument", name: "Via duality argument", premises: ["fem-energy-error"], methods: ["aubin-nitsche-duality"], idea: "Let z solve the adjoint problem with right-hand side $e = u - u_{h}$; by $H^{2}$ regularity up to the boundary on convex polygons (Kadlec 1964, Grisvard 1985; elliptic theory outside these graphs) $\\|z\\|_{H^{2}} \\le C\\|e\\|_{L^{2}}$. Then $\\|e\\|^{2} = a(e, z) = a(e, z - I_{h}z)$ by Galerkin orthogonality, bounded by $C \\|e\\|_{H^{1}}$ $h \\|z\\|_{H^{2}}$.", complexity: 3 },
       ],
       formula: String.raw`\|u - u_h\|_{L^2(\Omega)} \le C\, h^2\, |u|_{H^2(\Omega)}`,
       text: "If the dual problem has H<sup>2</sup> regularity (convex polygon), the linear finite element error in L<sup>2</sup> is O(h<sup>2</sup>), one order better than in H<sup>1</sup>.",
@@ -1056,7 +1056,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ added 6 November 2026 (Todo B119)
     { id: "metropolis-hastings-stationary", name: "The Metropolis–Hastings chain has the target distribution", kind: "theorem", types: ["property", "asymptotics"], importance: 2, statementComplexity: 2, subarea: "65C", field: [65, 60], msc: ["65C", "60J"], msc5: "65C05",
       proofs: [
-        { id: "metropolis-hastings-stationary/detailed-balance", name: "Detailed balance", premises: ["pr:detailed-balance-stationary"], year: 1970, yearNote: "Metropolis, the Rosenbluths and the Tellers (1953) treated the symmetric case.", people: ["w-k-hastings"],
+        { id: "metropolis-hastings-stationary/detailed-balance", name: "Via detailed balance", premises: ["pr:detailed-balance-stationary"], year: 1970, yearNote: "Metropolis, the Rosenbluths and the Tellers (1953) treated the symmetric case.", people: ["w-k-hastings"],
           idea: "For $x \\ne y$ the flow $\\pi(x)$ $q(x, y)$ $\\alpha(x, y)$ equals min($\\pi(x)$ $q(x, y)$, $\\pi(y)$ $q(y, x)$), which is symmetric in x and y; so the chain satisfies detailed balance with respect to $\\pi$, and detailed balance implies stationarity.", complexity: 1 },
       ],
       formula: String.raw`\pi(x)\, P(x, y) = \pi(y)\, P(y, x)`,
@@ -1066,7 +1066,7 @@ window.NUM_THEOREMS = {
       year: 1970, yearNote: "Metropolis, the Rosenbluths and the Tellers (1953) treated the symmetric case.", people: ["w-k-hastings"] },
     { id: "mcmc-ergodic-averages", name: "Convergence of MCMC averages", kind: "theorem", year: "1953/1994", yearNote: "Tierney (1994); earliest source not determined.", types: ["asymptotics"], importance: 2, statementComplexity: 3, subarea: "65C", field: [65, 60], msc: ["65C", "60J"], msc5: "65C05",
       proofs: [
-        { id: "mcmc-ergodic-averages/ergodic-theorem", name: "Ergodic theorem for the chain", premises: ["metropolis-hastings-stationary", "pr:ergodic-theorem-markov-chains"],
+        { id: "mcmc-ergodic-averages/ergodic-theorem", name: "Via ergodic theorem for the chain", premises: ["metropolis-hastings-stationary", "pr:ergodic-theorem-markov-chains"],
           idea: "$\\pi$ is stationary for the Metropolis–Hastings chain; for an irreducible chain with a stationary distribution, the ergodic theorem for Markov chains gives almost sure convergence of the time averages to the integral with respect to $\\pi$, from every starting point.", complexity: 3 },
       ],
       formula: String.raw`\frac 1n \sum_{k=1}^{n} f(X_k) \to \int f \, d\pi \quad \text{almost surely}`,
@@ -1075,7 +1075,7 @@ window.NUM_THEOREMS = {
       concepts: ["metropolis-hastings-algorithm", "pr:irreducible-chain", "pr:almost-sure-convergence"] },
     { id: "inverse-transform-theorem", name: "Inverse transform method", kind: "theorem", year: "1947/1951", yearNote: "Ulam, von Neumann (1947).", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65C", field: [65, 60], msc: ["65C", "60E"], msc5: "65C10",
       proofs: [
-        { id: "inverse-transform-theorem/generalized-inverse", name: "Generalized inverse", premises: [], fromDefinitions: true,
+        { id: "inverse-transform-theorem/generalized-inverse", name: "Via generalized inverse", premises: [], fromDefinitions: true,
           idea: "Because F is non-decreasing and right-continuous, $F^{-1}(u) \\le x$ holds exactly when $u \\le F(x)$; so $P(F^{-1}(U) \\le x) = P(U \\le F(x)) = F(x)$.", complexity: 1 },
       ],
       formula: String.raw`P\big(F^{-1}(U) \le x\big) = F(x)`,
@@ -1084,7 +1084,7 @@ window.NUM_THEOREMS = {
       concepts: ["inverse-transform-sampling", "pr:distribution-function", "pr:uniform-distribution"] },
     { id: "box-muller-transform", name: "Box–Muller transform", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 2, subarea: "65C", field: [65, 60], msc: ["65C"], msc5: "65C10",
       proofs: [
-        { id: "box-muller-transform/polar-coordinates", name: "Polar coordinates", premises: ["ana:change-of-variables", "inverse-transform-theorem"], methods: ["ana:substitution-method"], year: 1958, people: ["george-e-p-box", "mervin-e-muller"],
+        { id: "box-muller-transform/polar-coordinates", name: "Via polar coordinates", premises: ["ana:change-of-variables", "inverse-transform-theorem"], methods: ["ana:substitution-method"], year: 1958, people: ["george-e-p-box", "mervin-e-muller"],
           idea: "The density of two independent standard normal variables, $(2\\pi)^{-1}$ $e^{-(x^2 + y^2)/2}$, becomes in polar coordinates the product of the uniform density of the angle on $[0, 2\\pi)$ and the density r $e^{-r^2/2}$ of the radius, by the change of variables formula; the radius is $\\sqrt{(-2 \\log U_{1})}$ by inverting its distribution function.", originalPaper: [{ authors: "George E. P. Box and Mervin E. Muller", title: "A Note on the Generation of Random Normal Deviates", journal: "The Annals of Mathematical Statistics", volume: "29", pages: "610–611", year: 1958, url: "https://doi.org/10.1214/aoms/1177706645", accessed: "2026-11-22" }], complexity: 2 },
       ],
       formula: String.raw`Z_1 = \sqrt{-2 \log U_1} \cos(2\pi U_2),\quad Z_2 = \sqrt{-2 \log U_1} \sin(2\pi U_2)`,
@@ -1094,7 +1094,7 @@ window.NUM_THEOREMS = {
       year: 1958, people: ["george-e-p-box", "mervin-e-muller"] },
     { id: "sterbenz-lemma", name: "Sterbenz lemma", kind: "theorem", types: ["property"], importance: 2, statementComplexity: 2, subarea: "65G", field: [65], msc: ["65G"], msc5: "65G50",
       proofs: [
-        { id: "sterbenz-lemma/common-exponent", name: "Common exponent", premises: [], fromDefinitions: true, year: 1974, people: ["pat-holmes-sterbenz"],
+        { id: "sterbenz-lemma/common-exponent", name: "Via common exponent", premises: [], fromDefinitions: true, year: 1974, people: ["pat-holmes-sterbenz"],
           idea: "If $y/2 \\le x \\le 2y$, then $x - y$ is at most the smaller of x and y in absolute value and is an integer multiple of the unit in the last place of the smaller one, so it has at most as many significant digits and is exactly representable.", originalPaper: [{ authors: "Pat Holmes Sterbenz", title: "Floating-Point Computation", publisher: "Prentice-Hall", place: "Englewood Cliffs", year: 1974, url: "https://archive.org/details/SterbenzFloatingPointComputation/page/n153/mode/2up", accessed: "2026-11-22" }], complexity: 1 },
       ],
       formula: String.raw`\tfrac y2 \le x \le 2y \;\Rightarrow\; \operatorname{fl}(x - y) = x - y`,
@@ -1114,7 +1114,7 @@ window.NUM_THEOREMS = {
       year: 1913, people: ["giuseppe-peano"] },
     { id: "babuska-brezzi-theorem", name: "Babuška–Brezzi theorem", kind: "theorem", types: ["existence", "uniqueness", "estimate"], importance: 2, statementComplexity: 4, subarea: "65N", field: [65, 35], msc: ["65N", "35J"], msc5: "65N30",
       proofs: [
-        { id: "babuska-brezzi-theorem/closed-range", name: "Closed range of the constraint operator", premises: ["fa:open-mapping-theorem", "fa:projection-theorem"], year: 1974, yearNote: "Babuška (1971) proved an earlier form.", people: ["franco-brezzi"],
+        { id: "babuska-brezzi-theorem/closed-range", name: "Via closed range of the constraint operator", premises: ["fa:open-mapping-theorem", "fa:projection-theorem"], year: 1974, yearNote: "Babuška (1971) proved an earlier form.", people: ["franco-brezzi"],
           idea: "The inf-sup condition says that the operator B: $V \\to Q'$ defined by b is surjective with a bounded right inverse on the orthogonal complement of its kernel; by the open mapping theorem and the orthogonal decomposition $V = \\ker B \\oplus (\\ker B)^{\\perp}$ the saddle-point problem splits into a coercive problem on $\\ker B$ and a solvable equation for the multiplier. The discrete case gives the quasi-optimal error estimate.", complexity: 3 },
       ],
       formula: String.raw`\|u - u_h\| + \|p - p_h\| \le C \Big(\inf_{v_h} \|u - v_h\| + \inf_{q_h} \|p - q_h\|\Big)`,
@@ -1124,7 +1124,7 @@ window.NUM_THEOREMS = {
       year: 1974, people: ["ivo-babuska", "franco-brezzi"] },
     { id: "kreiss-matrix-theorem", name: "Kreiss matrix theorem", kind: "theorem", types: ["characterization", "estimate"], importance: 2, statementComplexity: 3, subarea: "65M", field: [65, 15], msc: ["65M", "15A"], msc5: "65M12",
       proofs: [
-        { id: "kreiss-matrix-theorem/resolvent-integral", name: "Cauchy integral of the resolvent", premises: ["ana:cauchy-integral-formula", "fa:neumann-series"], methods: ["fa:functional-calculus-method", "ana:contour-integration"], year: 1962, yearNote: "Spijker (1991) found the sharp constant.", people: ["heinz-otto-kreiss"],
+        { id: "kreiss-matrix-theorem/resolvent-integral", name: "Via Cauchy integral of the resolvent", premises: ["ana:cauchy-integral-formula", "fa:neumann-series"], methods: ["fa:functional-calculus-method", "ana:contour-integration"], year: 1962, yearNote: "Spijker (1991) found the sharp constant.", people: ["heinz-otto-kreiss"],
           idea: "Power bounded implies the resolvent condition by summing the Neumann series. Conversely $A^{n}$ is the Cauchy integral of $z^{n}(z - A)^{-1}$ over the circle of radius $1 + 1/(n + 1)$; integrating by parts and bounding the arc length of the rational entries of the resolvent (Spijker's lemma) gives $\\|A^{n}\\| \\le e$ N K.", originalPaper: [{ authors: "Heinz-Otto Kreiss", title: "Über Die Stabilitätsdefinition Für Differenzengleichungen Die Partielle Differentialgleichungen Approximieren", journal: "BIT", volume: "2", pages: "153–181", year: 1962, url: "https://doi.org/10.1007/bf01957330", accessed: "2026-11-22" }], complexity: 4 },
       ],
       formula: String.raw`\sup_{n \ge 0} \|A^n\| \le e\, N\, \sup_{|z| > 1} (|z| - 1)\, \|(z - A)^{-1}\|`,
@@ -1134,7 +1134,7 @@ window.NUM_THEOREMS = {
       year: 1962, people: ["heinz-otto-kreiss"] },
     { id: "bdf-zero-stability", name: "BDF methods are zero-stable only up to order 6", kind: "theorem", types: ["characterization"], importance: 2, statementComplexity: 2, subarea: "65L", field: [65], msc: ["65L"], msc5: "65L06",
       proofs: [
-        { id: "bdf-zero-stability/root-location", name: "Location of the roots", premises: ["dahlquist-equivalence"], year: 1972, yearNote: "Creedon and Miller (1975) gave another proof.", people: ["colin-w-cryer"],
+        { id: "bdf-zero-stability/root-location", name: "Via location of the roots", premises: ["dahlquist-equivalence"], year: 1972, yearNote: "Creedon and Miller (1975) gave another proof.", people: ["colin-w-cryer"],
           idea: "The characteristic polynomial of the k-step BDF method is $\\Sigma_{j=1}^{k} (1 - 1/\\zeta)^{j}/j$ up to a factor; an analysis of its roots shows that all lie in the closed unit disc, with only the root 1 on the circle, exactly for $k \\le 6$. By Dahlquist's equivalence theorem the methods with $k \\ge 7$ do not converge.", complexity: 3 },
       ],
       text: "The k-step backward differentiation formula has order k and satisfies the root condition (is zero-stable) exactly for k ≤ 6; for k ≥ 7 it is unstable and does not converge. BDF methods of order 3 to 6 are A(α)-stable but not A-stable, as Dahlquist's second barrier requires.",
@@ -1143,7 +1143,7 @@ window.NUM_THEOREMS = {
       year: 1972, people: ["colin-w-cryer"] },
     { id: "smale-17th-problem", name: "Smale's 17th problem", kind: "theorem", types: ["existence", "estimate"], importance: 2, statementComplexity: 3, subarea: "65H", field: [65, 68], msc: ["65H", "68Q"], msc5: "65H20",
       proofs: [
-        { id: "smale-17th-problem/randomized-homotopy-continuation", name: "Randomized homotopy continuation", premises: ["newton-systems-convergence"], methods: ["num:newton-iteration"], year: 2009, yearNote: "Bürgisser and Cucker (2011) and Lairez (2017) gave further solutions, the last one deterministic.", people: ["carlos-beltran", "luis-miguel-pardo"],
+        { id: "smale-17th-problem/randomized-homotopy-continuation", name: "Via randomized homotopy continuation", premises: ["newton-systems-convergence"], methods: ["num:newton-iteration"], year: 2009, yearNote: "Bürgisser and Cucker (2011) and Lairez (2017) gave further solutions, the last one deterministic.", people: ["carlos-beltran", "luis-miguel-pardo"],
           idea: "Start from a random system with a known root, chosen so that the path to the target system is well conditioned on average, and follow the root by Newton steps; Smale's α-theory, a quantitative form of the convergence of Newton's method, gives step sizes from the condition number, and an integral-geometric estimate of the average condition number bounds the number of steps polynomially.", complexity: 5 },
       ],
       text: "There is an algorithm that finds an approximate zero (a point from which Newton's method converges quadratically) of a system of n complex polynomial equations in n unknowns in time polynomial in the input size on average, for random Gaussian systems. Smale's 17th problem asked for a uniform algorithm of this kind; Beltrán and Pardo gave a randomized one and Lairez a deterministic one.",
@@ -1153,7 +1153,7 @@ window.NUM_THEOREMS = {
     // ------------------------------------------------------------ B319, round 2 (number theory and dynamical systems), 15 November 2026
     { id: "qmc-halton-error", name: "Error bound for quasi-Monte Carlo integration with Halton points", kind: "theorem", types: ["estimate"], importance: 2, statementComplexity: 3, subarea: "65D", field: [65, 11], msc: ["65D", "11K"], msc5: "65D30",
       proofs: [
-        { id: "qmc-halton-error/koksma-hlawka-and-discrepancy", name: "Koksma–Hlawka inequality and the discrepancy of Halton sequences", premises: ["fnt:koksma-hlawka-inequality", "fnt:halton-discrepancy"], idea: "By the Koksma–Hlawka inequality the error of the equal-weight rule is at most $V(f)$ times the star discrepancy of the points, and the first N points of a Halton sequence in pairwise coprime bases have star discrepancy at most $C_{d}(\\log N)^{d}/N$.", complexity: 3, refs: [{ work: "Niederreiter1992", access: "memory" }] },
+        { id: "qmc-halton-error/koksma-hlawka-and-discrepancy", name: "Via Koksma–Hlawka inequality and the discrepancy of Halton sequences", premises: ["fnt:koksma-hlawka-inequality", "fnt:halton-discrepancy"], idea: "By the Koksma–Hlawka inequality the error of the equal-weight rule is at most $V(f)$ times the star discrepancy of the points, and the first N points of a Halton sequence in pairwise coprime bases have star discrepancy at most $C_{d}(\\log N)^{d}/N$.", complexity: 3, refs: [{ work: "Niederreiter1992", access: "memory" }] },
       ],
       formula: String.raw`\Big| \frac1N \sum_{n=1}^{N} f(x_n) - \int_{[0,1]^d} f \Big| \le V_{\mathrm{HK}}(f)\, D_N^* \le C_d\, V_{\mathrm{HK}}(f)\, \frac{(\log N)^d}{N}`,
       text: "Let x<sub>1</sub>, x<sub>2</sub>, … be the Halton sequence in [0, 1]<sup>d</sup> with pairwise coprime bases, and f a function of bounded variation V<sub>HK</sub>(f) in the sense of Hardy and Krause. Then the quasi-Monte Carlo rule, the equal-weight quadrature rule with the first N points, has the error bound shown, with a constant C<sub>d</sub> depending only on the bases. For fixed d this is O((log N)<sup>d</sup>/N), asymptotically better than the probabilistic rate N<sup>−1/2</sup> of Monte Carlo integration.",
@@ -1171,7 +1171,7 @@ window.NUM_THEOREMS = {
       year: 1987, yearNote: "Anosov (1967) and Bowen (1975) proved the shadowing lemma.", people: ["stephen-m-hammel", "james-a-yorke", "celso-grebogi"] },
     { id: "symplectic-modified-equation-hamiltonian", name: "Modified equations of symplectic methods are Hamiltonian", kind: "theorem", types: ["property"], importance: 2, statementComplexity: 4, subarea: "65P", field: [65, 37], msc: ["65P", "37M"], msc5: "65P10",
       proofs: [
-        { id: "symplectic-modified-equation-hamiltonian/induction-on-the-order", name: "Induction on the order of the modified equation", methods: ["lo:mathematical-induction"], premises: ["geo:hamiltonian-flow-symplectic", "top:poincare-lemma"], idea: "Suppose the modified equation truncated after the term $h^{r-1}$ is Hamiltonian; its exact flow is symplectic because Hamiltonian flows are symplectic. The step map $\\Phi_{h}$ is symplectic as well and differs from this flow by $h^{r+1}f_{r+1} + O(h^{r+2})$; comparing the symplecticity conditions of both maps shows that Jf<sub>r+1</sub>'(y) is symmetric, so the 1-form Jf<sub>r+1</sub> dy is closed. On a simply connected domain it is exact by the Poincaré lemma, Jf<sub>r+1</sub> = ∇H<sub>r+1</sub>, that is $f_{r+1} = J^{-1}{\\nabla}H_{r+1}$, and the truncation after $h^{r}$ is Hamiltonian.", complexity: 3, refs: [{ work: "HLW2006", access: "memory", loc: "Theorem IX.3.1" }] },
+        { id: "symplectic-modified-equation-hamiltonian/induction-on-the-order", name: "Via induction on the order of the modified equation", methods: ["lo:mathematical-induction"], premises: ["geo:hamiltonian-flow-symplectic", "top:poincare-lemma"], idea: "Suppose the modified equation truncated after the term $h^{r-1}$ is Hamiltonian; its exact flow is symplectic because Hamiltonian flows are symplectic. The step map $\\Phi_{h}$ is symplectic as well and differs from this flow by $h^{r+1}f_{r+1} + O(h^{r+2})$; comparing the symplecticity conditions of both maps shows that Jf<sub>r+1</sub>'(y) is symmetric, so the 1-form Jf<sub>r+1</sub> dy is closed. On a simply connected domain it is exact by the Poincaré lemma, Jf<sub>r+1</sub> = ∇H<sub>r+1</sub>, that is $f_{r+1} = J^{-1}{\\nabla}H_{r+1}$, and the truncation after $h^{r}$ is Hamiltonian.", complexity: 3, refs: [{ work: "HLW2006", access: "memory", loc: "Theorem IX.3.1" }] },
       ],
       formula: String.raw`\dot{\tilde y} = f(\tilde y) + h f_2(\tilde y) + h^2 f_3(\tilde y) + \dots,\qquad f_j = J^{-1} \nabla H_j`,
       text: "Let a symplectic one-step method be applied to a Hamiltonian system y′ = J<sup>−1</sup>∇H(y) with smooth H on a simply connected domain. Then every coefficient f<sub>j</sub> of its modified equation, as shown, is a Hamiltonian vector field J<sup>−1</sup>∇H<sub>j</sub>; every truncation of the modified equation is the Hamiltonian system of a modified Hamiltonian H̃ = H + h<sup>p</sup>H<sub>p+1</sub> + …, and the numerical solution is formally the time-h map of its Hamiltonian flow.",
@@ -1180,7 +1180,7 @@ window.NUM_THEOREMS = {
       year: 1994, yearNote: "Hairer (1994) found it independently; Reich (1999) extended it.", people: ["giancarlo-benettin", "antonio-giorgilli"] },
     { id: "kam-symplectic-integrators", name: "KAM theorem for symplectic integrators", kind: "theorem", types: ["existence", "estimate"], importance: 2, statementComplexity: 4, subarea: "65P", field: [65, 37], msc: ["65P", "37J"], msc5: "65P10",
       proofs: [
-        { id: "kam-symplectic-integrators/kam-for-near-integrable-maps", name: "KAM theory for the step map as a near-integrable symplectic map", premises: ["ds:kam-theorem"], idea: "For an analytic symplectic method of order p the step map $\\Phi_{h}$ is a symplectic map that differs from the time-h map of the integrable flow by $O(h^{p+1})$; in action–angle coordinates it is a small perturbation of the integrable twist map $(I, \\theta) \\mapsto (I, \\theta + h\\omega(I))$. The KAM theorem in its version for near-integrable symplectic maps, with Diophantine conditions on the frequencies $h\\omega$ that depend on the step size, gives invariant tori of $\\Phi_{h}$ carrying quasi-periodic motion, close to the invariant tori of the exact flow and filling a set whose complement has measure tending to 0 with h.", complexity: 5, refs: [{ work: "Shang1999", access: "memory" }] },
+        { id: "kam-symplectic-integrators/kam-for-near-integrable-maps", name: "Via KAM theory for the step map as a near-integrable symplectic map", premises: ["ds:kam-theorem"], idea: "For an analytic symplectic method of order p the step map $\\Phi_{h}$ is a symplectic map that differs from the time-h map of the integrable flow by $O(h^{p+1})$; in action–angle coordinates it is a small perturbation of the integrable twist map $(I, \\theta) \\mapsto (I, \\theta + h\\omega(I))$. The KAM theorem in its version for near-integrable symplectic maps, with Diophantine conditions on the frequencies $h\\omega$ that depend on the step size, gives invariant tori of $\\Phi_{h}$ carrying quasi-periodic motion, close to the invariant tori of the exact flow and filling a set whose complement has measure tending to 0 with h.", complexity: 5, refs: [{ work: "Shang1999", access: "memory" }] },
       ],
       formula: String.raw`\Phi_h(\mathcal T_{\omega, h}) = \mathcal T_{\omega, h},\qquad \operatorname{dist}(\mathcal T_{\omega, h}, \mathcal T_\omega) = O(h^p)`,
       text: "Let a symplectic one-step method of order p be applied with step size h to an analytic integrable Hamiltonian system whose frequency map is non-degenerate. Then for all sufficiently small h the step map has a family of invariant tori, as shown, on which the numerical solution is quasi-periodic with Diophantine frequencies; they are O(h<sup>p</sup>)-close to invariant tori of the exact flow and fill a set of almost full measure. The numerical solution therefore reproduces the quasi-periodic behaviour of the system over infinite time on most of phase space.",

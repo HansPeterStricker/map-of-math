@@ -117,7 +117,7 @@
       if (r.type === "proof") return window.NODE_DRAW.symbolHtml("proof", null, { cls: "sw-sym" });
       // the kind drawn (a claimed proof, a theorem not yet proved then …: kindOfKey of area-model.js, as in the info card)
       const u = allAreas.find((x) => x.folder && x.folder.folder === r.folder), kind = (model.kindOfKey && r.key && model.kindOfKey(r.key)) || r.kind || r.type;
-      return window.NODE_DRAW.symbolHtml(kind === "objekt" ? r.kind || r.type : kind, u && u.F ? u.F.color : "#9a9285", { cls: "sw-sym" });
+      return window.NODE_DRAW.symbolHtml(kind === "objekt" ? r.kind || r.type : kind, u && u.F ? u.F.color : window.NODE_SHAPES.grey(), { cls: "sw-sym" });
     }
     function renderSearch() {
       const q = searchBox.value;

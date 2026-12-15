@@ -68,12 +68,12 @@
       // the areas of the legend count the nodes; a method takes the colour of its home area
       nodes.forEach((n) => count.set(n.folder, (count.get(n.folder) || 0) + 1));
       const folders = [...count.keys()].sort((a, b) => (b === home) - (a === home) || count.get(b) - count.get(a) || a.localeCompare(b));
-      const base = (f) => { const u = unitOf(f); return u && u.F ? u.F.color : "#9a9285"; };
+      const base = (f) => { const u = unitOf(f); return u && u.F ? u.F.color : window.NODE_SHAPES.grey(); };
       // one colour per area, the base colour of its group as on the map; no shades by area or subarea (todo B266, user,
       // 13 November 2026: "Keine verschiedenen Größen und Abtönungen der Knoten: Grundfarbe des Gebietes entscheidet")
       const areaColour = new Map(folders.map((f) => [f, base(f)])), subs = new Map();
       folders.forEach((f) => subs.set(f, [...new Set(nodes.filter((n) => n.folder === f).map((n) => ciOf(n.id)))].sort((a, b) => a - b)));
-      const colourOf = (k) => (grey.has(k) ? "#9a9285" : areaColour.get(D0.folderOf(k)) || base(D0.folderOf(k)));
+      const colourOf = (k) => (grey.has(k) ? window.NODE_SHAPES.grey() : areaColour.get(D0.folderOf(k)) || base(D0.folderOf(k)));
       return { folders, areaColour, subs, colourOf, nodes, subKey: keyOfSub };
     }
     return { modelOf, recsOf, stepsOf, palette, ciOf, keyOfSub, cardKeyOf, isMethod };

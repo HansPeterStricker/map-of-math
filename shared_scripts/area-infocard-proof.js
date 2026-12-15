@@ -78,7 +78,7 @@
   "use strict";
   const list = (x) => (Array.isArray(x) ? x : []);
   // the grey of entries without a node, as in the proof graph (area-tree-model.js)
-  const UNLINKED = "#9a9285";
+  const UNLINKED = () => window.NODE_SHAPES.grey(); // the one setting --c-node-grey (todo B1264)
   function byline(e, j, key) {
     const data = key && window.AREA_DATA && window.AREA_DATA.get();
     const source = data && data.coProvedIn(key, j);
@@ -181,14 +181,14 @@
       return g || m ? `<div class="ik-graph-zeile"><span class="ik-umschalter" role="group" aria-label="Proof graph">` + g + m + `</span></div>` : "";
     };
     // an entry without a node: its name in grey, its statement in the tooltip; a statement with the light grey circle before it
-    const unlinked = (name, statement, sym) => (sym ? kindSymbol("unlinked", UNLINKED) : "") + `<span class="ik-leise"${statement ? ` title="${esc(plain(statement))}"` : ""}>${richHtml(RF.capLine(name || "unnamed"))}</span>`;
+    const unlinked = (name, statement, sym) => (sym ? kindSymbol("unlinked", UNLINKED()) : "") + `<span class="ik-leise"${statement ? ` title="${esc(plain(statement))}"` : ""}>${richHtml(RF.capLine(name || "unnamed"))}</span>`;
     const listOf = (xs, attrs) => `<div class="ik-liste"${attrs || ""}>${window.AREA_TIP.more(xs.map((x) => `<div class="ik-eintrag">${x}</div>`))}</div>`;
     // the premises of the proof (AREA_DATA.proofUsedBy, keys): each with its symbol, linked with nodeLink
     const premisesOf = (uses) => list(uses && uses.keys).map((k) => symbol(k) + nodeLink(k));
     // the methods of the proof with their symbol, at the end of "► Proof uses" (S240; user, 24 November 2026: "Method mit symbol und
     // auch unter Proof uses, Methods kann weg"): those with a node from the one list of AREA_DATA.proofUsedBy (todo B680.1, the
     // same list as "On the map"), then those without a node of the reconstruction shown
-    const methodsOf = (v, uses) => list(uses && uses.methods).map((k) => symbol(k) + nodeLink(k)).concat(list(window.PROOF_STEP_DATA.methods(v, "theorem")).filter((x) => !(x && x.node)).map((x) => kindSymbol("method", UNLINKED) + unlinked(x && x.name)));
+    const methodsOf = (v, uses) => list(uses && uses.methods).map((k) => symbol(k) + nodeLink(k)).concat(list(window.PROOF_STEP_DATA.methods(v, "theorem")).filter((x) => !(x && x.node)).map((x) => kindSymbol("method", UNLINKED()) + unlinked(x && x.name)));
     // the reconstruction shown, without its button: idea, premises and methods; the steps stand only in the column of the proof
     // window (todo B699.6; user, 25 November 2026, S267: "Proof steps aus der Infokarte raus")
     function reconstruction(j, it, o, tkey) {

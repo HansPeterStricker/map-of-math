@@ -105,12 +105,12 @@
     // both examples have the same grey rim in the proof graph (S286). The
     // facts come from the model of the proof graph (proof-tree-recon.js) and the card (area-infocard-proof.js); no row of the
     // legend
-    intermediate: { form: "circle", of: ["theorem"], when: { intermediate: true }, fill: "#dcd6cb", one: "intermediate result of the text", many: "intermediate results of the text", help: "A result proved in the text that was read, on the way to the statement; not a node of the map." },
-    unlinked: { form: "circle", of: ["theorem"], when: { unlinked: true }, fill: "#dcd6cb", one: "statement without a node", many: "statements without a node", help: "A named result used in a proof that is not a node of the map." },
+    intermediate: { form: "circle", of: ["theorem"], when: { intermediate: true }, fill: "grey", one: "intermediate result of the text", many: "intermediate results of the text", help: "A result proved in the text that was read, on the way to the statement; not a node of the map." },
+    unlinked: { form: "circle", of: ["theorem"], when: { unlinked: true }, fill: "grey", one: "statement without a node", many: "statements without a node", help: "A named result used in a proof that is not a node of the map." },
     // an auxiliary object of a proof (glossary "Hilfsobjekt") that is no concept of the map, in a proof graph (todo B559.16;
     // user, 23 November 2026: "Hilfsobjekte (wieder) zeigen: auf jeden Fall", "Rauten in der Spalte: Ja"): a diamond with the
     // light grey of fill; no row of the legend
-    auxiliary: { form: "diamond", of: null, when: { auxiliary: true }, fill: "#dcd6cb", one: "auxiliary object of the proof", many: "auxiliary objects of the proof", help: "An object chosen or defined in the proof that is not a concept of the map." },
+    auxiliary: { form: "diamond", of: null, when: { auxiliary: true }, fill: "grey", one: "auxiliary object of the proof", many: "auxiliary objects of the proof", help: "An object chosen or defined in the proof that is not a concept of the map." },
     // a statement with a proof graph while the group Proofs is on (todo B1221; user, 14 December 2026: "Symbol: nicht Quadrat,
     // sondern Graph-Symbol"): the sign of a graph (the roof of AREA_ICONS: three nodes, one above and two below, with two
     // edges) at the place of the statement; group proofs (set below the table); drawn instead of the statement by
@@ -169,7 +169,8 @@
       : `<path d="${path(kind, r)}" fill="${colour}"${tr}/>`;
   };
   const outlined = (kind) => !!(NODE_KINDS[kind] && NODE_KINDS[kind].outlined);
-  const fillOf = (kind) => (NODE_KINDS[kind] && NODE_KINDS[kind].fill) || null;
+  // "grey": the one grey of nodes without a node of the data (--c-node-grey; todo B1264, before the light grey #dcd6cb)
+  const fillOf = (kind) => { const F = NODE_KINDS[kind] && NODE_KINDS[kind].fill; return F === "grey" ? grey() : F || null; };
   // stroke width of the rim of an outlined shape
   const rimWidth = (r) => Math.max(1.2, r * 0.25);
   // the radius of a node on the screen by its importance 1 … 5, the same at every zoom, on the map, inside an area and in
@@ -218,5 +219,8 @@
     const tip = (title || "Difficulty") + ": " + DIFF_LEVELS[D.d];
     return `<span class="${cls || "schwierig"}" title="${tip}">${"●".repeat(D.d) + "○".repeat(5 - D.d)}</span>`;
   }
-  window.NODE_SHAPES = { difficulty, difficultyHtml, DIFF_LEVELS, path, outlined, fillOf, rimWidth, radius, RADIUS, stroked, strokeWidth, icon, proofArc, PROOF_R, isTheoremKind: (k) => !!(NODE_KINDS[k] && NODE_KINDS[k].entity === "theorem"), kinds: Object.keys(NODE_KINDS), form, drawKind, mark, KINDS: NODE_KINDS };
+  // the grey of nodes without a node of the data, from the one CSS setting --c-node-grey (area-graph.css; todo B1264), read once
+  let GREY = null;
+  const grey = () => GREY || (GREY = (typeof document !== "undefined" && document.documentElement && getComputedStyle(document.documentElement).getPropertyValue("--c-node-grey").trim()) || "#c9c2b6");
+  window.NODE_SHAPES = { grey, difficulty, difficultyHtml, DIFF_LEVELS, path, outlined, fillOf, rimWidth, radius, RADIUS, stroked, strokeWidth, icon, proofArc, PROOF_R, isTheoremKind: (k) => !!(NODE_KINDS[k] && NODE_KINDS[k].entity === "theorem"), kinds: Object.keys(NODE_KINDS), form, drawKind, mark, KINDS: NODE_KINDS };
 })();

@@ -2,7 +2,7 @@
    concept-graph.css, whose sidebar, panel, switches, tooltip and column of areas it uses. */
 /* the levels of the styleguide (graphs/STYLEGUIDE.md, todo B643): font sizes, colours of text and grey lines, the one step of
    indentation of the info card. New and changed rules use these; tests/test-styleguide.js checks the font sizes in the page */
-:root { --fs-mark: 11px; --fs-grey: 12px; --fs-entry: 13px; --fs-text: 14px; --fs-section: 15px; --fs-head: 16px; --fs-title: 18px;
+:root { --fs-mark: 11px; --fs-grey: 12px; --fs-entry: 13px; --fs-text: 14px; --fs-section: 15px; --fs-head: 16px; --fs-title: 18px; --fs-page: 22px;
   --c-title: #26221d; --c-text: #2b2620; --c-control: #3d3a35; --c-sub: #5a5248; --c-meta: #6f665b; --c-grey-line: #7a7166;
   --c-quiet: #9a9184; --c-link-node: #2f6fb3; --c-link-source: #2f5d8a; --c-bullet: #8b5a2b; --c-on-fill: #ffffff; --c-accent: #b8541c;
   --c-core: #c8372d; --c-ok: #2e8b3a; --c-warn: #b07a00; --c-bad: #c8372d; --c-mark: #b8860b;
@@ -220,6 +220,8 @@ header.leiste .toggle i.farbe { width: 12px; height: 6px; border-radius: 3px; }
 /* the names of the groups on the world map (area-group-names.js; todo B1262, answer 3 b): large, pale, small capitals, behind
    the nodes, without the mouse; they fade when the names of the areas appear */
 #areas g.gruppen-schrift { pointer-events: none; transition: opacity .6s ease-in-out; }
+/* only the letters of a shown name take the mouse: its tooltip (todo B1270) */
+.area-graph g.gruppen-schrift:not(.aus) text { pointer-events: visiblePainted !important; cursor: default; }
 #areas g.gruppen-schrift text { font-variant: small-caps; letter-spacing: .14em; font-weight: 600; fill-opacity: .5; }
 .area-graph .gruppe-linie { fill: none; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-opacity: .55; pointer-events: none; }
 .area-graph.ohne-gruppennamen .gruppe-linie { display: none; }
@@ -245,6 +247,8 @@ header.leiste h1 .pfad-stufe { font: inherit; background: none; border: 0; paddi
 header.leiste h1 .pfad-stufe:hover { text-decoration: underline; background: rgba(0, 0, 0, .04); }
 header.leiste h1 .pfad-stufe:not(.pfad-landscape) { font-weight: 400; font-size: 15px; }
 header.leiste h1 .pfad-landscape { flex: none; }
+/* the title of the page 22 px, without a line below it (todo B1262, question 2; user, 15 December 2026: "Ohne Unterüberschrift") */
+header.leiste h1 .pfad-titel { font-size: var(--fs-page); letter-spacing: .005em; }
 header.leiste h1 .pfad-trenner { color: var(--c-grey-line); padding: 0 .25em; font-weight: 400; flex: none; }
 header.leiste h1 .pfad-zu { font: 600 13px/1 system-ui, sans-serif; width: 18px; height: 18px; margin: 0 2px 0 3px; padding: 0; border: 1px solid #b9c2c2; border-radius: 50%; background: #fff; color: #5a5048; cursor: pointer; flex: none; }
 header.leiste h1 .pfad-zu:hover { background: #f1e9dc; }
@@ -703,6 +707,9 @@ header.leiste .filter-panel { position: fixed; top: var(--leiste-h, 50px); max-h
    (todo B1132, STYLEGUIDE.md H2; decision 1 a) */
 .graph .infokarte a[data-key], .graph .infokarte a[data-proof-of] { color: var(--c-text); }
 .graph .infokarte a[data-key]:hover, .graph .infokarte a[data-proof-of]:hover { text-decoration: underline dotted var(--c-quiet); text-underline-offset: 2px; }
+/* the names of entities in the proof window as on the info card (todo B1266): underlined under the mouse, a click their menu */
+.pk-ent { cursor: pointer; }
+.pk-ent:hover { text-decoration: underline dotted var(--c-quiet); text-underline-offset: 2px; }
 .graph .infokarte .ik-beweiswahl button { border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; cursor: pointer; padding: 0 6px; }
 /* every sub-heading of the second level ("Proof idea", "Used by the proof", "References", the groups of "See also"): one size
    below the section, semibold (todo B875, S345; STYLEGUIDE.md, Schriftgrößen) */
@@ -821,6 +828,10 @@ header.leiste h1 .suche .sw-liste { left: auto; right: 0; }
 /* two beige tones (todo B812; user, 30 November 2026: "Der Infokarten, Beweisschrittkästen, Infokästen und andere Panels und
    Part-Heads dunkleres beige, math. Texte weiss"): --grund-hell the surfaces (map, proof graph, frames of the sections),
    --karte-grund the cards, panels, tooltips and head bands; mathematical text in the white box (.math-content) */
+/* the grey of a node without a node of the data (a result the text proves, a statement without a node, a node without an area)
+   in proof graphs, on cards and in lists: clearly paler than the full colours of the areas, but filled, so that it does not
+   look like a conjecture (todo B1264; user, 15 December 2026); the one setting, read by NODE_SHAPES.grey() */
+:root { --c-node-grey: #c9c2b6; }
 :root { --karte-py: 8px; --karte-px: 12px; --karte-grund: #f1eadd; --grund-hell: #fbf8f2; }
 .schwebe-karte { box-sizing: border-box; background: var(--karte-grund); border: 1px solid var(--c-edge); border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); padding: var(--karte-py) var(--karte-px); }
 /* the context menu of the right click (todo B487, area-context-menu.js): the class of the cards (schwebe-karte) and only these
@@ -1493,11 +1504,13 @@ html:has(header.leiste .kanten-segmente .seg.an) .area-graph:not(.roadmap) g.kar
 .pk-mks { position: absolute; right: 8px; bottom: 6px; display: inline-flex; gap: 3px; }
 .pk-mit-mks { position: relative; }
 .pk-zone.pk-mit-mks > .pk-inh, .pk-kopf.pk-mit-mks { padding-bottom: 18px; }
-.graph .beweis-fenster .bf-about { position: absolute; z-index: 6; right: 10px; top: 8px; width: 420px; max-width: calc(100% - 20px); max-height: calc(100% - 20px); overflow-y: auto; box-sizing: border-box;
-  background: #fff; border: 1px solid var(--c-edge); border-radius: 6px; box-shadow: 0 6px 24px rgba(40, 30, 20, .18); font-family: Georgia, "Times New Roman", serif; color: var(--c-text); }
+/* placed by area-about-card.js directly below its button, moved by its head (todo B1271) */
+.graph .beweis-fenster .bf-about { position: absolute; z-index: 8; left: 0; top: 0; padding: 0; width: 420px; max-width: calc(100% - 20px); max-height: calc(100% - 20px); overflow-y: auto; box-sizing: border-box;
+  background: var(--karte-grund); border: 1px solid var(--c-edge); border-radius: 6px; box-shadow: 0 6px 24px rgba(40, 30, 20, .18); font-family: Georgia, "Times New Roman", serif; color: var(--c-text); }
 .graph .beweis-fenster .bf-about[hidden] { display: none; }
-/* the head like the head of a floating panel (.schwebe-kopf; STYLEGUIDE, "Kopf eines Panels" 16 px, 600; todo B1261, S555) */
-.bf-about .ab-kopf { display: flex; align-items: center; gap: 8px; min-height: 24px; padding: 10px 16px 8px; border-bottom: 1px solid var(--c-edge); }
+/* the head like the head of a floating panel (.schwebe-kopf; STYLEGUIDE, "Kopf eines Panels" 16 px, 600; todo B1261, S555),
+   beige like the head of the info card and standing while the card scrolls (todo B1268, S555 again) */
+.bf-about .ab-kopf { position: sticky; top: 0; z-index: 2; margin: 0; cursor: move; display: flex; align-items: center; gap: 8px; min-height: 24px; padding: 10px 16px 8px; border-bottom: 1px solid var(--c-edge); background: var(--karte-grund); border-radius: 6px 6px 0 0; }
 .bf-about .ab-titel { flex: 1; font: 600 var(--fs-head)/1.25 Georgia, "Times New Roman", serif; color: #26221d; }
 .bf-about .ab-urteil { margin: 12px 16px 4px; padding: 6px 10px; border-left: 3px solid var(--c-warn-edge); background: var(--grund-hell); font-size: 14px; line-height: 1.45; }
 .bf-about .ab-urteil.ab-rot { border-left-color: var(--c-bad); }

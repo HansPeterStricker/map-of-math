@@ -16,7 +16,8 @@
 //     their intermediate results): the same fields with key "p:<id>", n null, extra: true. byNode maps every anchor and the
 //     result it proves to its entry.
 //   html(list, o) the markup of the column: o.esc, o.rich (names), o.idea (IDEA_TEX.html), o.number (PROOF_TREE.numberHtml),
-//     o.symbol(node) the sign of a node (AREA_PROOF_CARDS_VIEW.signOf), o.result(entry) the zone of its result { name, sign, sub,
+//     o.symbol(node) the sign of a node (AREA_PROOF_CARDS_VIEW.signOf), o.entity(node, html) the name of a used result marked as
+//     an entity (AREA_PROOF_CARDS_VIEW.entHtml, todo B1266), o.result(entry) the zone of its result { name, sign, sub,
 //     statement } (AREA_PROOF_CARDS_VIEW.resultOf with the long statement), o.method(entry) and o.construction(entry) -> { name,
 //     sign } of an entry of the lists of a step, o.marks(entry) the signs of its open points (todo B957), o.lit the number of the step held (class an), o.open the keys of the entries
 //     unfolded (the others class zu: only the zone of the step with number field and name, the sketch). An entry is
@@ -96,7 +97,7 @@
     const why = (e) => (plain(e.coreWhy) ? block("bs-warum", "Why this is the core step", div("math-content", rich(capFirst(e.coreWhy)))) : div("bs-kern", "Core step"));
     const named = (x, f) => { const r = f ? f(x) : null; return r || { name: rich(capFirst(typeof x === "string" ? x : x && (x.name || x.node) || "")), sign: "" }; };
     const listsOf = (e) => [
-      { title: "Used results", items: e.uses.map((u) => ({ sign: o.symbol ? o.symbol(u.node) : "", name: rich(capFirst(u.node.name || u.node.label)) + (W.NODE_DRAW ? W.NODE_DRAW.tacitHtml(!!u.node.tacit) : ""), tip: tipOf("Applied to", u.appliedTo) })) },
+      { title: "Used results", items: e.uses.map((u) => ({ sign: o.symbol ? o.symbol(u.node) : "", name: (o.entity ? o.entity(u.node, rich(capFirst(u.node.name || u.node.label))) : rich(capFirst(u.node.name || u.node.label))) + (W.NODE_DRAW ? W.NODE_DRAW.tacitHtml(!!u.node.tacit) : ""), tip: tipOf("Applied to", u.appliedTo) })) },
       { title: "Methods", items: e.methods.map((m) => Object.assign(named(m, o.method), { tip: tipOf("", m && m.role) })) },
       { title: "Auxiliary objects", items: e.constructions.map((m) => Object.assign(named(m, o.construction), { tip: tipOf("", m && m.role) })) },
       { title: "Definitions", items: e.definitions.map((d) => ({ name: (d.formula ? rich(d.formula) : rich(capFirst(d.name || ""))) + (d.section ? ` <span class="pk-unter">${esc(d.section)}</span>` : "") })) },

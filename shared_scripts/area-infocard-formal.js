@@ -150,7 +150,11 @@
       return { title, system: f.system || "", slug: f.library || "", library: FA.libraryName(f.library) || "", decl: str(f.decl) ? f.decl : "", rows, button, entry, facts, roots };
     }
     const entries = (t, key) => {
-      const E = FA.provedFormally(t).map((f) => entryOf(t, f));
+      // an entry of special cases or a part beside an entry of the statement in the same library (the exception of todo B892:
+      // Mathlib states Fermat's Last Theorem and proves n = 3 and n = 4) is not shown (todo B1269; user, 15 December 2026: "Die
+      // LEAN-Formalisierungen für die Special cases werden für FLT einfach nicht angezeigt (der komplette Eintrag nicht)")
+      const beside = (f) => ["part", "special"].includes(f.match) && (t.formal || []).some((g) => g && g !== f && g.system === f.system && g.library === f.library && g.level === "statement");
+      const E = FA.provedFormally(t).filter((f) => !beside(f)).map((f) => entryOf(t, f));
       E.forEach((x) => { if (x.library && x.library !== x.title && E.filter((y) => y.title === x.title).length > 1) x.title += ", " + x.library; });
       // the blueprints of the statement in the first fold in Lean, else in a fold "Lean" of their own (todo B653.4)
       const tags = (t && t.tags) || {}, P = LB();
@@ -225,10 +229,11 @@
       : (x.facts || {}).level === "partial" ? 1 : ["special", "part"].includes((x.facts || {}).match) ? 2 : 0;
     function citesOf(x) {
       const F = x.facts || {}, name = x.system === "other" ? x.title : nameIn(FA.SYSTEMS, x.system) || x.title;
-      // a proof in Mathlib: the pill "Read here" (the one of an original paper, S510; user, 12 December 2026: "Proof -> Read here,
+      // a proof in Mathlib: the pill "Read here" with the sign ⊢ of the button "⊢ Lean" of the statement (todo B1272, S559: "dasselbe
+      // Lean-Symbol wie für Statement, nicht das Buch"; S510; user, 12 December 2026: "Proof -> Read here,
       // auch rechts ausrichten") opens the Lean card with its proof (todo B1175; "Am Formalized proof soll ein eigener Link + Panel hängen")
       const pill = x.system === "lean" && x.slug === "mathlib" && x.decl
-        ? ` <a href="#" class="ik-graph-link ik-lean-beweis" data-decl="${esc(x.decl)}" title="The proof in Lean 4, from the source of Mathlib">${(typeof window !== "undefined" && window.AREA_READING && window.AREA_READING.READ_SIGN) || ""}Read here</a>` : "";
+        ? ` <a href="#" class="ik-graph-link ik-lean-beweis" data-decl="${esc(x.decl)}" title="The proof in Lean 4, from the source of Mathlib"><span class="ik-lean-zeichen" aria-hidden="true">⊢</span>Read here</a>` : "";
       const own = x.entry || x.rows.length ? [{ title: name, url: x.entry, page: x.entry, tip: [x.decl, F.matchNote, x.entry].filter(Boolean).join(" · "),
         labels: sublineOf(x), pill }] : [];
       // the sub-line of a blueprint: the place of the entry of its project, else its short name

@@ -109,6 +109,7 @@
       onPart: (k) => clickPart(k, false),
       onPartOpen: (k) => { const p = pw(); if (p) set(RULES.openPart(p, k)); },
       // the tooltips of the column (todo B886): "Applied to …", the role of a method or an auxiliary object
+      onEnt: (key, ev) => entMenu(key, ev), onEntTip: (key, ev) => entTip(key, ev),
       onTip: (text, ev) => { if (!text) { api.tip.hidden = true; return; } api.tip.innerHTML = `<div class="tip-zeile"><span>${esc(text)}</span></div>`; api.tip.hidden = false; api.moveTip(ev); },
       onStepClick: (key) => clickStep(key),
       // a click on empty space ends the part chosen in the P-Graph or the card held in the S-Graph (todo B907, decision 5)
@@ -201,9 +202,9 @@
       const nameOf = (k) => { const L = AD.lookup("t|" + k) || AD.lookup("m|" + k); return L && L.e ? L.e.name : null; };
       const matrix = PC.matrix(AD.variantEntryOf(ck, p.proof), (K.checks || {})[pkey] || null, (K.lean || {})[pkey] || null, { nameOf });
       const symbol = (r) => {
-        if (!r.node) return window.NODE_DRAW.symbolHtml("unlinked", "#9a9285");
+        if (!r.node) return window.NODE_DRAW.symbolHtml("unlinked", window.NODE_SHAPES.grey());
         const a = AD.areaOfPrefix(r.node.split(":")[0]);
-        return window.NODE_DRAW.symbolHtml(r.kind, (a && a.color) || "#9a9285");
+        return window.NODE_DRAW.symbolHtml(r.kind, (a && a.color) || window.NODE_SHAPES.grey());
       };
       CMP.show({ title: "Comparison",
         sub: `<div class="vf-zeile">${richHtml(t0.name)}</div><div class="vf-zeile">Proof: ${richHtml(proofName(t0, p.proof))}</div>` + window.PROOF_GRAPH_STATUS.markHtml(st, { esc }),
@@ -264,12 +265,25 @@
       });
       return true;
     }
-    // the handlers of a picture of cards in the window win (todo B699.16): the only tooltip of the picture is the one of the sign
-    // of a card ("Statement in Combinatorics", decision 2; user, 2 December 2026: "im Beweisgraphen brauchen wir überhaupt keinen
-    // TOOLTIP, außer für das Symbol oben rechts!!!"); a click holds the card (the second click of a double click is none, todo
+    // the handlers of a picture of cards in the window win (todo B699.16): tooltips only at the sign of a card ("Statement in
+    // Combinatorics", decision 2) and at the names of entities (todo B1266, see entTip); a click holds the card (the second click of a double click is none, todo
     // B907, decision 9), a right click opens the menu of the page
+    // the name of an entity in the proof window (todo B1266; user, 15 December 2026: "Entitäten im Beweisgraphen wie in Infokarte:
+    // onmouseover gestrichelt unterstreichen, reduzierter Tooltip und onclick Kontextmenü, aber nur Eintrag "Show info card""):
+    // the tooltip of the info card (without the extra information), a click the menu with "Show info card" alone
+    function entTip(key, ev) {
+      const html = IK.tipOf ? IK.tipOf(key) : "";
+      api.tip.innerHTML = html; api.tip.hidden = !html; if (html) api.moveTip(ev);
+    }
+    function entMenu(key, ev) {
+      const L = window.AREA_DATA.get().lookupAny(key);
+      if (!L) return;
+      api.tip.hidden = true;
+      menu.open({ kind: "node", key }, ev, [{ section: "", items: [{ label: "Show info card", run: () => IK.openAdditional(key) }] }], L.e.name);
+    }
     function cardHandlers(win, model, C) {
       return {
+        onEnt: (key, ev) => { if (!win.moved()) entMenu(key, ev); }, onEntTip: (key, ev) => entTip(key, ev),
         cardClass: (id) => (C.byId.get(id).n.type === "theorem" && !C.byId.get(id).proof && id !== model.root ? "pk-ohne" : ""),
         onSign: (id, ev) => { api.tip.innerHTML = `<div class="tip-zeile"><span>${esc(CV.signTipOf(C.byId.get(id)))}</span></div>`; api.tip.hidden = false; api.moveTip(ev); },
         onSignMove: (ev) => api.moveTip(ev), onSignLeave: () => { api.tip.hidden = true; },
@@ -422,10 +436,11 @@
       // area, else its name from the reconstruction and the grey sign (decision 11)
       const D = window.AREA_DATA.get(), entity = (x, letter) => {
         const ref = typeof x === "string" ? x : x && x.node, folder = M.home;
-        const L = ref ? D.lookupAny(letter + "|" + (window.AREA_DATA.hasPrefix(ref) ? ref : ((D.areaOfFolder(folder) || {}).prefix || folder) + ":" + ref)) : null;
+        const key = ref ? letter + "|" + (window.AREA_DATA.hasPrefix(ref) ? ref : ((D.areaOfFolder(folder) || {}).prefix || folder) + ":" + ref) : "", L = key ? D.lookupAny(key) : null;
         const name = L ? L.e.name : (x && (x.shortName || x.name)) || ref || "";
         const kind = letter === "m" ? "method" : L ? L.e.kind || "konstruktion" : window.NODE_SHAPES.drawKind("konstruktion", { auxiliary: true });
-        return { name: richHtml(name.replace(/^[a-z]/, (c) => c.toUpperCase())), sign: window.NODE_DRAW.symbolHtml(kind, L ? colour(L.a.folder) : "#9a9285") };
+        const html = richHtml(name.replace(/^[a-z]/, (c) => c.toUpperCase()));
+        return { name: L ? `<span class="pk-ent" data-ent="${esc(key)}">${html}</span>` : html, sign: window.NODE_DRAW.symbolHtml(kind, L ? colour(L.a.folder) : window.NODE_SHAPES.grey()) };
       };
       // a part split into sections of the second level (todo B896) shows unfolded the heads of its sections (subs), a chosen
       // one its steps; the part is unfolded while itself or one of its sections is chosen
@@ -438,7 +453,7 @@
       // the place of a step in the text read opens it there in the reading panel (todo B1075, answer 3 a)
       const t0 = TZ.data().get(p.root), ref = t0 ? referenceOf(t0, p, M) : null, target = ref && ref.cite && ref.cite.url ? { url: ref.cite.url, title: window.AREA_INFOCARD_REFS.compact(ref.cite) } : null;
       const place = target && window.AREA_READING ? (loc, text) => window.AREA_READING.placeHtml(target, loc, text) : null;
-      return window.PROOF_STEPS.html(E.list, { esc, symbol, result, method: (x) => entity(x, "m"), construction: (x) => entity(x, "c"), rich: richHtml, idea, number: (n, core) => PT.numberHtml(n, core, max), lit: p.step,
+      return window.PROOF_STEPS.html(E.list, { esc, symbol, result, entity: CV.entHtml, method: (x) => entity(x, "m"), construction: (x) => entity(x, "c"), rich: richHtml, idea, number: (n, core) => PT.numberHtml(n, core, max), lit: p.step,
         selectedProof: heldKey(p), open: openKeys(p), groups, place,
         // the signs of the open points of the card of an entry, at the bottom right of its zone of the step (todo B957)
         marks: (e) => AB.signsHtml(view.OPS.located.filter((x) => x.card && x.card === view.C.cardOf(e.proof || e.result))) });

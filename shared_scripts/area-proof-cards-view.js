@@ -59,6 +59,13 @@
     }
     // the theorem of the data behind a node of the model, or null (an intermediate result, an entry outside the map)
     const dataOf = (n) => (n.type === "theorem" && !n.intermediate && !n.external ? TZ.data().get(n.key || n.id) : null);
+    // the name of a result with a node of the data marked as an entity (span.pk-ent with the key of its info card): underlined
+    // under the mouse, its tooltip, a click its menu "Show info card" (todo B1266; user, 15 December 2026: "Entitäten im
+    // Beweisgraphen wie in Infokarte"); the card, its lists and the right column mark it with this one function
+    function entHtml(n, html) {
+      const k = dataOf(n) ? treeModel.cardKeyOf(n.key || n.id) : "";
+      return k && window.AREA_DATA.get().lookupAny(k) ? `<span class="pk-ent" data-ent="${esc(k)}">${html}</span>` : html;
+    }
     // the statement of a result: long the full statement (the right column), else of an intermediate result its short form
     // (statementShort), of a statement of the data its field short, when the full one is long (PC.LONG)
     function statementOf(n, long) {
@@ -70,7 +77,7 @@
     }
     // the sign of a card: the shape of its kind in the colour of its area; an intermediate result or a result without a node
     // of the data is grey (decision 11); a node the text only assumes tacitly carries "tacit" after its name (todo B692.4, B970)
-    const GREY = "#9a9285";
+    const GREY = window.NODE_SHAPES.grey(); // the one setting --c-node-grey (todo B1264)
     const signKind = (n) => (["intermediate", "unlinked"].includes(n.drawKind) ? "theorem" : n.drawKind || n.kind || n.type);
     const dataNode = (n) => !n.intermediate && !n.external && !["intermediate", "unlinked"].includes(n.drawKind);
     const signOf = (model, n, colour) => window.NODE_DRAW.symbolHtml(signKind(n), dataNode(n) ? colour(n.folder) : GREY);
@@ -81,7 +88,7 @@
       const name = nameOf(n), t = dataOf(n);
       const line = PC.subLine({ assumed: n.type === "theorem" && !proved && n.id !== model.root, designation: n.designation, name, usual: t && t.name !== n.name ? t.name : "" });
       const sub = [line.kind && esc(line.kind), line.designation && richHtml(line.designation), line.usual && richHtml(capFirst(line.usual))].filter(Boolean).join(" · ");
-      return { name: richHtml(name) + window.NODE_DRAW.tacitHtml(!!n.tacit), sign: signOf(model, n, colour), sub, statement: richHtml(statementOf(n, long)) };
+      return { name: entHtml(n, richHtml(name)) + window.NODE_DRAW.tacitHtml(!!n.tacit), sign: signOf(model, n, colour), sub, statement: richHtml(statementOf(n, long)) };
     }
     // "§4" of "§4 Fibring lemma": the line of a card from another section (O8)
     const shortTitle = (t) => { const m = /^(§\S+|App\.\s\S+)/.exec(PC.plain(t)); return m ? m[1] : PC.plain(t); };
@@ -112,7 +119,7 @@
         if (short) step.idea = idea(short);
         const ins = ctx.C.edges.filter(([, b]) => b === c.id).map(([a]) => ctx.C.byId.get(a)).filter((x) => x && x.n.type === "theorem")
           .sort((x, y) => (x.step || 1e9) - (y.step || 1e9));
-        step.lists = [{ title: "Used results", items: ins.slice(0, USED_MAX).map((x) => ({ sign: signOf(ctx.model, x.n, ctx.colour), name: richHtml(nameOf(x.n)) + window.NODE_DRAW.tacitHtml(!!x.n.tacit) })), more: Math.max(0, ins.length - USED_MAX) }];
+        step.lists = [{ title: "Used results", items: ins.slice(0, USED_MAX).map((x) => ({ sign: signOf(ctx.model, x.n, ctx.colour), name: entHtml(x.n, richHtml(nameOf(x.n))) + window.NODE_DRAW.tacitHtml(!!x.n.tacit) })), more: Math.max(0, ins.length - USED_MAX) }];
       }
       return PC.cardHtml(Object.assign(base, { step }));
     }
@@ -200,6 +207,6 @@
       const r = DR.draw(g, pic.CL, Object.assign({ html: (id) => pic.html.get(id), groupHead: (k) => (pic.CL.heads && pic.CL.heads.get(k)) || esc(pic.CL.titles.get(k) || "") }, o));
       return Object.assign({ g }, r);
     }
-    return { picture, drawPicture, sectionOfBox, boxId, boxHeadOf, sectionText, signTipOf, signOf, resultOf, colourOf, statementOf };
+    return { picture, drawPicture, sectionOfBox, boxId, boxHeadOf, sectionText, signTipOf, signOf, resultOf, entHtml, colourOf, statementOf };
   } };
 })();

@@ -58,7 +58,8 @@
 //   - wheel(o) (todo B687): the progress wheel (the one drawer PROGRESS_WHEEL) in the middle of the body while a large graph is
 //     laid out; o { title, phase, fraction } shows or changes it, null removes it; hide() removes it too.
 //   window.AREA_PROOF_WINDOW.create(deps) with deps { host, el, onClose(), onBack(), onResize(), onMax(), onMin(), onTip(text, ev),
-//     onStepClick(key), onPart(title), onPartOpen(title), onEmpty() }
+//     onStepClick(key), onPart(title), onPartOpen(title), onEmpty(), onEnt(key, ev) and onEntTip(key, ev) the name of an entity
+//     (span.pk-ent: its menu, its tooltip; todo B1266) }
 //   returns { element, svg, world, show(), hide(), shown(), size(), bodyWidth(), setT(T), glide(T), freeTop(), T(), extent(o), view(kind), moved(), head(o),
 //     setMode(mode), mode(), maximized(), steps(o), light(key), scrollTo(key), wheel(o), colWidth() (the width of the column when shown) }
 //   window.AREA_PROOF_WINDOW.viewFor(kind, S, B, T, o) -> { k, x, y } or null, pure (todo B853, E8): the scale and place of a
@@ -215,6 +216,9 @@
     }
     colList.addEventListener("click", (ev) => {
       if (ev.detail > 1) return;
+      // the name of an entity (span.pk-ent, todo B1266): its menu "Show info card"
+      const ent = ev.target.closest(".pk-ent[data-ent]");
+      if (ent && deps.onEnt) { ev.stopPropagation(); deps.onEnt(ent.dataset.ent, ev); return; }
       // the entry of a part (todo B853, E3): a single click chooses it or ends the choice
       const part = ev.target.closest(".bs-teil-karte");
       if (part) { const t = part.closest(".bs-teil[data-part]"); if (t && deps.onPart) deps.onPart(t.dataset.part); return; }
@@ -230,7 +234,12 @@
       if (t && deps.onPartOpen) deps.onPartOpen(t.dataset.part);
     });
     // the tooltips of the column (todo B886): "Applied to …" at a used result, the role of a method or an auxiliary object
-    const tipAt = (ev) => { const t = ev.target.closest && ev.target.closest("[data-tip]"); if (deps.onTip) deps.onTip(t ? t.dataset.tip : null, ev); };
+    // the name of an entity: its tooltip as on the info card (todo B1266)
+    const tipAt = (ev) => {
+      const ent = ev.target.closest && ev.target.closest(".pk-ent[data-ent]");
+      if (ent && deps.onEntTip) { deps.onEntTip(ent.dataset.ent, ev); return; }
+      const t = ev.target.closest && ev.target.closest("[data-tip]"); if (deps.onTip) deps.onTip(t ? t.dataset.tip : null, ev);
+    };
     colList.addEventListener("mouseover", tipAt);
     colList.addEventListener("mousemove", tipAt);
     colList.addEventListener("mouseleave", () => { if (deps.onTip) deps.onTip(null); });

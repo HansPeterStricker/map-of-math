@@ -3,7 +3,10 @@
 // about-proof-graph.html, variant a with the line of the verdict of variant d). It replaces the status box of the head.
 //   - headHtml(info): the button "About this proof graph" with the count of the points of the groups A and B ("1 open question",
 //     "2 possible errors"; none when nothing is recorded) and below it the grey line of the verdict (PROOF_OPEN_POINTS.verdict).
-//   - The card floats at the right of the body over the right column (div.bf-about, 420 px wide): the verdict with the line on
+//   - The card floats over the window (div.bf-about, 420 px wide), opened directly below the button "About this proof graph",
+//     its right edge under the right edge of the button (it covers the pill "Proof graph as PDF"), and moves by its head like
+//     every panel (AREA_FLOATING; todo B1271; user, 15 December 2026: "About proof graph panel direkt unter "About this proof
+//     graph" (verdeckt download pill) und verschiebbar wie alle Panels"); moved, it keeps its place until it is closed: the verdict with the line on
 //     the check, "Possible errors" (red "!"), "Open questions" (ochre "?"), "Notes" folded to one grey line (its points by sub:
 //     rule, link, meta), "How it was derived" (origin, text read, the model of each step from origin.steps, approval,
 //     date, the prompts as links) and a grey foot. A point names its place ("Proof step 8 · §21.3 …"); a click on the place
@@ -42,11 +45,22 @@
     const { win, host, esc } = deps;
     // text with <sub> and <sup> kept (the texts of the points and the names of the data)
     const rich = (s) => esc(String(s == null ? "" : s)).replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>");
-    const body = win.element.querySelector(".bf-koerper");
     const card = document.createElement("div");
-    card.className = "bf-about";
+    card.className = "bf-about schwebe-karte";
     card.hidden = true;
-    body.appendChild(card);
+    card.innerHTML = `<div class="ab-kopf schwebe-kopf"><div class="ab-titel">About this proof graph</div><button type="button" class="ab-zu zu-knopf" data-zu="1">×</button></div><div class="ab-inhalt"></div>`;
+    win.element.appendChild(card);
+    const inner = card.querySelector(".ab-inhalt");
+    const FL = window.AREA_FLOATING.attach({ box: card, head: card.querySelector(".ab-kopf"), host: win.element });
+    // at its opening the card stands directly below the button, its right edge under the right edge of the button
+    function placeBelowButton() {
+      const b = win.element.querySelector("[data-about]"), H = win.element.getBoundingClientRect();
+      if (!b) { FL.place({ x: H.width - card.offsetWidth - 10, y: 8 }); FL.clamp(); return; }
+      const r = b.getBoundingClientRect(), y = r.bottom - H.top + 4;
+      card.style.maxHeight = Math.max(160, H.height - y - 10) + "px";
+      FL.place({ x: r.right - H.left - card.offsetWidth, y });
+      FL.clamp();
+    }
     ["pointerdown", "wheel", "dblclick"].forEach((t) => card.addEventListener(t, (ev) => ev.stopPropagation()));
     let open = false, target = null, notes = false, promptKey = null, last = null, key = null;
     // ---- the head
@@ -186,8 +200,7 @@
     }
     function cardHtml(info) {
       const red = info.recorded && info.counts.A > 0;
-      return `<div class="ab-kopf"><div class="ab-titel">About this proof graph</div><button type="button" class="ab-zu zu-knopf" data-zu="1">×</button></div>` +
-        `<div class="ab-urteil${red ? " ab-rot" : ""}">${esc(info.recorded ? info.verdict : "No open points are recorded for this graph.")}<div class="ab-g">${esc(checkLine(info))}</div></div>` +
+      return `<div class="ab-urteil${red ? " ab-rot" : ""}">${esc(info.recorded ? info.verdict : "No open points are recorded for this graph.")}<div class="ab-g">${esc(checkLine(info))}</div></div>` +
         pointsHtml(info) + madeHtml(info) +
         (info.recorded ? `<div class="ab-fuss">The open points are collected from the files of the last round of the run.</div>` : "");
     }
@@ -195,9 +208,11 @@
     function draw(info) {
       if (!info || info.key !== key) { key = info ? info.key : null; open = false; target = null; notes = false; promptKey = null; }
       last = info;
+      const was = !card.hidden;
       card.hidden = !open || !info;
       if (!card.hidden) {
-        card.innerHTML = cardHtml(info);
+        inner.innerHTML = cardHtml(info);
+        if (!was) placeBelowButton();
         const t = target && card.querySelector(`[data-pkt="${CSS.escape(target)}"]`);
         if (t) t.scrollIntoView({ block: "nearest" });
       }

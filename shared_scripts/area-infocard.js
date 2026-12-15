@@ -198,7 +198,7 @@
       const Lk = lookupAny(k);
       if (!Lk) return "";
       const kind = kindOfKey(k, Lk), u = Lk.a && unitOf(Lk.a.folder);
-      return window.NODE_DRAW.symbolHtml(kind, u && u.F ? u.F.color : "#9a9285");
+      return window.NODE_DRAW.symbolHtml(kind, u && u.F ? u.F.color : window.NODE_SHAPES.grey());
     };
     // the square of a proof (todo B256), one grey for all proofs (todo B270)
     const proofSymbol = () => window.NODE_DRAW.symbolHtml("proof");
@@ -210,7 +210,7 @@
       let icon = "";
       if (t.kind === "area") {
         const u = areaUnit(t.key);
-        if (u && u.folder) icon = window.AREA_LAYOUT.pointSvg(u.folder.folder, u.F ? u.F.color : "#9a9285", "ik-sym");
+        if (u && u.folder) icon = window.AREA_LAYOUT.pointSvg(u.folder.folder, u.F ? u.F.color : window.NODE_SHAPES.grey(), "ik-sym");
       } else if (t.kind === "subarea") {
         const { folder, ci } = subOf(t.key), colour = geometry.classFills(folder)[ci];
         if (colour) icon = window.NODE_DRAW.symbolHtml("subarea", colour.fill);
@@ -858,7 +858,7 @@
     });
     // the mouse over a link: the tooltip of its object at once, after a pause the preview of its connections
     function tipOf(t) {
-      if (t.kind === "node") { const L = lookupAny(t.key); return L ? entityTipCls(L.e.name, classTitle(t.key), kindOfKey(t.key, L), L.e.importance, L.e, t.key) : ""; }
+      if (t.kind === "node") { const L = lookupAny(t.key); return L ? entityTipCls(L.e.name, classTitle(t.key), kindOfKey(t.key, L), L.e.importance, L.e, t.key, { extras: false }) : ""; }
       if (t.kind === "area") { const u = areaUnit(t.key); return u ? api.areaTip(u) : ""; }
       if (t.kind === "subarea") { const s = subOf(t.key); return classTipOf(s.folder, s.ci); }
       if (t.kind === "analogy") return `<b>${ANC.title(t.key)}</b><div class="tip-grau">${esc(ANC.line(t.key))}</div>`;
@@ -896,6 +896,8 @@
     void isMethodKey;
     return {
       openTarget, openCard, openAdditional, closeCard, renderCard, setLean, element: card, methodName,
+      // the tooltip of a node as on the card, without the extra information (the names in the proof window, todo B1266)
+      tipOf: (key) => tipOf({ kind: "node", key }),
       card: () => CARD, cardTarget: () => (CARD ? Object.assign({}, CARD.target) : null),
       // set by the way back of the areas side by side (the card of before; area-multi-areas.js); the same target keeps the open
       // sections, as in openTarget

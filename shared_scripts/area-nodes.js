@@ -91,7 +91,9 @@
     function entityTip(name, _folder, _className, kind, _importance, record, key) {
       return entityTipCls(name, null, kind, null, record, key);
     }
-    function entityTipCls(name, _classTitle, kind, _importance, record, key) {
+    // o.extras false: without the grey line of the extra information; it stands only in the tooltips of the map (todo B1266;
+    // user, 15 December 2026: "Tooltip in Infokarte und Beweisgraph ohne die Zusatzinfo … Zusatzinfo nur im Tooltip in der Weltkarte")
+    function entityTipCls(name, _classTitle, kind, _importance, record, key, o = {}) {
       const tips = window.AREA_TIP, nodeKind = window.NODE_SHAPES.KINDS[kind];
       const render = (text) => window.IDEA_TEX ? window.IDEA_TEX.html(text) : richHtml(text);
       const body = nodeKind && nodeKind.entity === "theorem" ? tips.statementOf(record, "", render)
@@ -99,11 +101,10 @@
       const type = (nodeKind && nodeKind.entity) || (kind === "method" ? "method" : "");
       const AD = kind === "conditional" && key && record && window.AREA_DATA ? window.AREA_DATA.get() : null;
       const assumed = AD ? AD.conditionalKeys(key, record).map((k) => { const L = AD.lookup(k); return L ? richHtml(L.e.name) : null; }).filter(Boolean) : [];
-      // a statement with a proof graph: the graph sign of the info card after its name (todo B1133)
-      const sign = nodeKind && nodeKind.entity === "theorem" && key && window.AREA_INFOCARD_PROOF ? window.AREA_INFOCARD_PROOF.statementSign(key) : "";
-      // the grey line of the extra information at the end (todo B1159, AREA_EXTRAS.lineHtml)
-      const extras = window.AREA_EXTRAS && key ? window.AREA_EXTRAS.lineHtml(key, record, type) : "";
-      return tips.entity(richHtml((record && record.name) || name) + (sign ? " " + sign : ""), body, { credits: tips.creditsHtml(record, type), note: assumed.length ? "Assumes: " + assumed.join(", ") : "" }) + extras;
+      // the grey line of the extra information at the end (todo B1159, AREA_EXTRAS.lineHtml); it names a proof graph, so no graph
+      // sign after the name (todo B1266, replaces B1133: "Graph-Symbol nach Statement-Name im Tooltip weg, steht schon unten")
+      const extras = window.AREA_EXTRAS && key && o.extras !== false ? window.AREA_EXTRAS.lineHtml(key, record, type) : "";
+      return tips.entity(richHtml((record && record.name) || name), body, { credits: tips.creditsHtml(record, type), note: assumed.length ? "Assumes: " + assumed.join(", ") : "" }) + extras;
     }
     // Proofs and methods as nodes (user, 10 November 2026: "Wann sehe ich endlich beweise, methoden und theorien?"). Button
     // Proofs: the squares ∎ of every proof beside every statement shown, on the same arc as the proof nodes of a chosen

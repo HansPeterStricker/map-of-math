@@ -40,6 +40,7 @@
   const SRC = "shared_scripts/lean-statements.js", SRC_X = "shared_scripts/lean-expansions.js", SRC_P = "shared_scripts/lean-proofs.js";
 
   function declsOf(t, concept) {
+    // only the first Mathlib entry: a further one beside a statement (FLT: the cases n = 3 and n = 4) is not shown (todo B1269)
     const f = t && Array.isArray(t.formal) ? t.formal.find((x) => x && x.system === "lean" && x.library === "mathlib" && x.decl) : null;
     if (!f) return null;
     const decls = [{ decl: f.decl, role: "main", note: null }]

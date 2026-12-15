@@ -9,7 +9,8 @@
 //     - the lines (CL.edges): at right angles with round corners and bridges at crossings (PROOF_CARDS_LAYOUT.path, E.hops;
 //       todo B822), an arrowhead at the end, 2 px before the card (STYLEGUIDE.md B4)
 //     - the cards: g.knoten.pk-knoten[data-key] with a foreignObject holding the markup o.html(id); class o.cardClass(id)
-//     events: o.onClick(id, ev), o.onDouble(id, ev) (dblclick; todo B853: the box of a part opens its S-Graph), o.onRight(id, ev),
+//     events: o.onEnt(key, ev) a click on the name of an entity (span.pk-ent), o.onEntTip(key, ev) the mouse on it (todo B1266),
+//     o.onClick(id, ev), o.onDouble(id, ev) (dblclick; todo B853: the box of a part opens its S-Graph), o.onRight(id, ev),
 //     o.onSign(id, ev), o.onSignMove(ev), o.onSignLeave() (the mouse over the sign at the top right of a card: its tooltip, the
 //     only tooltip of the picture; user, 2 December 2026)
 //   mark(g, CL, sel) -> the overlay g.pk-markierung (R10: one drawer for the preview and the held state): sel = { cards: [ids],
@@ -76,7 +77,13 @@
       d.innerHTML = o.html(id);
       fo.appendChild(d);
       // a click that ends a selection of text on the card selects nothing (todo B965: text on the cards can be copied)
-      on(e, "click", o.onClick && ((ev) => { if (!String(window.getSelection ? window.getSelection() : "").trim()) o.onClick(id, ev); }));
+      // a name of an entity (span.pk-ent, todo B1266): its tooltip under the mouse, a click its menu instead of the click on the card
+      if (o.onEnt) d.querySelectorAll(".pk-ent[data-ent]").forEach((x) => { on(x, "mouseenter", (ev) => o.onEntTip(x.dataset.ent, ev)); on(x, "mousemove", o.onSignMove); on(x, "mouseleave", o.onSignLeave); });
+      on(e, "click", o.onClick && ((ev) => {
+        const x = o.onEnt && ev.target.closest && ev.target.closest(".pk-ent[data-ent]");
+        if (x) { ev.stopPropagation(); if (ev.detail < 2) o.onEnt(x.dataset.ent, ev); return; }
+        if (!String(window.getSelection ? window.getSelection() : "").trim()) o.onClick(id, ev);
+      }));
       on(e, "dblclick", o.onDouble && ((ev) => o.onDouble(id, ev)));
       on(e, "contextmenu", o.onRight && ((ev) => { ev.preventDefault(); o.onRight(id, ev); }));
       const sign = d.querySelector(".pk-zeichen .ik-sym");

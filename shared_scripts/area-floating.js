@@ -22,7 +22,7 @@
   "use strict";
   // the heads by which a window or card moves (area-graph.js: DRAG_CARDS; this file: attach)
   // and the picture of the proof window, whose cards carry text (B965, comment of the user of 5 December 2026)
-  const HEADS = ".ik-kopf, .lg-kopf, .ex-kopf, .pkopf, .bf-kopf, .vf-kopf, .lf-kopf, .pf-kopf, .lp-kopf, .schwebe-kopf, .beweis-fenster svg.tz-overlay";
+  const HEADS = ".ik-kopf, .lg-kopf, .ex-kopf, .pkopf, .bf-kopf, .vf-kopf, .lf-kopf, .pf-kopf, .lp-kopf, .ab-kopf, .schwebe-kopf, .beweis-fenster svg.tz-overlay";
   function overText(ev) {
     // the text of a control (button, link, switch, tab) is no text to select: it keeps its pointing finger (S407); a tab of the
     // info card as a whole, not only its symbol (user, 14 December 2026: "Tabs auf Info-Karte sollen komplett auf mouseover
