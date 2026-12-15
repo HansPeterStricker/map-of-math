@@ -150,11 +150,10 @@
       return { title, system: f.system || "", slug: f.library || "", library: FA.libraryName(f.library) || "", decl: str(f.decl) ? f.decl : "", rows, button, entry, facts, roots };
     }
     const entries = (t, key) => {
-      // an entry of special cases or a part beside an entry of the statement in the same library (the exception of todo B892:
-      // Mathlib states Fermat's Last Theorem and proves n = 3 and n = 4) is not shown (todo B1269; user, 15 December 2026: "Die
-      // LEAN-Formalisierungen für die Special cases werden für FLT einfach nicht angezeigt (der komplette Eintrag nicht)")
-      const beside = (f) => ["part", "special"].includes(f.match) && (t.formal || []).some((g) => g && g !== f && g.system === f.system && g.library === f.library && g.level === "statement");
-      const E = FA.provedFormally(t).filter((f) => !beside(f)).map((f) => entryOf(t, f));
+      // an entry of special cases (match "special") is never shown under "Formalized proofs": it proves no case of the statement
+      // as a whole (todo B1269, B1274; user, 15 December 2026: "Die LEAN-Formalisierungen für die Special cases werden für FLT
+      // einfach nicht angezeigt", S560: "Hier stehen immer noch special cases drin - raus!", answer "Überall alle Sonderfälle")
+      const E = FA.provedFormally(t).filter((f) => f.match !== "special").map((f) => entryOf(t, f));
       E.forEach((x) => { if (x.library && x.library !== x.title && E.filter((y) => y.title === x.title).length > 1) x.title += ", " + x.library; });
       // the blueprints of the statement in the first fold in Lean, else in a fold "Lean" of their own (todo B653.4)
       const tags = (t && t.tags) || {}, P = LB();
