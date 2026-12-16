@@ -76,6 +76,11 @@
     // the head only; then the window is drawn again. waiting counts the arrangements under way of the tree shown.
     let waiting = 0;
     const treeKey = (p, rec) => p.root + "|" + p.proof + "|" + rec;
+    // the tree for which the switch "Extended cards" last lit up: it lights up once when a proof graph opens, not when the
+    // window changes between P-Graph and S-Graph (todo B1321; user, 15 December 2026: "Beim Öffnen eines Beweisgraphen den
+    // Extended-Knopf einmal kurz aufleuchten lassen (wie an anderer Stelle auch schon)"); emptied when the window closes
+    let pulsedFor = null;
+    const pulseOnce = (k) => { if (pulsedFor === k) return null; pulsedFor = k; return ["extended"]; };
     const viewKey = (p) => "|" + (p.open || []).join(",") + "|" + (p.closed || []).join(",");
     function stopWheel() { waiting = 0; WIN.wheel(null); }
     function useCache(tk) { if (cacheFor !== tk) { cache.clear(); cacheFor = tk; stopWheel(); } }
@@ -183,7 +188,7 @@
       api.tip.hidden = true;
       if (INERT) INERT.draw();
       // a closed window: the next graph is fitted anew (fit at every opening)
-      if (!p) { loadingProof = null; stopWheel(); view = null; fitted.clear(); AB.reset(); WIN.hide(); CMP.hide(); return; }
+      if (!p) { loadingProof = null; stopWheel(); view = null; fitted.clear(); AB.reset(); WIN.hide(); CMP.hide(); pulsedFor = null; return; }
       WIN.show();
       WIN.setMode(p.min ? "min" : p.max ? "max" : "custom");
       if (render(p) !== false) drawCompare(p);
@@ -351,7 +356,7 @@
       const OPS = pointsOf(model, C, P);
       const kind = !P ? "all" : !top || (Q && !sub) ? "parts" : "steps", pic = pictureFor(p, model, C, P, kind, sec, OPS.marks);
       const head = (lv) => WIN.head({ title: richHtml(t0.name), sub: subLine(t0, p, lv ? lv.refText : "", top ? "Section: " + [P.title(top)].concat(sub ? [Q.title(sub)] : []).join(" › ") : "", lv ? lv.read : null, lv ? lv.cite : null), about: lv ? (lv.about || "") + pdfPill(p, model.rec) : "", back: RULES.canBack(p),
-        tools: lv ? toolsOf(p, model) : null, legend: lv && window.PROOF_GRAPH_LEGEND ? legendOf(model, kind, P, OPS) : "" });
+        tools: lv ? toolsOf(p, model) : null, pulse: lv ? pulseOnce(treeKey(p, model.rec)) : null, legend: lv && window.PROOF_GRAPH_LEGEND ? legendOf(model, kind, P, OPS) : "" });
       // the arrangement is not yet there: the head and an empty picture under the progress wheel
       if (!pic) { view = null; WIN.world.innerHTML = ""; WIN.steps(null); head(null); return; }
       const M = CV.drawPicture(WIN, pic, kind === "parts" ? boxHandlers(model, P, p) : cardHandlers(WIN, model, C));

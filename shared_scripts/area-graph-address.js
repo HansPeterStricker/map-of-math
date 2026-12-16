@@ -232,6 +232,10 @@
     // the panels outside the address close as after Ctrl+F5 (user, 12 December 2026: "Reset schließt auch alle Panel: exakt
     // selbe Ansicht wie nach Strg-F5"): the reading panel of an original
     if (window.AREA_READING) window.AREA_READING.close();
+    // every search field of the page is empty again, its list of hits closed, as after Ctrl+F5 (todo B1335; user, 16 December
+    // 2026: "Reset muss Suchfelder leeren!"): the search of the bar and the fields of the panels (a person under Filters)
+    document.querySelectorAll('input[type="search"]').forEach((x) => { if (document.activeElement === x) x.blur(); x.value = ""; });
+    document.querySelectorAll(".sw-liste, .fp-vorschlaege").forEach((l) => { l.hidden = true; });
     // the page chooses the view again: no at= (todo B1219)
     if (deps.setOwnView) deps.setOwnView(false);
     const next = { ...UNDO.entered(history.state), resetEpoch: lastReset + 1 };

@@ -332,6 +332,8 @@
     function head(o) {
       tools = o.tools || null;
       barEl.hidden = !tools;
+      // o.pulse: the buttons of the bar that light up once, the ring of the buttons of the bar of the page (class puls, todo B1321)
+      if (tools && o.pulse) o.pulse.forEach((k) => { const b = barEl.querySelector(`button[data-tool="${k}"]`); if (!b) return; b.classList.remove("puls"); void b.offsetWidth; b.classList.add("puls"); clearTimeout(b.pulsTimer); b.pulsTimer = setTimeout(() => b.classList.remove("puls"), 1200); });
       if (tools) barEl.querySelectorAll("button[data-tool]").forEach((b) => { const L = tools[b.dataset.tool]; if (!L) return; b.disabled = !L.on; b.setAttribute("aria-pressed", String(!!L.pressed)); b.classList.toggle("an", !!L.pressed); });
       const tab = box.querySelector(".bf-lasche"), S = tools && tools.steps;
       tab.hidden = !S || !S.on || !!S.pressed;

@@ -406,11 +406,14 @@
     const PROGRAM_STATE = { open: "open", "partly-realized": "partly realized", realized: "realized", abandoned: "abandoned" };
     function renderTheory(L) {
       const e = L.e, D = window.AREA_DATA.get(), pl = placeLink(CARD.key), M = e.members || {};
-      const word = e.formal ? "Formal system" : e.kind === "program" ? "Program" : "Theory";
+      // the state of a program stands in the line of the kind, as "Statement with a claimed proof" at statements (todo B1347;
+      // user, 16 December 2026: "State von Programmen im Untertitel, keine adhoc Extrazeile unter der weißen Textbox")
+      const st = e.kind === "program" && e.state ? PROGRAM_STATE[e.state] || e.state : "";
+      const word = e.formal ? "Formal system" : e.kind === "program" ? (st ? st.charAt(0).toUpperCase() + st.slice(1) + " program" : "Program") : "Theory";
       const tk = (id) => keyOf(true, L.pre, id), ck = (id) => keyOf(false, L.pre, id), yk = (id) => D.placedKey("theory", L.pre, id), mk = (id) => D.placedKey("method", L.pre, id);
       let html = head(richHtml(e.name), `${word}${pl ? " in " + pl : ""}`, ratingRow(e));
       html += aliasRow(e) + creditRows(e, "theory");
-      if (e.kind === "program") html += section("Goal", (window.AREA_TIP.mathBox(mathText(e.goal)) || `<span class="ik-leise">none</span>`) + (e.state ? `<div class="ik-zeile"><b>State:</b> ${esc(PROGRAM_STATE[e.state] || e.state)}</div>` : ""), true);
+      if (e.kind === "program") html += section("Goal", (window.AREA_TIP.mathBox(mathText(e.goal)) || `<span class="ik-leise">none</span>`), true);
       html += section("Description", entityContent(e) || `<span class="ik-leise">none</span>`, true);
       const central = (e.central || []).map(tk), missing = e.missingCentral || [];
       if (central.length || missing.length) html += section(`Central ${count(central.length + missing.length, "statement", "statements")}`, (central.length ? nodeList(central) : "") + missing.map((n) => `<div class="ik-eintrag ik-leise" title="Not yet a node of the map">${esc(n)}</div>`).join(""), true);
