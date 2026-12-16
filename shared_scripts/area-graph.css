@@ -2150,6 +2150,9 @@ a.lp-stelle-link:hover { text-decoration: underline; }
 .area-graph.zeitleiste-an g.knoten-alle .knoten > text:not(.symbol), .area-graph.zeitleiste-an :is(.zmarke-name, .zmarke-halo, .insel-name) { display: none !important; }
 /* the names of the groups too (user, 15 December 2026: "gruppennamen auch weg") */
 .area-graph.zeitleiste-an g.gruppen-schrift { display: none !important; }
+/* "Show names" off hides the names of the groups as well (todo B1330; user, 16 December 2026: "Show names OFF for Areas soll
+   auch Gruppennamen ausblenden"; class ohne-namen from area-toolbar-rules.js) */
+.area-graph.ohne-namen g.gruppen-schrift { display: none !important; }
 
 /* the locator map (todo B1318, area-locator-map.js; sketch skizzen/2026-12-15 2030 locator-map-c.html): at the lower left above
    the count of the nodes shown (--lk-unten, its height), under the legend; the head smaller and quieter than "Legend" (12 px,

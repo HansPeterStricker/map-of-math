@@ -58,7 +58,7 @@
         if (a.dataset.view === "diagram") return { drop: plain.drop, parts: plain.parts.concat(deps.graphParts(tkey, j, a.dataset.rec || null)) };
         return nodeSpec(window.AREA_SELECTION.proofGraphTarget(tkey, j), j);
       }
-      if (a.classList.contains("ik-version")) return window.PROOF_VERSIONS ? { drop: ["v2"], parts: window.PROOF_VERSIONS.hashParts(a.dataset.verOf, +a.dataset.verProof, +a.dataset.version) } : null;
+      if (a.classList.contains("ik-version")) return window.PROOF_VERSIONS ? { drop: ["v1", "v2"], parts: window.PROOF_VERSIONS.hashParts(a.dataset.verOf, +a.dataset.verProof, +a.dataset.version) } : null;
       if (a.classList.contains("ik-lean-knopf")) return { drop: ["lean"], parts: ADDR().parseHash(location.hash).has("lean") ? [] : ["lean=1"] };
       if (a.dataset.proofOf) return nodeSpec({ kind: "node", key: a.dataset.proofOf }, +a.dataset.proof || 0);
       if (a.dataset.key) return nodeSpec({ kind: a.dataset.kind || "node", key: a.dataset.key });

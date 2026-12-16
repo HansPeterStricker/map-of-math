@@ -555,7 +555,7 @@
       // the window of the proof graph (todo B584, F8 A): after the selection and its card; an older address multi=proofs~… or
       // multi=recons~… opens the first of its proofs or reconstructions alone (todo B807)
       TREE.fromAddress(q);
-      // the versions v.2 of the address (v2=, todo B996): loaded later, then card and proof graphs drawn again
+      // the versions of the address (v1=, todo B996, B1332; v.2 the default): loaded later, then card and proof graphs drawn again
       if (window.PROOF_VERSIONS) window.PROOF_VERSIONS.fromAddress(q, () => { if (card()) IK.renderCard(); TREE.redraw(); late.fn("select", "redraw")(); api.writeHash(); });
       // the chips of importance, difficulty and the kinds of nodes follow the address read (todo B399: after a step
       // back the chips ★ and ● kept the state of before, although the nodes and the address had changed)

@@ -135,21 +135,10 @@
       parts.push(f.slice(start));
       return parts.map((x) => x.trim()).filter(Boolean);
     };
-    // A theorem with a claimed proof (todo B371.7; the rule only in formal-ai.js, FORMAL_AI.summary): one line above the
-    // statement, disputed, an AI proof unconfirmed or not yet accepted, with the source of the first proof that is not withdrawn;
-    // with the switch "Lean-checked proofs count as proved" on, "Checked in Lean." after it when a claimed proof is
-    // Lean-checked (todo B610.11, decision D6 a)
+    // the switch "Lean-checked proofs count as proved" (todo B610.11); the line "Proof claimed" above the statement is out
+    // until claimed proofs have a systematic presentation (todo B1331; user, 16 December 2026, S580: "Raus, so lange es keine
+    // systematische Darstellung dieses Falles gibt")
     const leanMode = () => !!(Z && Z.facets && Z.facets.proved === "lean");
-    const claimHtml = (e) => {
-      const FA = window.FORMAL_AI, S = FA && e.kind !== "conjecture" ? FA.summary(e) : null;
-      if (!S || !S.claimed) return "";
-      const word = S.disputed ? "disputed" : S.claimBy === "ai" ? "an AI proof, not yet confirmed" : "not yet accepted";
-      // the source (FORMAL_AI.claimSource) in the compact form without link; the full form with its link stands as the
-      // "Reference" of the claimed proof (todos B639, F8, B1194)
-      const src = FA.claimSource(e), text = src ? " " + esc(RF.compact(RF.citeSource(src, window.GRAPH_REFERENCES))) : "";
-      const lean = leanMode() && (e.proofs || []).some((b) => FA.leanChecked(e, b)) ? " Checked in Lean." : "";
-      return `<div class="ik-zeile"><b>Proof claimed:</b> ${word}.${text}${lean}</div>`;
-    };
     const tex = (f) => {
       if (!f) return "";
       const one = (x) => { try { return window.katex ? window.katex.renderToString("\\displaystyle " + x, { throwOnError: false }) : `<code>${esc(x)}</code>`; } catch (e) { return `<code>${esc(x)}</code>`; } };
@@ -446,7 +435,7 @@
         claim: window.FORMAL_AI && e.kind !== "conjecture" && window.FORMAL_AI.summary(e).claimed ? window.FORMAL_AI.claimSource(e) : null });
       // The concepts used in the statement have their own section (S289).
       const cs = (e.concepts || []).map((id) => keyOf(false, L.pre, id));
-      const body = claimHtml(e) + entityContent(e);
+      const body = entityContent(e);
       // a new card opens only "Statement" and "Proofs" (or "Proof" of a conjecture); every other section starts closed (todo
       // B1083; user, 9 December 2026: "Standard für neue Infokarte: nur Statement und Proof(s) aufgeklappt, alles andere zugeklappt")
       const main = [section("Statement" + (LEANW ? window.AREA_LEAN_CARD.buttonHtml(e, CARD.lean != null) : ""), body, true, "ik-statement", "Statement")];
@@ -485,7 +474,7 @@
             (by ? `<span class="ik-beweismeta">${esc(by)}</span>` : "") + `</summary>` +
             // the original papers, the reconstruction shown and the formalization (area-infocard-proof.js)
             PROOF_BLOCK.proofBody(key, e, q, j, recs(j), { pre: L.pre, originals: (q.originalPaper || []).map((x) => RF.citeOriginal(x, window.JOURNAL_ABBREVIATIONS || {})),
-              // only at a statement whose proofs are all claimed, as the line "Proof claimed" (input.claim)
+              // only at a statement whose proofs are all claimed (input.claim): the source of the claim as its reference
               claim: input.claim && window.FORMAL_AI.claimSourceOf(q) ? RF.citeSource(window.FORMAL_AI.claimSourceOf(q), window.GRAPH_REFERENCES) : null,
               reference: SRC.proofReference(input, j), formalization: FORMAL.oneToOne(e, q),
               uses: AD.proofUsedBy(key, j), assumes: AD.conditionalOfProof(key, j), graphControls: !additional }) + `</details></li>`;
