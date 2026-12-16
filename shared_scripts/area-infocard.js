@@ -409,7 +409,8 @@
       // the state of a program stands in the line of the kind, as "Statement with a claimed proof" at statements (todo B1347;
       // user, 16 December 2026: "State von Programmen im Untertitel, keine adhoc Extrazeile unter der weißen Textbox")
       const st = e.kind === "program" && e.state ? PROGRAM_STATE[e.state] || e.state : "";
-      const word = e.formal ? "Formal system" : e.kind === "program" ? (st ? st.charAt(0).toUpperCase() + st.slice(1) + " program" : "Program") : "Theory";
+      const word = e.formal ? "Formal system" : e.kind === "program" ? (st ? st.charAt(0).toUpperCase() + st.slice(1) + " program" : "Program") : window.AREA_DATA.drawKindOf(e, "theory") === "theory-claimed" ? "Theory with claimed central results" : "Theory";
+      // a theory whose central statements are only claimed names it in the line of its kind (todo B1342, as B1347 for programs)
       const tk = (id) => keyOf(true, L.pre, id), ck = (id) => keyOf(false, L.pre, id), yk = (id) => D.placedKey("theory", L.pre, id), mk = (id) => D.placedKey("method", L.pre, id);
       let html = head(richHtml(e.name), `${word}${pl ? " in " + pl : ""}`, ratingRow(e));
       html += aliasRow(e) + creditRows(e, "theory");

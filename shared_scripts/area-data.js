@@ -622,6 +622,24 @@
   // { state } of a program, "concept" { tentative }; {} for another type. Kept per object (the data do not change), in one
   // store per mode: lean true counts Lean-checked proofs as proved (FORMAL_AI.summary(e, { lean: true }); switch "Lean-checked
   // proofs count as proved", todo B610.11).
+  // a theory (not a formal system) whose central statements are only claimed (todo B1342, FORMAL_AI.theoryState): the central
+  // statements looked up in the data of the window by their key (an id without prefix in the folder of the theory)
+  let HOME = null;
+  function theoryClaimed(W, e, lean) {
+    if (!e || e.kind !== "theory" || e.formal || !W.FORMAL_AI || !W.FORMAL_AI.theoryState) return false;
+    if (!HOME) {
+      HOME = { of: new WeakMap(), t: new Map() };
+      (W.GRAPH_AREAS || []).forEach((a) => {
+        const T = (a.theories && W[a.theories] && W[a.theories].theories) || [], S = (a.theorems && W[a.theorems] && W[a.theorems].theorems) || [];
+        T.forEach((x) => HOME.of.set(x, a.prefix));
+        S.forEach((x) => HOME.t.set(a.prefix + ":" + x.id, x));
+      });
+    }
+    const pre = HOME.of.get(e);
+    if (!pre) return false;
+    const central = (e.central || []).map((id) => HOME.t.get(String(id).includes(":") ? id : pre + ":" + id));
+    return W.FORMAL_AI.theoryState(central, { lean: !!lean }) === "claimed";
+  }
   const FACTS = typeof WeakMap !== "undefined" ? [new WeakMap(), new WeakMap()] : null;
   function factsOf(e, type, lean) {
     if (!e || typeof e !== "object") return {};
@@ -629,7 +647,7 @@
     if (store && store.has(e)) return store.get(e);
     const root = typeof window !== "undefined" ? window : globalThis, FA = root.FORMAL_AI;
     const S = type === "theorem" && FA ? FA.summary(e, { lean: !!lean }) : null;
-    const out = type === "theorem" ? (S ? { claimed: !!S.claimed, conditional: !!S.conditional } : {}) : type === "theory" ? { state: e.state } : type === "concept" ? { tentative: e.tentative === true } : {};
+    const out = type === "theorem" ? (S ? { claimed: !!S.claimed, conditional: !!S.conditional } : {}) : type === "theory" ? { state: e.state, claimed: theoryClaimed(root, e, lean) } : type === "concept" ? { tentative: e.tentative === true } : {};
     if (store) store.set(e, out);
     return out;
   }

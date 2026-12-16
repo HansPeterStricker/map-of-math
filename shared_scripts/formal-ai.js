@@ -99,7 +99,8 @@
 //                        acceptanceProblems, acceptanceWarnings, refWarnings, summary, aiLine, provedFormally, oneToOne,
 //                        libraryName, placeOf, LIBRARY_NAMES, sourceProblems, claimSource, claimSourceOf, conditionalOf, conditionalProblems,
 //                        effectiveLevel, leanChecked, conceptFormalProblems, conceptDeclKindProblems,
-//                        CONCEPT_FORMAL_FIELDS, CONCEPT_LIBRARIES, CONCEPT_DECL_KINDS }
+//                        CONCEPT_FORMAL_FIELDS, CONCEPT_LIBRARIES, CONCEPT_DECL_KINDS, theoryState }
+// theoryState(central, opts) (todo B1342): "proved", "claimed" or "none" for a theory by the entities of its central statements
 //   formalProblems, aiProblems and acceptanceProblems take hasWork(key) as an optional second argument (tests/check-theorems.js)
 // formalOnly (todo B607.4, decision F4 a): a proof with formalOnly: true exists only as a formalization, there is no written
 // text; it needs an entry of formal with proof equal to its id and level partial or complete; another value than true is an
@@ -613,9 +614,18 @@
     return parts.length ? parts.join(", ") : null;
   }
 
+  // the state of a theory by its central statements (todo B1342; user, 16 December 2026, answer b): "proved" when one of them
+  // is proved (no conjecture, a proof, not only claimed proofs), else "claimed" when one is a statement whose proofs are all
+  // claimed (the theory is drawn with a white circle inside, as such a statement), else "none"; central: the entities
+  function theoryState(central, opts) {
+    const xs = (central || []).filter((x) => x && x.kind !== "conjecture" && Array.isArray(x.proofs) && x.proofs.length > 0);
+    if (xs.some((x) => !summary(x, opts).claimed)) return "proved";
+    return xs.length ? "claimed" : "none";
+  }
+
   root.FORMAL_AI = { SYSTEMS, LEVELS, MATCHES, LINK_KINDS, TREE_KINDS, FORMATS, SCOPES, CHECKED_BY, SHARES, VERIFICATIONS,
     ACCEPTANCE, formalProblems, formalWarnings, linksOf, formalDecls, aiProblems, acceptanceProblems, acceptanceWarnings,
     refWarnings, summary, aiLine, provedFormally, oneToOne, libraryName, placeOf, LIBRARY_NAMES, sourceProblems, claimSource, claimSourceOf,
     conditionalOf, conditionalProblems, effectiveLevel, leanChecked, inLean, conceptFormalProblems, conceptDeclKindProblems,
-    CONCEPT_FORMAL_FIELDS, CONCEPT_LIBRARIES, CONCEPT_DECL_KINDS };
+    CONCEPT_FORMAL_FIELDS, CONCEPT_LIBRARIES, CONCEPT_DECL_KINDS, theoryState };
 })();
