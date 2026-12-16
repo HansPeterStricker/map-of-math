@@ -8,8 +8,8 @@
 //   deps: objects of the root (api, svg, state, G, allAreas, INTER, Z, IK, TBZ), names of area-util.js, area-geometry.js,
 //         area-view.js and area-interior.js, and callbacks into area-pin.js and area-select.js (created later) and the root
 //         (card); updateMapNodes of area-map-nodes.js (todo B221); endMulti (the areas side by side, B102);
-//         for the zoom buttons (todos B225, B232, B983) zoomGoals() ({ area, fit }: area { view } or null, fit true or false)
-//         and fitHighlight() (area-select.js, todo B983).
+//         for the zoom buttons (todos B225, B232, B983, B1334) zoomGoals() ({ area, fit, centre }: area { view } or null, fit and
+//         centre true or false), fitHighlight() and centreSelected() (area-select.js, todos B983, B1334).
 //   api: the names returned at the end of create (focusOn, zoomOut, setInner, drawRegions,
 //        redrawRegions, morphLayer, drawMorph, markOwnPoint, removeInterior, layerOrder, afterMark,
 //        forgetFocusLayers, syncZoomButtons, zoomStep, stopAnimation). The regions and the own point take the clicks of the
@@ -348,6 +348,7 @@
     const ICON_MAP = window.AREA_ICONS.MAP;
     const ICON_AREA = window.AREA_ICONS.AREA;
     const ICON_FIT = window.AREA_ICONS.FIT_HIGHLIGHT;
+    const ICON_CENTRE = window.AREA_ICONS.CENTRE;
     const zoomButtons = document.createElement("div");
     zoomButtons.className = "zoom-knoepfe";
     // the tooltips of the five buttons, the page's own rich tooltip as in the toolbar (todo B1021; user, 7 December 2026: "Die
@@ -359,9 +360,10 @@
       map: ["Whole map", ""],
       area: ["Area of the selection", "Shows the whole area of the selected entity, or the area in focus."],
       fit: ["Fit highlight", "Shows the highlighted nodes and edges completely."],
+      centre: ["Centre the marked node", "Moves the marked node to the middle without zooming; then + enlarges around it."],
     };
     const zoomTip = (k) => window.AREA_TIP.rich('<div class="edge-tip"><b>' + ZOOM_TIPS[k][0] + "</b>" + (ZOOM_TIPS[k][1] ? "<div>" + ZOOM_TIPS[k][1] + "</div>" : "") + "</div>");
-    zoomButtons.innerHTML = `<button data-zstep="in"${zoomTip("in")}>+</button><button data-zstep="out"${zoomTip("out")}>−</button><button data-zstep="map"${zoomTip("map")}>${ICON_MAP}</button><button data-zstep="area"${zoomTip("area")}>${ICON_AREA}</button><button data-zstep="fit"${zoomTip("fit")}>${ICON_FIT}</button>`;
+    zoomButtons.innerHTML = `<button data-zstep="in"${zoomTip("in")}>+</button><button data-zstep="out"${zoomTip("out")}>−</button><button data-zstep="map"${zoomTip("map")}>${ICON_MAP}</button><button data-zstep="area"${zoomTip("area")}>${ICON_AREA}</button><button data-zstep="fit"${zoomTip("fit")}>${ICON_FIT}</button><button data-zstep="centre"${zoomTip("centre")}>${ICON_CENTRE}</button>`;
     svg.parentNode.appendChild(zoomButtons);
     // Panels may cover the row of the zoom buttons; the buttons then stand left of them (todo B1215; user, 13 December 2026,
     // S526: "Auch Filter, Explore etc. dürfen Zoom-Knöpfe verdecken, diese rutschen dann nach Links (wie für Infokarte)"; for the
@@ -388,14 +390,14 @@
     new MutationObserver((ms) => { if (ms.some((m) => m.target !== zoomButtons && !zoomButtons.contains(m.target))) placeSoon(); })
       .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class", "style", "open"] });
     window.addEventListener("resize", placeSoon);
-    const goalButtons = { area: zoomButtons.querySelector('[data-zstep="area"]'), fit: zoomButtons.querySelector('[data-zstep="fit"]') };
+    const goalButtons = { area: zoomButtons.querySelector('[data-zstep="area"]'), fit: zoomButtons.querySelector('[data-zstep="fit"]'), centre: zoomButtons.querySelector('[data-zstep="centre"]') };
     zoomButtons.addEventListener("click", (ev) => {
       const b = ev.target.closest("button[data-zstep]");
       if (!b) return;
       ev.stopPropagation();
       const k = b.dataset.zstep;
       if (k === "map") showMap();
-      else if (k === "area" || k === "fit") showGoal(k);
+      else if (k === "area" || k === "fit" || k === "centre") showGoal(k);
       else zoomStep(k === "in" ? 1 / 1.5 : 1.5);
     });
     zoomButtons.addEventListener("dblclick", (ev) => ev.stopPropagation());
@@ -432,6 +434,8 @@
       const g = deps.zoomGoals ? deps.zoomGoals()[k] : null;
       // the highlighted subgraph: its view is measured at the click (todo B983)
       if (k === "fit") { if (g && deps.fitHighlight) deps.fitHighlight(); return; }
+      // the marked node to the middle of the free picture, without zoom (todo B1334, centreSelected of area-select.js)
+      if (k === "centre") { if (g && deps.centreSelected) deps.centreSelected(); return; }
       if (g && g.view) animate(g.view, () => {}, () => { if (api.userMoved) api.userMoved(); }, 450);
     }
     return { outlinePaths, syncSmall, setSubareas, focusByDouble, setFocusSub, leaveSub, onPoint: pointHit, morphLayer, drawMorph, redrawRegions, drawRegions, layerOrder, afterMark, markOwnPoint, removeInterior, focusOn, forgetFocusLayers, zoomOut, setInner, syncZoomButtons, zoomStep, stopAnimation, showMap };

@@ -268,6 +268,24 @@
       };
       requestAnimationFrame(go);
     }
+    // The zoom button "Centre the marked node" (todo B1334; user, 16 December 2026: "Markierter Knoten in den Mittelpunkt …
+    // Verschiebt ohne Zoom. Anschließend kann man mit + vergrößern. (Zur Auflösung dicht beieinanderliegender Knoten)"): the
+    // view moved so that the middle of the drawn form of the selected node stands in the middle of the picture, the zoom
+    // unchanged; + and − zoom about that middle (zoomStep of area-focus.js), so the node stays where it is. centreView() the view, or null without a selected node shown.
+    function centreView() {
+      const t = state.selection, v = t && t.kind === "node" ? api.getView() : null, s = v ? api.scale() : 0;
+      if (!v || !(s > 0)) return null;
+      const f = nodeForm(t.key), B = svg.getBoundingClientRect();
+      if (!f) return null;
+      const dx = f.left + f.width / 2 - (B.left + B.width / 2), dy = f.top + f.height / 2 - (B.top + B.height / 2);
+      return { x: v.x + dx * s, y: v.y + dy * s, w: v.w, h: v.h };
+    }
+    function centreSelected() {
+      const view = centreView();
+      if (!view) return;
+      glideEnd = performance.now() + REVEAL_MS + 50;
+      animate(view, () => {}, () => { glideEnd = 0; if (api.userMoved) api.userMoved(); }, REVEAL_MS);
+    }
     // An address with node= (todo B528*): the node selected by the address comes into view by the same rule, at once. A
     // transition of loading the address (R1, R2), called by area-zoom.js after select.
     function revealSelected(key) { bringIntoView({ kind: "node", key }, { instant: true }); }
@@ -705,6 +723,6 @@
     }
     // the target under the mouse (the mouse over, also before its preview), for the context menu opened by the keyboard (todo B487, P9)
     const hovered = () => HV.t;
-    return { selected, previewed, shown, hovered, selClass, select, unselect, click, seaClick, preview, clearPreview, hoverEnter, hoverLeave, redraw, restore, open, showNode, showOnMap, returnTo, enterArea, showProof, boxOf, viewOfBox, revealSelected, hasHighlight, fitHighlight, info };
+    return { selected, previewed, shown, hovered, selClass, select, unselect, click, seaClick, preview, clearPreview, hoverEnter, hoverLeave, redraw, restore, open, showNode, showOnMap, returnTo, enterArea, showProof, boxOf, viewOfBox, revealSelected, hasHighlight, fitHighlight, centreView, centreSelected, info };
   } };
 })();

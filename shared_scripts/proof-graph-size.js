@@ -81,7 +81,7 @@
       depth: own.reduce((d, n) => Math.max(d, chain(n.id, new Set())), 0), nodes: m.nodes.length, cards: m.nodes.filter((n) => n.type !== "proof").length,
     };
   }
-  // kept per reconstruction object, so that another version of the proof (PROOF_VERSIONS, todo B989) is measured anew
+  // kept per reconstruction object
   const kept = new WeakMap(), keptPlain = new Map();
   function ofProof(root, i, o) {
     const items = list(o.recsOf(root, i)), rec = shownRec(items);

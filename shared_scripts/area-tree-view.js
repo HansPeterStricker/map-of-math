@@ -75,8 +75,7 @@
     // The arrangement is a promise: until it is there the body shows the progress wheel (WIN.wheel, todo B687) and render draws
     // the head only; then the window is drawn again. waiting counts the arrangements under way of the tree shown.
     let waiting = 0;
-    // with the version of a trial run (proof-versions.js, todo B975): a switch of v.1 / v.2 gives a new tree (todo B989)
-    const treeKey = (p, rec) => p.root + "|" + p.proof + "|" + rec + (window.PROOF_VERSIONS ? "|" + window.PROOF_VERSIONS.headLabel(treeModel.cardKeyOf(p.root), p.proof) : "");
+    const treeKey = (p, rec) => p.root + "|" + p.proof + "|" + rec;
     const viewKey = (p) => "|" + (p.open || []).join(",") + "|" + (p.closed || []).join(",");
     function stopWheel() { waiting = 0; WIN.wheel(null); }
     function useCache(tk) { if (cacheFor !== tk) { cache.clear(); cacheFor = tk; stopWheel(); } }
@@ -593,7 +592,6 @@
       // the persons in grey without a label, then "Reference: <title> (<surname>, <year>)" in grey, not linked here (user,
       // 23 November 2026: "Reference im Kopf des Graphen mit Autor und ggf. Jahr in Klammern dahinter")
       // in the S-Graph the title of its part after "›" (todo B853, E2)
-      const ver = window.PROOF_VERSIONS ? window.PROOF_VERSIONS.headLabel(treeModel.cardKeyOf(p.root), p.proof) : "";
       // the text read is opened by the title of the reference itself, without persons and year, followed by the sign of an external
       // link, or by the sign of the reading panel when the panel can show it (todo B1322; user, 15 December 2026, S575: "Read the
       // text weg", "den Titel der Reference (ohne Autor)" "mit extern-Pfeil dahinter"); without a reference with an address the
@@ -607,7 +605,7 @@
         const a = RD.readerOf(read.url) ? `<a class="lp-stelle-link"${RD.attrs(read)} href="#">${RF.glue(esc(title), RD.READ_SIGN)}</a>` : RF.externalLink(read.url, esc(title), { cls: "lp-stelle-link" });
         refHtml = a + esc(rest);
       }
-      return `<div class="bf-beweis">Proof: ${richHtml(proofName(t0, p.proof))}${ver ? " " + esc(ver) : ""}${part ? " › " + esc(part) : ""}${btn}</div>` + (by ? `<div class="bf-meta">${esc(by)}</div>` : "") + (refText ? `<div class="bf-meta">Reference: ${refHtml}</div>` : "");
+      return `<div class="bf-beweis">Proof: ${richHtml(proofName(t0, p.proof))}${part ? " › " + esc(part) : ""}${btn}</div>` + (by ? `<div class="bf-meta">${esc(by)}</div>` : "") + (refText ? `<div class="bf-meta">Reference: ${refHtml}</div>` : "");
     }
     // what the button of the head opens (todo B1075): the text read by B (label "Read the original" when it is an original paper,
     // else "Read the text"), without one the first original paper of the proof with an address; null without either. The button

@@ -470,7 +470,7 @@
           // a proof proved along the way in the text of another proof P has its own name here as in the proof window and the
           // context menu; the text read, shared with P, is its reference (todo B1294, S563; user, 15 December 2026: "Der Zusatz
           // In: Prime number theorem kann eigentlich fehlen, die gemeinsame Referenz genügt"; replaces "In: ‹T›, ‹P›" of B682)
-          return `<li${shownRec(j) != null ? ' class="an"' : ""}><details class="ik-beweis" data-sec="proof${j}"${isOpen(`proof${j}`, onMapOf(j)) ? " open" : ""}><summary><span class="ik-beweiszeile">${proofNameHtml(window.AREA_INFOCARD_REFS.glue(richHtml(q.name || "Standard proof"), window.AREA_INFOCARD_PROOF.nameSign(key, j, recs(j), st) + (!additional && window.PROOF_VERSIONS ? window.PROOF_VERSIONS.html(key, j, esc) : "")))}${diff}</span>` +
+          return `<li${shownRec(j) != null ? ' class="an"' : ""}><details class="ik-beweis" data-sec="proof${j}"${isOpen(`proof${j}`, onMapOf(j)) ? " open" : ""}><summary><span class="ik-beweiszeile">${proofNameHtml(window.AREA_INFOCARD_REFS.glue(richHtml(q.name || "Standard proof"), window.AREA_INFOCARD_PROOF.nameSign(key, j, recs(j), st)))}${diff}</span>` +
             (by ? `<span class="ik-beweismeta">${esc(by)}</span>` : "") + `</summary>` +
             // the original papers, the reconstruction shown and the formalization (area-infocard-proof.js)
             PROOF_BLOCK.proofBody(key, e, q, j, recs(j), { pre: L.pre, originals: (q.originalPaper || []).map((x) => RF.citeOriginal(x, window.JOURNAL_ABBREVIATIONS || {})),
@@ -822,16 +822,6 @@
         if (CARD.lean === k) renderCard(); else setLean(k);
         return;
       }
-      // temporary (todo B975): "v.1" / "v.2" after the name of a proof changes only the reconstruction B the card shows
-      const ver = ev.target.closest("a.ik-version");
-      if (ver && CARD) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        // a proof graph of this proof shown (window or map) switches with it, nothing else changes (todo B989)
-        const vk = ver.dataset.verOf, vj = +ver.dataset.verProof;
-        if (window.PROOF_VERSIONS) window.PROOF_VERSIONS.select(vk, vj, +ver.dataset.version, () => { if (deps.shownRec && deps.shownRec(vk, vj) != null) window.PROOF_VERSIONS.markShown(vk, vj); renderCard(); if (deps.versionChanged) deps.versionChanged(); });
-        return;
-      }
       // the switch "Proof graph: Diagram | On the map" of a proof (todo B977, area-infocard-proof.js): "Diagram" opens the window
       // of the proof graph (todo B584; data-rec the reconstruction), "On the map" selects the proof graph on the map
       // (AREA_SELECTION.proofGraphTarget); a click on the part shown ends it (the window closes, the statement alone is
@@ -842,7 +832,6 @@
         if (gp.getAttribute("aria-disabled") === "true") return;
         const tkey = gp.dataset.graphOf, j = +gp.dataset.proof, on = gp.classList.contains("an");
         if (gp.dataset.view === "diagram") {
-          if (window.PROOF_VERSIONS) window.PROOF_VERSIONS.markShown(tkey, j);
           if (on) { if (deps.closeGraph) deps.closeGraph(); }
           else if (deps.openGraph) deps.openGraph(tkey, j, gp.dataset.rec || null);
         } else select(on ? { kind: "node", key: tkey, dir: "in" } : window.AREA_SELECTION.proofGraphTarget(tkey, j), { from: "tab", tabs: CARD.tabs });

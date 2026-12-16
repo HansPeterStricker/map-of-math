@@ -588,9 +588,6 @@
     // (PROOF_CHECKS.runs[run].proof, "<prefix>:<proof id>", from run.json); { theorem: "t|<prefix>:<id>", proof: <index> } or null.
     // Computed from the data, never from a list of keys.
     const COPROVED = new Map();
-    // forget the reconstructions, status boxes and premises computed so far (todo B975, temporary: PROOF_VERSIONS swaps a
-    // reconstruction B in the data)
-    function forgetProofs() { RECS.clear(); STATUS.clear(); COPROVED.clear(); if (USES && USES.forget) USES.forget(); }
     function coProvedIn(tkey, i) {
       const memo = tkey + "#" + i;
       if (COPROVED.has(memo)) return COPROVED.get(memo);
@@ -617,7 +614,7 @@
       const L = lookup(tkey);
       return !!(L && L.t && (L.e.proofs || []).some((P) => { const v = variantEntry(L.a, P); return !!(v && v[way]); }));
     }
-    return { TYPES, typeOfKey, hasPrefix, isPlacedKey, placedKey, placedIndex, theoryIndex, theoryArrow, areas, areaOfFolder, areaOfPrefix, data, conceptById, keyOf, keyOfEntity, lookup, lookupAny, isMethodKey, entityIndex, usersOf, methodIndex, proofsUsing, relationIndex, conjectureState, analogyIndex, analogyPair, analogyShown, analogyEdges, subEdges, axiomTheories, firstUse, reconstructionsOf, variantEntryOf, pendingProofArea, proofStatus, coProvedIn, forgetProofs, hasReconstruction, proofUses, proofUsedBy, proofOnMap, proofGraphA, conditionalOfProof, conditionalKeys };
+    return { TYPES, typeOfKey, hasPrefix, isPlacedKey, placedKey, placedIndex, theoryIndex, theoryArrow, areas, areaOfFolder, areaOfPrefix, data, conceptById, keyOf, keyOfEntity, lookup, lookupAny, isMethodKey, entityIndex, usersOf, methodIndex, proofsUsing, relationIndex, conjectureState, analogyIndex, analogyPair, analogyShown, analogyEdges, subEdges, axiomTheories, firstUse, reconstructionsOf, variantEntryOf, pendingProofArea, proofStatus, coProvedIn, hasReconstruction, proofUses, proofUsedBy, proofOnMap, proofGraphA, conditionalOfProof, conditionalKeys };
   }
   // The facts of an entity that decide the kind drawn (todo B371.7; plan reports/B371 2026-11-16 Begonnen nicht abgeschlossen/
   // plan.md, task 8): type "theorem" { claimed, conditional } from FORMAL_AI.summary (formal-ai.js, the one place of the rule;

@@ -267,38 +267,6 @@ const PROOF_CHECKS = {
     "link": null
    }
   },
-  "2026-11-23 B ant-dirichlet-unit-theorem": {
-   "way": "B",
-   "date": "2026-11-23",
-   "proof": "ant:dirichlet-unit-theorem/logarithmic-embedding",
-   "prompts": [
-    {
-     "label": "B1 version 7",
-     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v7.md"
-    },
-    {
-     "label": "B2 version 7",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v7.md"
-    },
-    {
-     "label": "B2-blind version 1",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-blind-v1.md"
-    },
-    {
-     "label": "B3 version 1",
-     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v1.md"
-    },
-    {
-     "label": "B4 version 1",
-     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v1.md"
-    }
-   ],
-   "models": {
-    "derive": "claude-opus-5-5",
-    "check": "claude-opus-5-5",
-    "link": null
-   }
-  },
   "2026-11-23 B apt-weierstrass-approximation-theorem": {
    "way": "B",
    "date": "2026-11-23",
@@ -387,66 +355,6 @@ const PROOF_CHECKS = {
     "link": null
    }
   },
-  "2026-11-23 B co-inclusion-exclusion": {
-   "way": "B",
-   "date": "2026-11-23",
-   "proof": "co:inclusion-exclusion/counting-each-element",
-   "prompts": [
-    {
-     "label": "B1 version 7",
-     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v7.md"
-    },
-    {
-     "label": "B2 version 7",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v7.md"
-    },
-    {
-     "label": "B3 version 1",
-     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v1.md"
-    },
-    {
-     "label": "B4 version 1",
-     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v1.md"
-    }
-   ],
-   "models": {
-    "derive": "claude-opus-5-5",
-    "check": "claude-opus-5-5",
-    "link": null
-   }
-  },
-  "2026-11-23 B co-polynomial-freiman-ruzsa": {
-   "way": "B",
-   "date": "2026-11-23",
-   "proof": "co:polynomial-freiman-ruzsa/entropic-ruzsa-distance-gowers",
-   "prompts": [
-    {
-     "label": "B1 version 7",
-     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v7.md"
-    },
-    {
-     "label": "B2 version 7",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v7.md"
-    },
-    {
-     "label": "B2-blind version 1",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-blind-v1.md"
-    },
-    {
-     "label": "B3 version 1",
-     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v1.md"
-    },
-    {
-     "label": "B4 version 1",
-     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v1.md"
-    }
-   ],
-   "models": {
-    "derive": "claude-opus-5-5",
-    "check": "claude-opus-5-5",
-    "link": null
-   }
-  },
   "2026-11-23 B co-polynomial-freiman-ruzsa blueprint": {
    "way": "B",
    "date": "2026-11-23",
@@ -455,66 +363,6 @@ const PROOF_CHECKS = {
    "models": {
     "derive": "none",
     "check": null,
-    "link": null
-   }
-  },
-  "2026-11-23 B dio-fermat-two-squares": {
-   "way": "B",
-   "date": "2026-11-23",
-   "proof": "dio:fermat-two-squares/gaussian-integers",
-   "prompts": [
-    {
-     "label": "B1 version 7",
-     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v7.md"
-    },
-    {
-     "label": "B2 version 7",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v7.md"
-    },
-    {
-     "label": "B3 version 1",
-     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v1.md"
-    },
-    {
-     "label": "B4 version 1",
-     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v1.md"
-    }
-   ],
-   "models": {
-    "derive": "claude-opus-5-5",
-    "check": "claude-opus-5-5",
-    "link": null
-   }
-  },
-  "2026-11-23 B fa-spectral-theorem-self-adjoint": {
-   "way": "B",
-   "date": "2026-11-23",
-   "proof": "fa:spectral-theorem-self-adjoint/continuous-functional-calculus",
-   "prompts": [
-    {
-     "label": "B1 version 7",
-     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v7.md"
-    },
-    {
-     "label": "B2 version 7",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v7.md"
-    },
-    {
-     "label": "B2-blind version 1",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-blind-v1.md"
-    },
-    {
-     "label": "B3 version 2",
-     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v2.md"
-    },
-    {
-     "label": "B4 version 2",
-     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v2.md"
-    }
-   ],
-   "models": {
-    "derive": "claude-opus-5-5",
-    "check": "claude-opus-5-5",
     "link": null
    }
   },
@@ -949,62 +797,6 @@ const PROOF_CHECKS = {
    ],
    "models": {
     "derive": "claude-opus-5-5",
-    "check": "claude-opus-5-5",
-    "link": null
-   }
-  },
-  "2026-11-24 B lo-goedel-completeness": {
-   "way": "B",
-   "date": "2026-11-24",
-   "proof": "lo:goedel-completeness/henkin-s-term-model",
-   "prompts": [
-    {
-     "label": "B1 version 7",
-     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v7.md"
-    },
-    {
-     "label": "B2 version 7",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v7.md"
-    },
-    {
-     "label": "B3 version 2",
-     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v2.md"
-    },
-    {
-     "label": "B4 version 2",
-     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v2.md"
-    }
-   ],
-   "models": {
-    "derive": "claude-opus-5-5",
-    "check": "claude-opus-5-5",
-    "link": null
-   }
-  },
-  "2026-11-24 B pr-markov-chain-convergence-theorem": {
-   "way": "B",
-   "date": "2026-11-24",
-   "proof": "pr:markov-chain-convergence-theorem/doeblin-s-coupling",
-   "prompts": [
-    {
-     "label": "B1 version 7",
-     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v7.md"
-    },
-    {
-     "label": "B2 version 7",
-     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v7.md"
-    },
-    {
-     "label": "B3 version 2",
-     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v2.md"
-    },
-    {
-     "label": "B4 version 2",
-     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v2.md"
-    }
-   ],
-   "models": {
-    "derive": "not recorded",
     "check": "claude-opus-5-5",
     "link": null
    }
@@ -1622,6 +1414,342 @@ const PROOF_CHECKS = {
    "models": {
     "derive": "claude-opus-5-5",
     "check": "claude-sonnet-5-5",
+    "link": null
+   }
+  },
+  "2026-12-05 B952 co-polynomial-freiman-ruzsa": {
+   "way": "B",
+   "date": "2026-12-05",
+   "proof": "co:polynomial-freiman-ruzsa/entropic-ruzsa-distance-gowers",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-05 B952 dio-fermat-last-theorem": {
+   "way": "B",
+   "date": "2026-12-05",
+   "proof": "dio:fermat-last-theorem/frey-curve-level-lowering",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-05 B952 pr-markov-chain-convergence-theorem": {
+   "way": "B",
+   "date": "2026-12-04",
+   "proof": "pr:markov-chain-convergence-theorem/doeblin-s-coupling",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 ag-resolution-of-singularities": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "ag:resolution-of-singularities/standard",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 ant-dirichlet-unit-theorem": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "ant:dirichlet-unit-theorem/logarithmic-embedding",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 co-inclusion-exclusion": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "co:inclusion-exclusion/counting-each-element",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 de-de-giorgi-nash-moser": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "de:de-giorgi-nash-moser/de-giorgi-s-iteration-on-level",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 dio-fermat-two-squares": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "dio:fermat-two-squares/gaussian-integers",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 fa-spectral-theorem-self-adjoint": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "fa:spectral-theorem-self-adjoint/continuous-functional-calculus",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 kt-bott-periodicity": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "kt:bott-periodicity/clutching-functions-as-laurent",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 la-jordan-normal-form": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "la:jordan-normal-form/generalized-eigenspaces",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
+    "link": null
+   }
+  },
+  "2026-12-06 B976 lo-goedel-completeness": {
+   "way": "B",
+   "date": "2026-12-06",
+   "proof": "lo:goedel-completeness/henkin-s-term-model",
+   "prompts": [
+    {
+     "label": "B1 version 9",
+     "path": "proof-variant-ways/B/approach-2/B1-structure/prompt-B1-v9.md"
+    },
+    {
+     "label": "B2 version 9",
+     "path": "proof-variant-ways/B/approach-2/B2-checking/prompt-B2-v9.md"
+    },
+    {
+     "label": "B3 version 4",
+     "path": "proof-variant-ways/B/approach-2/B3-explaining/prompt-B3-v4.md"
+    },
+    {
+     "label": "B4 version 3",
+     "path": "proof-variant-ways/B/approach-2/B4-sampling/prompt-B4-v3.md"
+    }
+   ],
+   "models": {
+    "derive": "fable",
+    "check": null,
     "link": null
    }
   },
@@ -2722,6 +2850,579 @@ const PROOF_CHECKS = {
    ],
    "missing": []
   },
+  "ag:resolution-of-singularities/standard": {
+   "run": "2026-12-06 B976 ag-resolution-of-singularities",
+   "file": "check.jsonl",
+   "verdict": "corrections",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Morphism from smooth variety is smooth over dense open subset",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s36",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s39",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s39",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s44",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s45",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s45",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s45",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s46",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(74.3) (Derivative with lowered marking has same cosupport as marked ideal)",
+     "at": "s46",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s47",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(74.3) (Derivative with lowered marking has same cosupport as marked ideal)",
+     "at": "s47",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s48",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s49",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s49",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s52",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s52",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s52",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s52",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s53",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s53",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s53",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s53",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(87.2) (Derivative ideal is sum of logarithmic derivatives of x<sub>1</sub>-derivatives)",
+     "at": "s54",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s54",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s56",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s56",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s56",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s57",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s57",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(87.1) (Logarithmic derivatives along S commute with restriction to S)",
+     "at": "s57",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(74.3) (Derivative with lowered marking has same cosupport as marked ideal)",
+     "at": "s58",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(59.4) (Cosupport of sum is intersection of cosupports)",
+     "at": "s59",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(74.3) (Derivative with lowered marking has same cosupport as marked ideal)",
+     "at": "s59",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(55) (Completion at closed point is power series ring over k(p))",
+     "at": "s60",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s60",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(55) (Subschemes with equal completions at point agree on open neighborhood)",
+     "at": "s60",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Krull's intersection theorem (55) (Ideal of Noetherian local ring is intersection of I + m<sup>s</sup>)",
+     "at": "s61",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Taylor expansion (Shifted power series is sum of partial derivatives times shifts)",
+     "at": "s61",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Vandermonde determinant (Vandermonde determinant of different values is invertible)",
+     "at": "s61",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Product rule (Derivative of product is sum of products with replaced factor)",
+     "at": "s61",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s62",
+     "verdict": "quote wrong",
+     "note": "Message of the check report: the quote \"by (77). By the inductive assumption (2)\" was not found in the text. In the page image the words stand at the place (p. 55, induction step: \"… and note that Z_i^U ⊂ W_i by (77). By the inductive assumption (2) ψ_i|W_i = ψ′_i|W_i …\", with a line break after \"By the\"), and the proof applies Corollary 77 there; the quote only has to be cut to a string that the extracted text contains, for example \"by (77)\" with the words before it."
+    },
+    {
+     "name": "Product rule (Derivative of product is sum of products with replaced factor)",
+     "at": "s63",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s63",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s65",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s66",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s66",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s67",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s67",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s67",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s68",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s69",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s70",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s70",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s70",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s71",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s72",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s72",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s72",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s73",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s73",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s73",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s74",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s74",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s74",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s74",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s74",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s75",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s75",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s75",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s76",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s76",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theory of faithfully flat descent (Closed subschemes with agreeing pull-backs descend along faithfully flat morphism)",
+     "at": "s76",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Definition–Lemma 110 (Ideal I can be written uniquely as I = M(I)·N(I))",
+     "at": "s78",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s78",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s78",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s78",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s80",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s81",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s81",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s82",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 69 in dimensions ≤ n − 1 (induction hypothesis of the spiraling induction (70))",
+     "at": "s36",
+     "verdict": "rule unclear",
+     "note": "The file has no entry: by (70), p. 41, Theorem 68 in dimension n follows from Theorem 69 in dimensions ≤ n − 1 through (70.1), that is, Theorem 103, whose statement and proof (and Lemma 102) use the functor BMO in dimension n − 1 only as the assumption \"(69) holds in dimensions < n\". The file enters the chain 69 ← 107 ← 68 ← 103 and no use of Theorem 69 below Theorem 68 (first doubt of the first agent)."
+    }
+   ],
+   "missing": [
+    {
+     "name": "Chain rule (Derivative of composite function is product of derivatives)",
+     "note": "The partial derivative of a composite function is the sum of the partial derivatives of the outer function times the partial derivatives of the inner functions."
+    },
+    {
+     "name": "(74.5) (Taking derivatives commutes with completion)",
+     "note": "For an ideal sheaf I on a smooth scheme over a field, the derivative of the completion of I is the completion of the derivative: D(Î) is the completion of D(I)."
+    }
+   ]
+  },
   "ag:riemann-roch-curves/special-case-of-hirzebruch": {
    "run": "2026-11-24 B ag-riemann-roch-curves",
    "file": "check-3.jsonl",
@@ -3047,11 +3748,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "ana:fejer-theorem/the-fejer-kernel": {
-   "run": "2026-11-24 B kt-bott-periodicity",
-   "file": "check-3.jsonl",
-   "verdict": "corrections",
+   "run": "2026-12-06 B976 kt-bott-periodicity",
+   "file": "check.jsonl",
+   "verdict": "confirmed",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -3059,35 +3760,35 @@ const PROOF_CHECKS = {
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "I share the doubt: the approach (convolution with a positive kernel of integral 1 that concentrates at 0, integral split by uniform continuity) is that of \"The Fejér kernel is an approximate identity\", but the kernel is the Poisson kernel and the approximating Laurent polynomials are partial sums of Poisson means, not Cesàro means.",
+   "sameProofNote": "The line has sameAsUnsure. I can decide the doubt: the criterion is the approach, and it is the same (the means are written as an integral against a non-negative kernel of total mass 1 that tends to 0 away from 0, and the integral is split into the part near θ, small by uniform continuity, and the rest, small by the kernel); that the kernel is the Poisson kernel instead of the Fejér kernel is a difference in an individual ingredient. sameAs is right.",
    "entries": [
     {
-     "name": "Weierstrass M-test",
-     "at": "s34",
+     "name": "Geometric series converges and has closed-form sum",
+     "at": "s10",
      "verdict": "ok",
      "note": ""
-    },
-    {
-     "name": "A continuous function on a compact space is bounded",
-     "at": "s34",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Gram–Schmidt process",
-     "at": "s34",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Existence of a partition of unity subordinate to an open cover",
-     "at": "s34",
-     "verdict": "inText wrong",
-     "note": "The text proves the existence of partitions of unity subordinate to an open cover of a compact Hausdorff space in Proposition 1.18 (\"A compact Hausdorff space X is paracompact\", with paracompact defined on p. 11 by the existence of subordinate partitions of unity), p. 35, proof pp. 35-36 (file pp. 39-40), outside the range. inText should be true with provedAt \"Proposition 1.18, pp. 35-36 (file pp. 39-40)\"."
     },
     {
      "name": "",
-     "at": "s34",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Continuous function on compact space is uniformly continuous",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s10",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s10",
      "verdict": "ok",
      "note": ""
     }
@@ -3764,9 +4465,9 @@ const PROOF_CHECKS = {
    ]
   },
   "ant:dirichlet-unit-theorem/logarithmic-embedding": {
-   "run": "2026-11-23 B ant-dirichlet-unit-theorem",
-   "file": "check-2.jsonl",
-   "verdict": "rule unclear",
+   "run": "2026-12-06 B976 ant-dirichlet-unit-theorem",
+   "file": "check.jsonl",
+   "verdict": "corrections",
    "corrected": false,
    "rechecked": false,
    "statement": "ok",
@@ -3779,7 +4480,7 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "GT, 1.57 (structure of finitely generated abelian groups)",
+     "name": "GT, 1.57 (Finitely generated abelian group is isomorphic to A<sub>tors</sub> ⊕ ℤ<sup>t</sup>)",
      "at": "s1",
      "verdict": "ok",
      "note": ""
@@ -3797,152 +4498,101 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "The norm of an algebraic integer is a rational integer",
-     "at": "s2",
-     "verdict": "rule unclear",
-     "note": "The work proves this as Corollary 2.21 (Nm_{L/K}(α) ∈ A for α integral over an integrally closed A), outside the range; the entry has inText: false."
-    },
-    {
-     "name": "(2.20) (the norm is the product of the conjugates)",
+     "name": "2.20 (Norm of α is product of σα over all embeddings)",
      "at": "s2",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Conjugates of an algebraic integer are algebraic integers",
-     "at": "s2",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Algebraic integers form a ring",
-     "at": "s2",
-     "verdict": "rule unclear",
-     "note": "The work proves this as Theorem 2.1 (\"The elements of L integral over A form a ring\"), outside the range; the entry has inText: false."
-    },
-    {
-     "name": "",
-     "at": "s5",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s5",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "4.15 (a subgroup meeting every bounded set in finitely many points is a lattice)",
-     "at": "s5",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s6",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s6",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "4.26 (σ(O<sub>K</sub>) is a full lattice with covolume 2<sup>−s</sup>·|Δ|<sup>1/2</sup>)",
-     "at": "s7",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "4.19 (Minkowski's theorem)",
-     "at": "s7",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Norm of a principal ideal equals the absolute value of the norm of its generator",
-     "at": "s7",
-     "verdict": "rule unclear",
-     "note": "The work proves this in Proposition 4.2 (the text later quotes it as \"From (4.2b) we know that ... N c = |Nm α|\"), outside the range; the entry has inText: false."
-    },
-    {
-     "name": "Finitely many ideals of bounded norm",
-     "at": "s7",
-     "verdict": "rule unclear",
-     "note": "The work proves this in the proof of Theorem 4.4 (\"for any integer M, there are only finitely many integral ideals a with N(a) < M\"), outside the range; the entry has inText: false."
-    },
-    {
-     "name": "",
-     "at": "s8",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s8",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s8",
-     "verdict": "ok",
-     "note": ""
-    }
-   ],
-   "missing": []
-  },
-  "ant:gaussian-integers-euclidean/rounding-the-quotient": {
-   "run": "2026-11-23 B dio-fermat-two-squares",
-   "file": "check-3.jsonl",
-   "verdict": "corrections",
-   "corrected": false,
-   "rechecked": true,
-   "statement": "ok",
-   "statementNote": null,
-   "idea": null,
-   "ideaNote": null,
-   "other": null,
-   "otherNote": null,
-   "sameProof": "agree",
-   "sameProofNote": "Shared doubt: Theorem 6.6 proves factoriality by induction on the norm with Lemma 6.5, which rests on Corollary 5.7 (Euclidean algorithm), not through principal ideals; \"Rounding the quotient in ℂ\" is the only existing proof and the closest.",
-   "entries": [
-    {
-     "name": "Theorem 6.4 (every Gaussian integer of norm greater than 1 is a product of primes)",
-     "at": "s1",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 6.3 (a Gaussian integer of prime norm is prime)",
-     "at": "s1",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s1",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 6.5 (a Gaussian prime that divides a product divides one of the factors)",
+     "name": "Proof of 2.11 (Each conjugate σα of α in O<sub>K</sub> is algebraic integer)",
      "at": "s2",
      "verdict": "name wrong",
-     "note": "The entry itself gives the usual name \"Euclid's lemma in the Gaussian integers\" (usualName; the brief uses the same name). By the rule of names the short name is then this usual name. Proposal: \"Lemma 6.5 (Euclid's lemma in the Gaussian integers)\"."
+     "note": "Message of the check report (5 Names): the name begins with \"Proof of\". The text writes \"(cf. the proof 2.11)\"; the entry itself (applied at this place, statement no more than the application shows) is right. Proposal: \"2.11, proof (Each conjugate σα of α in O<sub>K</sub> is algebraic integer)\". Only the form of the name is concerned."
+    },
+    {
+     "name": "Monic irreducible polynomial of algebraic integer has integer coefficients",
+     "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "4.15 (Subgroup with finite intersection with every bounded subset is lattice)",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "4.26 (σ(O<sub>K</sub>) is full lattice of volume 2<sup>−s</sup>·|Δ|<sup>1/2</sup>)",
+     "at": "s6",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "4.19 (Large compact convex symmetric subset contains nonzero lattice point)",
+     "at": "s6",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Only finitely many ideals of O<sub>K</sub> have bounded norm",
+     "at": "s6",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s6",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s6",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
     }
    ],
-   "missing": []
+   "missing": [
+    {
+     "name": "Norm of element of O<sub>K</sub> is integer",
+     "note": "The norm Nm<sub>K/ℚ</sub>(α) of an element α of the ring of integers O<sub>K</sub> of a number field K lies in ℤ."
+    },
+    {
+     "name": "Norm of principal ideal γ·O<sub>K</sub> is absolute value of Nm(γ)",
+     "note": "For a nonzero element γ of O<sub>K</sub>, the norm of the principal ideal γ·O<sub>K</sub> is the absolute value of the norm Nm(γ) of γ. Silent: the text passes from |Nm(γ)| ≤ 2M to the bound 2M for the norm of the ideal γ·O<sub>K</sub> without a reference (the node file has ant:ideal-norm-multiplicative for this statement)."
+    }
+   ]
   },
-  "ant:greenberg-wiles-formula/poitou-tate-and-local-euler": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
+  "ant:gaussian-integers-euclidean/rounding-the-quotient": {
+   "run": "2026-12-06 B976 dio-fermat-two-squares",
+   "file": "check.jsonl",
    "verdict": "confirmed",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -3953,26 +4603,74 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "Finiteness of H<sup>1</sup>(G<sub>S</sub>, M)",
-     "at": "s16",
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
+  "ant:greenberg-wiles-formula/poitou-tate-and-local-euler": {
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "confirmed",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "Group H<sup>1</sup>(G<sub>S</sub>, M) is finite",
+     "at": "s15",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Theorem 2.17 (Tate's local duality theorem)",
-     "at": "s16",
+     "name": "Theorem 2.17 (Cup product pairs H<sup>i</sup>(G<sub>v</sub>, M) perfectly with H<sup>2−i</sup>(G<sub>v</sub>, M*))",
+     "at": "s15",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Poitou–Tate nine-term exact sequence",
-     "at": "s16",
+     "name": "Global groups, local groups and duals form exact sequence",
+     "at": "s15",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Global Euler characteristic formula",
-     "at": "s16",
+     "name": "Global Euler characteristic equals #M* divided by #H<sup>0</sup>(G<sub>∞</sub>, M*)",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
+  "ant:kronecker-roots-of-unity/standard": {
+   "run": "2026-12-06 B976 ant-dirichlet-unit-theorem",
+   "file": "check.jsonl",
+   "verdict": "confirmed",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s4",
      "verdict": "ok",
      "note": ""
     }
@@ -4357,11 +5055,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "ar:flat-deformations/raynaud-s-theorem-on-finite": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
-   "verdict": "corrections",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -4369,59 +5067,53 @@ const PROOF_CHECKS = {
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "I can decide the doubt: the existing proof 'Raynaud's theorem on finite flat group schemes' consists in describing flat (good) liftings by a full subcategory closed under subobjects, quotients and products and applying the existence of universal deformations for such subcategories; the text does exactly this (Theorem 2.36 applied to the category D of p. 78, whose closure property at ℓ rests on Lemma 2.22 (a), citing [Ray]). Same proof; the doubt need not stand.",
+   "sameProofNote": "The first agent was unsure; the text and the existing proof both bound the flat local cohomology at ℓ through the Fontaine–Laffaille description and extensions of filtered modules, so it is the same proof.",
    "entries": [
     {
-     "name": "Theorem 2.2 (Hermite–Minkowski)",
-     "at": "s26",
+     "name": "Theorem 2.2 (Galois group of maximal elementary abelian ℓ-extension is finite)",
+     "at": "s25",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Lemma 2.42 (generators of a pro-ℓ group)",
-     "at": "s26",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s26",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 2.22 (a) (good and ordinary modules are closed under subobjects, quotients and products)",
-     "at": "s26",
+     "name": "Lemma 2.42 (Lifts of generators of H̄ topologically generate pro-ℓ-group H)",
+     "at": "s25",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s26",
+     "at": "s25",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s26",
+     "at": "s25",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s26",
+     "at": "s25",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s26",
+     "at": "s25",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s21",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s22",
      "verdict": "ok",
      "note": ""
     },
@@ -4432,35 +5124,20 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Section 2.4 (extensions of M by M correspond to liftings to the dual numbers)",
+     "name": "",
      "at": "s24",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Section 2.4 (extensions of M by M correspond to liftings to the dual numbers)",
-     "at": "s25",
      "verdict": "ok",
      "note": ""
     }
    ],
-   "missing": [
-    {
-     "name": "ref s21: Theorem 2.36 (existence of the universal deformation of type D), applied silently",
-     "note": "The step from O-algebra homomorphisms R_D → k[ε] to liftings of ρ̄ of type D to k[ε] modulo conjugation is the universal property of R_D (Theorem 2.36), which the proof does not name (as in the silent entry of Lemma 2.38, s23)."
-    },
-    {
-     "name": "ref s21: Theorem 2.36 (existence of the universal deformation of type D), applied silently",
-     "note": "The proof of Lemma 2.40 repeats the argument of Lemma 2.39 'in a very similar manner' over O/λ^n; that argument applies the universal property of R_D (Theorem 2.36), which therefore belongs in the list of Lemma 2.40 as well."
-    }
-   ]
+   "missing": []
   },
   "ar:galois-representations-modular-forms/jacobians-of-modular-curves-k": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
    "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -4471,74 +5148,92 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "Lemma 1.48 (the rational ℓ-adic Tate module of A<sub>f</sub> is free of rank two over K<sub>f</sub> ⊗ Q<sub>ℓ</sub>)",
-     "at": "s37",
+     "name": "Lemma 1.48 (Tate module of abelian variety is free of rank two)",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Theorem 1.29 (Eichler–Shimura relation)",
-     "at": "s37",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Good reduction of J1(N) away from N",
-     "at": "s37",
+     "name": "Theorem 1.29 (Hecke operator T<sub>p</sub> equals F + ⟨p⟩F′)",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s37",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Theorem 2.3 (Chebotarev density theorem)",
-     "at": "s37",
+     "name": "Theorem 2.3 (Frobenius elements represent every conjugacy class)",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "[R3], section 2 (Ribet: irreducibility of the Galois representation of a newform)",
-     "at": "s37",
+     "name": "Representation ρ<sub>f</sub> of newform is absolutely irreducible",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "[Ca1], Thm. (A) (Carayol's local–global compatibility)",
-     "at": "s37",
+     "name": "Conductor of ρ<sub>f</sub> is prime-to-ℓ part of level",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Deligne–Rapoport: reduction of the modular curve at p ∥ N",
-     "at": "s37",
+     "name": "Reduction of J<sub>1</sub>(N) at p gives form of ρ<sub>f</sub>",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Results on ℓ-divisible groups and the reduction of abelian varieties",
-     "at": "s37",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s9",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 1.29 (Eichler–Shimura relation)",
-     "at": "s9",
+     "name": "Restriction at ℓ is ordinary iff coefficient is unit",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s9",
+     "at": "s8",
+     "verdict": "usedIn wrong",
+     "note": "The proof itself applies Lemma 1.38 ('Choosing bases for V and T∨', p. 42); the result is not needed to state Theorem 1.41, so usedIn is 'proof'."
+    },
+    {
+     "name": "Theorem 1.29 (Hecke operator T<sub>p</sub> equals F + ⟨p⟩F′)",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s6",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Weil pairings induce perfect pairing of Tate module",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Hecke operator T is adjoint under Weil pairing to wTw",
+     "at": "s5",
      "verdict": "ok",
      "note": ""
     },
@@ -4550,101 +5245,34 @@ const PROOF_CHECKS = {
     },
     {
      "name": "",
-     "at": "s5",
+     "at": "s7",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Perfect Weil pairing on the Tate module of the Jacobian",
-     "at": "s6",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Hecke operators are adjoint to their conjugates by the Atkin–Lehner involution",
-     "at": "s6",
+     "name": "",
+     "at": "s4",
      "verdict": "ok",
      "note": ""
     }
    ],
    "missing": [
     {
-     "name": "[ST] (for p ∤ N the ℓ-adic Tate module of J may be identified with that of its reduction mod p, J having good reduction at p)",
-     "note": "For a prime p not dividing N, J has good reduction at p, and T_ℓ(J) can be identified with the ℓ-adic Tate module of the reduction J/F_p (Serre–Tate); this gives the Frobenius endomorphism F on V_ℓ of which Theorem 1.41 speaks. usedIn 'statement'; leaf, inText false, cites [ST]."
+     "name": "Tate module of the reduction of J<sub>Γ</sub> ([ST])",
+     "note": "For a prime of good reduction, the ℓ-adic Tate module of J_Γ is identified with that of its reduction, compatibly with the action of Frobenius."
+    },
+    {
+     "name": "J<sub>1</sub>(N) has good reduction at primes not dividing N",
+     "note": "The Jacobian J_1(N) has good reduction at every prime p not dividing N."
     }
    ]
   },
-  "ar:mazur-multiplicity-one/dieudonne-modules-and-q-expansion": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
-   "verdict": "corrections",
-   "corrected": false,
-   "rechecked": true,
-   "statement": "ok",
-   "statementNote": null,
-   "idea": null,
-   "ideaNote": null,
-   "other": null,
-   "otherNote": null,
-   "sameProof": "agree",
-   "sameProofNote": null,
-   "entries": [
-    {
-     "name": "Theorem 2.31 (Fontaine–Laffaille: D is an O-additive equivalence on good modules that preserves cardinality)",
-     "at": "s84",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s84",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "[Maz1] prop. II.14.2 or [BLR] (every Jordan–Hölder constituent of J0(N)[ℓ][m] is ρ̄<sub>m</sub>)",
-     "at": "s84",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s84",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "[W3], thm. 2.1 (multiplicity one when ℓ exactly divides N)",
-     "at": "s84",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 4.27 (Oda: the Fontaine–Laffaille module of A[ℓ] and the cotangent space)",
-     "at": "s86",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "The cotangent space of a Jacobian is the space of differentials",
-     "at": "s86",
-     "verdict": "ok",
-     "note": ""
-    }
-   ],
-   "missing": [
-    {
-     "name": "Theorem 1.33 (S2(Γ, A) is the space of regular differentials on the modular curve when N is invertible in A), applied silently",
-     "note": "The passage from H^0(X, Ω^1_(X/F_ℓ)) to S2(Γ0(N), F_ℓ) in (4.5.1) for ℓ ∤ N is Theorem 1.33 (q-expansion principle) with A = F_ℓ; the text does not name it at this place. Leaf (stated on p. 39 with references, no proof), inText false, cites [DI] sec. 12.3, [DR], [Kat]."
-    }
-   ]
-  },
-  "ar:mod3-modularity/langlands-tunnell-and-a-weight": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
+  "ar:mazur-deformation-ring/faltings-well-placed-liftings": {
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
    "verdict": "confirmed",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -4655,14 +5283,86 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "Theorem 3.9 (Langlands–Tunnell)",
-     "at": "s39",
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
+  "ar:mazur-multiplicity-one/dieudonne-modules-and-q-expansion": {
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "confirmed",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "J<sub>0</sub>(N)[m] has dimension 2 for T<sub>ℓ</sub> not in m",
+     "at": "s83",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Remark 3.6 (the mod ℓ representation of a weight one newform comes from a weight two newform)",
-     "at": "s39",
+     "name": "Every Jordan-Hölder constituent of (J<sub>0</sub>(N)[ℓ]/m)* is isomorphic to ρ<sub>m</sub>",
+     "at": "s83",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s83",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s83",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 4.27 (Part of Fontaine-Laffaille module is isomorphic to cotangent space)",
+     "at": "s85",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
+  "ar:mod3-modularity/langlands-tunnell-and-a-weight": {
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "confirmed",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "Theorem 3.9 (Odd irreducible representation with solvable image is equivalent to ρ<sub>g</sub>)",
+     "at": "s38",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Remark 3.6 (Reduction of weight one representation is equivalent to some ρ̄<sub>f</sub>)",
+     "at": "s38",
      "verdict": "ok",
      "note": ""
     }
@@ -4670,11 +5370,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "ar:modularity-lifting/taylor-wiles-patching": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
    "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -4686,61 +5386,49 @@ const PROOF_CHECKS = {
    "entries": [
     {
      "name": "",
-     "at": "s57",
+     "at": "s56",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s57",
+     "at": "s56",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s57",
+     "at": "s51",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s52",
+     "at": "s51",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s52",
+     "at": "s51",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s52",
+     "at": "s51",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s52",
+     "at": "s51",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s52",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s52",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 2.3 (Chebotarev density theorem)",
-     "at": "s43",
+     "at": "s48",
      "verdict": "ok",
      "note": ""
     },
@@ -4751,68 +5439,44 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Lemma 5.29 (complete intersection property can be checked modulo λ)",
-     "at": "s117",
+     "name": "",
+     "at": "s54",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s117",
+     "at": "s54",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Nakayama's lemma",
-     "at": "s117",
+     "name": "Lemma 5.29 (Map is isomorphism of complete intersections iff its reduction is)",
+     "at": "s116",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s55",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s55",
+     "name": "Elements whose images generate M/mM generate M",
+     "at": "s116",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s48",
+     "at": "s88",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s48",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 2.17 (Tate's local duality theorem)",
-     "at": "s46",
+     "at": "s88",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s46",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 1.27 (coefficients of newforms)",
-     "at": "s46",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s46",
+     "at": "s88",
      "verdict": "ok",
      "note": ""
     },
@@ -4829,31 +5493,253 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Lemma 4.23 (the degeneracy map to L<sub>T</sub> is Hecke-linear)",
-     "at": "s47",
+     "name": "",
+     "at": "s53",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s47",
+     "at": "s53",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s81",
+     "at": "s53",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s81",
+     "at": "s97",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
+     "at": "s97",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s107",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.2.9) (Cotangent space of quotient is Φ<sub>U</sub> modulo linear terms)",
+     "at": "s107",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 2.20 (Quotient M<sup>(0)</sup> is free of rank one)",
+     "at": "s45",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 1.27 (Coefficient of newform is bounded, has square 1 or vanishes)",
+     "at": "s45",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 2.17 (Cup product pairs H<sup>i</sup>(G<sub>v</sub>, M) perfectly with H<sup>2−i</sup>(G<sub>v</sub>, M*))",
+     "at": "s45",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s45",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s45",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s46",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s46",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s46",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 4.23 (Composite map to L<sub>T</sub> is linear over Hecke algebra T′<sub>O</sub>)",
+     "at": "s46",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s92",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s92",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s106",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s106",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.3.1)",
+     "at": "s106",
+     "verdict": "rule unclear",
+     "note": "The file has no entry and no block for (5.3.1); its inventory row at s106 has becomes 'definition'. The text derives the display on p. 145 ('Since the f_i … also belong to ker β, we have') and uses it by its label on p. 148 ('By a direct calculation using equation (5.3.1)')."
+    },
+    {
+     "name": "",
+     "at": "s64",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s64",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 4.1 (T<sub>R</sub> is generated by T<sub>p</sub> for p not dividing D)",
+     "at": "s64",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s64",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s64",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s80",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s80",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 4.28 (Degeneracy maps give surjection H<sub>1</sub>(X<sub>1</sub>(N, p), Z) → H<sub>1</sub>(X<sub>1</sub>(N), Z)<sup>2</sup>)",
+     "at": "s82",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s82",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(5.2.7) (Fitting ideal commutes with base change along augmentation)",
+     "at": "s96",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s96",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s99",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s105",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s63",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 1.27 (Coefficient of newform is bounded, has square 1 or vanishes)",
+     "at": "s63",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 2.3 (Frobenius elements represent every conjugacy class)",
+     "at": "s42",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s42",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s41",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 2.7 (Conductor N(ρ̄) divides conductor N(ρ))",
+     "at": "s41",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Petersson product equals index times residue of D(g, h, s)",
+     "at": "s79",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Dirichlet series D(g, h, s) has Euler product expression",
      "at": "s79",
      "verdict": "ok",
      "note": ""
@@ -4861,6 +5747,66 @@ const PROOF_CHECKS = {
     {
      "name": "",
      "at": "s79",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s78",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s78",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s78",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "G<sub>Q</sub> acts trivially on cokernel of map between Tate modules",
+     "at": "s87",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s87",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s104",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s104",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s74",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s77",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s77",
      "verdict": "ok",
      "note": ""
     },
@@ -4871,289 +5817,63 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "",
-     "at": "s78",
+     "name": "System of parameters in Cohen-Macaulay local ring is regular sequence",
+     "at": "s101",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s78",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s78",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s66",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s66",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s66",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 4.1 (generators of the Hecke algebra)",
-     "at": "s66",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s65",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s65",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 1.27 (coefficients of newforms)",
-     "at": "s65",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s42",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 2.7 (the conductor of a reduction divides the conductor)",
-     "at": "s42",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Shimura's formula for the Petersson product",
-     "at": "s80",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Euler product of the Rankin series D(g, h, s)",
-     "at": "s80",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s80",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 4.28 (Ihara's lemma and Wiles' exact sequence for degeneracy maps)",
-     "at": "s83",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s83",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "[LO], prop. 6",
-     "at": "s88",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s88",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s54",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s54",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s54",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s50",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s89",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s89",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s89",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s98",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s98",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s93",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s93",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Structure theorem for finitely generated modules over a principal ideal domain",
-     "at": "s94",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(5.2.7) (Fitting ideals and base change)",
-     "at": "s97",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s97",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(5.2.9) (tangent space of a quotient of a power series ring)",
-     "at": "s108",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s108",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s107",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s107",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s100",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s106",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s106",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s122",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s105",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s105",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "[Mat], thm. 17.4 (iii) (in a Cohen–Macaulay ring a system of parameters is a regular sequence)",
-     "at": "s102",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s102",
+     "at": "s101",
      "verdict": "ok",
      "note": ""
     }
    ],
    "missing": [
     {
-     "name": "ref s6: Lemma 1.38 (the Tate module of the Jacobian is self-dual as a Hecke module), applied silently",
-     "note": "The isomorphism of T_(F_ℓ)-modules J0(N)[ℓ] ≅ Hom_(F_ℓ)(J0(N)[ℓ], F_ℓ) used to reduce Theorem 4.18 to Theorem 4.26 is the reduction mod ℓ of the Hecke-equivariant self-duality of T_ℓ(J) (Lemma 1.38, restated as (4.4.2)); the text does not name it."
+     "name": "Theorem 3.1 (s36), silent",
+     "note": "Part (a): the trace of ρ_f(Frob_p) is a_p(f) for p not dividing Nℓ."
+    },
+    {
+     "name": "Lemma 3.27 (s42), silent",
+     "note": "The surjection φ_Σ: R_Σ → T_Σ of part (a) and its compatibility with extension of scalars, part (c)."
+    },
+    {
+     "name": "Theorem 3.15 (s39)",
+     "note": "N_Σ is not empty for all Σ."
+    },
+    {
+     "name": "Lemma 3.27 (s42), silent",
+     "note": "The pushforward of the universal deformation to T_Σ has trace T_p at Frob_p."
+    },
+    {
+     "name": "Proposition 2.6 (s9), silent",
+     "note": "Semisimple representations with equal traces on a dense set of Frobenius elements are equivalent."
+    },
+    {
+     "name": "Remark 3.33 (homomorphisms T<sub>Σ</sub> → O correspond to newforms)",
+     "note": "An O-algebra homomorphism T_Σ → O is of the form T_p ↦ a_p(f) for a newform f in N_Σ."
+    },
+    {
+     "name": "Proposition 4.2",
+     "note": "The vertical maps of the diagram of the sets of maximal ideals and newforms are bijective and the horizontal maps are surjective."
+    },
+    {
+     "name": "Theorem 3.1 (s36), silent",
+     "note": "Parts (e), (g): Frob_p acts on the I_p-coinvariants of ρ_f by a_p(f)."
+    },
+    {
+     "name": "(4.4.2) (s76), silent",
+     "note": "The modules L_H and L_T are isomorphic as T_m-modules."
     }
    ]
   },
   "ar:numerical-criterion/complete-intersections-and-the": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
-   "verdict": "confirmed",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -5163,36 +5883,6 @@ const PROOF_CHECKS = {
    "sameProof": "agree",
    "sameProofNote": null,
    "entries": [
-    {
-     "name": "",
-     "at": "s115",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s115",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s115",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s115",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s114",
-     "verdict": "ok",
-     "note": ""
-    },
     {
      "name": "",
      "at": "s114",
@@ -5218,32 +5908,26 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "[Mat], thm. 17.4 (iii) (in a Cohen–Macaulay ring a system of parameters is a regular sequence)",
-     "at": "s103",
+     "name": "",
+     "at": "s113",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s110",
+     "at": "s113",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s110",
+     "at": "s113",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s110",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Nakayama's lemma",
-     "at": "s110",
+     "at": "s108",
      "verdict": "ok",
      "note": ""
     },
@@ -5266,13 +5950,42 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Nakayama's lemma",
-     "at": "s91",
+     "name": "",
+     "at": "s109",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Elements whose images generate M/mM generate M",
+     "at": "s109",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Elements whose images generate M/mM generate M",
+     "at": "s90",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "System of parameters in Cohen-Macaulay local ring is regular sequence",
+     "at": "s102",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s111",
      "verdict": "ok",
      "note": ""
     }
    ],
-   "missing": []
+   "missing": [
+    {
+     "name": "(5.2.1) (s89), silent",
+     "note": "A surjection of augmented rings gives #Φ_R ≥ #Φ_T."
+    }
+   ]
   },
   "ar:perron-formula/standard": {
    "run": "2026-11-24 B ar-prime-number-theorem",
@@ -5706,11 +6419,11 @@ const PROOF_CHECKS = {
    ]
   },
   "ar:semistable-modularity-irreducible-3/residual-modularity-and-lifting": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
-   "verdict": "confirmed",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -5722,31 +6435,36 @@ const PROOF_CHECKS = {
    "entries": [
     {
      "name": "",
-     "at": "s58",
+     "at": "s57",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s58",
+     "at": "s57",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Proposition 3.20 (an elliptic curve is modular if one of its ℓ-adic representations is)",
-     "at": "s58",
+     "name": "Proposition 3.20 (Elliptic curve E is modular if some ρ<sub>E,ℓ</sub> is modular)",
+     "at": "s57",
      "verdict": "ok",
      "note": ""
     }
    ],
-   "missing": []
+   "missing": [
+    {
+     "name": "Proposition 2.12 (s11), silent",
+     "note": "For a semistable elliptic curve E the representation ρ_E,3 has the local properties (b) and (c) of Corollary 3.46."
+    }
+   ]
   },
   "ar:semistable-modularity/3-adic-lifting-and-the-3-5": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
    "verdict": "confirmed",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -5758,12 +6476,42 @@ const PROOF_CHECKS = {
    "entries": [
     {
      "name": "",
+     "at": "s58",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "X<sub>0</sub>(15) has only 4 non-cuspidal rational points",
+     "at": "s58",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s58",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s58",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Proposition 3.20 (Elliptic curve E is modular if some ρ<sub>E,ℓ</sub> is modular)",
+     "at": "s58",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Modular curve X(5) has genus 0",
      "at": "s59",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
+     "name": "Curve of genus greater than 1 has finitely many points",
      "at": "s59",
      "verdict": "ok",
      "note": ""
@@ -5772,11 +6520,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "ar:serre-level-weight-two/diamond-s-refinement": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
-   "verdict": "confirmed",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -5787,32 +6535,37 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "[Di1] thm. 1.1, thm. 5.1 and lemma 2.1 (Diamond's refinement of level lowering)",
-     "at": "s40",
+     "name": "Newform exists with ρ̄ equivalent to ρ̄<sub>f</sub> and bounded level",
+     "at": "s39",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Lemma 2.7 (the conductor of a reduction divides the conductor)",
-     "at": "s40",
+     "name": "Lemma 2.7 (Conductor N(ρ̄) divides conductor N(ρ))",
+     "at": "s39",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "[Gro] sec. 8 and [Edi] sec. 2.4 (the power of ℓ in the level)",
-     "at": "s40",
+     "name": "Level of f is divisible by ℓ<sup>δ(ρ̄)</sup>",
+     "at": "s39",
      "verdict": "ok",
      "note": ""
     }
    ],
-   "missing": []
+   "missing": [
+    {
+     "name": "Theorem 3.1 (s36), silent",
+     "note": "Part (d): the conductor of ρ_f is the prime-to-ℓ part of N_f."
+    }
+   ]
   },
   "ar:taylor-wiles-minimal/patching-with-taylor-wiles": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
    "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -5824,151 +6577,133 @@ const PROOF_CHECKS = {
    "entries": [
     {
      "name": "",
-     "at": "s53",
+     "at": "s52",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s53",
+     "at": "s52",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s53",
+     "at": "s52",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s53",
+     "at": "s52",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s53",
+     "at": "s52",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s53",
+     "at": "s52",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s35",
+     "name": "Theorem 2.3 (Frobenius elements represent every conjugacy class)",
+     "at": "s34",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Theorem 2.3 (Chebotarev density theorem)",
-     "at": "s35",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Inflation-restriction exact sequence",
-     "at": "s35",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s35",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 2.47 (finite subgroups of PGL2)",
-     "at": "s35",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s35",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s32",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s29",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s29",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 2.17 (Tate's local duality theorem)",
-     "at": "s29",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s29",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Proposition 2.28 (order of the flat Selmer condition for good representations)",
-     "at": "s18",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 2.29 (order of the semistable Selmer condition for ordinary representations)",
-     "at": "s18",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 2.22 (d) (being good or ordinary depends only on the restriction to inertia)",
-     "at": "s18",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 2.25 (b) (a good lift of an ordinary residual representation is good and ordinary)",
-     "at": "s18",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "[CPS], table 4.5 (cohomology of SL2 over finite fields)",
+     "name": "Inflation-restriction sequence of H<sup>1</sup> groups is exact",
      "at": "s34",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s41",
+     "at": "s34",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "No newforms of weight 2 and level 1",
-     "at": "s41",
+     "name": "Theorem 2.47 (Subgroup is triangular, PSL<sub>2</sub>, PGL<sub>2</sub>, A<sub>4</sub>, S<sub>4</sub>, A<sub>5</sub> or dihedral)",
+     "at": "s34",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Q(√−3) has no non-trivial everywhere unramified extension",
-     "at": "s41",
+     "name": "",
+     "at": "s34",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s34",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s40",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "No cusp forms of weight 2 and level 1",
+     "at": "s40",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s43",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s43",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s43",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s44",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s44",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s50",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 5.29 (Map is isomorphism of complete intersections iff its reduction is)",
+     "at": "s50",
      "verdict": "ok",
      "note": ""
     },
@@ -5979,278 +6714,310 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Hensel's lemma",
-     "at": "s30",
+     "name": "Coprime factorization over residue field lifts to complete local ring",
+     "at": "s29",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Nakayama's lemma",
-     "at": "s30",
+     "name": "Elements whose images generate M/mM generate M",
+     "at": "s29",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s44",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s44",
+     "name": "Theorem 2.47 (Subgroup is triangular, PSL<sub>2</sub>, PGL<sub>2</sub>, A<sub>4</sub>, S<sub>4</sub>, A<sub>5</sub> or dihedral)",
+     "at": "s67",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s44",
+     "at": "s66",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Theorem 2.47 (finite subgroups of PGL2)",
+     "name": "",
+     "at": "s66",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 4.1 (T<sub>R</sub> is generated by T<sub>p</sub> for p not dividing D)",
+     "at": "s66",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s71",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Elements whose images generate M/mM generate M",
+     "at": "s71",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s71",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s71",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s71",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s71",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s71",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s117",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s117",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 2.17 (Cup product pairs H<sup>i</sup>(G<sub>v</sub>, M) perfectly with H<sup>2−i</sup>(G<sub>v</sub>, M*))",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Proposition 3.2 (Square of trace of ρ̄<sub>f</sub>(Frob<sub>p</sub>) equals (p + 1)<sup>2</sup>)",
+     "at": "s65",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s65",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s65",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s65",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 1.22 (S<sub>2</sub>(Γ, K) is direct sum of spaces from newforms)",
+     "at": "s62",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s73",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Dimension of M<sub>2</sub>(Γ) is g + s − 1",
+     "at": "s72",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Genus of unramified covering satisfies g−1 = d(g′−1)",
+     "at": "s72",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s72",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s72",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "H<sup>1</sup> of sheaf of differentials with poles at cusps vanishes",
      "at": "s69",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s68",
+     "at": "s69",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s68",
+     "name": "Modular form f is determined by its q-expansion",
+     "at": "s69",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Lemma 4.1 (generators of the Hecke algebra)",
-     "at": "s68",
+     "name": "H<sup>1</sup> of sheaf of differentials with poles at cusps vanishes",
+     "at": "s70",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Proposition 3.2 (Carayol, Livné: trace condition at a prime dividing the level)",
-     "at": "s67",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s67",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s67",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s67",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 2.3 (Chebotarev density theorem)",
-     "at": "s10",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Characters determine semisimple representations in characteristic zero",
-     "at": "s10",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Brauer–Nesbitt theorem",
-     "at": "s10",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Theorem 1.22 (decomposition of the cusp forms by newforms)",
-     "at": "s64",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s64",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s73",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Nakayama's lemma",
-     "at": "s73",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s73",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s73",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s73",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s73",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s73",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s75",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Serre duality",
-     "at": "s71",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s71",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Dimension of the space of weight 2 modular forms (dim M2(Γ) = g + s − 1)",
-     "at": "s74",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Riemann–Hurwitz formula",
-     "at": "s74",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s74",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s74",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Serre duality",
-     "at": "s72",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s72",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "[W3], lemma 2.2",
-     "at": "s72",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
+     "name": "Torsion Ω<sub>k</sub>[m] of regular differentials is one-dimensional",
      "at": "s70",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s45",
+     "at": "s68",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s45",
+     "name": "Elements whose images generate M/mM generate M",
+     "at": "s119",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s51",
+     "name": "Proper quotient of power series ring has smaller Krull dimension",
+     "at": "s119",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Lemma 5.29 (complete intersection property can be checked modulo λ)",
-     "at": "s51",
+     "name": "Proposition 2.28 (H<sup>1</sup><sub>f</sub>(G<sub>ℓ</sub>, ad ρ) has order #H<sup>0</sup>(G<sub>ℓ</sub>, ad<sup>0</sup> ρ) times #(O/λ<sup>n</sup>)<sup>2</sup>)",
+     "at": "s17",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s118",
+     "name": "Lemma 2.29 (H<sup>1</sup><sub>ss</sub>(G<sub>ℓ</sub>, ad<sup>0</sup> ρ) has bounded order, with equality if good)",
+     "at": "s17",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s118",
+     "name": "Lemma 2.22 (Unramified classes lie in H<sup>1</sup><sub>f</sub>(G<sub>ℓ</sub>, ad ρ))",
+     "at": "s17",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Nakayama's lemma",
-     "at": "s120",
+     "name": "Lemma 2.25 (Image of H<sup>1</sup><sub>f</sub>(G<sub>ℓ</sub>, ad ρ) consists of unramified classes)",
+     "at": "s17",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Krull's principal ideal theorem",
-     "at": "s120",
+     "name": "Theorem 2.3 (Frobenius elements represent every conjugacy class)",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Semi-simple representation in characteristic zero is determined by its trace",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Semi-simple representation is determined by traces of its exterior powers",
+     "at": "s9",
      "verdict": "ok",
      "note": ""
     }
    ],
    "missing": [
     {
-     "name": "Theorem 2.3 (Chebotarev density theorem), applied silently",
-     "note": "From the element given by Lemma 4.11 the proof passes to a prime p ≡ 1 mod ℓ, p ∤ 6N∏q, with tr(ρ̄(Frob_p))^2 ≠ (p + 1)^2; choosing a prime with prescribed Frobenius is the Chebotarev density theorem, which the text names at the other such places (Theorem 2.49, Lemma 3.27, Proposition 2.6) but not here. Leaf, inText false."
+     "name": "Q(√−3) has no non-trivial everywhere unramified extension, silent",
+     "note": "The field Q(√−3) has class number one, so an everywhere unramified abelian extension of it is trivial."
     },
     {
-     "name": "ref s43: Lemma 3.27 (the Galois representation into T<sub>Σ</sub> and the surjection R<sub>Σ</sub> → T<sub>Σ</sub>), applied silently",
-     "note": "The J_n-structure built in the minimal case consists of the surjections φ_(Q_n): R_(Q_n) → T_(Q_n) and φ_∅: R_∅ → T_∅ of the diagram on p. 100; their existence and compatibility are Lemma 3.27 (a), (b) for Σ = Q_n and Σ = ∅, which the proof does not name."
+     "name": "Lemma 3.27 (s42), silent",
+     "note": "The surjections R_Q → T_Q and R_∅ → T_∅ of the diagram."
+    },
+    {
+     "name": "Lemma 1.34 (s2), silent",
+     "note": "dim_K T_K equals the dimension of the space of cusp forms S_2(Γ, C)."
+    },
+    {
+     "name": "Lemma 3.27 (s42), silent",
+     "note": "The map φ_Q and the pushforward of the universal deformation to T_Q."
+    },
+    {
+     "name": "Lemma 2.44 (s29), silent",
+     "note": "The character ξ_q of the universal deformation at a prime q of Q."
+    },
+    {
+     "name": "Theorem 3.1 (s36), silent",
+     "note": "Frob_p acts on the I_p-coinvariants of ρ_g by a_p(g)."
+    },
+    {
+     "name": "Theorem 3.1 (s36), silent",
+     "note": "Parts (d), (f): the conductor and the behaviour at ℓ of the representations ρ_f."
+    },
+    {
+     "name": "Lemma 1.34 (s2)",
+     "note": "H_1(X, K) is free of rank two over T_K."
+    },
+    {
+     "name": "Chebotarev density theorem, silent",
+     "note": "Every conjugacy class of a finite Galois group is the Frobenius class of infinitely many primes."
+    },
+    {
+     "name": "Lemma 3.24 (s40), silent",
+     "note": "Lemma 3.24 for the case ℓ = 3 in the choice of the auxiliary prime."
     }
    ]
   },
@@ -6447,11 +7214,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "ca:koszul-complex-exact/induction-on-length": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
-   "verdict": "confirmed",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -6462,8 +7229,8 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "[Mat], th. 16.4 (long exact sequence of Koszul homology)",
-     "at": "s104",
+     "name": "Homology of Koszul complex fits into long exact sequence",
+     "at": "s103",
      "verdict": "ok",
      "note": ""
     }
@@ -6584,12 +7351,12 @@ const PROOF_CHECKS = {
    ],
    "missing": []
   },
-  "co:inclusion-exclusion/counting-each-element": {
-   "run": "2026-11-23 B co-inclusion-exclusion",
-   "file": "check-2.jsonl",
-   "verdict": "rule unclear",
+  "co:entropic-polynomial-freiman-ruzsa/tau-minimizer-gowers": {
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
+   "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -6597,10 +7364,10 @@ const PROOF_CHECKS = {
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "The corollary is derived from Theorem 2.1.2, whose proof counts the contribution of each element and shows that an element outside the intersection of the complements is counted by a vanishing alternating sum of binomial coefficients; this is the approach of \"Counting the contribution of each element\" in the proof file.",
+   "sameProofNote": null,
    "entries": [
     {
-     "name": "De Morgan's law",
+     "name": "Continuous function on compact space attains minimum",
      "at": "s2",
      "verdict": "ok",
      "note": ""
@@ -6612,17 +7379,486 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Equation 1.3.1 (the alternating sum of binomial coefficients is zero)",
-     "at": "s1",
+     "name": "",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s34",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s36",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s36",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s35",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s54",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s54",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s54",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s54",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s54",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s54",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s58",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s59",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s60",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s57",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s44",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(A.15) (Conditional distance is entropy expression in independent copies)",
+     "at": "s19",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s19",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s31",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s21",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s22",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s32",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s32",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Tao, Sumset and inverse sumset theory for Shannon entropy, Theorem 1.11(i) (Zero d[X;−X] gives subgroup H with zero d[X;U<sub>H</sub>])",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(A.3) (Chain rule H[X,Y] = H[X|Y] + H[Y])",
+     "at": "s55",
      "verdict": "rule unclear",
-     "note": "Quote verbatim at p. 47 (page image); application, name, statement and inText are right: equation (1.3.1) stands on p. 18 in Section 1.3 (substitution x = -1 into the binomial theorem, n >= 1), outside the range. Open is only the field case: the proof announces two claims (\"We need to show that each element of [the intersection of the complements] is counted once by the right hand side, and every other element of S is counted zero times. The first of these is easy\"), which at the same time split S by where x lies."
+     "note": "The file has no entry for the chain rule (A.3); its inventory row s40 is \"not applied\". The proofs of the range apply it only by its content, never by its label: the display before (A.17) (\"H[X1, X2, Y] = H[X1, X2|Y] + H[Y]\"), the passage from (A.6) to (A.7) (s44), the two facts \"H[Z1 − Z2|π(Z1 − Z2)] = H[Z1 − Z2] − H[π(Z1 − Z2)]\" in the proof of Proposition 4.1 (s14) and the last display of the proof of Lemma A.2 (s54). The text states (A.3) with a label of its own as \"the fundamental chain rule\" without derivation; the node file has it:entropy-chain-rule."
+    }
+   ],
+   "missing": [
+    {
+     "name": "ref s41: (A.4) (Joint entropy equals sum of entropies exactly for independent variables)",
+     "note": "For independent variables the joint entropy is the sum of the entropies; the proof uses it for the pairs (Y1, Y3), (Y2, Y4) and (Y1 − Y2, Y3 − Y4) to split d[Z1; Z2] into d[Y1; Y2] + d[Y3; Y4]."
+    },
+    {
+     "name": "ref s41: (A.4) (Joint entropy equals sum of entropies exactly for independent variables)",
+     "note": "For the independent variables Y, Z the joint entropy H[Y, Z] equals H[Y] + H[Z]; the last equality of the display for I[Y : Y − Z] uses it."
+    },
+    {
+     "name": "ref s41: (A.4) (Joint entropy equals sum of entropies exactly for independent variables)",
+     "note": "For the independent copies (X1|Y = y), (X2|Y = y) of (X|Y = y) the joint entropy is the sum 2H[X|Y = y] of the entropies."
+    }
+   ]
+  },
+  "co:entropic-ruzsa-triangle-inequality/submodularity-given-the-difference": {
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
+   "verdict": "confirmed",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s50",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s51",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s51",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
+  "co:inclusion-exclusion/counting-each-element": {
+   "run": "2026-12-06 B976 co-inclusion-exclusion",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "De Morgan's law for n sets (Complement of union is intersection of complements)",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Equation 1.3.1 (Alternating sum of binomial coefficients is zero)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
     }
    ],
    "missing": []
   },
   "co:polynomial-freiman-ruzsa/entropic-ruzsa-distance-gowers": {
-   "run": "2026-11-23 B co-polynomial-freiman-ruzsa",
-   "file": "check-2.jsonl",
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
    "verdict": "corrections",
    "corrected": false,
    "rechecked": false,
@@ -6637,103 +7873,25 @@ const PROOF_CHECKS = {
    "entries": [
     {
      "name": "",
-     "at": "s2",
+     "at": "s1",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s64",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Tao and Vu, Additive combinatorics, Lemma 2.14 (At most |A+B|/|B| translates of B−B cover whole set)",
+     "at": "s1",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s64",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Extreme value theorem",
-     "at": "s3",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s3",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s4",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s40",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s37",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s39",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s38",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s57",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s57",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s60",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s47",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s46",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(A.3) (chain rule for entropy)",
-     "at": "s47",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s57",
+     "at": "s1",
      "verdict": "ok",
      "note": ""
     },
@@ -6744,20 +7902,8 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "(A.3) (chain rule for entropy)",
-     "at": "s58",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
      "name": "",
-     "at": "s58",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s57",
+     "at": "s61",
      "verdict": "ok",
      "note": ""
     },
@@ -6769,459 +7915,33 @@ const PROOF_CHECKS = {
     },
     {
      "name": "",
-     "at": "s57",
+     "at": "s62",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s63",
+     "at": "s49",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s57",
+     "at": "s48",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "(A.3) (chain rule for entropy)",
-     "at": "s57",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s39",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(A.15) (conditional Ruzsa distance through independent copies)",
-     "at": "s21",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s21",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s40",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s4",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s34",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s13",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s16",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(A.15) (conditional Ruzsa distance through independent copies)",
-     "at": "s15",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s15",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(A.3) (chain rule for entropy)",
-     "at": "s15",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s16",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Remark 4.3 (in characteristic 2 the minus signs may be replaced by plus signs)",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s23",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s66",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(A.9) (conditional mutual information in terms of joint entropies)",
-     "at": "s56",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s56",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s56",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s23",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s67",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s67",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s28",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s29",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s13",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s32",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s26",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s19",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s26",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s18",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Remark 4.3 (in characteristic 2 the minus signs may be replaced by plus signs)",
-     "at": "s18",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s26",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s24",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s26",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s25",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s32",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s31",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s31",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s31",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s4",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s35",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s33",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s33",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s35",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s4",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s12",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s12",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s12",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s20",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s20",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s20",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s3",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s5",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s53",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s54",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s54",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "[36, Theorem 1.11(i)] (zero distance to the negative forces uniformity on a coset)",
-     "at": "s5",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s3",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s2",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "[37, Lemma 2.14] (Ruzsa covering lemma)",
-     "at": "s2",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s2",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s65",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s52",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s51",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s50",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
      "name": "",
-     "at": "s65",
+     "at": "s47",
      "verdict": "ok",
      "note": ""
     }
    ],
    "missing": [
     {
-     "name": "(A.4) (subadditivity of entropy for two variables, with equality exactly for independence), ref s44",
-     "note": "I[X : Y] = H[X] + H[Y] − H[X, Y] vanishes for independent X, Y; used silently to pass from (A.10) to (A.11), whose hypothesis is exactly the independence of X and Y."
+     "name": "ref s41: (A.4) (Joint entropy equals sum of entropies exactly for independent variables)",
+     "note": "The mutual information I[X : Y] vanishes for independent X, Y, that is H[X, Y] = H[X] + H[Y]; with it (A.10) becomes (A.11)."
     }
    ]
   },
@@ -7315,6 +8035,96 @@ const PROOF_CHECKS = {
    ],
    "missing": []
   },
+  "cv:de-giorgi-nash/holder-continuity-of-weak": {
+   "run": "2026-12-06 B976 de-de-giorgi-nash-moser",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "Minimizer satisfies weak Euler–Lagrange equation",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Increment of DL equals integral of D<sup>2</sup>L along segment",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(S8) (Incremental quotient is bounded in L<sup>2</sup> by gradient)",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(H7) (Incremental quotients bounded in Hölder norm give one more derivative)",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Minimizer satisfies weak Euler–Lagrange equation",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Increment of DL equals integral of D<sup>2</sup>L along segment",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Proposition 2.32 (C<sup>β</sup> norm is bounded by supremum norm for continuous coefficients)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(H7), (1.7) (Incremental quotients bounded in Hölder norm give one more derivative)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 2.28 (C<sup>1,β</sup> norm is bounded by supremum norm for C<sup>β</sup> coefficients)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Corollary 2.29 (Higher order interior Schauder estimates hold in divergence form)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
   "cv:euler-lagrange-equation-theorem/integration-by-parts-lagrange": {
    "run": "2026-12-01 B cv-euler-lagrange-equation-theorem",
    "file": "check-2.jsonl",
@@ -7399,6 +8209,162 @@ const PROOF_CHECKS = {
    ],
    "missing": []
   },
+  "de:de-giorgi-nash-moser/de-giorgi-s-iteration-on-level": {
+   "run": "2026-12-06 B976 de-de-giorgi-nash-moser",
+   "file": "check.jsonl",
+   "verdict": "corrections",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s13",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s13",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s13",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s13",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 1.6 (Mean deviation from average is bounded by integral of gradient)",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Integral is at most L<sup>2</sup> norm times root of measure",
+     "at": "s14",
+     "verdict": "quote wrong",
+     "note": "The words stand at loc on the printed page, but the script does not find them in the extracted text (message of the check report; the letter ö or the apostrophe of “Hölder’s” is extracted differently). Choose a quote at the same place without this word, for example “we reach” together with the preceding words of the same sentence that the extraction keeps, or “with p = 1) and the fact that”."
+    },
+    {
+     "name": "Integral of product is at most product of L<sup>2</sup> norms",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Composition F∘v is in W<sup>1,2</sup> as well",
+     "at": "s6",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 1.4 (L<sup>p</sup> norm is bounded by L<sup>2</sup> norm of gradient)",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Integral is at most L<sup>p/2</sup> norm times power of measure",
+     "at": "s8",
+     "verdict": "quote wrong",
+     "note": "The words stand at loc on the printed page, but the script does not find them in the extracted text (message of the check report; the letter ö or the apostrophe of “Hölder’s” is extracted differently). Choose a quote at the same place without this word, for example words from the sentence after the display, “Here, we are using that”, if they are unique."
+    },
+    {
+     "name": "Superlevel set has measure at most integral divided by level",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
   "de:poisson-integral-formula/green-s-function-by-reflection": {
    "run": "2026-11-24 B kt-bott-periodicity",
    "file": "check-3.jsonl",
@@ -7465,11 +8431,11 @@ const PROOF_CHECKS = {
    ]
   },
   "dio:fermat-last-theorem/frey-curve-level-lowering": {
-   "run": "2026-11-25 B dio-fermat-last-theorem",
-   "file": "check-3.jsonl",
-   "verdict": "confirmed",
+   "run": "2026-12-05 B952 dio-fermat-last-theorem",
+   "file": "check.jsonl",
+   "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -7480,19 +8446,13 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "",
+     "name": "Fermat equation has no solutions for exponent 4",
      "at": "s1",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Fermat's Last Theorem for exponent 3",
-     "at": "s1",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
+     "name": "Fermat equation has no solutions for exponent 3",
      "at": "s1",
      "verdict": "ok",
      "note": ""
@@ -7510,50 +8470,44 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Weight 2 cusp forms are holomorphic differentials on the modular curve",
+     "name": "",
      "at": "s1",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "The modular curve X0(2) has genus 0",
+     "name": "No modular forms of weight two and level two",
      "at": "s1",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Fermat's theorem for exponent 4 (x<sup>4</sup> + y<sup>4</sup> = z<sup>2</sup> has no non-trivial solution)",
-     "at": "s2",
+     "name": "Theorem 2.9 (Representation ρ̄<sub>E,ℓ</sub> on ℓ-torsion points is irreducible)",
+     "at": "s13",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Theorem 2.9 (c) (Mazur: irreducibility for semistable curves)",
-     "at": "s14",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Proposition 2.11 (a) (good reduction: unramified, trace p + 1 − #E(F<sub>p</sub>))",
-     "at": "s14",
+     "name": "Proposition 2.11 (Representation ρ<sub>E,ℓ</sub> is unramified at p for good reduction)",
+     "at": "s13",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s14",
+     "at": "s13",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Proposition 1.5 (Tate's uniformization)",
-     "at": "s12",
+     "name": "Proposition 1.5 (E(Q̄<sub>p</sub>) is isomorphic to twist of Q̄<sub>p</sub><sup>×</sup>/q<sup>Z</sup>)",
+     "at": "s11",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "[Edi], prop. 8.2 (finite flat group schemes and the Tate curve)",
-     "at": "s12",
+     "name": "E[p] is finite flat iff p divides valuation of discriminant",
+     "at": "s11",
      "verdict": "ok",
      "note": ""
     }
@@ -7561,11 +8515,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "dio:fermat-two-squares/gaussian-integers": {
-   "run": "2026-11-23 B dio-fermat-two-squares",
-   "file": "check-3.jsonl",
+   "run": "2026-12-06 B976 dio-fermat-two-squares",
+   "file": "check.jsonl",
    "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -7577,27 +8531,147 @@ const PROOF_CHECKS = {
    "entries": [
     {
      "name": "",
-     "at": "s6",
+     "at": "s31",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s6",
+     "at": "s31",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s6",
+     "at": "s31",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s6",
+     "at": "s31",
      "verdict": "rule unclear",
-     "note": "Theorem 9.6 proves only existence; the uniqueness clause of the target is Theorem 8.1 (p. 24), to which the proof of Theorem 9.6 does not refer. Fit \"same\" of s6 depends on this entry."
+     "note": "The proof of Theorem 9.6 (p. 32) does not apply Theorem 8.1 anywhere; the entry exists only to connect the uniqueness half of the node to the graph. No rule says where a second result that states another part of the node of a line is attached when no proof of the range applies it."
+    },
+    {
+     "name": "",
+     "at": "s35",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s35",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s35",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s19",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s21",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s24",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s24",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s22",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
     },
     {
      "name": "",
@@ -7613,19 +8687,19 @@ const PROOF_CHECKS = {
     },
     {
      "name": "",
-     "at": "s11",
+     "at": "s9",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Lemma 6.5 (a Gaussian prime that divides a product divides one of the factors)",
-     "at": "s11",
-     "verdict": "name wrong",
-     "note": "The entry itself gives the usual name \"Euclid's lemma in the Gaussian integers\" (usualName; the brief uses the same name). By the rule of names the short name is then this usual name. Proposal: \"Lemma 6.5 (Euclid's lemma in the Gaussian integers)\"."
+     "name": "",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
     },
     {
-     "name": "Theorem 6.3 (a Gaussian integer of prime norm is prime)",
-     "at": "s3",
+     "name": "",
+     "at": "s5",
      "verdict": "ok",
      "note": ""
     },
@@ -7636,7 +8710,16 @@ const PROOF_CHECKS = {
      "note": ""
     }
    ],
-   "missing": []
+   "missing": [
+    {
+     "name": "ref s20: Theorem 6.3 (Gaussian integer of prime norm is prime in ℤ[i])",
+     "note": "If the norm of a Gaussian integer is prime in ℤ, then the Gaussian integer is prime in ℤ[i]; the proof of Theorem 6.6 uses it silently for the base case of the induction: a Gaussian integer of norm 2 is prime (the proof of Theorem 6.4 cites Theorem 6.3 for the same fact)."
+    },
+    {
+     "name": "ref s1: Theorem 1.2 (Norm is multiplicative on ℤ[i])",
+     "note": "N(αβ) = N(α)N(β) for Gaussian integers; the proof of Theorem 6.6 uses it silently after the display (6.1) to get N(β) = N(α)/N(π′1) < N(α), which makes the inductive hypothesis applicable to β."
+    }
+   ]
   },
   "dio:gelfond-schneider/auxiliary-function-and-siegel": {
    "run": "2026-11-24 B dio-gelfond-schneider",
@@ -8310,6 +9393,48 @@ const PROOF_CHECKS = {
    ],
    "missing": []
   },
+  "ds:kac-lemma/tower-over-the-return-time": {
+   "run": "2026-12-05 B952 pr-markov-chain-convergence-theorem",
+   "file": "check.jsonl",
+   "verdict": "corrections",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "disagree",
+   "sameProofNote": "The existing proof \"Tower over the return time\" comes into question, and I arrive at it (at most with sameAsUnsure: true). Its three steps stand in the text in the language of Markov chains: (1) the return is certain (existing proof: Poincaré recurrence; text: the step that both chains are recurrent); (2) the sets of points of A with return time above k, pushed forward k steps, are disjoint and fill the space (text: (21.9) says that the mass which the chain started in S carries to y at time t without a return to S equals the mass of the paths of the reversed chain from y that enter S first at time t; summed over x, y and t these masses give the probability that the reversed chain from π reaches S, which is 1); (3) the sum of these measures is the integral of the return time (text: the sum over x in S of π(x) times the sum over t of the probabilities that the return time is at least t simplifies to (21.10)). The reversal of the paths is the way in which the text writes the push-forward of the tower, not another approach. sameAs null with the difference named in sameWhy is therefore not right; the difference (reversed chain and recurrence of the irreducible chain instead of the shift and ergodicity) belongs in sameWhy.",
+   "entries": [
+    {
+     "name": "",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
   "ds:kam-theorem/newton-iteration-with-small": {
    "run": "2026-12-01 B ds-kam-theorem",
    "file": "check-2.jsonl",
@@ -8688,11 +9813,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "ent:first-supplementary-law/euler-s-criterion-for-a-1": {
-   "run": "2026-11-23 B dio-fermat-two-squares",
-   "file": "check-3.jsonl",
-   "verdict": "corrections",
+   "run": "2026-12-06 B976 dio-fermat-two-squares",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -8700,25 +9825,25 @@ const PROOF_CHECKS = {
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "Shared doubt: the text counts roots of the factors of T^(p−1) − 1 with Fermat's little theorem, the core of the usual proof of Euler's criterion, without citing the criterion; \"Wilson's theorem and orders\" does not come into question.",
+   "sameProofNote": "I share the doubt. The text counts the roots of the two factors of T^(p−1) − 1 with Fermat's little theorem and the bound on the number of roots, finds c with c^((p−1)/2) ≡ −1 and squares c^k for p = 4k + 1 (p. 32). This is the root count behind Euler's criterion, not its evaluation at −1 as in 'In: Gaussian integers', and it is clearly not 'Wilson's theorem and orders'; the closest existing proof is 'In: Gaussian integers'.",
    "entries": [
     {
-     "name": "A polynomial of degree d has at most d roots modulo p",
-     "at": "s8",
-     "verdict": "name wrong",
-     "note": "The result has a usual name, which the entry itself gives in usualName and which is the node ent:lagrange-polynomial-congruence. By the rule of names the short name is this usual name. Proposal: \"Lagrange's theorem on polynomial congruences\"."
-    },
-    {
-     "name": "Fermat's little theorem",
-     "at": "s8",
+     "name": "Degree d polynomial has at most d roots modulo p",
+     "at": "s33",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "(9.1) (T<sup>p−1</sup> − 1 factors as (T<sup>(p−1)/2</sup> − 1)(T<sup>(p−1)/2</sup> + 1) modulo p)",
-     "at": "s8",
-     "verdict": "rule unclear",
-     "note": "(9.1) is a labelled display of an algebraic identity, introduced with \"Consider the polynomial factorization\" and not proved."
+     "name": "Fermat’s little theorem (Every non-zero c modulo p satisfies c<sup>p−1</sup> ≡ 1)",
+     "at": "s33",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s33",
+     "verdict": "ok",
+     "note": ""
     }
    ],
    "missing": []
@@ -8952,11 +10077,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "fa:spectral-theorem-self-adjoint/continuous-functional-calculus": {
-   "run": "2026-11-23 B fa-spectral-theorem-self-adjoint",
-   "file": "check-3.jsonl",
+   "run": "2026-12-06 B976 fa-spectral-theorem-self-adjoint",
+   "file": "check.jsonl",
    "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -8968,79 +10093,127 @@ const PROOF_CHECKS = {
    "entries": [
     {
      "name": "",
-     "at": "s35",
+     "at": "s26",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s35",
+     "at": "s26",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s35",
+     "at": "s26",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s22",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Bounded operator is uniquely determined by values ⟨T(v), v⟩",
+     "at": "s26",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s22",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s22",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s22",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 1.13 (continuous functions with compact support are dense in L² of a Radon measure)",
-     "at": "s22",
-     "verdict": "inText wrong",
-     "note": "The text states Lemma 1.13 on p. 11 (file p. 15) as \"a standard fact of measure theory\" without proof. By the rule for inText, cites should be \"stated without proof\" instead of null; inText false is right."
-    },
-    {
-     "name": "",
-     "at": "s21",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Zorn's lemma",
-     "at": "s21",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Corollary 1.11 (polynomials are dense in the continuous functions on a compact set of reals)",
      "at": "s18",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Theorem 1.15 (Riesz–Markov theorem)",
-     "at": "s15",
+     "name": "",
+     "at": "s18",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s15",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Upper bound for every totally ordered subset gives maximal element",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Closed subspace not all of H has non-zero orthogonal vector",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Continuous functions dense in L<sup>2</sup>(σ(T), μ) for Radon measure μ",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Corollary 1.11 (Continuous functions on σ(T) approximated uniformly by polynomial functions)",
+     "at": "s16",
+     "verdict": "rule unclear",
+     "note": "The text cites this result by a number of its own (Corollary 1.11), so it stands in the same work outside the range; the entry has inText false. Whether the text proves it there cannot be checked from the places this run may read, and no rule of the brief says what inText is for such a reference."
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 1.15 (Positive functional on C(X) is integration against unique Radon measure)",
+     "at": "s12",
+     "verdict": "rule unclear",
+     "note": "The text cites this result by a number of its own (Theorem 1.15), so it stands in the same work outside the range; the entry has inText false. Whether the text proves it there cannot be checked from the places this run may read, and no rule of the brief says what inText is for such a reference."
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Corollary 1.11 (Continuous functions on σ(T) approximated uniformly by polynomial functions)",
+     "at": "s1",
+     "verdict": "rule unclear",
+     "note": "The text cites this result by a number of its own (Corollary 1.11), so it stands in the same work outside the range; the entry has inText false. Whether the text proves it there cannot be checked from the places this run may read, and no rule of the brief says what inText is for such a reference."
+    },
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s1",
      "verdict": "ok",
      "note": ""
     },
@@ -9051,22 +10224,10 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Corollary 1.11 (polynomials are dense in the continuous functions on a compact set of reals)",
-     "at": "s2",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s2",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s2",
-     "verdict": "ok",
-     "note": ""
+     "name": "(2.5) (Norm of normal bounded operator equals its spectral radius)",
+     "at": "s4",
+     "verdict": "rule unclear",
+     "note": "The text cites this result by a number of its own ((2.5)), so it stands in the same work outside the range; the entry has inText false. Whether the text proves it there cannot be checked from the places this run may read, and no rule of the brief says what inText is for such a reference."
     },
     {
      "name": "",
@@ -9075,40 +10236,16 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "",
-     "at": "s4",
+     "name": "Complex polynomial factors as product of linear factors",
+     "at": "s3",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s5",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s5",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Factorization of a complex polynomial into linear factors",
-     "at": "s39",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Factorization of a complex polynomial into linear factors",
-     "at": "s40",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(2.5) (the spectral radius of a normal operator equals its norm)",
+     "name": "Example 2.2 (Spectrum of f in C(X) is f(X))",
      "at": "s6",
-     "verdict": "ok",
-     "note": ""
+     "verdict": "rule unclear",
+     "note": "The text cites this result by a number of its own (Example 2.2), so it stands in the same work outside the range; the entry has inText false. Whether the text proves it there cannot be checked from the places this run may read, and no rule of the brief says what inText is for such a reference."
     },
     {
      "name": "",
@@ -9117,50 +10254,44 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Corollary 1.11 (polynomials are dense in the continuous functions on a compact set of reals)",
-     "at": "s7",
+     "name": "Residual spectrum of self-adjoint bounded operator is empty",
+     "at": "s6",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Example 2.2 (the spectrum of a function in the Banach algebra C(X) is its image)",
-     "at": "s8",
-     "verdict": "ok",
-     "note": ""
+     "name": "(2.8) (Continuous spectrum of T has unit vectors with ‖(T−λ)v‖ small)",
+     "at": "s6",
+     "verdict": "rule unclear",
+     "note": "The text cites this result by a number of its own ((2.8)), so it stands in the same work outside the range; the entry has inText false. Whether the text proves it there cannot be checked from the places this run may read, and no rule of the brief says what inText is for such a reference."
     },
     {
-     "name": "",
-     "at": "s8",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s8",
+     "name": "Bounded operator is uniquely determined by values ⟨T(v), v⟩",
+     "at": "s22",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s10",
+     "at": "s22",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "The residual spectrum of a self-adjoint operator is empty",
-     "at": "s10",
+     "name": "Integrals of dominated pointwise convergent functions converge",
+     "at": "s22",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "(2.8) (a point of the continuous spectrum is an approximate eigenvalue)",
-     "at": "s10",
+     "name": "T is normal if and only if ‖T(v)‖<sup>2</sup> = ‖T*(v)‖<sup>2</sup>",
+     "at": "s22",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Corollary 1.11 (polynomials are dense in the continuous functions on a compact set of reals)",
-     "at": "s10",
+     "name": "",
+     "at": "s23",
      "verdict": "ok",
      "note": ""
     },
@@ -9172,161 +10303,51 @@ const PROOF_CHECKS = {
     },
     {
      "name": "",
-     "at": "s37",
+     "at": "s21",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s37",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s37",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "(1.8) (integration against an image measure)",
-     "at": "s37",
-     "verdict": "inText wrong",
-     "note": "The text states (1.8) on p. 9 (file p. 13) without proof (\"The formula above generalizes easily to the general integration formula\"). By the rule for inText, cites should be \"stated without proof\" instead of null; inText false is right. The application itself is correct: both displays of the proof rewrite integrals over X as integrals against the image measure."
-    },
-    {
-     "name": "",
-     "at": "s27",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s27",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s27",
-     "verdict": "rule unclear",
-     "note": "\"Generalizing (3.15)\" repeats the argument of (3.15), which applies Lemma 3.24 (2), the step s26."
-    },
-    {
-     "name": "(2.3) (T is normal exactly when ‖Tv‖ = ‖T*v‖ for all v)",
-     "at": "s27",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s29",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 2.4 (an operator on a Hilbert space is determined by the values ⟨T v, v⟩)",
-     "at": "s29",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s30",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s31",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s31",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Dominated convergence theorem",
-     "at": "s31",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s32",
-     "verdict": "rule unclear",
-     "note": "The text applies \"Lemma 3.24, (2)\", which is the step s26 of the divided proof s24."
-    },
-    {
-     "name": "",
-     "at": "s24",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s24",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s25",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s26",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s26",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s42",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 1.2 (a function multiplying L² into L² is essentially bounded)",
      "at": "s14",
      "verdict": "ok",
      "note": ""
+    },
+    {
+     "name": "Integral of f∘g equals integral of f against image measure",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Lemma 1.2 (Multiplication by h is bounded exactly if h is L<sup>∞</sup>)",
+     "at": "s11",
+     "verdict": "rule unclear",
+     "note": "The text cites this result by a number of its own (Lemma 1.2), so it stands in the same work outside the range; the entry has inText false. Whether the text proves it there cannot be checked from the places this run may read, and no rule of the brief says what inText is for such a reference."
     }
    ],
-   "missing": []
-  },
-  "fnt:northcott-polynomials/bounded-integer-coefficients": {
-   "run": "2026-11-23 B ant-dirichlet-unit-theorem",
-   "file": "check-2.jsonl",
-   "verdict": "confirmed",
-   "corrected": false,
-   "rechecked": false,
-   "statement": "ok",
-   "statementNote": null,
-   "idea": null,
-   "ideaNote": null,
-   "other": null,
-   "otherNote": null,
-   "sameProof": "agree",
-   "sameProofNote": null,
-   "entries": [],
-   "missing": []
+   "missing": [
+    {
+     "name": "Corollary 1.11 (Continuous functions on σ(T) approximated uniformly by polynomial functions)",
+     "note": "Continuous functions on X = σ(T) ⊂ ℝ, for T self-adjoint, can be approximated uniformly by polynomial functions. Silent: the proof of (3) writes f as a uniform limit of polynomials; the same leaf as in s1 and s16."
+    },
+    {
+     "name": "Corollary 1.11 (Continuous functions on σ(T) approximated uniformly by polynomial functions)",
+     "note": "Continuous functions on X = σ(T) ⊂ ℝ, for T self-adjoint, can be approximated uniformly by polynomial functions. Silent: the proof of (4) chooses a polynomial p uniformly close to f on σ(T); the same leaf as in s1 and s16."
+    },
+    {
+     "name": "ref s1",
+     "note": "Theorem 3.4 (s1): the statement of Example 3.10 contains f(M_g) = M_{f∘g} for continuous f on σ(M_g); the operator f(M_g) is the functional calculus of Theorem 3.4, which the example needs in order to state and to assert this (silent; usedIn \"statement\", or \"proof\" if the assertion counts as applied)."
+    },
+    {
+     "name": "ref s12",
+     "note": "Proposition 3.11 (s12): the spectral measure associated with φ is the measure that Proposition 3.11 defines, and the example identifies it with ν̃ by the uniqueness in that proposition, from ⟨f(T)φ, φ⟩ = ∫ f dν̃ for all continuous f (silent)."
+    },
+    {
+     "name": "Corollary 1.11 (Continuous functions on σ(T) approximated uniformly by polynomial functions)",
+     "note": "Continuous functions on X = σ(T) ⊂ ℝ, for T self-adjoint, can be approximated uniformly by polynomial functions. Silent: the proof applies the cyclic case on H_n, where T has a cyclic vector v_n, and gets U_n onto H_n; that a cyclic vector v has H_v equal to the whole space is the remark between Definition 3.15 and Lemma 3.16, which rests on the density of polynomials in C(σ(T))."
+    }
+   ]
   },
   "ft:hilbert-17th-artin/ordering-in-which-f": {
    "run": "2026-11-24 B ft-hilbert-17th-artin",
@@ -9971,8 +10992,8 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "it:conditioning-reduces-entropy/h-y-h-y-x-i-x-y": {
-   "run": "2026-11-23 B co-polynomial-freiman-ruzsa",
-   "file": "check-2.jsonl",
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
    "verdict": "confirmed",
    "corrected": false,
    "rechecked": false,
@@ -9986,8 +11007,8 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "Jensen's inequality",
-     "at": "s45",
+     "name": "Jensen's inequality (Mean of concave function is at most function of mean)",
+     "at": "s42",
      "verdict": "ok",
      "note": ""
     }
@@ -9995,8 +11016,8 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "it:entropy-bounds/divergence-from-the-uniform": {
-   "run": "2026-11-23 B co-polynomial-freiman-ruzsa",
-   "file": "check-2.jsonl",
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
    "verdict": "confirmed",
    "corrected": false,
    "rechecked": false,
@@ -10007,11 +11028,11 @@ const PROOF_CHECKS = {
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "I share the doubt: the text applies Jensen's inequality directly to the logarithm, the existing proof writes log |S| − H[X] as a divergence and applies Gibbs' inequality; both rest on the concavity of the logarithm.",
+   "sameProofNote": "I can decide the doubt: it is the same proof. Both obtain the upper bound H[X] ≤ log |S| in one step from the concavity of the logarithm; Gibbs' inequality for the divergence from the uniform distribution, which the existing proof names, is this application of Jensen's inequality.",
    "entries": [
     {
-     "name": "Jensen's inequality",
-     "at": "s41",
+     "name": "Jensen's inequality (Mean of concave function is at most function of mean)",
+     "at": "s38",
      "verdict": "ok",
      "note": ""
     }
@@ -10019,8 +11040,8 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "it:entropy-subadditivity/non-negativity-of-mutual-information": {
-   "run": "2026-11-23 B co-polynomial-freiman-ruzsa",
-   "file": "check-2.jsonl",
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
    "verdict": "confirmed",
    "corrected": false,
    "rechecked": false,
@@ -10034,17 +11055,17 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "Jensen's inequality",
-     "at": "s44",
+     "name": "Jensen's inequality (Mean of concave function is at most function of mean)",
+     "at": "s41",
      "verdict": "ok",
      "note": ""
     }
    ],
    "missing": []
   },
-  "it:mutual-information-nonnegative/mutual-information": {
-   "run": "2026-11-23 B co-polynomial-freiman-ruzsa",
-   "file": "check-2.jsonl",
+  "it:entropy-submodularity/averaging-over-the-condition": {
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
    "verdict": "confirmed",
    "corrected": false,
    "rechecked": false,
@@ -10055,17 +11076,71 @@ const PROOF_CHECKS = {
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "I share the doubt: the conditional version is obtained by averaging (A.5) over z, as in the last step of the existing proof, but the unconditional base is Jensen's inequality and not the divergence.",
+   "sameProofNote": null,
    "entries": [
     {
      "name": "",
-     "at": "s48",
+     "at": "s43",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
+  "it:kaimanovich-vershik-madiman-inequality/submodularity-given-the-sum": {
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s53",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "(A.9) (conditional mutual information in terms of joint entropies)",
-     "at": "s48",
+     "name": "",
+     "at": "s53",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "(A.9) (Conditional mutual information in joint entropies)",
+     "at": "s53",
+     "verdict": "rule unclear",
+     "note": "The file has no entry for (A.9); its inventory row s46 is \"not applied\" and the references \"By (A.9) we have\" (proof of Lemma A.1) and \"since\" (between (A.8) and (A.9), proof of s45) are \"definition\". (A.9) records an equality about I[X : Y|Z], the text states it without derivation, and two proofs use it, the proof of Lemma A.1 by its label."
+    }
+   ],
+   "missing": []
+  },
+  "it:mutual-information-nonnegative/mutual-information": {
+   "run": "2026-12-05 B952 co-polynomial-freiman-ruzsa",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s45",
      "verdict": "ok",
      "note": ""
     }
@@ -10073,11 +11148,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "kt:bott-periodicity/clutching-functions-as-laurent": {
-   "run": "2026-11-24 B kt-bott-periodicity",
-   "file": "check-3.jsonl",
-   "verdict": "confirmed",
+   "run": "2026-12-06 B976 kt-bott-periodicity",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -10088,28 +11163,94 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "Lemma 2.10 (collapsing a contractible subspace induces an isomorphism on K̃)",
-     "at": "s31",
+     "name": "",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Every vector bundle over contractible space is trivial",
+     "at": "s35",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s31",
+     "at": "s35",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Map from A ∩ U<sub>j</sub> to fiber extends to U<sub>j</sub>",
+     "at": "s34",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Open cover of compact Hausdorff space has partition of unity",
+     "at": "s34",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s31",
+     "at": "s35",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Reduced and unreduced external products correspond under the splitting of K(X × Y)",
-     "at": "s31",
+     "name": "",
+     "at": "s36",
      "verdict": "ok",
      "note": ""
+    },
+    {
+     "name": "Vector bundle over Y×I has isomorphic restrictions to both ends",
+     "at": "s36",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Compact Hausdorff spaces are normal",
+     "at": "s33",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s33",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s2",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s37",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Corollary 2.12 (Reduced K-theory of S<sup>2n+1</sup> is 0 and of S<sup>2n</sup> is ℤ)",
+     "at": "s38",
+     "verdict": "rule unclear",
+     "note": "The file has no entry and no block for this place: the row s38 of the inventory has becomes \"not applied\", and there is no line for kt:k-of-spheres. The text sets Corollary 2.12 out directly after the proof of Theorem 2.11 (p. 55, file p. 59), without a sentence of proof and without a reference to another work; it follows from Theorem 2.11 by iteration, starting from the reduced groups of S^0 and S^1. The node file has kt:k-of-spheres (\"K-theory of spheres\"), which states it."
     }
    ],
    "missing": []
@@ -10138,12 +11279,12 @@ const PROOF_CHECKS = {
    ],
    "missing": []
   },
-  "la:primary-decomposition-theorem/bezout-identity-in-k-t": {
-   "run": "2026-11-24 B kt-bott-periodicity",
-   "file": "check-3.jsonl",
-   "verdict": "confirmed",
+  "kt:fundamental-product-theorem/laurent-and-linear-clutching": {
+   "run": "2026-12-06 B976 kt-bott-periodicity",
+   "file": "check.jsonl",
+   "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -10154,20 +11295,676 @@ const PROOF_CHECKS = {
    "sameProofNote": null,
    "entries": [
     {
-     "name": "Fundamental theorem of algebra",
+     "name": "Example 1.13 (Canonical line bundle satisfies (H⊗H)⊕1 ≈ H⊕H)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Vector bundle over Y×I has isomorphic restrictions to both ends",
+     "at": "s1",
+     "verdict": "rule unclear",
+     "note": "The sentence at this place states and proves a fact that the text uses again later by its content (Propositions 2.4, 2.6 with the words \"Since homotopic clutching functions produce isomorphic bundles\", Proposition 2.7, formulas (1) and (2)): \"If ft … is a homotopy of clutching functions, then [E, f0 ] ≈ [E, f1 ]\". The file has no row in statements and no block for it; it enters only the leaf that the argument applies, with the proof of Theorem 2.2. The neighbouring unlabelled claims of the same kind (s7, s8) are steps of s1 in the file. The edges that are missing under both readings are listed under missing."
+    },
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s9",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Gram–Schmidt process yields trivialization taking chosen to standard inner product",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Open cover of compact Hausdorff space has partition of unity",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Bundle [E,fg] is isomorphic to [E,f] for any isomorphism g",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Transformation T satisfies q(T) = 0 for its characteristic polynomial",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s23",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s21",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Bundle [E,fg] is isomorphic to [E,f] for any isomorphism g",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Example 4 (Bundle [E,z<sup>n</sup>f] ≈ [E,f] ⊗ Ĥ<sup>n</sup>)",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Example 1 (Bundle [E,1] is external product E ∗ 1)",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Example 3 (Bundle [E,z<sup>n</sup>] ≈ E ∗ H<sup>n</sup>)",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s25",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Homotopic maps induce isomorphic pullback bundles",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Example 1.13 (Canonical line bundle satisfies (H⊗H)⊕1 ≈ H⊕H)",
      "at": "s32",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Bézout identity for coprime polynomials",
+     "name": "",
      "at": "s32",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Cayley–Hamilton theorem",
+     "name": "",
+     "at": "s31",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s28",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s24",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s24",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Bundle [E,fg] is isomorphic to [E,f] for any isomorphism g",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Example 1.13 (Canonical line bundle satisfies (H⊗H)⊕1 ≈ H⊕H)",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Vector bundle over Y×I has isomorphic restrictions to both ends",
+     "at": "s30",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s31",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Example 3 (Bundle [E,z<sup>n</sup>] ≈ E ∗ H<sup>n</sup>)",
      "at": "s32",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s32",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": [
+    {
+     "name": "Homotopic clutching functions give isomorphic bundles",
+     "note": "If f_t is a homotopy of clutching functions of E, then [E,f_0] ≈ [E,f_1] (p. 42, file p. 46, proved there from a vector bundle over X×S^2×I). Entry needed under both readings of the finding 'rule unclear' at s1: a ref to a new step with this statement, or, if the fact stays a step of case 4, the leaf 'Vector bundle over Y×I has isomorphic restrictions to both ends' that its argument applies."
+    },
+    {
+     "name": "Homotopic clutching functions give isomorphic bundles",
+     "note": "If f_t is a homotopy of clutching functions of E, then [E,f_0] ≈ [E,f_1] (p. 42, file p. 46, proved there from a vector bundle over X×S^2×I). Entry needed under both readings of the finding 'rule unclear' at s1: a ref to a new step with this statement, or, if the fact stays a step of case 4, the leaf 'Vector bundle over Y×I has isomorphic restrictions to both ends' that its argument applies."
+    },
+    {
+     "name": "Homotopic clutching functions give isomorphic bundles",
+     "note": "If f_t is a homotopy of clutching functions of E, then [E,f_0] ≈ [E,f_1] (p. 42, file p. 46, proved there from a vector bundle over X×S^2×I). Entry needed under both readings of the finding 'rule unclear' at s1: a ref to a new step with this statement, or, if the fact stays a step of case 4, the leaf 'Vector bundle over Y×I has isomorphic restrictions to both ends' that its argument applies."
+    },
+    {
+     "name": "Homotopic clutching functions give isomorphic bundles",
+     "note": "If f_t is a homotopy of clutching functions of E, then [E,f_0] ≈ [E,f_1] (p. 42, file p. 46, proved there from a vector bundle over X×S^2×I). Entry needed under both readings of the finding 'rule unclear' at s1: a ref to a new step with this statement, or, if the fact stays a step of case 4, the leaf 'Vector bundle over Y×I has isomorphic restrictions to both ends' that its argument applies."
+    },
+    {
+     "name": "Homotopic clutching functions give isomorphic bundles",
+     "note": "If f_t is a homotopy of clutching functions of E, then [E,f_0] ≈ [E,f_1] (p. 42, file p. 46, proved there from a vector bundle over X×S^2×I). Entry needed under both readings of the finding 'rule unclear' at s1: a ref to a new step with this statement, or, if the fact stays a step of case 4, the leaf 'Vector bundle over Y×I has isomorphic restrictions to both ends' that its argument applies. Silent here: the column operation on the matrix of L^(n+1)q is a homotopy of clutching functions as in the proof of Proposition 2.6, to whose argument the proof refers by its content."
+    },
+    {
+     "name": "Homotopic clutching functions give isomorphic bundles",
+     "note": "If f_t is a homotopy of clutching functions of E, then [E,f_0] ≈ [E,f_1] (p. 42, file p. 46, proved there from a vector bundle over X×S^2×I). Entry needed under both readings of the finding 'rule unclear' at s1: a ref to a new step with this statement, or, if the fact stays a step of case 4, the leaf 'Vector bundle over Y×I has isomorphic restrictions to both ends' that its argument applies. Silent here, as for (1)."
+    },
+    {
+     "name": "ref s18: Lemma 2.8 (Unique subbundles split E by eigenvalues outside and inside S<sup>1</sup>)",
+     "note": "Silent use: E_− = 0 is concluded from the eigenvalues of the endomorphism t_0^−1·1, that is, from the characterization (c) and the uniqueness of the subbundles E_± of Lemma 2.8."
+    },
+    {
+     "name": "ref s18: Lemma 2.8 (Unique subbundles split E by eigenvalues outside and inside S<sup>1</sup>)",
+     "note": "Silent use: E_+ = 0 is concluded from 0 being the only eigenvalue of b(x), that is, from the characterization (c) and the uniqueness of the subbundles E_± of Lemma 2.8 (the text says 'obvious from the definitions'; the subbundles E_± are defined by that lemma)."
+    }
+   ]
+  },
+  "la:cayley-hamilton-theorem/triangularization": {
+   "run": "2026-12-06 B976 la-jordan-normal-form",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "Problem 1.1 (Diagonalizable matrix is root of its characteristic polynomial)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 1.1 in Chapter 6 (Every operator has upper triangular matrix in some orthonormal basis)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Section 1.7 in Chapter 4 (Eigenvalues of triangular matrix are its diagonal entries)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Corollary 2.3 in Chapter 4 (Matrix with n distinct eigenvalues is diagonalizable)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Characteristic polynomials converge to characteristic polynomial of limit matrix",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": []
+  },
+  "la:generalized-eigenspace-decomposition/primary-decomposition": {
+   "run": "2026-12-06 B976 la-jordan-normal-form",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": "I can decide the doubt: it is the same proof. The approach of the existing proof is to split the characteristic polynomial, which annihilates the operator by the Cayley–Hamilton theorem, into the coprime factors of the eigenvalues and to decompose the space accordingly; the text does exactly this (p. 262, file p. 272: p_k(z) = p(z)/(z − λ_k)^m_k, and Cayley–Hamilton in Lemma 3.6 and Lemma 3.7 c)) and only carries out the primary decomposition itself, with the projections B^−1 p_k(A), instead of citing it. That the dimension formula is not proved here concerns fit, not the approach.",
+   "entries": [
+    {
+     "name": "Every polynomial with complex coefficients is product of linear factors",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Item a) (Generalized eigenspace is invariant subspace of operator)",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Proposition 3.8 (Algebraic multiplicity of eigenvalue equals dimension of generalized eigenspace)",
+     "at": "s15",
+     "verdict": "rule unclear",
+     "note": "The file has no entry: Proposition 3.8 (statement and proof on p. 264, file p. 274, inside the range) has becomes 'not applied' in the inventory and is neither a line nor an intermediate result. It states the second claim of la:generalized-eigenspace-decomposition, the node of the line s15, and its proof applies Remark 3.5 (s16); no proof of the file applies it."
+    }
+   ],
+   "missing": []
+  },
+  "la:jordan-normal-form/generalized-eigenspaces": {
+   "run": "2026-12-06 B976 la-jordan-normal-form",
+   "file": "check.jsonl",
+   "verdict": "corrections",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s29",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 2.6 from Chapter 4 (Joining bases of subspaces gives basis of whole space)",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Item a) (Generalized eigenspace is invariant subspace of operator)",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s16",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Every polynomial with complex coefficients is product of linear factors",
+     "at": "s5",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Problem 2.1 (Zero is only eigenvalue of nilpotent operator)",
+     "at": "s14",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "rule unclear",
+     "note": "Step c) (s21) is used by step d) (s22), and the proof of Lemma 3.7 ends without a concluding argument; whether the divided proof s18 nevertheless applies s21, because c) is one of the four claims of the lemma, is not settled."
+    },
+    {
+     "name": "",
+     "at": "s18",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s20",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s21",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s22",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s22",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 7.1 from Chapter 2 (Rank plus dimension of kernel equals dimension of space)",
+     "at": "s26",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Theorem 7.1 from Chapter 2 (Rank plus dimension of kernel equals dimension of space)",
+     "at": "s27",
+     "verdict": "ok",
+     "note": ""
+    }
+   ],
+   "missing": [
+    {
+     "name": "Multiplicity of eigenvalue is at least its depth",
+     "note": "For an eigenvalue λ_k of an operator A, the multiplicity m_k of λ_k as a root of the characteristic polynomial is at least the depth d_k of λ_k: m_k ≥ d_k. The text states this without proof (leaf, inText false, stated without proof); the first proof of Lemma 3.6 needs it to pass from the power d_k of formula (3.2) to the power m_k."
+    }
+   ]
+  },
+  "la:primary-decomposition-theorem/bezout-identity-in-k-t": {
+   "run": "2026-12-06 B976 kt-bott-periodicity",
+   "file": "check.jsonl",
+   "verdict": "confirmed",
+   "corrected": false,
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
+   "idea": null,
+   "ideaNote": null,
+   "other": null,
+   "otherNote": null,
+   "sameProof": "agree",
+   "sameProofNote": null,
+   "entries": [
+    {
+     "name": "Relatively prime polynomials have combination rq<sub>+</sub> + sq<sub>−</sub> = 1",
+     "at": "s19",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Transformation T satisfies q(T) = 0 for its characteristic polynomial",
+     "at": "s19",
      "verdict": "ok",
      "note": ""
     }
@@ -10551,190 +12348,241 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "lo:goedel-completeness/henkin-s-term-model": {
-   "run": "2026-11-24 B lo-goedel-completeness",
-   "file": "check-2.jsonl",
+   "run": "2026-12-06 B976 lo-goedel-completeness",
+   "file": "check.jsonl",
    "verdict": "corrections",
    "corrected": false,
-   "rechecked": true,
-   "statement": "fit wrong",
-   "statementNote": "The value \"part\" can stay, but fitNote omits a second difference: the text proves the theorem only for countable languages. Section 6.2 (p. 89, file p. 110) gives a first-order language countably many symbols, Definition 12.5 enumerates all formulas of L′ with one free variable, and the proof of Lemma 12.8 enumerates all sentences of L (\"Let A0, A1, . . . be an enumeration of all the sentences of L\"). Our statement covers consistent theories in languages of any cardinality. fitNote should add: \"The text proves the claim only for countable languages (the proofs of Lemma 12.6 and Lemma 12.8 enumerate the formulas); for uncountable languages a further argument (well-ordering or Zorn's lemma) is needed.\" The rule does not say which value applies when the source proves only a part of the statement and that part only in a special case; \"part\" is one of the two admissible values.",
+   "rechecked": false,
+   "statement": "ok",
+   "statementNote": null,
    "idea": null,
    "ideaNote": null,
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "New constants with sentences ∃x A(x) → A(c) (Lemma 12.6), Lindenbaum extension (Lemma 12.8), term model and truth lemma (Lemma 12.12), factored by provable equality when = occurs (Lemma 12.19): the approach of \"Henkin's term model\". That the text keeps consistency with Theorems 10.25/11.25 instead of the deduction theorem is a difference of an individual result.",
+   "sameProofNote": null,
    "entries": [
     {
      "name": "",
-     "at": "s13",
+     "at": "s16",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s13",
+     "at": "s16",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s13",
+     "at": "s16",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s13",
+     "at": "s16",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Proposition 12.3 (adding new constant symbols preserves consistency)",
+     "name": "Proposition 12.3 (Consistent set is consistent in language with new constant symbols)",
      "at": "s3",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Theorems 10.25 and 11.25 (generalization on a new constant)",
+     "name": "Theorems 10.25 and 11.25 (What Γ derives about new constant symbol can be generalized)",
      "at": "s3",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Propositions 10.21 and 11.21 (Set inconsistent with sentence and with its negation is inconsistent)",
+     "at": "s6",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s3",
+     "at": "s8",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Propositions 10.17 and 11.17 (a set whose finite subsets are all consistent is consistent)",
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Propositions 10.17 and 11.17 (Set is consistent if every finite subset is consistent)",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s11",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Propositions 10.20 and 11.20 (Set that derives sentence and contains its negation is inconsistent)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Propositions 10.23 and 11.23 (Disjunction with both negations is inconsistent and disjunct derives disjunction)",
+     "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Proposition 7.19 (Existential sentence is satisfied iff one variable assignment satisfies formula)",
+     "at": "s10",
+     "verdict": "quote wrong",
+     "note": "Message of the check report: the quote \"By Proposition 7.19,\" is verbatim at loc but occurs more than once in the text. A longer quote that is unique at this place: \"By Proposition 7.19, M(Γ∗) ⊨ ∃x A(x) iff for at least\"."
+    },
+    {
+     "name": "Proposition 7.23 (Satisfaction by variable assignment agrees with satisfaction with term substituted)",
+     "at": "s10",
+     "verdict": "quote wrong",
+     "note": "Message of the check report: the quote \"By Proposition 7.23,\" is verbatim at loc but occurs more than once in the text. A longer quote that is unique at this place: \"By Proposition 7.23, M(Γ∗), s ⊨ A(x) iff\"."
+    },
+    {
+     "name": "Proposition 7.18 (Satisfaction of sentence does not depend on variable assignment)",
+     "at": "s10",
+     "verdict": "quote wrong",
+     "note": "Message of the check report: the quote \"By Proposition 7.18,\" is verbatim at loc but occurs more than once in the text. A longer quote that is unique at this place: \"By Proposition 7.18, M(Γ∗), s ⊨ A(t)\"."
+    },
+    {
+     "name": "Propositions 10.24 and 11.24 (Set that contains conditional and its antecedent derives consequent)",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Propositions 10.26 and 11.26 (Set that contains instance derives existential sentence)",
+     "at": "s4",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s15",
+     "verdict": "case wrong",
+     "note": "The proof applies Lemma 12.18 at the displayed chain for A ≡ t = t′, as the entry says, but not only in this case: the induction \"just as in the proof of Lemma 12.12\" needs it also for an atomic sentence R(t1, …, tn), where it takes the place that Lemma 12.10 has in case 2 of the proof of Lemma 12.12 (the text introduces Lemma 12.18 with \"As in the case of the term model, before proving the truth lemma we need the following lemma\"). The entry should carry no case, or name both cases."
+    },
+    {
+     "name": "",
+     "at": "s13",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Derivable identities are reflexive, symmetric, transitive and allow substitution",
+     "at": "s12",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
      "at": "s14",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s8",
+     "name": "Proposition 7.28 (Set that entails sentence is unsatisfiable together with negation)",
+     "at": "s17",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s8",
+     "at": "s17",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Propositions 10.19 and 11.19 (Set derives sentence if set together with negation is inconsistent)",
+     "at": "s17",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s8",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s8",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Propositions 10.20 and 11.20 (a set that proves A and contains ¬A is inconsistent)",
-     "at": "s1",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Propositions 10.23 and 11.23 (derivability facts for disjunction)",
-     "at": "s1",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Propositions 10.24 and 11.24, item (1) (modus ponens is derivable)",
-     "at": "s4",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s4",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Propositions 10.26 and 11.26, item (1) (an instance A(t) proves ∃x A(x))",
-     "at": "s4",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Proposition 7.19 (an existential sentence is true iff its matrix is satisfied by some assignment)",
-     "at": "s7",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s7",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Proposition 7.23 (substituting a term t for x has the effect of assigning x the value of t)",
-     "at": "s7",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Proposition 7.18 (a sentence is true iff it is satisfied by an assignment)",
-     "at": "s7",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s12",
-     "verdict": "rule unclear",
-     "note": "Proposition 12.17 makes M/≈ well defined. Lemma 12.18 (s11) is the first statement that names M/≈, Lemma 12.19 (s12) names it as well, and the proof of Theorem 12.20 uses M/≈. The rule for usedIn \"statement\" does not say which of several statements that need the same object gets the entry (finding f1 of the earlier check, left by the correcting agent; doubt 3)."
-    },
-    {
-     "name": "",
-     "at": "s12",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s12",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s12",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s12",
-     "verdict": "rule unclear",
-     "note": "There is no entry for s7 (Proposition 12.11) and none for s6 (Lemma 12.10) at s12. The proof of Lemma 12.19 says \"By induction on A, just as in the proof of Lemma 12.12\"; that argument applies Proposition 12.11 (case 8) and Lemma 12.10 (case 2). Both are statements about M(Γ∗), not about M/≈; the text gives Lemma 12.18 as the counterpart of Lemma 12.10 and states no counterpart of Proposition 12.11 for M/≈ (finding f3 of the earlier check, left by the correcting agent; doubt 1)."
-    },
-    {
-     "name": "",
-     "at": "s10",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s9",
+     "at": "s18",
      "verdict": "ok",
      "note": ""
     }
    ],
-   "missing": []
+   "missing": [
+    {
+     "name": "ref s9: Lemma 12.10 (Value of closed term in term model is term itself)",
+     "note": "The value of every closed term t in the term model M(Γ*) is the term t itself: Val(t) = t."
+    },
+    {
+     "name": "Propositions 10.17 and 11.17 (Set is consistent if every finite subset is consistent)",
+     "note": "A set Γ of sentences is consistent if every finite subset of Γ is consistent. Silent: the text does not name the result at this place and leaves the argument to the reader; it is the argument that the proof of Lemma 12.8 carries out in its fourth paragraph with \"By Propositions 10.17 and 11.17\" (a finite subset of the union lies in one stage)."
+    }
+   ]
   },
   "lo:goedel-first-incompleteness/the-sentence-that-says-it": {
    "run": "2026-12-01 B lo-goedel-first-incompleteness",
@@ -10827,11 +12675,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "lo:lindenbaum-lemma/zorn-s-lemma-on-consistent": {
-   "run": "2026-11-24 B lo-goedel-completeness",
-   "file": "check-2.jsonl",
+   "run": "2026-12-06 B976 lo-goedel-completeness",
+   "file": "check.jsonl",
    "verdict": "confirmed",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -10839,35 +12687,11 @@ const PROOF_CHECKS = {
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "The only existing proof, \"Zorn's lemma on consistent extensions\", says that for a countable language an enumeration of the formulas replaces Zorn's lemma, and it uses the same two facts as the text: the union of a chain of consistent sets is consistent because derivations are finite, and the inconsistencies of Γn ∪ {A} and Γn ∪ {¬A} combine to one of Γn.",
+   "sameProofNote": null,
    "entries": [
     {
      "name": "",
      "at": "s5",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Propositions 10.21 and 11.21 (if Γ ∪ {A} and Γ ∪ {¬A} are both inconsistent, Γ is inconsistent)",
-     "at": "s15",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s17",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s17",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Propositions 10.17 and 11.17 (a set whose finite subsets are all consistent is consistent)",
-     "at": "s17",
      "verdict": "ok",
      "note": ""
     }
@@ -11216,11 +13040,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "pr:markov-chain-convergence-theorem/doeblin-s-coupling": {
-   "run": "2026-11-24 B pr-markov-chain-convergence-theorem",
-   "file": "check-2.jsonl",
-   "verdict": "confirmed",
+   "run": "2026-12-05 B952 pr-markov-chain-convergence-theorem",
+   "file": "check.jsonl",
+   "verdict": "rule unclear",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -11232,6 +13056,42 @@ const PROOF_CHECKS = {
    "entries": [
     {
      "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Exercise 21.10 (Sum over y of π(y) f<sub>t</sub>(y) tends to 0)",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s7",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
+     "at": "s8",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "",
      "at": "s8",
      "verdict": "ok",
      "note": ""
@@ -11243,56 +13103,26 @@ const PROOF_CHECKS = {
      "note": ""
     },
     {
-     "name": "Exercise 21.10 (bounded pointwise null functions have null sums against a finite measure)",
-     "at": "s8",
+     "name": "Lemma 1.30 (Addition-closed set with gcd 1 contains all large integers)",
+     "at": "s11",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "",
-     "at": "s8",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s9",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s9",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "",
-     "at": "s9",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Proposition 4.7 (coupling inequality)",
-     "at": "s10",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Lemma 1.30 (an additively closed set of integers with gcd 1 contains all large integers)",
-     "at": "s12",
-     "verdict": "ok",
-     "note": ""
-    },
-    {
-     "name": "Proposition A.19 (strong Markov property)",
+     "name": "Markov chain starts afresh at stopping time",
      "at": "s1",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Exercise 6.7 (Wald's identity)",
+     "name": "Exercise 6.7 (Expected sum of K terms equals E(K) times expected term)",
      "at": "s1",
+     "verdict": "ok",
+     "note": ""
+    },
+    {
+     "name": "Proposition 4.7 (Total variation distance at most probability that coupled variables differ)",
+     "at": "s9",
      "verdict": "ok",
      "note": ""
     }
@@ -11336,11 +13166,11 @@ const PROOF_CHECKS = {
    "missing": []
   },
   "pr:stationary-distribution-positive-recurrent/expected-visits-during": {
-   "run": "2026-11-24 B pr-markov-chain-convergence-theorem",
-   "file": "check-2.jsonl",
+   "run": "2026-12-05 B952 pr-markov-chain-convergence-theorem",
+   "file": "check.jsonl",
    "verdict": "rule unclear",
    "corrected": false,
-   "rechecked": true,
+   "rechecked": false,
    "statement": "ok",
    "statementNote": null,
    "idea": null,
@@ -11348,31 +13178,25 @@ const PROOF_CHECKS = {
    "other": null,
    "otherNote": null,
    "sameProof": "agree",
-   "sameProofNote": "The doubt can be decided for \"Expected visits during an excursion\": the existence direction normalises the expected visits during an excursion from z exactly as the existing proof does; the converse through (21.7) and Exercise 21.2 is a short addition, and the other existing proof (Perron-Frobenius, finite state space) does not come into question.",
+   "sameProofNote": null,
    "entries": [
     {
      "name": "",
-     "at": "s7",
+     "at": "s6",
      "verdict": "ok",
      "note": ""
     },
     {
      "name": "",
-     "at": "s7",
+     "at": "s6",
      "verdict": "ok",
      "note": ""
     },
     {
-     "name": "Proposition 1.14 (the expected visits during an excursion form a stationary measure)",
-     "at": "s7",
+     "name": "Proposition 1.14 (Expected visits before return to z form stationary measure)",
+     "at": "s6",
      "verdict": "rule unclear",
-     "note": "The text says that the excursion measure (21.11) defines a stationary measure in any recurrent chain \"as the proof of Proposition 1.14 shows\"; Proposition 1.14 is stated in Chapter 1 for finite chains, so the text refers to the argument of its proof rather than citing the statement."
-    },
-    {
-     "name": "",
-     "at": "s7",
-     "verdict": "ok",
-     "note": ""
+     "note": "The text does not apply the statement of Proposition 1.14 but refers to the argument of its proof (\"as the proof of Proposition 1.14 shows\", p. 297); the statement in the entry is what this proof is said to show, not necessarily what Proposition 1.14 states. The proof lies in Chapter 1, outside the range, and was not read (doubt 3 of the first agent). I would have entered the leaf as well; whether Proposition 1.14 is proved in the text at the place of provedAt I could not check, because the place is outside the range; the wording \"the proof of Proposition 1.14\" shows that the text has a proof."
     }
    ],
    "missing": []

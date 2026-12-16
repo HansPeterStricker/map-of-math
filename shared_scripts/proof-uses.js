@@ -172,9 +172,7 @@
       BY.forEach(({ t }, k) => list(t.proofs).forEach((_, i) => { const o = of(k, i); out[o.rec] = (out[o.rec] || 0) + 1; }));
       return out;
     }
-    // forget every computed list (todo B975, temporary: PROOF_VERSIONS swaps a reconstruction B in the data)
-    const forget = () => { MEMO.clear(); IMM.clear(); REACH.clear(); };
-    return { of, immediate, standard, immediateStandard, users, reach, kindOf, statement, proofsWith, forget };
+    return { of, immediate, standard, immediateStandard, users, reach, kindOf, statement, proofsWith };
   }
   // mapKeyOf(node, prefixOf): the key of the map of a node of a model of PROOF_TREE_RECON.build ("t|…" a theorem or conjecture
   // of the data, "m|…" a method, "c|…" a concept used as a construction), null for an entry without a node, an intermediate

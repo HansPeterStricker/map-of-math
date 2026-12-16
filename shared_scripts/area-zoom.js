@@ -161,8 +161,6 @@
       openGraph: (tk, j, rec) => TREE.openGraph(tk, j, rec), closeGraph: () => { if (TREE) TREE.close(); }, cardChanged: (t, tabs) => { if (TREE) TREE.cardChanged(t, tabs); }, shownRec: (tk, j) => (TREE ? TREE.shownRec(tk, j) : null),
       // the numbered steps of a proof and the step highlighted in the window (todo B509.12.9)
       stepsOf: (tk, j) => (TREE ? TREE.stepsOf(tk, j) : []),
-      // v.1 / v.2 switched (todo B989): the proof graph shown, in the window or on the map, drawn again from the data
-      versionChanged: () => { if (TREE) TREE.redraw(); late.fn("select", "redraw")(); api.writeHash(); },
     });
     // the nodes on the map; registers the listeners of the bands of a subarea (area-map-nodes.js, todo B164)
     const MAPN = window.AREA_MAP_NODES.create({ INTER, MN, Z, allAreas, api, state, svg, util: U, model: MD, geometry: GM, nodes: NODES, view: VIEW, roadmap: RM,
@@ -378,9 +376,9 @@
         const g = t ? SL.goal(t, info) : null;
         const area = g && g.focus ? { kind: "area", key: g.kind === "area" ? g.key : info.areaOfFolder(g.focus), focus: g.focus } : null;
         const multi = AREAS && AREAS.open() ? { view: AREAS.view() } : null;
-        return { area: multi || as(area), fit: SELECT.hasHighlight() };
+        return { area: multi || as(area), fit: SELECT.hasHighlight(), centre: !!SELECT.centreView() };
       },
-      fitHighlight: late.fn("select", "fitHighlight") }));
+      fitHighlight: late.fn("select", "fitHighlight"), centreSelected: late.fn("select", "centreSelected") }));
     const { morphLayer, drawMorph, redrawRegions, drawRegions, layerOrder, afterMark, markOwnPoint, removeInterior, focusOn, forgetFocusLayers, zoomOut, setInner, syncZoomButtons, zoomStep, stopAnimation } = FOCUS;
     // the nodes of an area marked by a click come first on the map (todo B1218, area-map-nodes.js): a new mark decides them again
     let markedArea = null;
@@ -555,8 +553,6 @@
       // the window of the proof graph (todo B584, F8 A): after the selection and its card; an older address multi=proofs~… or
       // multi=recons~… opens the first of its proofs or reconstructions alone (todo B807)
       TREE.fromAddress(q);
-      // the versions of the address (v1=, todo B996, B1332; v.2 the default): loaded later, then card and proof graphs drawn again
-      if (window.PROOF_VERSIONS) window.PROOF_VERSIONS.fromAddress(q, () => { if (card()) IK.renderCard(); TREE.redraw(); late.fn("select", "redraw")(); api.writeHash(); });
       // the chips of importance, difficulty and the kinds of nodes follow the address read (todo B399: after a step
       // back the chips ★ and ● kept the state of before, although the nodes and the address had changed)
       if (provedChanged && card()) IK.renderCard();
@@ -831,7 +827,7 @@
       // address: the area and the kind of nodes; the layout of the inside only if it is A (levels); the choice of edges and
       // the size of the nodes when not 1
       hashParts: () => [].concat(Z.inner !== "both" ? ["inner=" + Z.inner] : [], Z.imp !== DEFAULT_IMP ? ["imp=" + Z.imp] : [], Z.diff !== DEFAULT_DIFF ? ["diff=" + Z.diff] : [], window.AREA_FILTERS.active(Z.facets).map((k) => k + "=" + Z.facets[k]),
-        Z.folder ? ["focus=" + Z.folder].concat(Z.sub != null ? ["fsub=" + Z.sub] : [], Z.subs === false ? ["subs=0"] : []) : [], TREE.hashParts(), Z.allNodes ? ["allnodes=1"] : [], FILT.isOpen() ? ["filters=1"] : [], Z.allEdges ? [] : ["alledges=0"], Z.bring ? ["bring=1"] : [], card() && card().proof ? ["proof=" + (card().proof + 1)] : [], card() && card().lean != null ? ["lean=" + (card().lean + 1)] : [], EXP.hashParts(), MULTI.hashParts(), window.PROOF_VERSIONS ? window.PROOF_VERSIONS.hashParts() : []),
+        Z.folder ? ["focus=" + Z.folder].concat(Z.sub != null ? ["fsub=" + Z.sub] : [], Z.subs === false ? ["subs=0"] : []) : [], TREE.hashParts(), Z.allNodes ? ["allnodes=1"] : [], FILT.isOpen() ? ["filters=1"] : [], Z.allEdges ? [] : ["alledges=0"], Z.bring ? ["bring=1"] : [], card() && card().proof ? ["proof=" + (card().proof + 1)] : [], card() && card().lean != null ? ["lean=" + (card().lean + 1)] : [], EXP.hashParts(), MULTI.hashParts()),
       fromHash: fromAddress,
       // a running animation stopped with its last step, before a step back is read (todo B399)
       stopAnimation: () => stopAnimation(),
