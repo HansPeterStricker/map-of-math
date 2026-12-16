@@ -334,6 +334,34 @@ window.LA_CONCEPTS = {
       formula: String.raw`\operatorname{rk}(T) = \min \{ r : T = \textstyle\sum_{i=1}^{r} u_i \otimes v_i \otimes w_i \}`,
       text: "The tensor rank of a tensor T in U ⊗ V ⊗ W is the least number r of pure tensors u ⊗ v ⊗ w whose sum is T. For matrices (two factors) it is the rank; the exponent of matrix multiplication is determined by the tensor rank of the matrix multiplication tensor.", short: "The tensor rank of a tensor T in U ⊗ V ⊗ W is the least number r such that T is a sum of r pure tensors u ⊗ v ⊗ w." },
 
+    // B1341 (2026-12-16): Strassen's asymptotic spectrum of tensors and Euclidean tensor geometry
+    { id: "tensor-restriction", name: "Restriction of tensors", aliases: ["Tensor restriction"], kind: "relation", year: 1986, yearNote: "Strassen (1986, 1988).", importance: 2, complexity: 3, subarea: "multilinear", field: [15], msc: ["15A"], msc5: "15A69", uses: ["tensor", "linear-map"], people: ["volker-strassen"],
+      formula: String.raw`T \ge S \;:\Leftrightarrow\; S = (A_1 \otimes \dots \otimes A_k)\, T`,
+      text: "A k-tensor T restricts to a k-tensor S, written T ≥ S, if S is obtained from T by applying a linear map A<sub>i</sub> to the i-th factor for each i. T restricts asymptotically to S if T<sup>⊗(n+o(n))</sup> ≥ S<sup>⊗n</sup> as n → ∞. Tensor rank and subrank are defined through restriction to and from the unit tensors.",
+      short: "A k-tensor T restricts to S if S arises from T by a linear map applied to each factor separately." },
+    { id: "asymptotic-spectrum-of-tensors", name: "Asymptotic spectrum of tensors", kind: "konstruktion", year: 1986, yearNote: "Strassen (1986, 1988).", importance: 2, complexity: 4, subarea: "multilinear", field: [15], msc: ["15A"], msc5: "15A69", uses: ["tensor-restriction", "ca:tensor-product"], people: ["volker-strassen"],
+      formula: String.raw`\Delta = \{\varphi : \varphi \text{ monotone},\ \varphi(T \otimes S) = \varphi(T)\varphi(S),\ \varphi(T \oplus S) = \varphi(T) + \varphi(S),\ \varphi(\langle n 
+angle) = n\}`,
+      text: "For a family of tensors closed under direct sum and tensor product and containing the unit tensors ⟨n⟩, the asymptotic spectrum is the set of maps to the nonnegative reals that are monotone under restriction, multiplicative under tensor product, additive under direct sum and normalized by φ(⟨n⟩) = n. Its elements are called spectral points; each gives an obstruction to asymptotic restriction.",
+      short: "The asymptotic spectrum of tensors is the set of real maps on tensors that are monotone under restriction, multiplicative, additive and normalized on unit tensors." },
+    { id: "asymptotic-rank", name: "Asymptotic rank of a tensor", kind: "invariante", year: 1988, yearNote: "Strassen (1988).", importance: 2, complexity: 3, subarea: "multilinear", field: [15], msc: ["15A"], msc5: "15A69", uses: ["tensor-rank", "ca:tensor-product"], people: ["volker-strassen"],
+      formula: String.raw`\tilde R(T) = \lim_{n \to \infty} R(T^{\otimes n})^{1/n}`,
+      text: "The asymptotic rank of a tensor T is the limit of the n-th root of the tensor rank of T<sup>⊗n</sup>. The exponent ω of matrix multiplication is the base-2 logarithm of the asymptotic rank of the 2 × 2 matrix multiplication tensor.",
+      short: "The asymptotic rank of a tensor T is the limit of R(T<sup>⊗n</sup>)<sup>1/n</sup>, with R the tensor rank." },
+    { id: "asymptotic-subrank", name: "Asymptotic subrank of a tensor", kind: "invariante", year: 1988, yearNote: "Strassen (1987, 1988).", importance: 1, complexity: 3, subarea: "multilinear", field: [15], msc: ["15A"], msc5: "15A69", uses: ["tensor-restriction", "ca:tensor-product"], people: ["volker-strassen"],
+      formula: String.raw`\tilde Q(T) = \lim_{n \to \infty} Q(T^{\otimes n})^{1/n},\quad Q(T) = \max\{ s : T \ge \langle s 
+angle \}`,
+      text: "The subrank Q(T) of a tensor T is the largest s such that T restricts to the unit tensor ⟨s⟩; the asymptotic subrank is the limit of Q(T<sup>⊗n</sup>)<sup>1/n</sup>. It bounds the size of cap sets and of other combinatorial structures from above.",
+      short: "The asymptotic subrank of a tensor T is the limit of Q(T<sup>⊗n</sup>)<sup>1/n</sup>, where Q(T) is the largest s with T ≥ ⟨s⟩." },
+    { id: "placed-tensor", name: "Placed tensor", kind: "objekt", year: 2026, yearNote: "Unnamed internal OpenAI model (manuscript of 24 November 2026).", importance: 1, complexity: 3, subarea: "multilinear", field: [15], msc: ["15A"], msc5: "15A69", uses: ["tensor", "fa:hilbert-space"],
+      formula: String.raw`(T;\, x_1, \dots, x_r),\quad T \in V_1 \otimes \dots \otimes V_r,\ x_i \in K`,
+      text: "A placed tensor is a tensor T in V<sub>1</sub> ⊗ … ⊗ V<sub>r</sub> together with a point x<sub>i</sub> of a real Hilbert space K for each index i. Indices at the same point are grouped; linear maps applied at a single point are the allowed local operations. A wire is the tensor e<sub>0</sub> ⊗ e<sub>0</sub> + e<sub>1</sub> ⊗ e<sub>1</sub> with its two indices at two points.",
+      short: "A placed tensor is a tensor together with a point of a real Hilbert space for each of its indices." },
+    { id: "euclidean-tensor-price", name: "Euclidean price of a placed tensor", kind: "invariante", year: 2026, yearNote: "Unnamed internal OpenAI model (manuscript of 24 November 2026).", importance: 1, complexity: 4, subarea: "multilinear", field: [15], msc: ["15A"], msc5: "15A69", uses: ["placed-tensor", "asymptotic-spectrum-of-tensors", "geo:convex-hull"],
+      formula: String.raw`H(T; x) = W(S) \log_2 F_S(T)`,
+      text: "A price assigns to each placed tensor a positive multiple of log<sub>2</sub> F(T), where F is a spectral point on the finite set S of occupied sites. The Euclidean prices have weight W(S), the mean width of the convex hull of S, normalized so that a segment has its length: a binary wire between u and v costs ‖u − v‖, and a bit shared among the vertices of a triangle costs half its perimeter.",
+      short: "The Euclidean price of a placed tensor is W(S) log<sub>2</sub> F<sub>S</sub>(T), with W(S) the mean width of the convex hull of the sites and F<sub>S</sub> a spectral point." },
+
     // ------------------------------------------------------------ Special matrices (15B)
     { id: "symmetric-matrix", name: "Symmetric and Hermitian matrix", kind: "eigenschaft", year: "1829/1855", yearNote: "Cauchy (1829); Hermite (1855).", importance: 3, complexity: 2, subarea: "special", field: [15], msc: ["15B"], msc5: "15B57", uses: ["transpose-matrix", "conjugate-transpose", "matrix-ring"],
       formula: String.raw`A^{\mathsf T} = A,\quad A^* = A`,

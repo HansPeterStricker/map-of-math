@@ -4,7 +4,10 @@ window.DIO_RELATIONS = {
   title: "Relations with their home in Diophantine number theory",
   relations: [
     { kind: "analogy", a: "dio:abc-conjecture", b: "fnt:mason-stothers",
-      text: "For coprime polynomials a + b = c the Mason–Stothers theorem bounds the largest degree by the number of distinct roots of abc minus one; the abc conjecture is the counterpart for integers, with the logarithm in place of the degree and the logarithm of the radical in place of the number of distinct roots. The polynomial version is proved with derivatives, which have no counterpart over ℤ; the integer version is open." },
+      text: "For coprime polynomials a + b = c the Mason–Stothers theorem bounds the largest degree by the number of distinct roots of abc minus one; the abc conjecture is the counterpart for integers, with the logarithm in place of the degree and the logarithm of the radical in place of the number of distinct roots. The polynomial version is proved with derivatives, which have no counterpart over ℤ; for the integer version a disputed proof (Mochizuki, 2012) and an unconfirmed AI proof (OpenAI, December 2026) exist." },
+    { kind: "analogy", a: "dio:roth-theorem", b: "ana:nevanlinna-second-main-theorem",
+      text: "Vojta's dictionary between Diophantine approximation and value distribution theory matches an infinite set of algebraic points with a non-constant meromorphic function, the height h(x) with the characteristic T(r, f), the approximation of a fixed number α at the places in S with the proximity function m(r, a), and the remaining places with the counting function. In this dictionary Roth's theorem, which bounds the approximation term at α by (2 + ε)·h(x) for all but finitely many x, corresponds to the second main theorem, which bounds the sum of the proximity functions of q distinct values by 2·T(r, f) up to an error term outside an exceptional set; in both cases the 2 is the degree of the anticanonical divisor of the projective line. The analogy was noted by Osgood (1981) and worked out by Vojta (1987); Vojta's conjecture is the counterpart of the second main theorem in higher dimension.",
+      refs: [{ work: "Vojta1987" }] },
     // B377.6 (2026-11-16): 6 relations transferred
     { kind: "generalization", from: "dio:jacobi-four-squares", to: "dio:lagrange-four-squares",
       text: "Jacobi's formula makes r<sub>4</sub>(n) eight times a non-empty divisor sum, so every n ≥ 1 has at least one representation as a sum of four squares." },
@@ -23,7 +26,8 @@ window.DIO_RELATIONS = {
       text: "The case k = 1: the only solution of x<sup>a</sup> − y<sup>b</sup> = 1 is 3<sup>2</sup> − 2<sup>3</sup>, so there are finitely many." },
     { kind: "partial-result", from: "dio:tijdeman-catalan", to: "dio:pillai-conjecture",
       text: "Finiteness for k = 1, with an effective bound, before Mihăilescu determined the solution." },
-    { kind: "partial-result", from: "dio:lindemann-weierstrass", to: "dio:schanuel-conjecture",
+    // B1341 (2026-12-16): Schanuel's conjecture is a theorem with a claimed proof since December 2026
+    { kind: "generalization", from: "dio:schanuel-conjecture", to: "dio:lindemann-weierstrass",
       text: "The case of algebraic z<sub>1</sub>, …, z<sub>n</sub>: then the z<sub>i</sub> contribute nothing to the transcendence degree, and e<sup>z<sub>1</sub></sup>, …, e<sup>z<sub>n</sub></sup> are algebraically independent." },
     { kind: "partial-result", from: "dio:six-exponentials", to: "dio:four-exponentials-conjecture",
       text: "The weaker statement with a pair and a triple of ℚ-linearly independent numbers instead of two pairs." },

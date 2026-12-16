@@ -5,6 +5,9 @@ window.ENT_RELATIONS = {
   relations: [
     { kind: "analogy", a: "ent:prime-number", b: "top:knot",
       text: "In arithmetic topology a prime p, the closed point of Spec ℤ, corresponds to a knot in the 3-sphere, which corresponds to Spec ℤ: Spec 𝔽<sub>p</sub> has the profinite completion of ℤ as étale fundamental group as a circle has ℤ. The Legendre symbol corresponds to the linking number of two knots and quadratic reciprocity to its symmetry. The dictionary for number fields is the analogy Primes and knots (ant:primes-and-knots)." },
+    // B1340 (2026-12-16): quadratic reciprocity from Artin reciprocity
+    { kind: "generalization", from: "ant:artin-reciprocity", to: "ent:quadratic-reciprocity",
+      text: "The quadratic subfield ℚ(√p*) of the cyclotomic field ℚ(ζ<sub>p</sub>), with p* = (−1)<sup>(p−1)/2</sup>p: Artin reciprocity for this abelian extension says that an odd prime q ≠ p splits in ℚ(√p*) exactly when its Frobenius is a square in (ℤ/pℤ)<sup>×</sup>, which is the law of quadratic reciprocity." },
     // B377.6 (2026-11-16): 1 relation transferred
     { kind: "generalization", from: "ent:euler-theorem", to: "ent:fermat-little-theorem",
       text: "The case n = p of a prime modulus, where φ(p) = p − 1." },

@@ -53,5 +53,19 @@ window.DIO_THEORIES = {
         theorems: ["khintchine-theorem", "duffin-schaeffer", "irrationality-measure-almost-all"],
         methods: [],
       } },
+    // B1341 (2026-12-16): arithmetic tensor geometry, claimed by an unnamed internal OpenAI model
+    { id: "arithmetic-tensor-geometry", name: "Arithmetic tensor geometry", kind: "program", state: "open", year: 2026, yearNote: "Unnamed internal OpenAI model (manuscripts of 9 December 2026, published 11 December 2026); no expert has checked the proofs yet.", importance: 2, complexity: 5, subarea: "11J", field: [11, 15], msc: ["11J", "11R", "15A"], msc5: "11J99",
+      goal: "Compare the sizes of a tensor over a number field at all its places with one geometric measure of the tensor, as the product formula does for numbers, and use the comparison to bound heights, periods and zeros of zeta functions.",
+      text: "Extends Euclidean tensor geometry to tensors over number fields. A geometric functional, built from Euclidean prices in the plane, is compared with local functionals at the archimedean and nonarchimedean places. The claimed two-error bound says that an approximation with a small error and an error divisible by a power of 2 cannot be much cheaper than the tensor itself; the claimed adelic comparison theorem extends the product formula to tensors. The manuscripts of December 2026 use it in proofs of the extended Riemann hypothesis, of the abc conjecture and of Schanuel's conjecture. All these proofs are AI proofs and unconfirmed.",
+      short: "Arithmetic tensor geometry compares tensors over a number field at all places with one geometric measure and extends the product formula to tensors.",
+      concepts: ["ant:place", "ant:number-field"],
+      uses: ["la:euclidean-tensor-geometry"],
+      central: ["two-error-bound", "ant:adelic-comparison-theorem"],
+      members: {
+        concepts: ["geometric-tensor-functional", "local-tensor-functional"],
+        theorems: ["two-error-bound", "ant:adelic-comparison-theorem"],
+        methods: [],
+      },
+      refs: [{ work: "OpenAI2026ATG" }, { work: "OpenAI2026AdelicComparison" }] },
   ],
 };
