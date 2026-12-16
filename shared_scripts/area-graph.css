@@ -1056,6 +1056,9 @@ header.leiste .impchip:not(.an) { opacity: .45; }
 /* head of the info card like the tooltips (user, 10 November 2026, screenshot 47) */
 .graph .infokarte .ik-titelzeile { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .graph .infokarte .ik-titelzeile h3 { margin: 0; }
+/* the symbol of the node before the title of the card (todo B1345), the same drawer as in its tab */
+.graph .infokarte .ik-titelzeile h3 > .ik-kopf-sym { margin-right: 7px; }
+.graph .infokarte .ik-titelzeile h3 > .ik-kopf-sym > svg { width: 15px; height: 15px; margin: 0; vertical-align: -1px; overflow: visible; }
 .graph .infokarte .ik-art { color: var(--c-meta); font-size: 13px; margin: 2px 0 2px; }
 /* button "‹ Whole map" in the path of an area in focus (user, 10 November 2026) */
 

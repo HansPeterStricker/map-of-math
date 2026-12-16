@@ -3,7 +3,7 @@
 // and one line on the state of the check (todo B692.1), and the details, computed from the data alone (statusOf), and the one
 // drawer of the mark (markHtml) for the comparison window (R3); bareTip gives the tooltip of the graph sign after a proof's
 // name on the info card (todo B1027). The short box is gone: since todo B987 the card drew only the grey box of a proof without
-// reconstruction, and since todo B1199 the card shows no such proof. In the proof window the card "About this proof
+// reconstruction, and since todo B1344 the card shows such a proof without graph row and without box. In the proof window the card "About this proof
 // graph" (area-about-card.js, todo B957) shows the headline, the line of the check and the details; the box there is gone.
 //
 // Levels (E1): old (A′, grey), A (red), Bold (B′), B, Bunclear, Bfix, Bredo, Bok (all yellow), H (green), BP (blue: the

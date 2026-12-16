@@ -180,6 +180,9 @@
     if (ids.length) return withAi(joinNames(namesOf(ids, Object.assign({ field: "short" }, o || {}))), aiName(list(t && t.proofs)[j]));
     const proofs = list(t && t.proofs), p = proofs[j];
     if (!p) return "";
+    // a proof of an AI without persons: the AI alone, an unnamed model with its company (todo B1344; "AI model of OpenAI")
+    const ai = aiName(p), co = p.ai && typeof p.ai.company === "string" ? p.ai.company : "";
+    if (ai) return ai === "an AI model" ? (co ? "AI model of " + co : "AI model") : ai;
     const first = proofs.findIndex((q) => !has(q, "year")) === j;
     return p.folklore === true || (first && !Array.isArray(p.people) && t.folklore === true) ? "Folklore" : "";
   }

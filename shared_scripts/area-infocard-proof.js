@@ -31,15 +31,15 @@
 //      werden"; "B977 wie empfohlen"), at every proof: "Diagram" (graph sign) opens the window of the reconstruction shown,
 //      "On the map" (world map, AREA_ICONS.MAP) selects the proof graph on the map (AREA_SELECTION.proofGraphTarget). The part
 //      shown is filled (.an, aria-pressed), a click on it ends that view; the two exclude each other (area-tree-view.js).
-//      The card shows only proofs with a graph (todo B1199), so "Diagram" always has a reconstruction; a trivial graph
+//      A proof without a reconstruction stands on the card without this row (todo B1344); a trivial graph
 //      (PROOF_GRAPH_SIZE.isTrivial, todo B940, decision 2 a: at most four cards, or one own step with no premise unfolded) has
 //      no part "Diagram", unless the window shows it (an older address with rec=, decision 5 a); without a node to
 //      show "On the map" likewise (AREA_SELECTION.proofOnMapShows). Each part is a link a.ik-umschalter-teil with the
 //      address of its view (todo B996, area-new-tab.js: v.1 and v.2 of a proof in two tabs; a grey part has no href). Handler
 //      .ik-umschalter-teil in area-infocard.js. No
 //      status box below it: origin and state of the check stand in the tooltip of the coloured bar left of the name of the
-//      proof (todo B941; user, 4 December 2026, S396). A proof without any reconstruction does not stand on the card (todo
-//      B1199; before: the grey box "Proof idea and graph not yet derived by AI" of todo B692, addendum b).
+//      proof (todo B941; user, 4 December 2026, S396). A proof without any reconstruction stands on the card with name, byline,
+//      "AI proof" and its reference (the source of a claim, else its own original papers), without graph row (todo B1344).
 // Layout (user, 19 November 2026, S180; todo B623): every level indented by the same step (area-graph.css); the titles of the
 // folds in the size of the body text of the card. Every line starts with a capital letter (RF.capLine, todo B633).
 // Pure: it returns HTML and reads no state except through isOpen and shown.
@@ -173,11 +173,12 @@
     const MAP_SIGN = () => ((window.AREA_ICONS && window.AREA_ICONS.MAP) || "").replace('width="20" height="20"', 'class="ik-graph-zeichen" width="14" height="14"');
     const part = (view, tkey, j, rec, on, off, sign, label) => `<a${off ? "" : ' href="#"'} role="button" class="ik-umschalter-teil${on ? " an" : ""}" data-view="${view}" data-graph-of="${esc(tkey)}" data-proof="${j}"${rec ? ` data-rec="${esc(rec)}"` : ""} aria-pressed="${on}"${off ? ` aria-disabled="true" title="${esc(off)}"` : ""}>${sign}${label}</a>`;
     // a trivial graph has no part "Diagram" (todo B940, decision 2 a), unless the window shows it (an older address with rec=,
-    // decision 5 a), so that the part shown can end it; without a reconstruction none either (the card shows no such proof,
-    // todo B1199)
+    // decision 5 a), so that the part shown can end it; without a reconstruction the row is missing, "On the map" included
+    // (todo B1344: a proof without graph has no graph buttons)
     // "On the map" only when its graph on the map is not trivial (map, AREA_SELECTION.proofOnMapShows; todo B1253, decisions
     // 1 b, 2 a), or while it is shown, so that the part can end it; without either part no row
     const graphSwitch = (tkey, j, d, map) => {
+      if (!d.rec && shown(j) == null && !onMap(j)) return "";
       const g = !d.rec || (d.trivial && shown(j) == null) ? "" : part("diagram", tkey, j, d.rec, shown(j) != null, "", GRAPH_SIGN, "Proof graph");
       const m = map || onMap(j) ? part("map", tkey, j, null, onMap(j), "", MAP_SIGN(), "On the map") : "";
       return g || m ? `<div class="ik-graph-zeile"><span class="ik-umschalter" role="group" aria-label="Proof graph">` + g + m + `</span></div>` : "";
@@ -218,7 +219,7 @@
       // has no section "References" at its end (todo B1194; user, 13 December 2026: "da immer nur eine Referenz pro Beweis
       // verwendet wird, kann es dort ‚Reference' heißen und Bulletpoints sind nicht nötig", then "Ja, wie vorgeschlagen umsetzen")
       const claim = o.claim ? [Object.assign({}, o.claim, { labels: ["source of the claimed proof"] })] : [];
-      const refs = RF.dedupe(RF.proofRefs([], B ? o.reference : null).concat(claim));
+      const refs = RF.dedupe(RF.proofRefs(list(o.ownOriginals), B ? o.reference : null).concat(claim));
       if (refs.length) html += fold(`proof${j}-references`, "ik-quelle", refs.length > 1 ? "References" : "Reference", refs.length > 1 ? RF.listHtml(refs) : RF.listHtml(refs).replace('class="ik-liste ik-refs"', 'class="ik-liste ik-refs ik-einzel"'));
       if (it) html += reconstruction(j, it, o, tkey);
       if (o.formalization) html += formalFold(o.formalization, `proof${j}-formal`, "Formalization");

@@ -331,6 +331,7 @@
     // the head: the tabs of the card (oldest left) and ×; then the name, below in italics what it is, below that the
     // ratings (todo B239)
     // sub: a grey line of its own directly below the title (the subareas of an area, todo B553)
+    const headSymbol = () => { const s = CARD.target ? tabSymbol(CARD.target) : ""; return s ? `<span class="ik-kopf-sym">${s}</span>` : ""; };
     function head(title, line, rating, sub) {
       // the tabs of the card (area-infocard-tabs.js; todo B1132, STYLEGUIDE.md H6)
       const row = window.AREA_INFOCARD_TABS.rowHtml(CARD.tabs || [], CARD.target, { nameOf, symbolOf: tabSymbol, esc });
@@ -338,7 +339,9 @@
       // row of tabs the title begins at the top of the card (todo B206, user, 11 November 2026: "weißer Rand oben weg"); the head
       // stays the handle for dragging the card
       return `<div class="ik-kopf">${row ? `<div class="ik-reiterzeile" role="tablist">${row}</div>` : ""}` +
-        `<div class="ik-titelzeile"><h3>${title}</h3></div>` + (sub ? `<div class="ik-meta ik-msc-zeile">${sub}</div>` : "") + (line ? `<div class="ik-art"><i>${line}</i></div>` : "") + (rating || "") +
+        // the symbol of the card's node, area or subarea before the title, the same drawer as in its tab (tabSymbol; todo
+        // B1345; user, 16 December 2026: "Zeige Symbol (farbe, mit Kreis in der Mitte ggf.) im Kopf der Infokarte an")
+        `<div class="ik-titelzeile"><h3>${headSymbol()}${title}</h3></div>` + (sub ? `<div class="ik-meta ik-msc-zeile">${sub}</div>` : "") + (line ? `<div class="ik-art"><i>${line}</i></div>` : "") + (rating || "") +
         // minimize left of × (todo B1225); while minimized the restore sign
         `<button type="button" class="ik-min bf-symbol" data-sym="${minimized ? "restore" : "min"}" title="${minimized ? "Restore" : "Minimize"}" aria-label="${minimized ? "Restore" : "Minimize"}">${minimized ? "❐" : "▁"}</button>` +
         `<button class="ik-zu zu-knopf">×</button></div>`;
@@ -422,8 +425,8 @@
       // under "See also"; user, 16 November 2026: "Unter Video expositions nicht nur Theorems and Concepts, sondern auch Theorien!")
       return html + REL.sections(CARD.key) + sourceSections(sourcesInput(CARD.key, e, L.pre, siteEntries(e.name, null, CARD.key)));
     }
-    // The sections of the card of a statement after its head: "Statement", "Original paper", "Proofs" (every proof with a proof graph,
-    // without formalOnly; todo B1199) or, without one, at a conjecture "Proof" with its state; "Formalized proofs"; "Used concepts" (todo B1077); "Used in proofs of"; the relations without numbers;
+    // The sections of the card of a statement after its head: "Statement", "Original paper", "Proofs" (every proof without formalOnly, with a
+    // graph or not; todo B1344) or, without one, at a conjecture "Proof" with its state; "Formalized proofs"; "Used concepts" (todo B1077); "Used in proofs of"; the relations without numbers;
     // "References"; "See also" (todo B607.7). Every section only with entries, no number in brackets.
     function statementSections(L, e, out, nodeRefs) {
       const key = CARD.key, AD = window.AREA_DATA.get();
@@ -449,11 +452,12 @@
       // point, wenn es nur eines ist")
       const one = (html, n) => (n === 1 ? html.replace('class="ik-liste ik-refs"', 'class="ik-liste ik-refs ik-einzel"') : html);
       if (top.length) main.push(section(top.length > 1 ? "Original papers" : "Original paper", one(RF.listHtml(top.map((c) => Object.assign({}, c, RD ? { pill: RD.pillHtml(c, altOf(c)), access: RD.accessWords(c, altOf(c)) } : {}))), top.length), false, "ik-siehe ik-original", "original"));
-      // only proofs with a proof graph stand under "Proofs" (todo B1199; user, 13 December 2026: "Proofs ohne Graph sollen komplett
-      // verschwinden. Rubrik Proofs ohne Einträge soll fehlen (keine falschen Erwartungen machen)"; decision 1 a: what stood only
-      // in such a proof is not shown elsewhere): a graph is what "Proof graph" or "On the map" of the proof shows
-      // (AREA_INFOCARD_PROOF.diagram, the one rule of the card), a trivial graph included
-      const withGraph = (q, j) => q.formalOnly !== true && !!window.AREA_INFOCARD_PROOF.diagram(key, j, recs(j)).rec;
+      // every proof stands under "Proofs", one without a proof graph with name, persons (or its AI), year and reference but
+      // without the parts "Proof graph" and "On the map" (todo B1344; user, 16 December 2026: "Beweis ohne Beweisgraph werden
+      // angezeigt, nur die Show graph knöpfe nicht. Angezeigt werden Name, Autor, Jahr, Referenz"; replaces todo B1199); a graph
+      // is what AREA_INFOCARD_PROOF.diagram names (the one rule of the card), a trivial graph included
+      const hasGraph = (j) => !!window.AREA_INFOCARD_PROOF.diagram(key, j, recs(j)).rec;
+      const listed = (q) => q.formalOnly !== true;
       let written = "", nWritten = 0;
       if (proofs.length) {
         // every proof with its name, difficulty, persons and year, folded on its own and closed at first (todos B380,
@@ -474,14 +478,16 @@
             (by ? `<span class="ik-beweismeta">${esc(by)}</span>` : "") + `</summary>` +
             // the original papers, the reconstruction shown and the formalization (area-infocard-proof.js)
             PROOF_BLOCK.proofBody(key, e, q, j, recs(j), { pre: L.pre, originals: (q.originalPaper || []).map((x) => RF.citeOriginal(x, window.JOURNAL_ABBREVIATIONS || {})),
-              // only at a statement whose proofs are all claimed (input.claim): the source of the claim as its reference
-              claim: input.claim && window.FORMAL_AI.claimSourceOf(q) ? RF.citeSource(window.FORMAL_AI.claimSourceOf(q), window.GRAPH_REFERENCES) : null,
+              // at a statement whose proofs are all claimed (input.claim) and at a proof without graph: the source of the
+              // claim as its reference; a proof without graph and without claim has its own original papers as reference (B1344)
+              claim: (input.claim || !hasGraph(j)) && window.FORMAL_AI.claimSourceOf(q) ? RF.citeSource(window.FORMAL_AI.claimSourceOf(q), window.GRAPH_REFERENCES) : null,
+              ownOriginals: hasGraph(j) || window.FORMAL_AI.claimSourceOf(q) ? [] : (q.originalPaper || []).map((x) => RF.citeOriginal(x, window.JOURNAL_ABBREVIATIONS || {})),
               reference: SRC.proofReference(input, j), formalization: FORMAL.oneToOne(e, q),
               uses: AD.proofUsedBy(key, j), assumes: AD.conditionalOfProof(key, j), graphControls: !additional }) + `</details></li>`;
         };
         // the best graph first (yellow before blue before red, todo B1238), else in the order of the data
         const rank = proofs.map((_q, j) => window.AREA_INFOCARD_PROOF.graphRank(key, j));
-        const shownJ = proofs.map((q, j) => j).filter((j) => withGraph(proofs[j], j)).sort((a, b) => rank[a] - rank[b] || a - b);
+        const shownJ = proofs.map((q, j) => j).filter((j) => listed(proofs[j])).sort((a, b) => rank[a] - rank[b] || a - b);
         nWritten = shownJ.length;
         written = shownJ.map((j) => one(proofs[j], j)).join("");
       }
