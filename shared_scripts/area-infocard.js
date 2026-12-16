@@ -497,7 +497,6 @@
       if (written) main.push(section(countTitle("Proofs", nWritten), /* not "Written proofs": a proof may have no text linked (user, 23 November 2026, S206: "A wie empfohlen") */ `<ul class="ik-beweisliste">${written}</ul>`, true, "", "written-proofs"));
       // a refuted conjecture says so under "Proof"; an open one, with partial results or not, gets no section "Proof" (todo B1217;
       // user, 13 December 2026, S528: "WEG"): its symbol says it is open, "Partly proved by" lists the partial results
-      else if (e.kind === "conjecture" && REL.refutedLine(key)) main.push(section("Proof", REL.refutedLine(key), true));
       // the formalizations that prove the statement at least in part; every entry of the data, none merged, each a closed fold
       // of its own (todo B625)
       const F = FORMAL.entries(e, key);
@@ -539,7 +538,10 @@
       // a concept of one of the kinds of the data (class of objects, construction, property …) is only "Concept": the kinds of
       // concepts are not shown for now (todo B713; user, 25 November 2026: "Type(s) für Sätze und Konzepte: erst mal entfernen");
       // a derived kind (a concept whose definition is not settled, one used before its definition) keeps its name
-      const kindName = isAxiom ? "Axiom" : NKd && NKd.entity === "concept" ? "Concept" : cap(KIND_SHORT[dk] || (NKd && NKd.one) || e.kind || ""), pl = placeLink(CARD.key);
+      // the state of a refuted conjecture and of a concept whose definition is not settled stands in this line, not in a line of
+      // its own in the body (todo B1349; user, 16 December 2026, answers 1 a, 2 a)
+      const refuted = e.kind === "conjecture" && window.AREA_DATA.get().conjectureState(CARD.key) === "refuted";
+      const kindName = isAxiom ? "Axiom" : refuted ? "Refuted conjecture" : NKd && NKd.entity === "concept" ? (e.tentative === true ? "Concept with a definition not yet settled" : "Concept") : cap(KIND_SHORT[dk] || (NKd && NKd.one) || e.kind || ""), pl = placeLink(CARD.key);
       let html = head(richHtml(e.name), `${esc(kindName)}${pl ? " in " + pl : ""}`, L.t ? "" : ratingRow(e));
       html += aliasRow(e) + creditRows(e, L.t ? "theorem" : "concept");
       if (axioms.length) html += `<div class="ik-meta ik-axiom">Axiom of ${axioms.map(placedLink).join(" · ")}</div>`;
@@ -553,8 +555,7 @@
       if (inProof.length) uses.push(section(`Used in ${count(inProof.length, "proof", "proofs")}`, proofUses(CARD.key), CARD.dir === "out", "ik-folgen"));
       // "Uses" leaves out what "Is a" names already (todo B930; user, 4 December 2026: answer a); the data keep both; no row "Uses" when nothing else is left (not "None")
       const usesShown = (e.uses || []).filter((id) => ![].concat(e.isA || []).includes(id));
-      // a concept whose definition is not settled (todo B371.7, field tentative)
-      let body = (e.tentative === true ? `<div class="ik-zeile"><b>Definition not settled:</b> the text names the competing approaches; the edges follow the definition it chooses.</div>` : "") + entityContent(e) + (usesShown.length || !(e.uses || []).length ? `<div class="ik-zeile"><b>Uses:</b> ${nodeList(usesShown.map((id) => keyOf(false, L.pre, id)))}</div>` : "");
+      let body = entityContent(e) + (usesShown.length || !(e.uses || []).length ? `<div class="ik-zeile"><b>Uses:</b> ${nodeList(usesShown.map((id) => keyOf(false, L.pre, id)))}</div>` : "");
       const isA = [].concat(e.isA || []);
       if (isA.length) body += `<div class="ik-zeile"><b>Is a:</b> ${nodeList(isA.map((id) => keyOf(false, L.pre, id)))}</div>`;
       // "Used in …" after the definition (user, 17 November 2026, S159); "References" and "See also" the last

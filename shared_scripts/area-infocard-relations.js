@@ -15,7 +15,6 @@
 //                              dictionary), the link "Open" to its card only at an analogy with a dictionary between two
 //                              theories and at a pair of two theories (todo B486, P11; todo B566: the other pairs stand only in
 //                              the cards of their nodes)
-//     refutedLine(key)         the line of a refuted conjecture under "Proof", else "" (decision T8; open ones without, todo B1217)
 //     subareaSections(isMine, subLink)  the section "Analogies with other subareas (n)" of the card of a subarea: isMine(folder,
 //                              cls) whether a subarea of the data ("<prefix>|<Subarea>") is this subarea, subLink(folder, cls)
 //                              its link; per analogy its name (a link to its card, which shows the pairs; todo B486), the
@@ -63,10 +62,6 @@
       });
       return html;
     }
-    function refutedLine(key) {
-      if (D().conjectureState(key) !== "refuted") return "";
-      return `<p class="ik-zeile"><b>Refuted:</b> a statement gives a counterexample or proves the negation (see “Refuted by”); the conjecture stays a conjecture.</p>`;
-    }
     function subareaSections(isMine, subLink) {
       const AI = D().analogyIndex(), keys = [...AI.byKey.values()].filter((A) => A.ends.some((E) => E.type === "subarea" && isMine(E.folder, E.cls))).map((A) => A.key);
       if (!keys.length) return "";
@@ -78,7 +73,7 @@
       }).join("");
       return section(`Analogies with other subareas (${keys.length})`, body, true, "", "analogies-sub");
     }
-    return { sections, refutedLine, subareaSections };
+    return { sections, subareaSections };
   }
   const API = { create, ROLE };
   if (typeof window !== "undefined") window.AREA_INFOCARD_RELATIONS = API;
