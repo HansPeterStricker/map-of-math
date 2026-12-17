@@ -24,14 +24,14 @@
 // numbers and without the name of the node (user, 7 December 2026, S428: "am besten in eine Zeile. Schließ-x wie alle anderen
 // … Zahlen sollten weg. Pfeilrichtungen einheitlich: der markierte Knoten steht zuerst. Symbole grau, nur Pfeile farbig"). While a node is
 // selected the count stands below the lines as well (todo B1048; user, 8 December 2026: "von S443 übernimm aber die zweite
-// Zeile (jeweils für beide Fälle!!)"). Hovering an entry highlights its lines (row.hover(id)), a click on
-// a line opens the panel "Relations" (onOpen(fn)). No × (todo B1057; user, 8 December 2026, S451: "Das Schließkreuz ersatzlos
+// Zeile (jeweils für beide Fälle!!)"). Hovering an entry highlights its lines (row.hover(id)); a click on
+// the line does nothing (todo B1384; user, 17 December 2026: "Klick in Kantenlegende soll Edges panel nicht öffnen"). No × (todo B1057; user, 8 December 2026, S451: "Das Schließkreuz ersatzlos
 // wegnehmen, es tut das falsche").
 //   row { entries: [{ id, label, kind, ends, colour, tip? }], hover(id) }
 (function () {
   "use strict";
   const NAMES = [["concepts", "concept", "concepts"], ["statements", "statement", "statements"], ["proofs", "proof", "proofs"], ["conjectures", "conjecture", "conjectures"], ["methods", "method", "methods"], ["theories", "theory", "theories"]];
-  let box = null, provider = null, lastHtml = "", selRow = null, relProvider = null, relOwn = null, openPanel = null, rows = {};
+  let box = null, provider = null, lastHtml = "", selRow = null, relProvider = null, relOwn = null, rows = {};
   const num = (n) => n.toLocaleString("en-US");
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   function ensure() {
@@ -44,12 +44,7 @@
     host.appendChild(box);
     lastHtml = "";
     ["pointerdown", "wheel", "dblclick"].forEach((t) => box.addEventListener(t, (ev) => ev.stopPropagation()));
-    box.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const line = ev.target.closest(".kz-kanten"), row = line && rows[line.dataset.origin];
-      if (!row) return;
-      if (openPanel) openPanel();
-    });
+    box.addEventListener("click", (ev) => ev.stopPropagation());
     box.addEventListener("mouseover", (ev) => {
       const e = ev.target.closest(".kz-eintrag"), line = e && e.closest(".kz-kanten"), row = line && rows[line.dataset.origin];
       if (row && row.hover) row.hover(e.dataset.group);
@@ -127,6 +122,5 @@
     selectionEdges: (row) => { selRow = row; refresh(); },
     relationEdges: (fn) => { relProvider = fn; refresh(); },
     relationOwn: (own) => { relOwn = own; refresh(); },
-    onOpen: (fn) => { openPanel = fn; },
   };
 })();

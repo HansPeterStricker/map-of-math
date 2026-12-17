@@ -253,8 +253,7 @@
   // the view chosen by the reader rests: the address gets at= (todo B1219)
   hooks.ownViewChanged = () => writeHash();
   // the line "Edges" of the kind switched on in the panel "Relations" (area-node-count.js; todo B1007, decision 6 a: the second
-  // line after the selection; the name and the tooltip of the kind as in the panel, todo B1121, decisions 1 a and 2 a), its × switches the kind off as a second click on its segment (todo B985); a click on the line
-  // opens the panel "Relations" (decision 7 a)
+  // line after the selection; the name and the tooltip of the kind as in the panel, todo B1121, decisions 1 a and 2 a); a click on the line does nothing (todo B1384)
   if (window.AREA_NODE_COUNT) {
     const C = window.AREA_TOOLBAR.common;
     window.AREA_NODE_COUNT.relationEdges(() => {
@@ -262,7 +261,6 @@
       const K = C.kindRow(edgeKind());
       return { entries: [{ id: K.key, label: K.name, tipHtml: C.edgeTip(K.key), kind: K.key, ends: C.edgeEnds(K.key), colour: K.color }] };
     });
-    window.AREA_NODE_COUNT.onOpen(() => TB.openContentTab("edges"));
   }
   // the button "↶ Back" of the toolbar and the steps that load the page again (area-toolbar-map.js)
   hooks.back = () => GA.back();
