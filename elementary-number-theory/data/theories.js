@@ -31,7 +31,7 @@ window.ENT_THEORIES = {
   title: "Theories and programs of elementary number theory",
   theories: [
     { id: "continued-fraction-theory", name: "Theory of continued fractions", kind: "theory", year: "1730/1750", yearNote: "Euler, De fractionibus continuis dissertatio (presented 1737, printed 1744); precursors Bombelli, Cataldi and Wallis (1655). Lagrange completed the theory (about 1770).", importance: 3, complexity: 2, subarea: "11A", field: [11], msc: ["11A", "11J"], msc5: "11A55", people: ["leonhard-euler"],
-      text: "Studies the expansion of a real number into a simple continued fraction and the convergents p<sub>n</sub>/q<sub>n</sub> it produces. The convergents satisfy a linear recurrence, converge to the number and are its best rational approximations. The expansion is finite exactly for rational numbers and eventually periodic exactly for quadratic irrationals (Euler and Lagrange).",
+      text: "Studies the expansion of a real number into a simple continued fraction and the convergents p<sub>n</sub>/q<sub>n</sub> it produces. The convergents satisfy a linear recurrence, converge to the number and are its best rational approximations. The expansion is finite exactly for rational numbers and eventually periodic exactly for quadratic irrationals.",
       short: "The theory of continued fractions studies simple continued fraction expansions of real numbers and their convergents, the best rational approximants.",
       central: ["lagrange-periodic-cf", "best-approximation", "cf-convergence"],
       members: {

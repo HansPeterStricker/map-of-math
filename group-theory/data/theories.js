@@ -31,7 +31,7 @@ window.GT_THEORIES = {
   title: "Theories and programs of group theory",
   theories: [
     { id: "sylow-theory", name: "Sylow theory", kind: "theory", year: 1872, yearNote: "Sylow (1872). Frobenius and Hall extended the theory.", importance: 3, complexity: 3, subarea: "20D", field: [20], msc: ["20D"], msc5: "20D20", people: ["peter-ludvig-sylow"],
-      text: "Studies a finite group through its subgroups of prime power order. Sylow p-subgroups exist, are conjugate and their number divides the group order and is congruent to 1 mod p; Hall extended existence and conjugacy to subgroups of coprime index in solvable groups.",
+      text: "Studies a finite group through its subgroups of prime power order. Sylow p-subgroups exist, are conjugate and their number divides the group order and is congruent to 1 mod p; in solvable groups existence and conjugacy extend to subgroups of coprime index.",
       short: "Sylow theory studies a finite group through its subgroups of prime power order, which exist, are conjugate and have a controlled number.",
       central: ["sylow-theorems", "hall-theorem-solvable"],
       members: {
@@ -40,7 +40,7 @@ window.GT_THEORIES = {
         methods: ["sylow-counting"],
       } },
     { id: "local-group-theory", name: "Local group theory", kind: "theory", year: "1954/1963", yearNote: "Brauer (1954–55); Thompson (1959); Feit and Thompson (1963). Thompson, Glauberman, Gorenstein and Aschbacher developed the theory.", importance: 3, complexity: 5, subarea: "20D", field: [20], msc: ["20D"], msc5: "20D05", people: ["richard-brauer"],
-      text: "Studies a finite group through the normalizers and centralizers of its nontrivial p-subgroups, the p-local subgroups. Its results, such as Glauberman's Z*-theorem, Thompson's transitivity and uniqueness theorems and the ZJ-theorem, are the main tools of the classification of finite simple groups.",
+      text: "Studies a finite group through the normalizers and centralizers of its nontrivial p-subgroups, the p-local subgroups. Its methods, such as transfer, the control of fusion and uniqueness arguments, are the main tools of the classification of finite simple groups.",
       short: "Local group theory studies a finite group through the normalizers and centralizers of its nontrivial p-subgroups, the p-local subgroups.",
       uses: ["sylow-theory"],
       central: ["z-star-theorem", "zj-theorem", "thompson-transitivity-theorem", "brauer-suzuki-theorem"],
@@ -51,7 +51,7 @@ window.GT_THEORIES = {
       } },
     { id: "classification-program", name: "Classification program for finite simple groups", kind: "program", state: "realized", aliases: ["Gorenstein's program"], importance: 4, complexity: 5, subarea: "20D", field: [20], msc: ["20D"], msc5: "20D05", year: 1972, yearNote: "Aschbacher, Lyons and Solomon carried the program further.", period: "1972–2004", people: ["daniel-gorenstein"],
       goal: "Classify all finite simple groups by the structure of centralizers of involutions, following the outline Gorenstein proposed in 1972.",
-      text: "The program that organized the classification of finite simple groups. Its result is that every finite simple group is cyclic of prime order, alternating, of Lie type or one of 26 sporadic groups; the last gap (quasithin groups) was closed by Aschbacher and Smith in 2004, and a second-generation proof by Gorenstein, Lyons and Solomon is in progress.",
+      text: "Organized the classification of finite simple groups: every finite simple group is cyclic of prime order, alternating, of Lie type or one of 26 sporadic groups. Its methods are local group theory, character theory and the identification of groups from the centralizers of their involutions.",
       short: "The classification program aimed to classify the finite simple groups into cyclic, alternating, Lie type and 26 sporadic groups.",
       uses: ["local-group-theory", "rt:character-theory"],
       central: ["classification-of-finite-simple-groups", "feit-thompson"],
@@ -61,7 +61,7 @@ window.GT_THEORIES = {
         methods: [],
       } },
     { id: "bass-serre-theory", name: "Bass–Serre theory", kind: "theory", importance: 3, complexity: 4, subarea: "20E", field: [20], msc: ["20E"], msc5: "20E08", year: 1977, people: ["hyman-bass", "jean-pierre-serre"],
-      text: "Describes groups acting on trees without inversions. Such a group is the fundamental group of a graph of groups built from the vertex and edge stabilizers, so amalgamated products and HNN extensions are exactly the groups acting on trees with one orbit of edges; subgroup theorems such as Kurosh's follow.",
+      text: "Describes groups acting on trees without inversions. Such a group is the fundamental group of a graph of groups built from the vertex and edge stabilizers, so amalgamated products and HNN extensions are exactly the groups acting on trees with one orbit of edges, and their subgroups are described by the induced actions.",
       short: "Bass–Serre theory describes a group acting on a tree as the fundamental group of a graph of groups built from vertex and edge stabilizers.",
       central: ["bass-serre-theorem"],
       members: {
@@ -79,7 +79,7 @@ window.GT_THEORIES = {
         methods: [],
       } },
     { id: "small-cancellation-theory", name: "Small cancellation theory", kind: "theory", year: "1911/1949", yearNote: "Dehn (1911–12); Tartakovskii (1949). Greendlinger and Lyndon developed the theory further.", importance: 2, complexity: 3, subarea: "20F", field: [20], msc: ["20F"], msc5: "20F06", people: ["max-dehn"],
-      text: "Studies groups given by presentations whose relators have only short common pieces. Under such conditions the word problem is solved by Dehn's algorithm, because every nontrivial word equal to the identity contains a large part of a relator (Greendlinger's lemma).",
+      text: "Studies groups given by presentations whose relators have only short common pieces. Under such conditions the word problem is solved by Dehn's algorithm, because every nontrivial word equal to the identity contains a large part of a relator.",
       short: "Small cancellation theory studies groups whose relators share only short pieces, so that Dehn's algorithm solves the word problem.",
       central: ["greendlinger-lemma"],
       members: {

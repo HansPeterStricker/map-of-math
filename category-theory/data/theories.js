@@ -31,7 +31,7 @@ window.CT_THEORIES = {
   title: "Theories and programs of category theory",
   theories: [
     { id: "topos-theory", name: "Topos theory", kind: "theory", year: "1961/1964", yearNote: "SGA 4 (1963–64); elementary toposes in Lawvere and Tierney (1969–70).", importance: 3, complexity: 4, subarea: "18B25", field: [18], msc: ["18B", "18F", "03G"], msc5: "18B25", people: ["alexander-grothendieck"],
-      text: "The theory of toposes: categories that behave like the category of sets and like categories of sheaves. Grothendieck toposes arose in algebraic geometry, elementary toposes (Lawvere–Tierney) in logic; every topos has an internal intuitionistic logic, which makes toposes models of set theory and of geometric theories.",
+      text: "The theory of toposes: categories that behave like the category of sets and like categories of sheaves. Grothendieck toposes are categories of sheaves on sites, elementary toposes are defined by finite limits, exponentials and a subobject classifier; every topos has an internal intuitionistic logic, which makes toposes models of set theory and of geometric theories.",
       short: "Topos theory studies toposes, categories that behave like the category of sets and like sheaf categories, each with an internal intuitionistic logic.",
       central: ["giraud-theorem", "sheaves-form-topos", "fundamental-theorem-topos-theory"],
       members: {
@@ -40,7 +40,7 @@ window.CT_THEORIES = {
         methods: [],
       } },
     { id: "model-category-theory", name: "Model category theory", kind: "theory", aliases: ["homotopical algebra"], importance: 3, complexity: 4, subarea: "18N40", field: [18, 55], msc: ["18N", "55U"], msc5: "18N40", year: 1967, people: ["daniel-quillen"],
-      text: "Quillen's axiomatic homotopy theory: a model category has weak equivalences, fibrations and cofibrations, and its homotopy category inverts the weak equivalences. Quillen adjunctions and equivalences compare homotopy theories, for example simplicial sets and topological spaces.",
+      text: "Axiomatic homotopy theory: a model category has weak equivalences, fibrations and cofibrations, and its homotopy category inverts the weak equivalences. Quillen adjunctions and equivalences compare homotopy theories, for example simplicial sets and topological spaces.",
       short: "Model category theory axiomatizes homotopy theory by weak equivalences, fibrations and cofibrations, and compares theories by Quillen adjunctions.",
       central: ["model-category-homotopy-category", "small-object-argument", "quillen-equivalence-homotopy-categories"],
       members: {

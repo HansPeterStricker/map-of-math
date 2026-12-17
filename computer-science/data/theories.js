@@ -31,7 +31,7 @@ window.CS_THEORIES = {
   title: "Theories and programs of theoretical computer science",
   theories: [
     { id: "foundations-of-cryptography", name: "Foundations of cryptography", kind: "theory", aliases: ["Theory of cryptography"], importance: 3, complexity: 4, subarea: "68P25", field: [68, 94], msc: ["68P", "94A"], msc5: "68P25", year: 1982, yearNote: "Goldreich later systematised the theory.", period: "1982–", people: ["shafi-goldwasser", "silvio-micali", "andrew-yao", "manuel-blum"],
-      text: "The complexity-theoretic theory of cryptography: security is defined as the impossibility of an efficient attack, and every primitive is constructed from a hardness assumption by a reduction. Its central results show that one-way functions suffice for pseudorandom generators (Håstad, Impagliazzo, Levin, Luby), pseudorandom functions (Goldreich, Goldwasser, Micali), commitment schemes and zero-knowledge proofs for every language in NP. The existence of one-way functions itself is open; it would imply P ≠ NP.",
+      text: "The complexity-theoretic theory of cryptography: security is defined as the impossibility of an efficient attack, and every primitive is constructed from a hardness assumption by a reduction. One-way functions suffice for pseudorandom generators, pseudorandom functions, commitment schemes and zero-knowledge proofs for every language in NP.",
       short: "Foundations of cryptography defines security as infeasibility of efficient attacks and builds primitives from hardness assumptions by reductions.",
       central: ["hill-theorem", "ggm-prf", "goldreich-levin", "gmw-zero-knowledge"],
       members: {
@@ -40,7 +40,7 @@ window.CS_THEORIES = {
         methods: ["hybrid-argument-method"],
       } },
     { id: "statistical-learning-theory", name: "Statistical learning theory", kind: "theory", aliases: ["Vapnik–Chervonenkis theory"], importance: 3, complexity: 3, subarea: "68T05", field: [68, 62], msc: ["68T", "62G"], msc5: "68T05", year: 1968, period: "1968–", people: ["vladimir-vapnik", "alexey-chervonenkis"],
-      text: "Studies when minimizing the empirical risk over a class of classifiers generalizes from a finite sample to unseen data. Its central theorem (Vapnik–Chervonenkis) says that empirical risks converge to the true risks uniformly over the class, at a rate governed by the VC dimension, exactly when this dimension is finite; in the PAC formulation finite VC dimension characterizes learnability (Blumer, Ehrenfeucht, Haussler, Warmuth). Uniform laws of large numbers over classes of sets are its probabilistic basis.",
+      text: "Studies when minimizing the empirical risk over a class of classifiers generalizes from a finite sample to unseen data. Empirical risks converge to the true risks uniformly over the class, at a rate governed by the VC dimension, exactly when this dimension is finite; in the PAC formulation finite VC dimension characterizes learnability. Uniform laws of large numbers over classes of sets are its probabilistic basis.",
       short: "Statistical learning theory studies when empirical risk minimization over a class generalizes, governed by the class's VC dimension.",
       uses: ["pr:empirical-process-theory"],
       central: ["pr:vapnik-chervonenkis-theorem", "fundamental-theorem-statistical-learning"],

@@ -31,7 +31,7 @@ window.BIO_THEORIES = {
   title: "Theories and programs of mathematical biology",
   theories: [
     { id: "coalescent-theory", name: "Coalescent theory", kind: "theory", importance: 3, complexity: 3, subarea: "genetics", field: [92, 60], msc: ["92D", "60J"], msc5: "92D15", year: 1982, yearNote: "Hudson and Tajima developed the theory further.", period: "1982–", people: ["john-kingman"],
-      text: "Describes the genealogy of a sample of genes backwards in time. In the limit of large populations the genealogies of the Wright–Fisher and Moran models converge to Kingman's coalescent, in which each pair of lineages merges at rate 1. Adding neutral mutations along the branches yields the Ewens sampling formula and estimators of the mutation rate such as Watterson's.",
+      text: "Describes the genealogy of a sample of genes backwards in time. In the limit of large populations the genealogies of the Wright–Fisher and Moran models converge to Kingman's coalescent, in which each pair of lineages merges at rate 1. Adding neutral mutations along the branches gives the distribution of allele configurations in a sample and estimators of the mutation rate.",
       short: "Coalescent theory describes the genealogy of a sample of genes backwards in time, in the large-population limit by Kingman's coalescent.",
       central: ["kingman-coalescent-limit"],
       members: {
@@ -40,7 +40,7 @@ window.BIO_THEORIES = {
         methods: [],
       } },
     { id: "chemical-reaction-network-theory", name: "Chemical reaction network theory", kind: "theory", aliases: ["CRNT"], importance: 2, complexity: 3, subarea: "kinetics", field: [92, 34], msc: ["92E", "92C"], msc5: "92E20", year: 1972, period: "1972–", people: ["friedrich-j-m-horn", "roy-jackson", "martin-feinberg"],
-      text: "Relates the structure of a chemical reaction network, given by its complexes, reactions and linkage classes, to the qualitative behaviour of its mass-action dynamics, independently of the rate constants. Its central results are the Horn–Jackson theorem (a complex-balanced system has exactly one positive equilibrium in each positive stoichiometric compatibility class, and it is locally asymptotically stable) and Feinberg's deficiency zero theorem (a weakly reversible network of deficiency zero is complex balanced for all rate constants). The global attractor conjecture asks whether these equilibria attract all positive trajectories.",
+      text: "Relates the structure of a chemical reaction network, given by its complexes, reactions and linkage classes, to the qualitative behaviour of its mass-action dynamics, independently of the rate constants. A complex-balanced system has exactly one positive equilibrium in each positive stoichiometric compatibility class, and it is locally asymptotically stable; a weakly reversible network of deficiency zero is complex balanced for all rate constants.",
       short: "Chemical reaction network theory relates a network's structure to the qualitative behaviour of its mass-action dynamics, for all rate constants.",
       central: ["deficiency-zero-theorem", "horn-jackson-theorem"],
       members: {

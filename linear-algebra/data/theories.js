@@ -58,7 +58,7 @@ window.LA_THEORIES = {
         methods: [],
       } },
     { id: "matrix-perturbation-theory", name: "Matrix perturbation theory", kind: "theory", year: "1912/1937", yearNote: "Weyl (1912); Rellich (1937); Kato (1966).", importance: 2, complexity: 3, subarea: "15A", field: [15, 65], msc: ["15A", "65F"], msc5: "15A42",
-      text: "Bounds how much eigenvalues, eigenvectors and singular values of a matrix move when its entries are perturbed. Central results bound the change of the eigenvalues of Hermitian matrices by the norm of the perturbation and are the basis of the error analysis of numerical linear algebra.",
+      text: "Bounds how much eigenvalues, eigenvectors and singular values of a matrix move when its entries are perturbed. Bounds for the change of the eigenvalues of Hermitian matrices by the norm of the perturbation are the basis of the error analysis of numerical linear algebra.",
       short: "Matrix perturbation theory bounds how much eigenvalues, eigenvectors and singular values of a matrix move when its entries are perturbed.",
       central: ["weyl-inequalities", "hoffman-wielandt", "num:bauer-fike"],
       members: {
@@ -68,7 +68,7 @@ window.LA_THEORIES = {
       } },
     // B1341 (2026-12-16): Strassen's theory and the Euclidean tensor geometry built on it
     { id: "asymptotic-spectrum-theory", name: "Theory of asymptotic spectra of tensors", aliases: ["Strassen's theory of asymptotic spectra"], kind: "theory", year: 1986, yearNote: "Strassen (1986, 1987, 1988, 1991); Christandl, Vrana and Zuiddam (2018) constructed universal spectral points.", importance: 2, complexity: 4, subarea: "15A", field: [15, 68], msc: ["15A", "68Q"], msc5: "15A69", people: ["volker-strassen"],
-      text: "Studies when a power of one tensor restricts to a power of another, up to a sublinear loss in the exponent. Strassen's spectral theorem reduces this question to the asymptotic spectrum, the monotone, multiplicative and additive real functions on tensors: one tensor restricts asymptotically to another if and only if every spectral point gives it at least the value of the other. Asymptotic rank and subrank are the maximum and minimum over the spectrum; the theory bounds the exponent of matrix multiplication and the size of cap sets.",
+      text: "Studies when a power of one tensor restricts to a power of another, up to a sublinear loss in the exponent. The spectral theorem reduces this question to the asymptotic spectrum, the monotone, multiplicative and additive real functions on tensors: one tensor restricts asymptotically to another if and only if every spectral point gives it at least the value of the other. Asymptotic rank and subrank are the maximum and minimum over the spectrum; the theory bounds the exponent of matrix multiplication and the size of cap sets.",
       short: "The theory of asymptotic spectra decides asymptotic restriction of tensors through monotone, multiplicative and additive real functions on tensors.",
       concepts: ["tensor-rank", "ca:tensor-product"],
       central: ["strassen-spectral-theorem"],
@@ -79,8 +79,8 @@ window.LA_THEORIES = {
       },
       refs: [{ work: "Strassen1988" }, { work: "ChristandlVranaZuiddam2018", loc: "Section 1" }] },
     { id: "euclidean-tensor-geometry", name: "Euclidean tensor geometry", kind: "theory", year: 2026, yearNote: "Unnamed internal OpenAI model (manuscript of 24 November 2026); no expert has checked the proofs yet.", importance: 1, complexity: 5, subarea: "15A", field: [15, 52], msc: ["15A", "52A"], msc5: "15A69",
-      text: "Places the indices of a tensor at points of a real Hilbert space and measures the tensor by prices taken from points of Strassen's asymptotic spectrum. The central claimed result is that a wire costs its length and a bit shared among finitely many sites costs the mean width of their convex hull. Companion manuscripts use the prices for lower bounds on arithmetic circuits and for an exponential bound on sunflower-free families. The proofs are AI proofs from November 2026 and unconfirmed.",
-      short: "Euclidean tensor geometry measures tensors with indices placed in Euclidean space by prices from Strassen's asymptotic spectrum.",
+      text: "Places the indices of a tensor at points of a real Hilbert space and measures the tensor by prices taken from points of Strassen's asymptotic spectrum. The central claimed result is that a wire costs its length and a bit shared among finitely many sites costs the mean width of their convex hull.",
+      short: "Euclidean tensor geometry measures tensors with indices placed in a real Hilbert space by prices from Strassen's asymptotic spectrum.",
       concepts: ["geo:convex-hull", "fa:hilbert-space"],
       uses: ["asymptotic-spectrum-theory"],
       central: ["euclidean-prices-theorem"],

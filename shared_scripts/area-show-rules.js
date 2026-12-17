@@ -64,6 +64,13 @@
   // flicker while zooming); wasOn: the decision before. A name without room then stands pale in its region (class name-blass).
   const NAMES_ALL_ON = 0.7, NAMES_ALL_OFF = 0.6;
   const namesAll = (placed, total, wasOn) => total > 0 && placed / total >= (wasOn ? NAMES_ALL_OFF : NAMES_ALL_ON);
+  // beside a highlighted node (hover-solo: a marked node, its preview, an analogy) the names of the areas stand only when few
+  // areas are in the picture, that is when the map is zoomed in: on from at most NAMES_NEAR_ON areas with a visible part, off
+  // only above NAMES_NEAR_OFF (no flicker while zooming); on the whole world map the highlight stands alone (todo B1369;
+  // user, 17 December 2026: "nur bei starker Vergrößerung anzuzeigen, nicht aber in der vollen Weltkarte. Regel: Wenn nur n
+  // Namen angezeigt werden, also n Gebiete sichtbar sind, dann anzeigen, sonst nicht"; n = 8 on the coordinator's proposal)
+  const NAMES_NEAR_ON = 8, NAMES_NEAR_OFF = 10;
+  const namesNear = (seen, wasOn) => seen > 0 && seen <= (wasOn ? NAMES_NEAR_OFF : NAMES_NEAR_ON);
   // the points of the areas, while on, stand faint only in focus (todo B226); beside a kind of nodes they are off (todo B494)
   const areasFaint = (state, focus) => !!focus;
   // an address with Subareas and a group of entities that may not stand beside them (older bookmarks): the entities win, as
@@ -199,7 +206,7 @@
     return new Set((nodes || []).filter((n) => !joined.has(n)));
   }
 
-  const RULES = { normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, namesAll, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
+  const RULES = { normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, namesAll, namesNear, NAMES_NEAR_ON, NAMES_NEAR_OFF, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
   if (typeof window !== "undefined") window.AREA_SHOW_RULES = RULES;
   if (typeof module !== "undefined") module.exports = RULES;
 })();
