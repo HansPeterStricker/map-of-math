@@ -35,10 +35,10 @@
   "use strict";
   const SECOND_CAP = 24, DERIVED_CAP = 8;
   const BASIC = [
-    { id: "uses", title: "Builds on", sentence: "{a} builds on {b}." },
-    { id: "used-by", title: "Used by", sentence: "{b} builds on {a}." },
-    { id: "part-of", title: "Part of", sentence: "{a} is part of {b}." },
-    { id: "parts", title: "Has parts", sentence: "{b} is part of {a}." },
+    { id: "uses", title: "Builds on", sentence: "{a} builds on {b}.", tip: "The theories it presupposes as a whole" },
+    { id: "used-by", title: "Used by", sentence: "{b} builds on {a}.", tip: "The theories that presuppose it as a whole" },
+    { id: "part-of", title: "Part of", sentence: "{a} is part of {b}.", tip: "The larger theories or programs it belongs to" },
+    { id: "parts", title: "Has parts", sentence: "{b} is part of {a}.", tip: "The theories that belong to it as parts" },
   ];
   const CACHE = typeof WeakMap !== "undefined" ? new WeakMap() : null;
   // the edges between theories of the data and the members of every theory, built once per D
@@ -153,7 +153,9 @@
     ];
     const byId = new Map(fixed.map((g) => [g.id, Object.assign({ kind: "theory", keys: [], more: 0 }, g)]));
     const RK = (typeof window !== "undefined" ? window : globalThis).RELATION_KINDS || {};
-    tg.forEach((g) => byId.set(g.id, { id: g.id, label: g.title, tip: "", kind: "theory", colour: GROUP_COLOURS[g.id] || (RK[g.kind] || {}).colour, keys: [], more: 0, ends: g.id.startsWith("analogy") ? ["theory", "theory", true] : ["theory", "theory"].concat(BACK[g.id] ? ["back"] : g.id in BACK || /-(from|to)$/.test(g.id) ? [] : ["line"]) }));
+    // every entry has a tooltip (todo B1378: "Builds on" and "Has parts" had none): the basic ones from BASIC, a relation its help
+    const tipOf = (g) => ((BASIC.find((b) => b.id === g.id) || {}).tip || (RK[g.kind] || {}).help || "");
+    tg.forEach((g) => byId.set(g.id, { id: g.id, label: g.title, tip: tipOf(g), kind: "theory", colour: GROUP_COLOURS[g.id] || (RK[g.kind] || {}).colour, keys: [], more: 0, ends: g.id.startsWith("analogy") ? ["theory", "theory", true] : ["theory", "theory"].concat(BACK[g.id] ? ["back"] : g.id in BACK || /-(from|to)$/.test(g.id) ? [] : ["line"]) }));
     byId.set("second", { id: "second", label: "Central statements of used theories", tip: "Lighter lines: the theories it uses indirectly and the central statements of every theory it uses", kind: "theory", keys: [], more: 0, ends: ["theory", "theorem", "line"] });
     partners.forEach((p) => {
       const k = p[0];
