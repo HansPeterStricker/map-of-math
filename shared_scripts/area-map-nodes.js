@@ -621,7 +621,8 @@
       const hexLater = window.AREA_SHOW_RULES.subareaNamesInside(state);
       // beside a marked node the names of the subareas stand in their regions while the hexagons are nodes (class tg-namen-innen,
       // area-graph.css; todo B1370)
-      MN.g.ownerSVGElement.classList.toggle("tg-namen-innen", hexLater && !window.AREA_SHOW_RULES.subareaNamesOnly(state));
+      const pic = MN.g.ownerSVGElement || document.querySelector("svg.area-graph");
+      if (pic) pic.classList.toggle("tg-namen-innen", hexLater && !window.AREA_SHOW_RULES.subareaNamesOnly(state));
       const got = ROOM.decide({ all: tAll, units: nodeUnits, extra: hexLater ? extra.filter((u) => !u.hx) : extra, opts: { GR, s, gnf, named, all: Z.allNodes, ends: shownEnds(tAll), links,
         linkKey: links ? "kind:" + [...state.kinds][0] : "", ringOf: RMx ? (imp, r) => RMx.ringOf(imp, r) : null, ringKey: RMx ? "roadmap" : "", frame: window.NODE_ROOM.FREE, taken: [], namesExtra: anyNamed } });
       if (hexLater) {
