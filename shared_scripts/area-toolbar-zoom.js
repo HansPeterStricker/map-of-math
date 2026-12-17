@@ -170,8 +170,10 @@
           // of its best graph at its place; Proofs and Statements exclude each other (rows proofs and statements of ACTIONS.md)
           { key: "proofs", name: "Proofs", tip: "The best proof graph of each statement that has one, at the place of the statement" },
           { key: "methods", name: "Methods", tip: "Proof methods, in their home subarea" },
-          // the theories and programs (todo B305, stage 1; user, 14 November 2026: "Übrigens als Fünfecke!")
-          { key: "theories", name: "Theories", tip: "Theories, formal systems and programs, in their home subarea; a program is white inside" },
+          // the theories and programs (todo B305, stage 1; user, 14 November 2026: "Übrigens als Fünfecke!"); the button says
+          // "Theories and programs", the legend keeps the short "Theories" (todo B1365; user, 17 December 2026: "Unter Nodes:
+          // Theories and programs", "Nicht aber in der Legende, die soll schlank bleiben")
+          { key: "theories", name: "Theories and programs", tip: "Theories, formal systems and programs, in their home subarea; a program is white inside" },
           { key: "conjectures", name: "Conjectures", tip: "Open conjectures, statements with unconfirmed proofs, and conditional results" },
         ];
         // row 2 (todo B447; user, 16 November 2026: "Dann fängt die zweite Zeile an Nodes Show all nodes und Show entfällt wohl.
