@@ -912,6 +912,8 @@ body.karte-ziehen, body.karte-ziehen * { cursor: move !important; user-select: n
 .area-graph g.schwebe-praemissen { pointer-events: none; }
 .area-graph .hv-linie { stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .area-graph g.schwebe-praemissen .hv-linie, .area-graph g.karten-kanten .hv-linie.kk-zentral { stroke-linecap: round; opacity: .95; }
+/* the second stage of a selected theory, lighter (todo B1352, decision 2 a of B1350) */
+.area-graph g.schwebe-praemissen .hv-linie.hv-zweite { opacity: .4; }
 /* the line of a relation takes the mouse along an invisible twin 10 px wide; its arrow head lies over the names (todo B505) */
 .area-graph g.schwebe-praemissen path.hv-treffer { fill: none; stroke: transparent; stroke-width: 10px; vector-effect: non-scaling-stroke; }
 .area-graph.hover-solo g.schwebe-praemissen path.hv-treffer { pointer-events: stroke; }

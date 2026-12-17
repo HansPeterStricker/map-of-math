@@ -9,6 +9,8 @@
 //                              "Used in …" of the card: the heading out (the node is from, or an undirected kind) or in (the
 //                              node is to) of the table with the number ("Special cases (3)"), without the number when o.counts is
 //                              false (the card of a statement, todo B607.5; the cards of concepts and theories keep it, O8);
+//                              o.skip(x): true for an entry that stands elsewhere on the card (the relations between two
+//                              theories in "Related theories", todo B1352);
 //                              per partner its link and, folded,
 //                              the text; at an equivalence the line "over <theory>" and "by <statement>", at a well-definedness
 //                              the role, at a pair of a dictionary the line "Part of: <name>" (a link to the card of the
@@ -48,7 +50,7 @@
     }
     function sections(key, o) {
       const counts = !(o && o.counts === false);
-      const all = D().relationIndex().of(key), K = RK();
+      const all = D().relationIndex().of(key).filter((x) => !(o && o.skip && o.skip(x))), K = RK();
       let html = "";
       Object.keys(K).filter((k) => K[k].page).forEach((k) => {
         [["from", K[k].out], ["to", K[k].in], [null, K[k].out]].forEach(([side, title]) => {

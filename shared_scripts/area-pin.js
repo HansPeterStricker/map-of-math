@@ -183,7 +183,7 @@
         marker.firstElementChild.remove();
         selectionRadius = +ring.getAttribute("r") + +ring.getAttribute("stroke-width") / 2;
       }
-      const all0 = prem.map(([k, kind, towards, to, group]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group }, to ? { to } : {}); }).filter((P) => P && !(P.x === T.x && P.y === T.y));
+      const all0 = prem.map(([k, kind, towards, to, group, faint]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group, faint: !!faint }, to ? { to } : {}); }).filter((P) => P && !(P.x === T.x && P.y === T.y));
       const items = all0.filter((P) => !P.stub), stubs = all0.filter((P) => P.stub);
       const tr = T.r;
       const edgeRadius = (p, padding) => (selected && p === T ? selectionRadius : p.r + padding) * s;
@@ -226,7 +226,8 @@
         // none (todo B680.1, decision of the coordinator after the user's tendency: "mit/ohne Pfeile? Tendenz: ohne")
         const long = arrowFits(Math.hypot(B.x - A.x, B.y - A.y), ra, rb, s), arrow = long && !rec && (P.towards || ARROW_KINDS.includes(P.edge));
         const d0 = Q === T && !selected ? drawnPath(P, A, B, arrow) : null;
-        Ln.line = pinLine(gl, d0 || edgeCurve(A, B, edgeRadius(A, 2), edgeRadius(B, 3), P.edge).d, P.edge, s, { drawn: !!d0 });
+        // the second stage of a theory (todo B1352, decision 2 a) with lighter lines (class hv-zweite, area-graph.css)
+        Ln.line = pinLine(gl, d0 || edgeCurve(A, B, edgeRadius(A, 2), edgeRadius(B, 3), P.edge).d, P.edge, s, { drawn: !!d0, cls: P.faint ? "hv-zweite" : "" });
         // the arrow head: the same path without a stroke, in the layer over the names; it ends where the line ends, before the
         // shape of the node it points at (todo B505)
         if (arrow) Ln.head = arrowHead(ga, Ln.line, selected && B === T ? "hv-auswahl-pfeil-" : "hv-pfeil-", P.edge);
@@ -234,7 +235,11 @@
         [Ln.line, Ln.head].forEach((x) => { if (x) x.setAttribute("data-group", P.group || P.edge); });
         // a line of a relation takes the mouse along a wider, invisible twin: its tooltip says in one sentence what holds
         const rel = Q === T ? relationOf(key, P) : null;
+        // a line of a theory to another theory or to a central statement says in its tooltip what joins them, all kinds of
+        // relation together (THEORY_RELATIVES.between; todo B1352, decision 3 b: all lines alike, the kind in the tooltip)
+        const qk = Q === T ? key : Q.key, TR = window.THEORY_RELATIVES, tt = P.edge === "theory" && TR && (/^y\|/.test(qk) || /^y\|/.test(P.key)) ? TR.between(window.AREA_DATA.get(), qk, P.key) : [];
         if (rel) Ln.hit = relationHit(gl, Object.assign({}, P, { line: Ln.line }), relationTip(key, P.key, rel));
+        else if (tt.length) Ln.hit = relationHit(gl, Object.assign({}, P, { line: Ln.line }), window.AREA_TIP.mathBox(tt.map((x) => richHtml(x)).join("<br>"), "tip-satz"));
         else {
           const tips = window.AREA_TIP;
           tips.wireEdge(Ln.line, () => tips.mapEdge(P.edge, A.L && A.L.e && A.L.e.name, B.L && B.L.e && B.L.e.name), api);

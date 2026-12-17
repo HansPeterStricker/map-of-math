@@ -411,23 +411,27 @@
       const st = e.kind === "program" && e.state ? PROGRAM_STATE[e.state] || e.state : "";
       const word = e.formal ? "Formal system" : e.kind === "program" ? (st ? st.charAt(0).toUpperCase() + st.slice(1) + " program" : "Program") : window.AREA_DATA.drawKindOf(e, "theory") === "theory-claimed" ? "Theory with claimed central results" : "Theory";
       // a theory whose central statements are only claimed names it in the line of its kind (todo B1342, as B1347 for programs)
-      const tk = (id) => keyOf(true, L.pre, id), ck = (id) => keyOf(false, L.pre, id), yk = (id) => D.placedKey("theory", L.pre, id), mk = (id) => D.placedKey("method", L.pre, id);
+      const tk = (id) => keyOf(true, L.pre, id), ck = (id) => keyOf(false, L.pre, id), mk = (id) => D.placedKey("method", L.pre, id);
       let html = head(richHtml(e.name), `${word}${pl ? " in " + pl : ""}`, ratingRow(e));
       html += aliasRow(e) + creditRows(e, "theory");
       if (e.kind === "program") html += section("Goal", (window.AREA_TIP.mathBox(mathText(e.goal)) || `<span class="ik-leise">none</span>`), true);
       html += section("Description", entityContent(e) || `<span class="ik-leise">none</span>`, true);
       const central = (e.central || []).map(tk), missing = e.missingCentral || [];
       if (central.length || missing.length) html += section(`Central ${count(central.length + missing.length, "statement", "statements")}`, (central.length ? nodeList(central) : "") + missing.map((n) => `<div class="ik-eintrag ik-leise" title="Not yet a node of the map">${esc(n)}</div>`).join(""), true);
-      const part = [].concat(e.partOf || []).map(yk), uses = (e.uses || []).map(yk);
-      if (part.length) html += section("Part of", nodeList(part), true);
-      if (uses.length) html += section("Builds on", nodeList(uses), true);
+      // "Related theories" (todo B1352, decision 4 a of B1350): the stored relations with other theories and programs by kind
+      // (THEORY_RELATIVES.groups: builds on, used by, part of, has parts, special cases, realizes, analogies …), below them the
+      // derived ones with their number (shared members, linked by proofs); replaces "Part of" and "Builds on"
+      const TR = window.THEORY_RELATIVES, RT = TR ? TR.of(D, CARD.key) : { groups: [], derived: [] };
+      const rtBody = RT.groups.map((g) => `<div class="ik-sub">${esc(g.title)}</div>` + nodeList(g.keys)).join("") +
+        RT.derived.map((g) => `<div class="ik-sub">${esc(g.title)}</div>` + list(g.items.map((x) => nodeEntry(x.key) + `<div class="ik-zeile ik-leise">${esc(x.what)}</div>`))).join("");
+      if (rtBody) html += section("Related theories", rtBody, true, "", "related-theories");
       [["theorems", tk, "statement", "statements"], ["concepts", ck, "concept", "concepts"], ["methods", mk, "method", "methods"]].forEach(([f, key, one, many]) => {
         const keys = (M[f] || []).map(key);
         if (keys.length) html += section(`Members: ${count(keys.length, one, many)}`, nodeList(keys), false, "", "members-" + f);
       });
       // "References" and "See also" end the card as at statements and concepts (todos B445, B607.6; the videos
       // under "See also"; user, 16 November 2026: "Unter Video expositions nicht nur Theorems and Concepts, sondern auch Theorien!")
-      return html + REL.sections(CARD.key) + sourceSections(sourcesInput(CARD.key, e, L.pre, siteEntries(e.name, null, CARD.key)));
+      return html + REL.sections(CARD.key, { skip: (x) => /^y\|/.test(x.partner) }) + sourceSections(sourcesInput(CARD.key, e, L.pre, siteEntries(e.name, null, CARD.key)));
     }
     // The sections of the card of a statement after its head: "Statement", "Original paper", "Proofs" (every proof without formalOnly, with a
     // graph or not; todo B1344) or, without one, at a conjecture "Proof" with its state; "Formalized proofs"; "Used concepts" (todo B1077); "Used in proofs of"; the relations without numbers;

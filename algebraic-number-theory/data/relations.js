@@ -50,6 +50,9 @@ window.ANT_RELATIONS = {
       text: "Weakened form of the local correspondence for every reductive group: only the direction from representations to parameters, with semisimple parameters." },
     { kind: "refutation", from: "ant:hasse-norm-counterexample", to: "ant:hasse-norm-principle-abelian",
       text: "3 is a local norm at every place from the abelian, non-cyclic extension ℚ(√−3, √13)/ℚ, but not a norm of an element of it." },
+    // B1352 (2026-12-17): a theory realizes a program in part (todo B1350, decision 5 a)
+    { kind: "realizes", from: "ant:class-field-theory", to: "ar:langlands-program",
+      text: "Class field theory is the case GL(1) of the Langlands correspondence: the Artin reciprocity map matches the characters of finite order of the idele class group, which are automorphic representations of GL(1), with the one-dimensional representations of the Galois group." },
   ],
   subareaAnalogies: [
     {

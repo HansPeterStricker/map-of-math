@@ -1,5 +1,6 @@
 // The kinds of relations (todo B377; plan reports/B377 2026-11-16 Relationen umsetzen/plan.md, task 1, decisions T1 to T9).
-// A relation joins exactly two statements (at analogies also two concepts or two theories) without being a proof; meaning of
+// A relation joins exactly two statements (at analogies also two concepts or two theories; at generalizations also two theories,
+// at realizes a theory and a program; todo B1352) without being a proof; meaning of
 // each kind in GLOSSAR.md ("Beziehung" and the rows below it), rules in graphs/DATENMODELL.md 2.8. This is the only table of the
 // kinds: the check (tests/check-relations.js) and the page read it from here.
 //   All kinds show on the page (page: true); all but the analogy in the neighbourhood only when chosen in the context menu of a
@@ -16,12 +17,14 @@
 //   name         name of the kind on the page
 //   directed     true: the entry has `from` and `to` (the arrow head at `to`); false: `a` and `b`, without order
 //   ends         [fromKinds, toKinds], the allowed kinds of the two ends: "theorem", "conjecture" (a statement by its `kind`),
-//                "concept", "theory" (a theory or a program of theories.js), "claimed" (a theorem whose proofs are all only
+//                "concept", "theory" (a theory or a program of theories.js), "proper-theory" (a theory of theories.js with kind
+//                "theory", no program), "program" (a program of theories.js; both todo B1352), "claimed" (a theorem whose proofs are all only
 //                claimed, FORMAL_AI.summary(t).claimed; it may stand where a conjecture may: the target of a partial result or
 //                of needed to formulate, todo B610.12*, coordinator, 25 November 2026, option a of reports/B610 2026-11-23
 //                Bedingte Saetze/bericht-B610.10.md, section 4); at undirected kinds both lists are the same
-//   moreEnds     [fromKinds, toKinds] of a further allowed pair of ends: the generalization between two conjectures (todo
+//   moreEnds     [[fromKinds, toKinds], …] further allowed pairs of ends: the generalization between two conjectures (todo
 //                B610.4, decision F6 a of B610, user, 23 November 2026; glossary "Verallgemeinerung": between two statements)
+//                and between two theories or programs (todo B1352, decision 5 a of B1350, user, 16 December 2026)
 //   page         whether the page shows the kind (the analogy also as the kind of edges "analogy" of AREA_GRAPH_BUILD.KINDS,
 //                with the same colour)
 //   menuOnly     true: the kind shows in the neighbourhood only when a selection names it through its field via (the context
@@ -34,7 +37,8 @@
 //   stored       true: entries in data/relations.js; false (well-defined): read from the field `wellDefinedBy` of a concept
 //   help         one sentence for tooltips
 // Rule of the direction (T2): `from` is the proved statement that says something about `to`. Generalization: from the general
-// theorem B to the special case A (B implies A, the same direction as isA, from the general to the special). Partial result,
+// theorem B to the special case A (B implies A, the same direction as isA, from the general to the special; between two theories
+// from the general theory to the special one). Realizes: from the theory to the program it realizes wholly or in part. Partial result,
 // refutation and needed to formulate: from the theorem to the conjecture (at partial result and needed to formulate also to a
 // theorem with only claimed proofs). Well-definedness: from the theorem to the concept.
 // Analogy: ends of the same group (two concepts, two statements, or two theories or programs; graphs/DATENMODELL.md 2.8).
@@ -42,9 +46,9 @@
 (function () {
   const STATEMENT = ["theorem", "conjecture"];
   const KINDS = [
-    { key: "generalization", name: "Generalization", directed: true, ends: [["theorem"], ["theorem"]], moreEnds: [["conjecture"], ["conjecture"]],
+    { key: "generalization", name: "Generalization", directed: true, ends: [["theorem"], ["theorem"]], moreEnds: [[["conjecture"], ["conjecture"]], [["theory"], ["theory"]]],
       page: true, menuOnly: true, colour: "#0f8b8d", out: "Special cases", in: "Is special case of", sentence: "{to} is a special case of {from}.", stored: true,
-      help: "The general statement contains the special one; the special one follows by substituting or restricting." },
+      help: "The general statement or theory contains the special one; the special one follows by substituting or restricting." },
     { key: "partial-result", name: "Partial result", directed: true, ends: [["theorem"], ["conjecture", "claimed"]],
       page: true, menuOnly: true, colour: "#f2c200", out: "Proves part of", in: "Partly proved by", sentence: "{from} proves part of {to}.", stored: true,
       help: "A proved special case or weaker form of a conjecture." },
@@ -60,6 +64,11 @@
     { key: "analogy", name: "Analogy", directed: false, ends: [["concept", "theorem", "conjecture", "theory"], ["concept", "theorem", "conjecture", "theory"]],
       page: true, menuOnly: false, colour: "#d65db1", out: "Analogies", in: null, sentence: "{from} is analogous to {to}.", stored: true,
       help: "A transfer between two areas without logical dependence." },
+    // a theory realizes a program wholly or in part (todo B1352, decision 5 a of B1350; user, 16 December 2026): it proves
+    // central conjectures of the program or reaches its goal in a range of cases
+    { key: "realizes", name: "Realizes", directed: true, ends: [["proper-theory"], ["program"]],
+      page: true, menuOnly: true, colour: "#ff6f00", out: "Realizes", in: "Realized by", sentence: "{from} realizes {to} wholly or in part.", stored: true,
+      help: "The theory realizes the program wholly or in part: it proves central conjectures of the program or reaches its goal in a range of cases." },
     { key: "well-defined", name: "Well-definedness", directed: true, ends: [["theorem"], ["concept"]],
       page: true, menuOnly: true, colour: "#6d4c41", out: "Makes well-defined", in: "Well-defined by", sentence: "{from} makes {to} well-defined.", stored: false,
       help: "The definition of the concept makes sense only once the theorem holds (existence, uniqueness, independence of choices)." },

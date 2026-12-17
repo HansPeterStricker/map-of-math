@@ -1,0 +1,132 @@
+// The theories and programs related to a theory or program (todo B1352; decisions of todo B1350, user, 16 December 2026): the
+// one rule of "related" for the selection on the map (area-model.js, area-pin.js) and for the section "Related theories" of the
+// info card (area-infocard.js). No DOM and no state of the page; the data only through AREA_DATA (placedIndex, placedKey,
+// keyOf, lookupAny, relationIndex, usersOf, proofUses) and the kinds of relations from RELATION_KINDS.
+//   window.THEORY_RELATIVES.of(D, key)  for the key "y|…" of a theory or program and D = AREA_DATA.get():
+//     groups      [{ id, title, keys }] the stored relations with another theory or program, by kind and side, in this order:
+//                 Builds on (uses), Used by, Part of (partOf), Has parts, then every kind of RELATION_KINDS with a theory at
+//                 the other end (Special cases, Is special case of, Realizes, Realized by, Analogies …); only groups with keys
+//                 (decision 1 a: everything stored; decision 4 a: one section, grouped by kind)
+//     second      [[key, joinedTo]] the second stage of the selection on the map (decision 2 a: the central statements of the
+//                 theories used, lighter lines): along `uses` from the theory, breadth first, every theory reached from the
+//                 second step on ([theory, the theory using it]) and the central statements of every theory reached
+//                 ([statement, its theory]); without the key itself and without what stage 1 shows already; at most SECOND_CAP
+//                 entries. Anlass S585: Arithmetic tensor geometry builds on Euclidean tensor geometry, which builds on
+//                 Strassen's theory of asymptotic spectra with its central Strassen spectral theorem.
+//     derived     [{ id, title, items: [{ key, n, what }] }] the relations that follow from the data without being stored,
+//                 only on the info card (decision 1 a): "Shared members" (theories with a member in common, n members) and
+//                 "Linked by proofs" (theories whose statements are premises of proofs of statements of this theory, or the
+//                 other way round, n premises); without the theories of groups; at most DERIVED_CAP each, the largest n first
+//   THEORY_RELATIVES.between(D, a, b)  the sentences of every stored relation between the theories a and b (both "y|…"),
+//                 and "S is a central statement of T" between a theory and one of its central statements (the second stage);
+//                 names as given by D (plain text), for the tooltip of a line (decision 3 b: all lines alike, the kind in the
+//                 tooltip); [] when there is none
+// Loads in the browser as a classic script and in Node (module.exports).
+(function () {
+  "use strict";
+  const SECOND_CAP = 24, DERIVED_CAP = 8;
+  const BASIC = [
+    { id: "uses", title: "Builds on", sentence: "{a} builds on {b}." },
+    { id: "used-by", title: "Used by", sentence: "{b} builds on {a}." },
+    { id: "part-of", title: "Part of", sentence: "{a} is part of {b}." },
+    { id: "parts", title: "Has parts", sentence: "{b} is part of {a}." },
+  ];
+  const CACHE = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+  // the edges between theories of the data and the members of every theory, built once per D
+  function index(D) {
+    if (CACHE && CACHE.has(D)) return CACHE.get(D);
+    const out = { uses: new Map(), usedBy: new Map(), partOf: new Map(), parts: new Map(), central: new Map(), members: new Map(), memberOf: new Map() };
+    const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(v)) m.get(k).push(v); };
+    D.placedIndex().forEach((L, key) => {
+      if (L.type !== "theory") return;
+      const e = L.e, pre = L.pre, yk = (id) => D.placedKey("theory", pre, id), tk = (id) => D.keyOf(true, pre, id);
+      (e.uses || []).map(yk).filter((k) => D.lookupAny(k)).forEach((k) => { push(out.uses, key, k); push(out.usedBy, k, key); });
+      [].concat(e.partOf || []).map(yk).filter((k) => D.lookupAny(k)).forEach((k) => { push(out.partOf, key, k); push(out.parts, k, key); });
+      out.central.set(key, (e.central || []).map(tk).filter((k) => D.lookupAny(k)));
+      const M = e.members || {};
+      const mem = (M.theorems || []).concat(e.central || []).map(tk).concat((M.concepts || []).map((id) => D.keyOf(false, pre, id)), (M.methods || []).map((id) => D.placedKey("method", pre, id)));
+      const set = new Set(mem.filter((k) => D.lookupAny(k)));
+      out.members.set(key, set);
+      set.forEach((k) => push(out.memberOf, k, key));
+    });
+    if (CACHE) CACHE.set(D, out);
+    return out;
+  }
+  const isTheory = (k) => /^y\|/.test(k);
+  function relationsOf(D, key) {
+    return D.relationIndex().of(key).filter((x) => isTheory(x.partner));
+  }
+  function groups(D, key) {
+    const I = index(D), RK = (typeof window !== "undefined" ? window : globalThis).RELATION_KINDS || {}, out = [];
+    const lists = { uses: I.uses.get(key), "used-by": I.usedBy.get(key), "part-of": I.partOf.get(key), parts: I.parts.get(key) };
+    BASIC.forEach((b) => { const keys = lists[b.id] || []; if (keys.length) out.push({ id: b.id, title: b.title, keys: keys.slice() }); });
+    const rel = relationsOf(D, key);
+    Object.keys(RK).filter((k) => RK[k].page).forEach((k) => {
+      const K = RK[k];
+      [["from", K.out], ["to", K.in], [null, K.out]].forEach(([side, title]) => {
+        if (!title || (side === null) === !!K.directed) return;
+        const keys = [...new Set(rel.filter((x) => x.kind === k && x.side === side).map((x) => x.partner))];
+        if (keys.length) out.push({ id: k + "-" + (side || "u"), title: keys.length === 1 ? ({ "Special cases": "Special case", Analogies: "Analogy" })[title] || title : title, keys });
+      });
+    });
+    return out;
+  }
+  function second(D, key, shown) {
+    const I = index(D), seen = new Set([key].concat(shown || [])), out = [];
+    groups(D, key).forEach((g) => g.keys.forEach((k) => seen.add(k)));
+    const add = (k, to) => { if (out.length >= SECOND_CAP || seen.has(k)) return false; seen.add(k); out.push([k, to]); return true; };
+    // breadth first along uses; depth 1 are the theories of stage 1
+    let level = (I.uses.get(key) || []).slice(), done = new Set([key].concat(level));
+    while (level.length && out.length < SECOND_CAP) {
+      const next = [];
+      level.forEach((t) => {
+        (I.central.get(t) || []).forEach((s) => add(s, t));
+        (I.uses.get(t) || []).forEach((u) => { if (done.has(u)) return; done.add(u); add(u, t); next.push(u); });
+      });
+      level = next;
+    }
+    return out;
+  }
+  function derived(D, key) {
+    const I = index(D), mine = I.members.get(key) || new Set(), out = [], stored = new Set(groups(D, key).flatMap((g) => g.keys));
+    const top = (m, what) => [...m.entries()].filter(([k]) => k !== key && !stored.has(k)).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, DERIVED_CAP).map(([k, n]) => ({ key: k, n, what: what(n) }));
+    const shared = new Map();
+    mine.forEach((m) => (I.memberOf.get(m) || []).forEach((t) => shared.set(t, (shared.get(t) || 0) + 1)));
+    const a = top(shared, (n) => `${n} shared ${n === 1 ? "member" : "members"}`);
+    if (a.length) out.push({ id: "shared", title: "Shared members", items: a });
+    // premises across: a statement of this theory proved with a statement of another one, or the other way round
+    const across = new Map(), pairs = new Set();
+    const count = (t, p, s) => { const id = t + "|" + p + "|" + s; if (pairs.has(id)) return; pairs.add(id); across.set(t, (across.get(t) || 0) + 1); };
+    mine.forEach((s) => {
+      if (!/^t\|/.test(s)) return;
+      const L = D.lookupAny(s), n = L && L.e && L.e.proofs ? L.e.proofs.length : 0;
+      for (let i = 0; i < n; i++) ((D.proofUses(s, i) || {}).keys || []).forEach((p) => (I.memberOf.get(p) || []).forEach((t) => { if (t !== key && !mine.has(p)) count(t, p, s); }));
+      (D.usersOf(s) || []).forEach((u) => (I.memberOf.get(u) || []).forEach((t) => { if (t !== key && !mine.has(u)) count(t, s, u); }));
+    });
+    const b = top(across, (n) => `${n} ${n === 1 ? "premise" : "premises"}`);
+    if (b.length) out.push({ id: "proofs", title: "Linked by proofs", items: b });
+    return out;
+  }
+  function between(D, a, b) {
+    const I = index(D), nm = (k) => { const L = D.lookupAny(k); return String((L && L.e && L.e.name) || k); }, out = [];
+    const put = (s, x, y) => out.push(s.replace(/\{a\}/g, nm(x)).replace(/\{b\}/g, nm(y)));
+    if (isTheory(a) !== isTheory(b)) {
+      const [t, s] = isTheory(a) ? [a, b] : [b, a];
+      if ((I.central.get(t) || []).includes(s)) put("{a} is a central statement of {b}.", s, t);
+      return out;
+    }
+    if ((I.uses.get(a) || []).includes(b)) put(BASIC[0].sentence, a, b);
+    if ((I.uses.get(b) || []).includes(a)) put(BASIC[0].sentence, b, a);
+    if ((I.partOf.get(a) || []).includes(b)) put(BASIC[2].sentence, a, b);
+    if ((I.partOf.get(b) || []).includes(a)) put(BASIC[2].sentence, b, a);
+    const RS = (typeof window !== "undefined" ? window : globalThis).RELATION_SENTENCE;
+    relationsOf(D, a).filter((x) => x.partner === b).forEach((x) => {
+      const [f, t] = x.side === "to" ? [b, a] : [a, b];
+      if (RS) out.push(RS(x.kind, nm(f), nm(t)));
+    });
+    return out;
+  }
+  const API = { of: (D, key, shown) => ({ groups: groups(D, key), second: second(D, key, shown), derived: derived(D, key) }), groups, second, derived, between, SECOND_CAP, DERIVED_CAP };
+  if (typeof window !== "undefined") window.THEORY_RELATIVES = API;
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+})();

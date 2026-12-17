@@ -7,6 +7,9 @@ window.LIE_RELATIONS = {
       text: "Lusztig's conjecture transfers the Kazhdan–Lusztig character formula for simple highest weight modules of a complex semisimple Lie algebra to simple modules of a reductive group in characteristic p, with the affine instead of the finite Weyl group. The original is a theorem; the modular version holds for p larger than an unknown bound and fails for some p above the Coxeter number (Williamson)." },
     { kind: "analogy", a: "lie:geometric-satake", b: "lie:satake-isomorphism",
       text: "The geometric Satake equivalence is the categorical counterpart of the Satake isomorphism: G(𝒪)-equivariant perverse sheaves on the affine Grassmannian take the place of the spherical Hecke algebra. Over a finite field the traces of Frobenius on these sheaves are functions that recover the classical isomorphism (function–sheaf dictionary)." },
+    // B1352 (2026-12-17): generalization between two theories (todo B1350, decision 5 a)
+    { kind: "generalization", from: "lie:kac-moody-theory", to: "lie:semisimple-lie-algebra-structure-theory",
+      text: "Kac–Moody algebras are defined by a generalized Cartan matrix; those whose matrix is positive definite are exactly the finite-dimensional semisimple Lie algebras, and their root systems, Weyl groups and highest weight modules specialize to the classical ones." },
   ],
   subareaAnalogies: [
     // B486.5 (2026-11-17): sources in reports/B486 2026-11-17 Woerterbuecher/sammlung.md, checked in pruefung.md
