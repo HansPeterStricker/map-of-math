@@ -11,6 +11,10 @@
 //   wheel turns or the map is dragged, zoom-unterwegs during an animation, class dragging of the box while the map is dragged): the box keeps the numbers of the view
 //   before the gesture until settleView of area-graph-view.js draws the nodes again and asks (todo B1061; user, 9 December
 //   2026, answer (a)). refreshNow() asks at once (tests).
+//   Wording (todo B1385; user, 17 December 2026, S593: "0 of X soll eigentlich nie angezeigt werden: fehlt ganz … Of wird nur
+//   gezeigt, wenn zeigbares nicht angezeigt wird. Für alle Ansichten einheitlich lösen!"): a group with nothing shown is left
+//   out; "n of m statements" only when n < m, else "m statements"; while a node is selected only the numbers of its marking
+//   ("3 concepts, 1 theory", provider field marked). Without anything shown the line is left out.
 //   Without a group of entities switched on it says so. The count shows also while a single node is selected, below the
 //   line "Edges" (todo B1048; user, 8 December 2026: "von S443 übernimm aber die zweite Zeile (jeweils für beide Fälle!!)");
 //   area-select.js asks again after every change of the selection. The layouts Matrix and Circle draw no node; there the box hides (provider:
@@ -108,8 +112,12 @@
     let count = "";
     if (provider) {
       const C = (r && r.counts) || {};
-      const parts = NAMES.filter(([k]) => C[k]).map(([k, one, many]) => { const [n, m] = C[k]; return `${num(n)} of ${num(m)} ${m === 1 ? one : many}`; });
-      count = `<span class="kz-text">${parts.length ? `Shown: ${parts.join(", ")}` : "No concepts, statements, conjectures, methods or theories switched on"}</span>`;
+      const M = r && r.marked;
+      const parts = M
+        ? NAMES.filter(([k]) => M[k] > 0).map(([k, one, many]) => `${num(M[k])} ${M[k] === 1 ? one : many}`)
+        : NAMES.filter(([k]) => C[k] && C[k][0] > 0).map(([k, one, many]) => { const [n, m] = C[k]; return (n < m ? `${num(n)} of ` : "") + `${num(m)} ${m === 1 ? one : many}`; });
+      const none = !M && !NAMES.some(([k]) => C[k]);
+      count = parts.length ? `<span class="kz-text">Shown: ${parts.join(", ")}</span>` : none ? '<span class="kz-text">No concepts, statements, conjectures, methods or theories switched on</span>' : "";
     }
     if (!lines.length && !count) { b.hidden = true; return; }
     const html = lines.join("") + count;

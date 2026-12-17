@@ -2,7 +2,8 @@
 // (todo B1061, plan reports/B1061 2026-12-09 Leistung mit allen Knoten/plan.md, task 2).
 //   deps: MM (the methods and theories drawn), MN (the nodes of the map), Z, state, svg, util (inSel), model (showNode,
 //         kindShown, facetPass, diffPass)
-//   api: nodeCounts() → { counts: { concepts: [n, m], … }, all, single } or { counts: {}, none: true }
+//   api: nodeCounts() → { counts: { concepts: [n, m], … }, all, single, marked? } or { counts: {}, none: true }; marked
+//        { concepts: n, … }: while a node is selected, the nodes of its marking shown, per group (todo B1385)
 // Loaded before area-map-nodes.js.
 (function () {
   "use strict";
@@ -62,7 +63,23 @@
       // of the area), n those of them inside the picture; the ends of a dictionary drawn whatever the buttons do not count
       ["methods", "theories"].forEach((g) => { if (state.show.has(g)) C[g] = [0, 0]; });
       MM.forEach((q, k) => { if (!C[q.grp] || (Z.folder && q.folder !== Z.folder)) return; C[q.grp][1]++; if (drawn.has(k)) C[q.grp][0]++; });
-      return { counts: C, all: !!Z.allNodes, single: !!(state.selection && state.selection.kind === "node") };
+      const single = !!(state.selection && state.selection.kind === "node");
+      // a marking counts what it shows, whatever the buttons: the copies of the layer of the neighbourhood inside the picture,
+      // the marked node among them (todo B1385; user, 17 December 2026, S593: "Für markierungen sollte hier einfach stehen n
+      // concepts, m theories, ... ohne of")
+      let marked = null;
+      const layer = single && svg.querySelector("g.schwebe-praemissen");
+      if (layer) {
+        const keys = new Set();
+        layer.querySelectorAll(".hv-knoten[data-key]").forEach((e) => { const b = e.getBoundingClientRect(); if (inPicture(b.left, b.top, b.right, b.bottom) && (!EE || EE.shown(e))) keys.add(e.getAttribute("data-key")); });
+        const grpKey = new Map();
+        MN.items.forEach((it) => grpKey.set(it.key, grpOf(it)));
+        MM.forEach((q, k) => grpKey.set(k, q.grp));
+        const byPrefix = { c: "concepts", t: "statements", m: "methods", y: "theories" };
+        marked = {};
+        keys.forEach((k) => { const g = grpKey.get(k) || byPrefix[k[0]]; if (g) marked[g] = (marked[g] || 0) + 1; });
+      }
+      return { counts: C, all: !!Z.allNodes, single, marked };
     }
     return { nodeCounts };
   } };
