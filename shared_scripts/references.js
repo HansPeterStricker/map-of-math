@@ -355,6 +355,10 @@ window.GRAPH_REFERENCES = {
   NavierStokesAndEuler: { authors: "OpenAI", title: "NavierStokesAndEuler: Lean formalization of finite-time blowup for Navier–Stokes and Euler", year: 2026, url: "https://github.com/openai/NavierStokesAndEuler" },
   OpenAI2026HodgeCM: { authors: "OpenAI", title: "The rational Hodge conjecture for CM abelian varieties", year: 2026, url: "https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf", edition: "manuscript, 6 October 2026" },
   ScholzeStix2018: { authors: "Peter Scholze, Jakob Stix", title: "Why abc is still a conjecture", year: 2018, url: "https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf" },
+  // B1363.5 (2026-12-17): the three claimed proofs of the KLS conjecture
+  BizeulKlartagLehec2026: { authors: "Pierre Bizeul, Boaz Klartag, Joseph Lehec", title: "Presenting a proof of the Kannan-Lovasz-Simonovits conjecture", year: 2026, url: "https://arxiv.org/abs/2610.05474" },
+  SongZhang2026KLS: { authors: "Zhao Song, Xinzhi Zhang", title: "An O(1) Bound for the KLS Constant", year: 2026, url: "https://arxiv.org/abs/2610.01447" },
+  BalasubramanianKasiviswanathan2026: { authors: "Krishnakumar Balasubramanian, Shiva Kasiviswanathan", title: "A Dimension-Free Bound on the Poincaré Constant of Isotropic Log-Concave Measures", year: 2026, url: "https://arxiv.org/abs/2610.07728" },
   Baker2026: { authors: "Matthew Baker", title: "Elliptic matroids and modular curves", year: 2026, url: "https://arxiv.org/abs/2608.05299" },
   GaitsgoryRaskin2024: { authors: "D. Gaitsgory, S. Raskin", title: "Proof of the geometric Langlands conjecture I: construction of the functor", year: 2024, url: "https://arxiv.org/abs/2405.03599", edition: "arXiv:2405.03599 v3, 30 September 2025" },
   CWIRota: { authors: "CWI", title: "CWI researcher proves famous Rota's Conjecture", where: "news item, undated", url: "https://www.cwi.nl/en/news/cwi-researcher-proves-famous-rota-s-conjecture" },

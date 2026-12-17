@@ -358,19 +358,18 @@ window.COLLECTIONS = {
     { id: "expo-pbsinfiniteseries", kind: "list", group: "expositions", origin: "computed", channel: "pbsinfiniteseries", title: "PBS Infinite Series", short: "PBS Infinite Series", line: "Theorems, concepts, methods and theories PBS Infinite Series explains",
       rule: "Theorems, concepts, methods and theories with at least one video of PBS Infinite Series in shared_scripts/expositions.js.", text: "Theorems, concepts, methods and theories with at least one video of PBS Infinite Series; each link was checked when it was entered.", members: "data" },
     // the most prolific contributors (todo B471, B360.6): the ten persons with the most nodes, in the order of the ranking
+    // Claude Shannon alone on the tenth place with 52 nodes (17 December 2026; Euclid and Garrett Birkhoff with 50 left the list;
+    // rule topPersons)
+    { id: "top-alexander-grothendieck", kind: "person", group: "prolific", person: "alexander-grothendieck", title: "Alexander Grothendieck", line: "Contributions by Grothendieck" },
     { id: "top-leonhard-euler", kind: "person", group: "prolific", person: "leonhard-euler", title: "Leonhard Euler", line: "Contributions by Euler" },
     { id: "top-carl-friedrich-gauss", kind: "person", group: "prolific", person: "carl-friedrich-gauss", title: "Carl Friedrich Gauss", line: "Contributions by Gauss" },
-    { id: "top-paul-erdos", kind: "person", group: "prolific", person: "paul-erdos", title: "Paul Erdős", line: "Contributions by Erdős" },
     { id: "top-augustin-louis-cauchy", kind: "person", group: "prolific", person: "augustin-louis-cauchy", title: "Augustin-Louis Cauchy", line: "Contributions by Cauchy" },
-    { id: "top-alexander-grothendieck", kind: "person", group: "prolific", person: "alexander-grothendieck", title: "Alexander Grothendieck", line: "Contributions by Grothendieck" },
+    { id: "top-paul-erdos", kind: "person", group: "prolific", person: "paul-erdos", title: "Paul Erdős", line: "Contributions by Erdős" },
+    { id: "top-richard-dedekind", kind: "person", group: "prolific", person: "richard-dedekind", title: "Richard Dedekind", line: "Contributions by Dedekind" },
     { id: "top-david-hilbert", kind: "person", group: "prolific", person: "david-hilbert", title: "David Hilbert", line: "Contributions by Hilbert" },
     { id: "top-john-von-neumann", kind: "person", group: "prolific", person: "john-von-neumann", title: "John von Neumann", line: "Contributions by von Neumann" },
-    { id: "top-richard-dedekind", kind: "person", group: "prolific", person: "richard-dedekind", title: "Richard Dedekind", line: "Contributions by Dedekind" },
-    { id: "top-euclid", kind: "person", group: "prolific", person: "euclid", title: "Euclid", line: "Contributions by Euclid" },
     { id: "top-samuel-eilenberg", kind: "person", group: "prolific", person: "samuel-eilenberg", title: "Samuel Eilenberg", line: "Contributions by Eilenberg" },
-    // tied with Euclid on the tenth place (50 nodes each, 25 November 2026; rule topPersons)
     { id: "top-claude-shannon", kind: "person", group: "prolific", person: "claude-shannon", title: "Claude Shannon", line: "Contributions by Shannon" },
-    { id: "top-garrett-birkhoff", kind: "person", group: "prolific", person: "garrett-birkhoff", title: "Garrett Birkhoff", line: "Contributions by Birkhoff" },
     // related areas: since todo B518.10 computed from the closeness (related of collections-data.js, rule relatedAreas of
     // tests/collection-rules.js); the list of the coordinator of todo B276 went with it
   ],

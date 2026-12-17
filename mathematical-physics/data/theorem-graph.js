@@ -244,7 +244,7 @@ window.MP_THEOREMS = {
       text: "Three equal masses can chase each other periodically along one figure-eight curve in the plane, without collisions.",
       short: "Three equal masses can move periodically and without collisions along one figure-eight curve in the plane, each a third of a period behind the next.",
       concepts: ["three-body-problem"],
-      year: 2000, stated: 1993, yearNote: "Found numerically by Moore (1993).", statedBy: ["cristopher-moore"], people: ["alain-chenciner", "richard-montgomery"] },
+      year: 2000, stated: 1993, yearNote: "Found numerically by Moore (1993).", statedBy: ["cristopher-moore"], people: ["alain-chenciner", "richard-montgomery-1956"] },
     { id: "central-configurations-finiteness", name: "Finiteness of central configurations", kind: "conjecture", types: ["finiteness"], importance: 3, statementComplexity: 2, expectedProofComplexity: 5, subarea: "mechanics", field: [70], msc: ["70F"], msc5: "70F10",
       proofs: [],
       formula: String.raw`\#\{\text{central configurations}\}/\text{similarity} < \infty`,

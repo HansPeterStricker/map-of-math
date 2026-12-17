@@ -3,6 +3,15 @@
 window.AR_RELATIONS = {
   title: "Relations with their home in arithmetic geometry",
   relations: [
+    // B1363.4 (2026-12-17): Yun–Zhang and Gross–Zagier (arXiv 1512.02683, abstract)
+    { kind: "analogy", a: "ar:yun-zhang-higher-gross-zagier", b: "ar:gross-zagier", who: "Yun and Zhang", year: 2015,
+      text: "The Gross–Zagier formula expresses the first central derivative of an L-function over ℚ by the height of a Heegner point; Yun and Zhang express the central derivatives of every even order of a base-change L-function over a function field by self-intersection numbers of Heegner–Drinfeld cycles on moduli stacks of shtukas with r legs. Over number fields no counterpart of moduli of shtukas with several legs is known, and no such formula for derivatives of order at least 2." },
+    // B1363.3 (2026-12-17): Drinfeld modules and elliptic curves
+    { kind: "analogy", a: "ar:drinfeld-module", b: "ag:elliptic-curve", who: "Drinfeld", year: 1974,
+      text: "Drinfeld modules of rank 2 over function fields behave like elliptic curves over number fields: they have torsion points with a Galois action, Tate modules, complex multiplication by quadratic orders and moduli spaces, the Drinfeld modular curves, whose cohomology Drinfeld used for the Langlands correspondence for GL<sub>2</sub>. The Carlitz module of rank 1 corresponds in the same way to the multiplicative group." },
+    // B1363.2 (2026-12-17): moduli of shtukas and Shimura varieties (V. Lafforgue, ICM 2018, section 7)
+    { kind: "analogy", a: "ar:moduli-of-shtukas", b: "ar:shimura-variety",
+      text: "Moduli stacks of shtukas play over function fields the role of Shimura varieties over number fields: Hecke operators act on both, and their ℓ-adic cohomology realises the Langlands correspondence. Unlike Shimura varieties, which are attached to a minuscule coweight and have one leg, stacks of shtukas exist over arbitrary powers of the curve and for arbitrary coweights." },
     { kind: "analogy", a: "ar:riemann-hypothesis", b: "ag:deligne-riemann-hypothesis", who: "Weil", year: 1940,
       text: "The zeta function of a variety over a finite field is the counterpart of the Riemann zeta function. The analogue of the Riemann hypothesis was proved for curves by Weil and for all smooth projective varieties by Deligne; for the original only unconfirmed AI proofs exist (2026)." },
     // B1340 (2026-12-16): generalizations from the check of B1338
