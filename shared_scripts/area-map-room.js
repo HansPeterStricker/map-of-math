@@ -13,7 +13,10 @@
 //               table; mx, my the place on the map (units of the <svg>), r the radius at the zoom of opts.GR
 //          units: the candidates shown if the table shows them (id as in all; x, y, r, places, m, m1 in pixels)
 //          opts: { GR, s (units of the map per pixel), gnf, named, all, ends (a Set or null), links, linkKey, ringOf, ringKey,
-//                  frame, taken (boxes for the extra units), namesExtra }
+//                  frame, taken (boxes for the extra units), namesExtra, linkedOf }
+//          linkedOf (todo B1391): null, or a function of all candidates (all and extra) that gives null or the Set of the keys
+//                  that "Hide orphans" keeps (linkedKeys of area-model.js); the other candidates take no room in the decision,
+//                  except the node selected (keep), the hexagons of the subareas and units hidden by the menus (linkable false)
 //        tableFor(all, opts) → the table alone; last: the table asked for last (tests/check-b1146-map.js)
 // Loaded after node-room.js and before area-interior.js, area-map-nodes.js and area-multi-areas.js, which create it.
 (function () {
@@ -62,7 +65,12 @@
       if (T.lookup(zoom()).level !== before && !svg.classList.contains("geste")) redraw();
     }
     function decide(D) {
-      const o = D.opts, font = 11 * o.GR.f, gnf = o.gnf || 1, L = tableFor(D.all, o).lookup(o.GR.z), got = new Map();
+      const o = D.opts, font = 11 * o.GR.f, gnf = o.gnf || 1;
+      // the orphans hidden afterwards by "Hide orphans" take no room (todo B1391, S595)
+      const linked = o.linkedOf ? o.linkedOf(D.all.concat(D.extra || [])) : null;
+      const kept = (u) => !linked || u.key == null || u.keep || u.hx || u.obstacle || u.linkable === false || linked.has(u.key);
+      if (linked) D = Object.assign({}, D, { all: D.all.filter(kept), units: D.units.filter(kept), extra: (D.extra || []).filter(kept) });
+      const L = tableFor(D.all, o).lookup(o.GR.z), got = new Map();
       D.units.forEach((u) => {
         const v = L.get(u.id);
         if (v) got.set(u, { place: v.at != null && u.m ? u.places[v.at] : null, at: v.at, short: !!v.short && !!u.m1 });

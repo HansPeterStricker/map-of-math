@@ -350,7 +350,8 @@
       paintBg();
       state.gap = q.has("gap") ? Math.max(0, Math.min(40, Math.round(+q.get("gap")) || 0)) : 0;
       state.organic = q.get("borders") !== "hex";
-      state.fontSize = Math.max(0.5, Math.min(2.5, +q.get("fontsize") || 1));
+      // without fontsize= the size kept in the browser (todo B1395)
+      state.fontSize = Math.max(0.5, Math.min(2.5, +q.get("fontsize") || window.AREA_TOOLBAR_RULES.storedSize("fontSize") || 1));
       state.kinds = new Set([kindFromAddress(q)]);
       // since 9 November 2026 (todo B148) statements and conjectures are two buttons; "theorems" of older addresses stands
       // for both
@@ -373,7 +374,7 @@
       // the symbols of the subareas follow the factor of the areas (todo B550, area-toolbar-map.js)
       // the size of all nodes, areas and entities alike (one field state.scale and one parameter &scale=, todo B554); an older
       // address with only &nodesize= keeps its value, one with both keeps &scale=
-      const marks = "symbols", bysize = q.get("size") !== "same", scale = Math.max(0.4, Math.min(10, +q.get("scale") || +q.get("nodesize") || 1));
+      const marks = "symbols", bysize = q.get("size") !== "same", scale = Math.max(0.4, Math.min(10, +q.get("scale") || +q.get("nodesize") || window.AREA_TOOLBAR_RULES.storedSize("scale") || 1));
       if (marks !== state.marks || bysize !== state.bysize || scale !== state.scale) { Object.assign(state, { marks, bysize, scale }); growCircles(); }
       svg.style.setProperty("--tgs", state.scale);
     }

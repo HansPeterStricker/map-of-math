@@ -1915,6 +1915,12 @@ header.leiste #controls .inhalt-panel :is(.zeile .toggle, .orphans-schalter) { d
 header.leiste #controls .inhalt-panel .zeile .feld { display: flex; align-items: center; gap: 8px; color: var(--c-control); }
 header.leiste #controls .inhalt-panel .feld .feld-name { margin-right: auto; padding-right: 4px; }
 header.leiste #controls .inhalt-panel .feld .feld-wert { min-width: 2.2em; text-align: right; font-weight: 600; }
+/* one small reset button for "Node size" and "Font size", at the right between the two rows (todo B1395); both rows keep room for it */
+header.leiste #controls .inhalt-panel .zeile:has(#c-size-all) { position: relative; padding-right: 26px; }
+header.leiste #controls .inhalt-panel .zeile:has(#c-fontsize) { padding-right: 26px; }
+header.leiste #controls .inhalt-panel .groessen-reset { position: absolute; right: 0; top: 100%; transform: translateY(-50%); width: 20px; height: 20px; padding: 0; border: 1px solid var(--c-line); border-radius: 50%; background: #fff; color: var(--c-control); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1; }
+header.leiste #controls .inhalt-panel .groessen-reset:hover:not(:disabled) { border-color: var(--c-control); }
+header.leiste #controls .inhalt-panel .groessen-reset:disabled { opacity: .35; cursor: default; }
 header.leiste #controls .inhalt-panel .zeile input[type=number] { height: 22px; }
 /* the choice "Style" of the tab Areas (todo B1101): the look of the choices of Filters ("Awarded"), 12 px like every setting
    here (STYLEGUIDE.md L1); greyed in the road map view (L5) */

@@ -113,7 +113,9 @@ function map(deps) {
       "c-style": () => row("map zoom", zl(field("Style", `<select id="c-style">${styleOptions()}</select>`))),
       // one slider for the points of the areas and the nodes of the entities (decision E4): it sets scale and nodeSize to the
       // same value (area-toolbar-zoom-handlers.js) and shows the value of the entities
-      "c-size-all": () => row("map circle zoom", zl(slider("c-size-all", "Node size", 0.4, 10, nodeSize))),
+      // one small button for both sliders, between their rows at the right, with the sign of Reset (todo B1395): both back to 1
+      "c-size-all": () => row("map circle zoom", zl(slider("c-size-all", "Node size", 0.4, 10, nodeSize) +
+        `<button type="button" id="c-sizes-reset" class="groessen-reset" aria-label="Reset sizes"${tip("Reset sizes", "Node size and font size back to 1")}${nodeSize === 1 && state.fontSize === 1 ? " disabled" : ""}>${RESET_SIGN.replace('width="15" height="15"', 'width="12" height="12"')}</button>`)),
       "c-fontsize": () => row("map circle zoom", zl(slider("c-fontsize", "Font size", 0.5, 2.5, state.fontSize))),
       // thin borders between groups, areas and subareas on or off (user, 7 November 2026; address &lines=1, since &borders= is
       // taken by smooth/hexagonal); only the drawing (class ohne-grenzen); once, in General (decision E2)

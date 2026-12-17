@@ -8,7 +8,7 @@ window.APT_RELATIONS = {
       text: "The case of the group ℤ, whose dual group is the circle." },
     // B1389.3 (2026-12-17): first analogies of areas without one
     { kind: "analogy", a: "apt:weierstrass-approximation-theorem", b: "cs:universal-approximation-theorem",
-      text: "Polynomials are dense in the continuous functions on a closed interval; the functions computed by neural networks with one hidden layer, finite sums of shifted and scaled activation functions, are dense in the continuous functions on a compact set. Neither says how many terms a given accuracy needs; the Stone–Weierstrass theorem contains the first and gives one proof of the second for suitable activation functions." },
+      text: "Polynomials are dense in the continuous functions on a closed interval; for a continuous activation function that is not a polynomial, the functions computed by neural networks with one hidden layer, finite sums of shifted and scaled activation functions, are dense in the continuous functions on a compact set. Neither says how many terms a given accuracy needs; the Stone–Weierstrass theorem contains the first and gives one proof of the second for suitable activation functions." },
   ],
   subareaAnalogies: [],
 };

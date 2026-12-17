@@ -33,7 +33,28 @@ function mapInput(deps) {
     t.dispatchEvent(new Event("input", { bubbles: true }));
     t.dispatchEvent(new Event("change", { bubbles: true }));
   });
+  // "Node size" and "Font size" kept in the browser across sessions (todo B1395): at the end of each change of a slider;
+  // the small button beside them sets both to 1 through the paths of the sliders themselves
+  const syncReset = () => { const b = document.getElementById("c-sizes-reset"); if (b) b.disabled = state.scale === 1 && state.fontSize === 1; };
+  controls.addEventListener("change", (ev) => {
+    if (ev.target.id !== "c-size-all" && ev.target.id !== "c-fontsize") return;
+    RULES.keepSizes(state);
+    syncReset();
+  });
+  controls.addEventListener("click", (ev) => {
+    if (!ev.target.closest("#c-sizes-reset")) return;
+    for (const id of ["c-size-all", "c-fontsize"]) {
+      const t = document.getElementById(id);
+      if (!t || +t.value === 1) continue;
+      t.value = "1";
+      t.dispatchEvent(new Event("input", { bubbles: true }));
+      t.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    RULES.keepSizes(state);
+    syncReset();
+  });
   controls.addEventListener("input", (ev) => {
+    if (ev.target.id === "c-size-all" || ev.target.id === "c-fontsize") requestAnimationFrame(syncReset);
     if (ev.target.id === "c-fontsize") {
       applyDisplay(RULES.setFontSize(state, ev.target.value), ["fontSize"]);
       const w = document.getElementById("c-fontsize-wert"); if (w) w.textContent = state.fontSize.toFixed(1);

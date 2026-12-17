@@ -267,6 +267,22 @@
       window.AREA_GRAPH_BUILD.capEdges(pairs, (p) => p, rankOfKey).forEach(([a, b]) => { out.add(a); out.add(b); });
       return out;
     }
+    // "Hide orphans" before the room (todo B1391, S595; user, 17 December 2026: "B1391 go, wie empfohlen"): a node the box
+    // would hide afterwards takes no room, so no name gives way to a node that is not seen. While the box acts (orphansActive),
+    // linkedKeys(units) gives the Set of the keys of the candidates with a partner of the kind switched on (kindLinks) among the
+    // candidates or among the methods and theories shown (their group switched on), and the node selected; null while it does
+    // not act. AREA_MAP_ROOM.decide calls it with all candidates of one decision (map, focus, areas side by side together).
+    function linkedKeys(units) {
+      if (!window.AREA_SHOW_RULES.orphansActive(state)) return null;
+      const L = kindLinks([...state.kinds][0]);
+      if (!L) return null;
+      const keys = new Set(units.filter((u) => u.key != null && u.linkable !== false).map((u) => u.key)), out = new Set();
+      const placedOn = (b) => { const t = DATA.typeOfKey(b), T = t && window.AREA_DATA.TYPES[t]; return !!T && !!T.placed && state.show.has(T.group); };
+      keys.forEach((a) => { for (const b of L.get(a) || []) if (b !== a && (keys.has(b) || placedOn(b))) { out.add(a); break; } });
+      const t = state.selection;
+      if (t && t.kind === "node") out.add(t.key);
+      return out;
+    }
     // every edge in the colour of its chip (user, 7 November 2026: "Pfeil ist grün, nicht blau"): one source for lines and
     // arrow heads; the kinds inside an area are called def, statement, proof
     const edgeColour = (k) => KIND_COLOUR(k === "statement" ? "stmt" : k);
@@ -550,7 +566,7 @@
     // order of the chips of the kinds: the order of the table
     const KIND_ORDER = DATA_KINDS;
     const TZ = window.THEOREM_ZOOM;
-    return { centralOf, centralEdges, diffPass, collectionIndex, listGroups, facetPass, filterGroups, edgesOf, drawnEdges, depthFill, depthStroke, cxT, EDGE_KINDS, KIND_NAMES, checkChoice, groupChosen, showNode, entitiesShown, entityGroupsShown, areaBandsAllowed, edgesOn, IMP_FACTOR, IMP_CUM, conceptOf, nodeImportance, nodeData, entityIndex, roomLinks, shownEnds, rankOfKey, edgeColour, KIND_COLOUR, lookup, keyOf, methodIndex, isMethodKey, isPlacedKey, placedShown, proofsUsing, lookupAny, kindOfKey, drawKindAt, ARROW_KINDS, dirFor, methodEdgesOn, partnersOf, kindsAt, kindShown, passingProofs, proofsOfItem, statementShown, subEdges, GROUPS, KIND_SHORT, KIND_HELP, KIND_ORDER, TZ };
+    return { centralOf, centralEdges, diffPass, collectionIndex, listGroups, facetPass, filterGroups, edgesOf, drawnEdges, depthFill, depthStroke, cxT, EDGE_KINDS, KIND_NAMES, checkChoice, groupChosen, showNode, entitiesShown, entityGroupsShown, areaBandsAllowed, edgesOn, IMP_FACTOR, IMP_CUM, conceptOf, nodeImportance, nodeData, entityIndex, roomLinks, shownEnds, linkedKeys, rankOfKey, edgeColour, KIND_COLOUR, lookup, keyOf, methodIndex, isMethodKey, isPlacedKey, placedShown, proofsUsing, lookupAny, kindOfKey, drawKindAt, ARROW_KINDS, dirFor, methodEdgesOn, partnersOf, kindsAt, kindShown, passingProofs, proofsOfItem, statementShown, subEdges, GROUPS, KIND_SHORT, KIND_HELP, KIND_ORDER, TZ };
   } };
   // The rule of statementShown (todo B360.8; plan reports/B360 2026-11-16 Personen/plan.md, task 9, decision F3; todo B589: no
   // stack of proofs on the map, the circle stands for the proofs of the person), pure, also for the copies of the

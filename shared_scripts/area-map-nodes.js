@@ -21,7 +21,7 @@
     const { INTER, MN, Z, allAreas, api, state, svg, hoverLeave, hoverEnter, layerOrder, click, menu, openTarget, focusArea, redrawSelection, syncNodeBoxes, util, model, geometry, nodes, view } = (window.AREA_DEPS || ((d) => d))(deps, "area-map-nodes.js");
     const from = (o, name) => (window.AREA_DEPS || ((d) => d))(o, "area-map-nodes.js, " + name);
     const { arrowFits, arrowHead, arrowMarkers, pinLine, cutName, edgeCurve, edgePath, el, esc, hsl, inSel, richHtml, richText, starsHtml } = from(util, "util");
-    const { ARROW_KINDS, centralEdges, centralOf, areaBandsAllowed, IMP_FACTOR, KIND_COLOUR, TZ, cxT, edgesOn, entitiesShown, drawnEdges, kindShown, facetPass, lookup, methodEdgesOn, methodIndex, nodeData, nodeImportance, placedShown, proofsOfItem, statementShown, roomLinks, shownEnds, rankOfKey, showNode, subEdges, diffPass, drawKindAt } = from(model, "model");
+    const { ARROW_KINDS, centralEdges, centralOf, areaBandsAllowed, IMP_FACTOR, KIND_COLOUR, TZ, cxT, edgesOn, entitiesShown, drawnEdges, kindShown, facetPass, lookup, methodEdgesOn, methodIndex, nodeData, nodeImportance, placedShown, proofsOfItem, statementShown, roomLinks, shownEnds, linkedKeys, rankOfKey, showNode, subEdges, diffPass, drawKindAt } = from(model, "model");
     // the importance a sign of a proof graph is drawn with (todo B1234)
     const SIGN_IMP = 4;
     const { MAPDATA, ZL, areaOf, areaPlaces, classShades, interior, isT, methodClass, smoothUnits, splitMsc, subareaName } = from(geometry, "geometry");
@@ -624,7 +624,7 @@
       const pic = MN.g.ownerSVGElement || document.querySelector("svg.area-graph");
       if (pic) pic.classList.toggle("tg-namen-innen", hexLater && !window.AREA_SHOW_RULES.subareaNamesOnly(state));
       const got = ROOM.decide({ all: tAll, units: nodeUnits, extra: hexLater ? extra.filter((u) => !u.hx) : extra, opts: { GR, s, gnf, named, all: Z.allNodes, ends: shownEnds(tAll), links,
-        linkKey: links ? "kind:" + [...state.kinds][0] : "", ringOf: RMx ? (imp, r) => RMx.ringOf(imp, r) : null, ringKey: RMx ? "roadmap" : "", frame: window.NODE_ROOM.FREE, taken: [], namesExtra: anyNamed } });
+        linkKey: links ? "kind:" + [...state.kinds][0] : "", ringOf: RMx ? (imp, r) => RMx.ringOf(imp, r) : null, ringKey: RMx ? "roadmap" : "", frame: window.NODE_ROOM.FREE, taken: [], namesExtra: anyNamed, linkedOf: linkedKeys } });
       if (hexLater) {
         const boxes = [];
         got.forEach((v, u) => {

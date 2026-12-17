@@ -178,6 +178,19 @@
   function setBySize(state, on) { return put(state, "bysize", !!on); }
   function setScale(state, v) { return put(state, "scale", num(v, "scale")); }
   function setFontSize(state, v) { return put(state, "fontSize", num(v, "fontSize")); }
+  // "Node size" and "Font size" kept in the browser across sessions; Reset leaves them, their own small button sets both to 1
+  // (todo B1395; user, 17 December 2026: "Node und Font size mit Reset nicht löschen, sondern über Sessions hinweg speichern.
+  // Aber ein kleiner Resetknopf neben den Slidern (einer für beide)"). storedSize(field) the value kept or null; keepSizes(state)
+  // keeps state.scale and state.fontSize (a value 1 is not kept); an address with scale= or fontsize= goes before the value kept
+  const SIZE_KEYS = { scale: "areas-node-size", fontSize: "areas-font-size" };
+  function storedSize(field) {
+    try { const v = +localStorage.getItem(SIZE_KEYS[field]); return v > 0 ? num(v, field) : null; } catch (e) { return null; }
+  }
+  function keepSizes(state) {
+    for (const f of Object.keys(SIZE_KEYS)) {
+      try { if (state[f] === 1) localStorage.removeItem(SIZE_KEYS[f]); else localStorage.setItem(SIZE_KEYS[f], String(state[f])); } catch (e) { /* storage blocked */ }
+    }
+  }
   function setBg(state, bg) { return put(state, "bg", BACKGROUNDS.includes(bg) ? bg : "beige"); }
   // the style of the picture: only the two styles; another value changes nothing (todo B490.7)
   function setStyle(state, style) { return STYLES.includes(style) ? put(state, "style", style) : none; }
@@ -287,7 +300,7 @@
   function setBring(Z, on) { return put(Z, "bring", !!on); }
   function setAllEdges(Z, on) { return put(Z, "allEdges", !!on); }
 
-  const api = { RANGES, BACKGROUNDS, FIT_MAX, PANE_LAYOUT, NAME_FIELDS, STYLES, ROADMAP_GROUPING, initialState, classesOf, roadmapActive, setStyle, setSubregions, setLandscape, SURFACES, HATCHES, surfaceOf, setSurface, setMountains, mountainsFromAddress, STYLE_SURFACES, setFitMax, diffRange, diffStep, normKinds, setMin, setNames, setNumbers, setLines, setGrid, setGap, setOrganic, setBySize, setScale, setFontSize, setBg, setImportance, setDifficulty, setLevels, setBring, setAllEdges };
+  const api = { RANGES, BACKGROUNDS, FIT_MAX, PANE_LAYOUT, NAME_FIELDS, STYLES, ROADMAP_GROUPING, initialState, classesOf, roadmapActive, setStyle, setSubregions, setLandscape, SURFACES, HATCHES, surfaceOf, setSurface, setMountains, mountainsFromAddress, STYLE_SURFACES, setFitMax, diffRange, diffStep, normKinds, setMin, setNames, setNumbers, setLines, setGrid, setGap, setOrganic, setBySize, setScale, setFontSize, storedSize, keepSizes, setBg, setImportance, setDifficulty, setLevels, setBring, setAllEdges };
   if (typeof window !== "undefined") window.AREA_TOOLBAR_RULES = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
