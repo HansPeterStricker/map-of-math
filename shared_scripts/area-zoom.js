@@ -381,12 +381,13 @@
       fitHighlight: late.fn("select", "fitHighlight"), centreSelected: late.fn("select", "centreSelected") }));
     const { morphLayer, drawMorph, redrawRegions, drawRegions, layerOrder, afterMark, markOwnPoint, removeInterior, focusOn, forgetFocusLayers, zoomOut, setInner, syncZoomButtons, zoomStep, stopAnimation } = FOCUS;
     // the nodes of an area marked by a click come first on the map (todo B1218, area-map-nodes.js): a new mark decides them again
-    let markedArea = null;
+    // the same when the names of the subareas move into their regions beside a marked node or back (todo B1370, subareaNamesInside)
+    let markedArea = null, subNamesInside = false;
     function markAndPlace() {
       afterMark();
-      const S = state.selection, now = S && S.kind === "area" ? S.key : null;
-      if (now === markedArea) return;
-      markedArea = now;
+      const S = state.selection, now = S && S.kind === "area" ? S.key : null, inside = window.AREA_SHOW_RULES.subareaNamesInside(state);
+      if (now === markedArea && inside === subNamesInside) return;
+      markedArea = now; subNamesInside = inside;
       if (MN.g && !Z.folder) updateMapNodes();
     }
     // the neighbourhood of a node (area-pin.js, todo B164, R10)

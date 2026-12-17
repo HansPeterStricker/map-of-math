@@ -40,7 +40,7 @@ window.CS_THEORIES = {
         methods: ["hybrid-argument-method"],
       } },
     { id: "statistical-learning-theory", name: "Statistical learning theory", kind: "theory", aliases: ["Vapnik–Chervonenkis theory"], importance: 3, complexity: 3, subarea: "68T05", field: [68, 62], msc: ["68T", "62G"], msc5: "68T05", year: 1968, period: "1968–", people: ["vladimir-vapnik", "alexey-chervonenkis"],
-      text: "Studies when minimizing the empirical risk over a class of classifiers generalizes from a finite sample to unseen data. Empirical risks converge to the true risks uniformly over the class, at a rate governed by the VC dimension, exactly when this dimension is finite; in the PAC formulation finite VC dimension characterizes learnability. Uniform laws of large numbers over classes of sets are its probabilistic basis.",
+      text: "Studies when minimizing the empirical risk over a class of classifiers generalizes from a finite sample to unseen data. The Vapnik–Chervonenkis theorem says that empirical risks converge to the true risks uniformly over the class, at a rate governed by the VC dimension, exactly when this dimension is finite; in the PAC formulation finite VC dimension characterizes learnability. Uniform laws of large numbers over classes of sets are its probabilistic basis.",
       short: "Statistical learning theory studies when empirical risk minimization over a class generalizes, governed by the class's VC dimension.",
       uses: ["pr:empirical-process-theory"],
       central: ["pr:vapnik-chervonenkis-theorem", "fundamental-theorem-statistical-learning"],

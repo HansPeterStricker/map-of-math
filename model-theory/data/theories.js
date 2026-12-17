@@ -53,7 +53,7 @@ window.MT_THEORIES = {
         methods: [],
       } },
     { id: "stability-theory", name: "Stability theory", kind: "theory", year: "1962/1965", tags: { "wolf-prize": [2001] }, yearNote: "Morley's categoricity theorem (thesis 1962, published 1965). Shelah developed the general theory from 1969.", importance: 3, complexity: 5, subarea: "03C45", field: [3], msc: ["03C"], msc5: "03C45", people: ["michael-d-morley"],
-      text: "The study of complete first-order theories by counting types: a theory is stable if it has few types over every set of parameters. Stability and its refinements govern how many models a theory has in each cardinality and whether its models can be classified by invariants.",
+      text: "The study of complete first-order theories by counting types: a theory is stable if it has few types over every set of parameters. Morley's categoricity theorem, Shelah's classification theory and the main gap theorem describe how many models a theory has in each cardinality and whether its models can be classified by invariants.",
       short: "Stability theory studies complete first-order theories by counting types, a theory being stable if it has few types over every set of parameters.",
       central: ["morley-categoricity", "shelah-main-gap", "baldwin-lachlan"],
       members: {
@@ -72,7 +72,7 @@ window.MT_THEORIES = {
         methods: [],
       } },
     { id: "o-minimality", name: "O-minimality", kind: "theory", year: "1984/1986", tags: { "fields-medal": [2026] }, yearNote: "Van den Dries (1984); Pillay and Steinhorn (1986).", aliases: ["o-minimal geometry"], importance: 3, complexity: 4, subarea: "03C64", field: [3], msc: ["03C", "14P"], msc5: "03C64", people: ["lou-van-den-dries", "anand-pillay", "charles-steinhorn", "julia-f-knight"],
-      text: "The theory of o-minimal structures, ordered structures in which every definable subset of the line is a finite union of points and intervals. Definable sets then admit cell decompositions and behave like semialgebraic sets; bounds for the number of rational points of bounded height on definable sets make the theory a tool in Diophantine geometry.",
+      text: "The theory of o-minimal structures, ordered structures in which every definable subset of the line is a finite union of points and intervals. Definable sets then admit cell decompositions and behave like semialgebraic sets; the Pila–Wilkie counting theorem bounds the number of rational points of bounded height on definable sets and makes the theory a tool in Diophantine geometry.",
       short: "O-minimality studies ordered structures in which every definable subset of the line is a finite union of points and intervals.",
       central: ["cell-decomposition", "o-minimal-monotonicity", "pila-wilkie", "wilkie-theorem"],
       members: {
@@ -82,7 +82,7 @@ window.MT_THEORIES = {
       } },
     { id: "theory-dlo", name: "Theory of dense linear orders without endpoints", kind: "theory", year: "1895/1927", yearNote: "Cantor's isomorphism theorem (1895); quantifier elimination by Langford (1927).", formal: true, aliases: ["DLO"], importance: 2, complexity: 1, subarea: "basics", field: [3], msc: ["03C", "06A"], msc5: "03C35",
       formula: String.raw`mathrm{LO} + mathrm{dense} + mathrm{no endpoints}`,
-      text: "The first-order theory of dense linear orders without endpoints. By a back-and-forth argument any two countable models are isomorphic, so the theory is ℵ<sub>0</sub>-categorical and complete; it also has quantifier elimination. Its countable model is the ordered set of rational numbers.",
+      text: "The first-order theory of dense linear orders without endpoints. By Cantor's back-and-forth argument any two countable models are isomorphic, so the theory is ℵ<sub>0</sub>-categorical and, by the Łoś–Vaught test, complete; it also has quantifier elimination. Its countable model is the ordered set of rational numbers.",
       short: "The theory of dense linear orders without endpoints is a complete first-order theory whose countable model is the ordered set of rational numbers.",
       concepts: ["st:total-order"], isA: ["lo:theory"],
       central: [],
@@ -102,6 +102,6 @@ window.MT_THEORIES = {
         theorems: [],
         methods: [],
       } },
-    { id: "theory-scf", name: "Theory of separably closed fields", kind: "theory", formal: true, aliases: ["SCF"], importance: 1, complexity: 4, subarea: "classification", field: [3,12], msc: ["03C", "12L"], msc5: "03C60", year: "1967/1979", yearNote: "Unverified: Ershov, Fields with a solvable theory (1967): completeness for a fixed characteristic and degree of imperfection; stability in Wood (1979); elimination of quantifiers in a suitable language in Delon (1988).", formula: "\\mathrm{SCF}_{p,e}", text: "SCF<sub>p,e</sub>: the theory of the separably closed fields K of characteristic p > 0 with degree of imperfection e, that is, with [K : K<sup>p</sup>] = p<sup>e</sup> (e = ∞ if this degree is infinite). Each of these theories is complete and stable, but not superstable for e > 0; for e = 0 it is the theory of the algebraically closed fields of characteristic p. In characteristic p it takes the place of the theory of differentially closed fields.", short: "The theory of separably closed fields axiomatizes the separably closed fields of characteristic p > 0 with a fixed degree of imperfection e.", concepts: ["gal:separably-closed-field", "ca:characteristic"], isA: ["lo:theory"], central: [], members: {"concepts":[],"theorems":[],"methods":[]} },
+    { id: "theory-scf", name: "Theory of separably closed fields", kind: "theory", formal: true, aliases: ["SCF"], importance: 1, complexity: 4, subarea: "classification", field: [3,12], msc: ["03C", "12L"], msc5: "03C60", year: "1967/1979", yearNote: "Unverified: Ershov, Fields with a solvable theory (1967): completeness for a fixed characteristic and degree of imperfection; stability in Wood (1979); elimination of quantifiers in a suitable language in Delon (1988).", formula: "\\mathrm{SCF}_{p,e}", text: "SCF<sub>p,e</sub>: the theory of the separably closed fields K of characteristic p > 0 with degree of imperfection e, that is, with [K : K<sup>p</sup>] = p<sup>e</sup> (e = ∞ if this degree is infinite). Each of these theories is complete and stable, but not superstable for e > 0; for e = 0 it is the theory of the algebraically closed fields of characteristic p.", short: "The theory of separably closed fields axiomatizes the separably closed fields of characteristic p > 0 with a fixed degree of imperfection e.", concepts: ["gal:separably-closed-field", "ca:characteristic"], isA: ["lo:theory"], central: [], members: {"concepts":[],"theorems":[],"methods":[]} },
   ],
 };

@@ -58,6 +58,11 @@
   // are placed by the same decision of the map (todo B1112, S486: "Wenn show subareas ON müssen natürlich die Namen der Subareas
   // und nicht der Areas gezeigt werden")
   const subareaNamesOnly = (state) => !subareaNodesShown(state) && !!state.subregions && !!state.areasOff;
+  // the names of the subareas placed inside their regions: with the names alone, and beside a marked node while the hexagons
+  // are nodes, because the highlight hides them with all other nodes (todo B1370, S588; user, 17 December 2026: "Nach umschalten
+  // auf Show subareas werden keine Namen mehr angezeigt"); beside the mark they stand only with at most 8 areas in the picture
+  // (namesNear, todo B1369)
+  const subareaNamesInside = (state) => subareaNamesOnly(state) || (subareaNodesShown(state) && !!state.selection && state.selection.kind === "node");
   // The names of the areas inside their regions and the names of the subareas alone stand all or none (todo B1246; user,
   // 14 December 2026, S547: "Wenn mehr als 70% (oder so) aller namen angezeigt werden können - dann alle anzeigen. Wenn weniger:
   // keiner"): placed of total in the picture have room; on from NAMES_ALL_ON, off below NAMES_ALL_OFF (so that the names do not
@@ -206,7 +211,7 @@
     return new Set((nodes || []).filter((n) => !joined.has(n)));
   }
 
-  const RULES = { normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, namesAll, namesNear, NAMES_NEAR_ON, NAMES_NEAR_OFF, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
+  const RULES = { normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, subareaNamesInside, namesAll, namesNear, NAMES_NEAR_ON, NAMES_NEAR_OFF, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
   if (typeof window !== "undefined") window.AREA_SHOW_RULES = RULES;
   if (typeof module !== "undefined") module.exports = RULES;
 })();

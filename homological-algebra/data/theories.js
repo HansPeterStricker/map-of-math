@@ -31,7 +31,7 @@ window.HA_THEORIES = {
   title: "Theories and programs of homological algebra",
   theories: [
     { id: "derived-categories", name: "Theory of derived categories", kind: "theory", year: "196X", yearNote: "Begins with Grothendieck's idea (about 1960) and Verdier's notes (1963).", aliases: ["derived categories"], importance: 3, complexity: 4, subarea: "18G80", field: [18], msc: ["18G", "14F"], msc5: "18G80", people: ["alexander-grothendieck", "jean-louis-verdier"],
-      text: "Replaces an abelian category by the category of its complexes with the quasi-isomorphisms inverted, a triangulated category. Derived functors become functors between derived categories that compose as the composite-functor spectral sequence predicts; t-structures recover abelian categories as hearts.",
+      text: "Replaces an abelian category by the category of its complexes with the quasi-isomorphisms inverted, a triangulated category. Derived functors become functors between derived categories that compose as Grothendieck's spectral sequence predicts; t-structures recover abelian categories as hearts.",
       short: "The theory of derived categories studies complexes over an abelian category with quasi-isomorphisms inverted, where derived functors become functors.",
       central: ["derived-category-triangulated", "total-derived-functor-existence"],
       members: {

@@ -41,7 +41,7 @@ window.GEO_THEORIES = {
         methods: [],
       } },
     { id: "brunn-minkowski-theory", name: "Brunn–Minkowski theory", kind: "theory", importance: 3, complexity: 4, subarea: "52A", field: [52], msc: ["52A"], msc5: "52A39", year: 1887, yearNote: "Alexandrov and Fenchel developed the theory in the 1930s.", period: "1887–1937", people: ["hermann-brunn", "hermann-minkowski"],
-      text: "Studies convex bodies through volume and Minkowski addition. The volume of a Minkowski combination is a polynomial whose coefficients are mixed volumes, the n-th root of volume is concave under Minkowski addition, and mixed volumes satisfy quadratic inequalities that contain the isoperimetric inequality.",
+      text: "Studies convex bodies through volume and Minkowski addition. The volume of a Minkowski combination is a polynomial whose coefficients are mixed volumes, the n-th root of volume is concave (Brunn–Minkowski inequality), and mixed volumes satisfy the Alexandrov–Fenchel inequalities, which contain the isoperimetric inequality.",
       short: "Brunn–Minkowski theory studies convex bodies through volume and Minkowski addition, with mixed volumes and their inequalities.",
       central: ["brunn-minkowski", "minkowski-mixed-volume", "alexandrov-fenchel"],
       members: {
@@ -91,7 +91,7 @@ window.GEO_THEORIES = {
         methods: [],
       } },
     { id: "symplectic-topology", name: "Symplectic topology", aliases: ["Global symplectic geometry"], kind: "theory", importance: 4, complexity: 4, subarea: "53D", field: [53, 57], msc: ["53D", "57R"], msc5: "53D35", year: 1985, tags: { "abel-prize": [2009], "wolf-prize": [2020] }, period: "1985–", yearNote: "Gromov's paper on pseudoholomorphic curves (1985); Floer homology (1988) followed.", people: ["mikhael-gromov"],
-      text: "Studies the global properties of symplectic manifolds and symplectic maps that do not follow from the local theory, which has no invariants. Pseudoholomorphic curves give rigidity results such as the impossibility of symplectically squeezing a ball into a thinner cylinder, and Floer homology bounds the number of fixed points of Hamiltonian maps from below.",
+      text: "Studies the global properties of symplectic manifolds and symplectic maps that do not follow from the local theory, where Darboux's theorem leaves no invariants. Pseudoholomorphic curves give rigidity results such as the non-squeezing theorem, which forbids symplectically squeezing a ball into a thinner cylinder, and Floer homology proves the Arnold conjecture, a lower bound for the number of fixed points of Hamiltonian maps.",
       short: "Symplectic topology studies global properties of symplectic manifolds and maps, using pseudoholomorphic curves and Floer homology.",
       central: ["gromov-nonsqueezing"],
       members: {
@@ -100,7 +100,7 @@ window.GEO_THEORIES = {
         methods: [],
       } },
     { id: "gromov-witten-theory", name: "Gromov–Witten theory", kind: "theory", importance: 3, complexity: 5, subarea: "53D", field: [53, 14], msc: ["53D", "14N"], msc5: "53D45", year: 1985, tags: { "abel-prize": [2009] }, yearNote: "Witten, Kontsevich and Manin, Ruan and Tian developed the invariants from 1988 on.", period: "1985–1997", people: ["mikhael-gromov"],
-      text: "Counts pseudoholomorphic or stable maps from curves to a symplectic manifold or projective variety, defining Gromov–Witten invariants and quantum cohomology. The moduli spaces of stable maps are compact, and the associativity of quantum cohomology computes the number of rational plane curves of degree d through 3d − 1 general points.",
+      text: "Counts pseudoholomorphic or stable maps from curves to a symplectic manifold or projective variety, defining Gromov–Witten invariants and quantum cohomology. Gromov's compactness theorem makes the moduli spaces compact, and Kontsevich's formula computes the number of rational plane curves of degree d through 3d − 1 general points.",
       short: "Gromov–Witten theory counts pseudoholomorphic or stable maps from curves to a symplectic manifold, defining invariants and quantum cohomology.",
       central: ["gromov-compactness-pseudoholomorphic", "ag:kontsevich-formula"],
       members: {"concepts":["pseudoholomorphic-curve", "ag:stable-map"],"theorems":["gromov-compactness-pseudoholomorphic", "ag:kontsevich-formula", "gromov-nonsqueezing", "ag:mirror-theorem-quintic", "ag:stable-maps-moduli-existence"],"methods":[]} },

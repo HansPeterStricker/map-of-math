@@ -47,7 +47,7 @@ window.GAL_THEORIES = {
       } },
     { id: "inverse-galois-theory", name: "Inverse Galois theory", kind: "program", year: "1892/1918", yearNote: "Hilbert's irreducibility theorem (1892) realizes the symmetric and alternating groups over the rationals; Noether's approach via invariant fields (1918) states the goal for all finite groups. Shafarevich, Matzat and Thompson developed the program further.", state: "partly-realized", importance: 3, complexity: 4, subarea: "12F12", field: [12], msc: ["12F", "11R", "14H"], msc5: "12F12", people: ["david-hilbert", "emmy-noether"],
       goal: "Realize every finite group as the Galois group of a Galois extension of ℚ, preferably as a regular extension of ℚ(t).",
-      text: "Aims to realize every finite group as the Galois group of an extension of ℚ. Its methods include the specialization of Galois extensions of ℚ(t), rigidity of conjugacy classes and covers of the projective line.",
+      text: "Aims to realize every finite group as the Galois group of an extension of ℚ. Its methods include Hilbert's irreducibility theorem, which specializes Galois extensions of ℚ(t), rigidity of conjugacy classes and Belyi's theorem on covers of the projective line.",
       short: "Inverse Galois theory aims to realize every finite group as a Galois group over ℚ and collects methods for this problem.",
       uses: ["galois-theory"],
       central: ["inverse-galois-problem", "regular-inverse-galois-problem"],

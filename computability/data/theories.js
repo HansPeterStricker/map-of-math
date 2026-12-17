@@ -31,12 +31,12 @@ window.CC_THEORIES = {
   title: "Theories and programs of computability and complexity",
   theories: [
     { id: "np-completeness", name: "Theory of NP-completeness", kind: "theory", year: 1971, yearNote: "Cook (1971); Karp (1972); Levin (1973).", importance: 4, complexity: 3, subarea: "68Q17", field: [68], msc: ["68Q"], msc5: "68Q17", people: ["stephen-cook", "leonid-levin"],
-      text: "Classifies decision problems by polynomial-time reductions. Satisfiability and thousands of combinatorial problems are NP-complete, so that they are all solvable in polynomial time exactly when one of them is.",
+      text: "Classifies decision problems by polynomial-time reductions. The Cook–Levin theorem shows that satisfiability is NP-complete, and so are thousands of combinatorial problems, so that they are all solvable in polynomial time exactly when one of them is.",
       short: "The theory of NP-completeness classifies decision problems by polynomial-time reductions, singling out NP-complete problems such as satisfiability.",
       central: ["cook-levin-theorem"],
       members: {"concepts":["np-hard", "np-complete", "polynomial-time-reduction", "sat-problem", "max-3sat", "pcp-verifier", "pcp-class", "unique-game"],"theorems":["cook-levin-theorem", "reductions-transitive", "3sat-np-complete", "clique-np-complete", "vertex-cover-np-complete", "hamiltonian-cycle-np-complete", "tsp-np-hard", "subset-sum-np-complete", "three-colouring-np-complete", "ladner-theorem", "schaefer-dichotomy", "csp-approximation-classification", "exponential-pcp", "pcp-theorem", "max3sat-no-ptas", "hastad-optimal-inapproximability", "clique-inapproximable", "raz-parallel-repetition", "unique-games-conjecture", "p-vs-np", "ga:csp-dichotomy-theorem", "opt:integer-programming-np-complete", "cs:tsp-inapproximable", "max-cut-ugc-hardness", "vertex-cover-ugc-hardness", "sdp-optimal-for-every-csp"],"methods":[]} },
     { id: "algorithmic-information-theory", name: "Algorithmic information theory", kind: "theory", year: "1960/1965", yearNote: "Solomonoff (1960, 1964), Kolmogorov (1965), Chaitin (1966).", aliases: ["Kolmogorov complexity theory"], importance: 3, complexity: 3, subarea: "68Q30", field: [68], msc: ["68Q", "03D"], msc5: "68Q30", people: ["ray-solomonoff", "andrey-kolmogorov", "gregory-chaitin"],
-      text: "Measures the information content of a finite object by the length of a shortest program that outputs it (Kolmogorov complexity). This measure is independent of the machine up to a constant, and it is not computable.",
+      text: "Measures the information content of a finite object by the length of a shortest program that outputs it (Kolmogorov complexity). The invariance theorem makes this measure independent of the machine up to a constant, and it is not computable.",
       short: "Algorithmic information theory measures the information content of a finite object by the length of a shortest program that outputs it.",
       central: ["invariance-theorem", "kolmogorov-uncomputable", "chaitin-incompleteness"],
       members: {
@@ -45,7 +45,7 @@ window.CC_THEORIES = {
         methods: ["incompressibility-method"],
       } },
     { id: "descriptive-complexity", name: "Descriptive complexity", kind: "theory", year: "1973/1974", yearNote: "Fagin (thesis 1973, published 1974). Developed further by Immerman and Vardi.", importance: 2, complexity: 4, subarea: "68Q19", field: [68, 3], msc: ["68Q", "03C"], msc5: "68Q19", people: ["ronald-fagin"],
-      text: "Characterizes complexity classes by the logics needed to define their problems on finite structures. NP coincides with existential second-order logic, and P on ordered structures with first-order logic plus least fixed points.",
+      text: "Characterizes complexity classes by the logics needed to define their problems on finite structures. Fagin's theorem identifies NP with existential second-order logic, and the Immerman–Vardi theorem identifies P on ordered structures with first-order logic plus least fixed points.",
       short: "Descriptive complexity characterizes complexity classes by the logics needed to define their problems on finite structures.",
       uses: ["lo:second-order-logic", "lo:first-order-logic"],
       central: ["fagin-theorem", "immerman-vardi"],
@@ -66,7 +66,7 @@ window.CC_THEORIES = {
       } },
     { id: "post-program", name: "Post's program", kind: "program", state: "realized", importance: 2, complexity: 4, subarea: "03D25", field: [3], msc: ["03D"], msc5: "03D25", year: 1944, people: ["emil-leon-post"],
       goal: "Find a structural property of the complement of a computably enumerable set that guarantees that the set is neither computable nor Turing complete, and thereby solve Post's problem.",
-      text: "Sought a structural property of computably enumerable sets such that every set with this property is neither computable nor Turing equivalent to the halting problem. Simple, hypersimple and related sets were introduced as candidates, and the search led to properties definable in the lattice of c.e. sets.",
+      text: "Sought a structural property of computably enumerable sets such that every set with this property is neither computable nor Turing equivalent to the halting problem, which would solve Post's problem. Simple, hypersimple and related sets were introduced as candidates, and the search led to properties definable in the lattice of c.e. sets.",
       short: "Post's program sought a structural property of c.e. sets forcing a Turing degree strictly between the computable sets and the halting problem.",
       central: ["post-simple-set-existence", "friedberg-muchnik", "harrington-soare"],
       members: {

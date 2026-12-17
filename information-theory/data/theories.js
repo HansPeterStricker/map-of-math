@@ -31,7 +31,7 @@ window.IT_THEORIES = {
   title: "Theories and programs of information theory and coding",
   theories: [
     { id: "rate-distortion-theory", name: "Rate–distortion theory", kind: "theory", importance: 3, complexity: 3, subarea: "source", field: [94], msc: ["94A"], msc5: "94A34", year: 1948, period: "1948–1959", people: ["claude-shannon"],
-      text: "Theory of lossy data compression: how many bits per source symbol are needed to reproduce a source within a given average distortion. For a memoryless source this minimal rate is the rate–distortion function R(D), the minimum of the mutual information between source and reproduction over all test channels with average distortion at most D. An alternating minimization algorithm computes R(D).",
+      text: "Theory of lossy data compression: how many bits per source symbol are needed to reproduce a source within a given average distortion. Shannon's rate–distortion theorem says that for a memoryless source this minimal rate is the rate–distortion function R(D), the minimum of the mutual information between source and reproduction over all test channels with average distortion at most D. The Blahut–Arimoto algorithm computes R(D).",
       short: "Rate–distortion theory determines the minimal bits per source symbol needed to reproduce a source within a given average distortion.",
       central: ["rate-distortion-theorem"],
       members: {

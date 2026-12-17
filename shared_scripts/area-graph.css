@@ -927,6 +927,14 @@ body.karte-ziehen, body.karte-ziehen * { cursor: move !important; user-select: n
 /* the nodes of statements, concepts and the rest are out altogether, not pale (todo B1038; user, 7 December 2026: "jetzt doch alle
    anderen Knoten komplett auszublenden", "Ja"); the regions of the areas and subareas stay */
 .graph svg.area-graph.hover-solo g.karten-knoten, .area-graph.hover-solo g.zoom-knoten, .area-graph.hover-solo g.extra-knoten { opacity: 0 !important; pointer-events: none; }
+/* with "Show subareas" beside a marked node the names of the subareas stay in their regions, pale (tg-namen-innen, todo B1370,
+   S588; user, 17 December 2026: "Nach umschalten auf Show subareas werden keine Namen mehr angezeigt"); everything else of the
+   nodes of the map stays out */
+.graph svg.area-graph.hover-solo.tg-namen-innen g.karten-knoten { opacity: var(--blass) !important; }
+.graph svg.area-graph.hover-solo.tg-namen-innen g.karten-knoten > :not(.nd-namen),
+.graph svg.area-graph.hover-solo.tg-namen-innen g.karten-knoten > g.nd-namen > :not(.of-karte-teilgebiete) { opacity: 0 !important; }
+.area-graph.tg-namen-innen .of-tg-knoten > :not(.of-tg-name-g) { visibility: hidden; }
+.area-graph.hover-solo.tg-namen-innen g.karten-knoten .of-karte-teilgebiete text.tg-name { display: inline; }
 .area-graph.hover-solo :is(g.karten-knoten, g.zoom-knoten, g.extra-knoten) text:not(.symbol),
 .area-graph.hover-solo:not(.gebietsnamen-ohne-knoten) g.knoten-alle text:not(.symbol) { display: none; }
 .area-graph.hover-solo g.zoom-klassennamen, .area-graph.hover-solo g.karten-kanten,

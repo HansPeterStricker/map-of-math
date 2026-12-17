@@ -31,7 +31,7 @@ window.GT_THEORIES = {
   title: "Theories and programs of group theory",
   theories: [
     { id: "sylow-theory", name: "Sylow theory", kind: "theory", year: 1872, yearNote: "Sylow (1872). Frobenius and Hall extended the theory.", importance: 3, complexity: 3, subarea: "20D", field: [20], msc: ["20D"], msc5: "20D20", people: ["peter-ludvig-sylow"],
-      text: "Studies a finite group through its subgroups of prime power order. Sylow p-subgroups exist, are conjugate and their number divides the group order and is congruent to 1 mod p; in solvable groups existence and conjugacy extend to subgroups of coprime index.",
+      text: "Studies a finite group through its subgroups of prime power order. Sylow p-subgroups exist, are conjugate and their number divides the group order and is congruent to 1 mod p; Hall's theorem extends existence and conjugacy to subgroups of coprime index in solvable groups.",
       short: "Sylow theory studies a finite group through its subgroups of prime power order, which exist, are conjugate and have a controlled number.",
       central: ["sylow-theorems", "hall-theorem-solvable"],
       members: {
@@ -61,7 +61,7 @@ window.GT_THEORIES = {
         methods: [],
       } },
     { id: "bass-serre-theory", name: "Bass–Serre theory", kind: "theory", importance: 3, complexity: 4, subarea: "20E", field: [20], msc: ["20E"], msc5: "20E08", year: 1977, people: ["hyman-bass", "jean-pierre-serre"],
-      text: "Describes groups acting on trees without inversions. Such a group is the fundamental group of a graph of groups built from the vertex and edge stabilizers, so amalgamated products and HNN extensions are exactly the groups acting on trees with one orbit of edges, and their subgroups are described by the induced actions.",
+      text: "Describes groups acting on trees without inversions. Such a group is the fundamental group of a graph of groups built from the vertex and edge stabilizers, so amalgamated products and HNN extensions are exactly the groups acting on trees with one orbit of edges; subgroup theorems such as the Kurosh subgroup theorem follow.",
       short: "Bass–Serre theory describes a group acting on a tree as the fundamental group of a graph of groups built from vertex and edge stabilizers.",
       central: ["bass-serre-theorem"],
       members: {
@@ -79,7 +79,7 @@ window.GT_THEORIES = {
         methods: [],
       } },
     { id: "small-cancellation-theory", name: "Small cancellation theory", kind: "theory", year: "1911/1949", yearNote: "Dehn (1911–12); Tartakovskii (1949). Greendlinger and Lyndon developed the theory further.", importance: 2, complexity: 3, subarea: "20F", field: [20], msc: ["20F"], msc5: "20F06", people: ["max-dehn"],
-      text: "Studies groups given by presentations whose relators have only short common pieces. Under such conditions the word problem is solved by Dehn's algorithm, because every nontrivial word equal to the identity contains a large part of a relator.",
+      text: "Studies groups given by presentations whose relators have only short common pieces. Under such conditions the word problem is solved by Dehn's algorithm, because every nontrivial word equal to the identity contains a large part of a relator (Greendlinger's lemma).",
       short: "Small cancellation theory studies groups whose relators share only short pieces, so that Dehn's algorithm solves the word problem.",
       central: ["greendlinger-lemma"],
       members: {

@@ -31,12 +31,12 @@ window.OPT_THEORIES = {
   title: "Theories and programs of optimization and control",
   theories: [
     { id: "convex-duality-theory", name: "Convex duality theory", kind: "theory", aliases: ["Conjugate duality"], importance: 3, complexity: 3, subarea: "90C", field: [90], msc: ["90C", "49N", "52A"], msc5: "90C46", year: 1947, yearNote: "Gale, Kuhn, Tucker, Fenchel and Rockafellar developed the theory further.", period: "1947–1974", people: ["john-von-neumann"],
-      text: "Assigns to a minimization problem a dual maximization problem, formed with the Lagrangian or the convex conjugate, whose value bounds the primal value from below (weak duality). The two values are equal for linear programs whenever one of them has a finite optimum, for convex programs under a constraint qualification, and for sums of convex functions under conditions on their domains. Complementary slackness, the KKT conditions and dual certificates of optimality follow.",
+      text: "Assigns to a minimization problem a dual maximization problem, formed with the Lagrangian or the convex conjugate, whose value bounds the primal value from below (weak duality). The two values are equal for linear programs whenever one of them has a finite optimum, for convex programs under a constraint qualification such as Slater's condition, and in Fenchel's duality theorem for sums of convex functions. Complementary slackness, the KKT conditions and dual certificates of optimality follow.",
       short: "Convex duality theory pairs a minimization problem with a dual maximization problem whose value bounds it and, under conditions, equals it.",
       central: ["strong-duality-lp", "strong-duality-slater", "fenchel-duality"],
       members: {"concepts":["dual-linear-program", "lagrangian", "lagrange-dual-problem", "duality-gap", "slater-condition", "kkt-conditions", "convex-conjugate"],"theorems":["weak-duality-lp", "strong-duality-lp", "complementary-slackness", "weak-duality-lagrange", "strong-duality-slater", "kkt-sufficient-convex", "kkt-under-slater", "fenchel-moreau-theorem", "fenchel-duality", "sdp-weak-duality", "sdp-strong-duality", "gm:minimax-theorem", "fenchel-rockafellar-duality"],"methods":["duality-certificate"]} },
     { id: "general-equilibrium-theory", name: "General equilibrium theory", kind: "theory", importance: 3, complexity: 3, subarea: "91B", field: [91], msc: ["91B"], msc5: "91B50", year: 1874, yearNote: "Arrow, Debreu and McKenzie gave the modern form.", period: "1874–1959", people: ["leon-walras"],
-      text: "Models an economy as a system of markets for all goods at once, with prices that clear every market simultaneously (Walrasian equilibrium). Equilibria exist under convexity and continuity assumptions, by a fixed point argument; every equilibrium allocation is Pareto optimal, and under convexity every Pareto optimal allocation is an equilibrium after a redistribution of endowments. Aggregate excess demand can be almost arbitrary, which limits what the theory can predict.",
+      text: "Models an economy as a system of markets for all goods at once, with prices that clear every market simultaneously (Walrasian equilibrium). The Arrow–Debreu theorem gives the existence of an equilibrium under convexity and continuity assumptions, by a fixed point theorem; by the two welfare theorems every equilibrium allocation is Pareto optimal, and under convexity every Pareto optimal allocation is an equilibrium after a redistribution of endowments. The Sonnenschein–Mantel–Debreu theorem says that aggregate excess demand can be almost arbitrary, which limits what the theory can predict.",
       short: "General equilibrium theory models an economy as markets for all goods at once, with prices that clear every market simultaneously.",
       central: ["walras-equilibrium-existence", "first-welfare-theorem", "second-welfare-theorem"],
       members: {
@@ -45,7 +45,7 @@ window.OPT_THEORIES = {
         methods: [],
       } },
     { id: "expected-utility-theory", name: "Expected utility theory", kind: "theory", importance: 3, complexity: 2, subarea: "91B", field: [91], msc: ["91B"], msc5: "91B16", year: 1944, period: "1944–1947", people: ["john-von-neumann", "oskar-morgenstern"],
-      text: "Theory of rational choice under risk. A preference relation on lotteries that is complete, transitive, continuous and satisfies the independence axiom is represented by the expected value of a utility function, unique up to positive affine transformations. The theory extends to subjective probabilities.",
+      text: "Theory of rational choice under risk. A preference relation on lotteries that is complete, transitive, continuous and satisfies the independence axiom is represented by the expected value of a utility function, unique up to positive affine transformations (von Neumann–Morgenstern theorem). The theory extends to subjective probabilities.",
       short: "Expected utility theory represents rational preferences over lotteries by the expected value of a utility function.",
       central: ["von-neumann-morgenstern-utility"],
       members: {
@@ -54,7 +54,7 @@ window.OPT_THEORIES = {
         methods: [],
       } },
     { id: "arbitrage-theory", name: "Arbitrage theory", kind: "theory", importance: 3, complexity: 4, subarea: "91G", field: [91, 60], msc: ["91G", "60H"], msc5: "91G20", year: 1973, yearNote: "Harrison, Kreps and Pliska, and later Delbaen and Schachermayer, gave the general form.", period: "1973–1994", people: ["fischer-black", "myron-scholes", "robert-c-merton"],
-      text: "Mathematical theory of pricing financial derivatives by the absence of arbitrage. A market model admits no arbitrage, in a suitable sense, exactly when there is an equivalent martingale measure; prices of derivatives are then expectations of discounted payoffs under such a measure, and they are unique when the market is complete.",
+      text: "Mathematical theory of pricing financial derivatives by the absence of arbitrage. The fundamental theorem of asset pricing says that a market model admits no arbitrage, in a suitable sense, exactly when there is an equivalent martingale measure; prices of derivatives are then expectations of discounted payoffs under such a measure, and they are unique when the market is complete. The Black–Scholes formula is the case of a stock following geometric Brownian motion.",
       short: "Arbitrage theory prices derivatives by absence of arbitrage, as expectations of discounted payoffs under an equivalent martingale measure.",
       uses: ["pr:stochastic-calculus"],
       central: ["fundamental-theorem-asset-pricing"],
@@ -64,7 +64,7 @@ window.OPT_THEORIES = {
         methods: [],
       } },
     { id: "modern-portfolio-theory", name: "Modern portfolio theory", kind: "theory", aliases: ["Mean–variance analysis"], importance: 3, complexity: 2, subarea: "91G", field: [91], msc: ["91G"], msc5: "91G10", year: 1952, yearNote: "Tobin and Sharpe extended the theory.", period: "1952–1964", people: ["harry-markowitz"],
-      text: "Mean–variance theory of portfolio selection: an investor compares portfolios by expected return and variance, and the optimal portfolios form the efficient frontier, the solutions of a quadratic program. With a riskless asset every efficient portfolio combines the riskless asset with one tangency portfolio, and in market equilibrium this leads to the capital asset pricing model.",
+      text: "Mean–variance theory of portfolio selection: an investor compares portfolios by expected return and variance, and the optimal portfolios form the efficient frontier, the solutions of a quadratic program. With a riskless asset every efficient portfolio combines the riskless asset with one tangency portfolio (Tobin's separation theorem), and in market equilibrium this leads to the capital asset pricing model.",
       short: "Modern portfolio theory compares portfolios by expected return and variance; the optimal ones form the efficient frontier.",
       central: ["tobin-separation-theorem"],
       members: {

@@ -207,11 +207,18 @@
     function hexUnits(V, m, ctm, r) {
       // with the kind "Subareas" or with "Show nodes" and "Show subareas" both on (subareaNodesShown, todo B1082)
       // or only their names, with "Show subareas" on and "Show nodes" off, the names following "Show names" (todo B1112)
-      const SR = window.AREA_SHOW_RULES, only = SR.subareaNamesOnly(state);
+      // with the names inside their regions (subareaNamesInside) a subarea is a candidate when its region is in the picture,
+      // also when its hexagon (the middle of its nodes) lies outside (todo B1370, S588)
+      const SR = window.AREA_SHOW_RULES, only = SR.subareaNamesInside(state);
       if (!(SR.subareaNodesShown(state) || only) || Z.folder || !MN.subPos) return [];
-      const out = [];
+      const out = [], S = only ? svg.getBoundingClientRect() : null;
+      const regionSeen = (sk) => {
+        const i = sk.lastIndexOf("|"), b = built.get(sk.slice(0, i)), path = b && b.g.parentNode === MN.gc ? b.D.regionPaths[+sk.slice(i + 1)] : null;
+        const R = path && path.getBoundingClientRect();
+        return !!R && R.width > 0 && R.right > S.left && R.left < S.right && R.bottom > S.top && R.top < S.bottom;
+      };
       MN.subPos.forEach((P, sk) => {
-        if (!(P.x > V.x - m && P.x < V.x + V.w + m && P.y > V.y - m && P.y < V.y + V.h + m)) return;
+        if (only ? !regionSeen(sk) : !(P.x > V.x - m && P.x < V.x + V.w + m && P.y > V.y - m && P.y < V.y + V.h + m)) return;
         const q = new DOMPoint(P.x, P.y).matrixTransform(ctm);
         out.push({ hx: P, key: sk, id: "sub|" + sk, x: q.x, y: q.y, r, kind: "subarea", imp: 3, ord: 3e6 + out.length, always: true, obstacle: true, linkable: false, named: only ? !!state.names : !!state.classNames, label: P.name, labelShort: cutName(P.name, 30), nameCls: "tg-name", nameSvg: svg });
       });
@@ -253,7 +260,7 @@
     // f: the font in px; g: the factor of the font. Returns Map unit → { place, short, centre [dx, dy] in px, path }.
     // All or none (todo B1246, AREA_SHOW_RULES.namesAll): counted are the subareas with a visible part of their region; with
     // "all" a name without room stands pale (pale: true) at the middle of what is seen of its subarea, else no name stands.
-    let subNamesAll = false;
+    let subNamesAll = false, subNamesNear = false;
     function placeNamesInside(units, taken, frame, f, g) {
       const out = new Map(), boxes = taken.slice(), bend = 1 + 2 * window.AREA_CURVED_NAMES.MAX_BEND, missed = [];
       let seen = 0;
@@ -274,7 +281,11 @@
         const inside = (b) => { const xm = (b.left + b.right) / 2, ym = (b.top + b.bottom) / 2; return [[b.left, b.top], [xm, b.top], [b.right, b.top], [b.left, ym], [b.right, ym], [b.left, b.bottom], [xm, b.bottom], [b.right, b.bottom]].every(([x, y]) => inFill(x, y)); };
         // the targets: points of the visible part of the region (a 9 × 9 grid over its box, inside region and outline), the one
         // nearest to their centroid first, so that the name stands centred in what is seen of its subarea
-        const R = path.getBoundingClientRect(), pts = [];
+        // the grid over the part of its box inside the frame: zoomed in, a region is far larger than the picture (todo B1370)
+        const B = path.getBoundingClientRect(), pts = [];
+        const R = { left: Math.max(B.left, frame.left), top: Math.max(B.top, frame.top) };
+        R.width = Math.min(B.right, frame.right) - R.left; R.height = Math.min(B.bottom, frame.bottom) - R.top;
+        if (R.width <= 0 || R.height <= 0) return;
         for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) { const x = R.left + (i + 0.5) * R.width / 9, y = R.top + (j + 0.5) * R.height / 9; if (x > frame.left && x < frame.right && y > frame.top && y < frame.bottom && inFill(x, y)) pts.push([x, y]); }
         if (!pts.length) return;
         const cx = pts.reduce((t, q) => t + q[0], 0) / pts.length, cy = pts.reduce((t, q) => t + q[1], 0) / pts.length;
@@ -295,7 +306,11 @@
         }
       });
       subNamesAll = window.AREA_SHOW_RULES.namesAll(out.size, seen, subNamesAll);
-      if (!subNamesAll) return new Map();
+      // beside a marked node only with few areas in the picture (namesNear, todo B1369, B1370): the areas of the regions seen
+      const SR = window.AREA_SHOW_RULES;
+      if (!SR.subareaNamesOnly(state)) subNamesNear = SR.namesNear(new Set(missed.concat([...out.keys()].map((u) => ({ u }))).map(({ u }) => u.key.slice(0, u.key.lastIndexOf("|")))).size, subNamesNear);
+      else subNamesNear = true;
+      if (!subNamesAll || !subNamesNear) return new Map();
       // the pale name kept inside the frame (its full width; a name wider than the frame is left out)
       missed.forEach(({ u, cx, cy, path }) => {
         const m = u.m, w = m ? (m.x1 - m.x0) * f * g + 4 : 0, h = m ? (m.y1 - m.y0) * f * g * bend : 0;

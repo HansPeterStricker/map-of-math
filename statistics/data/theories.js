@@ -31,7 +31,7 @@ window.STA_THEORIES = {
   title: "Theories and programs of statistics",
   theories: [
     { id: "le-cam-theory", name: "Le Cam's theory of statistical experiments", kind: "theory", aliases: ["Le Cam theory"], importance: 2, complexity: 5, subarea: "62B", field: [62], msc: ["62B", "62F"], msc5: "62B15", year: 1953, yearNote: "Hájek contributed the convolution and minimax theorems.", period: "1953–1986", people: ["lucien-le-cam"],
-      text: "Compares statistical models (experiments) by how well decisions can be made in them, through the deficiency distance, and studies the limits of sequences of experiments. Smooth parametric models are locally asymptotically normal, contiguity controls changes of measure, and the convolution and local asymptotic minimax theorems show that no regular estimator is asymptotically better than the maximum likelihood estimator.",
+      text: "Compares statistical models (experiments) by how well decisions can be made in them, through Le Cam's deficiency distance, and studies the limits of sequences of experiments. Smooth parametric models are locally asymptotically normal, Le Cam's three lemmas control changes of measure under contiguity, and Hájek's convolution theorem and the local asymptotic minimax theorem show that no regular estimator is asymptotically better than the maximum likelihood estimator.",
       short: "Le Cam's theory compares statistical experiments by how well decisions can be made in them and studies limits of sequences of experiments.",
       central: ["local-asymptotic-normality", "hajek-convolution-theorem", "local-asymptotic-minimax"],
       members: {
@@ -40,7 +40,7 @@ window.STA_THEORIES = {
         methods: ["local-asymptotic-method"],
       } },
     { id: "neyman-pearson-theory", name: "Neyman–Pearson theory", kind: "theory", importance: 3, complexity: 3, subarea: "62F", field: [62], msc: ["62F"], msc5: "62F03", year: 1928, period: "1928–1933", people: ["jerzy-neyman", "egon-pearson"],
-      text: "Theory of hypothesis testing as a decision between a null hypothesis and an alternative with controlled error probabilities: among the tests of a given size one seeks the most powerful. Likelihood ratio tests are most powerful for simple hypotheses and uniformly most powerful for one-sided hypotheses in families with monotone likelihood ratio. Confidence sets arise by inverting such tests.",
+      text: "Theory of hypothesis testing as a decision between a null hypothesis and an alternative with controlled error probabilities: among the tests of a given size one seeks the most powerful. The Neyman–Pearson lemma shows that likelihood ratio tests are most powerful for simple hypotheses; the Karlin–Rubin theorem extends this to uniformly most powerful tests of one-sided hypotheses in families with monotone likelihood ratio. Confidence sets arise by inverting such tests.",
       short: "Neyman–Pearson theory treats hypothesis testing as a decision with controlled error probabilities, seeking the most powerful test of given size.",
       central: ["neyman-pearson-lemma"],
       members: {
@@ -49,7 +49,7 @@ window.STA_THEORIES = {
         methods: [],
       } },
     { id: "information-geometry", name: "Information geometry", kind: "theory", importance: 2, complexity: 4, subarea: "62B", field: [62, 53], msc: ["62B", "53B"], msc5: "62B11", year: 1945, yearNote: "Chentsov and Amari developed the theory.", period: "1945–1985", people: ["c-r-rao"],
-      text: "Treats a parametric family of probability distributions as a Riemannian manifold with the Fisher information as metric and a dual pair of affine connections. On families over a finite sample space the Fisher metric is, up to a constant factor, the only Riemannian metric invariant under sufficient statistics. Exponential and mixture families are dually flat, and the Kullback–Leibler divergence is the canonical divergence of this structure.",
+      text: "Treats a parametric family of probability distributions as a Riemannian manifold with the Fisher information as metric and a dual pair of affine connections. Chentsov's theorem characterizes the Fisher metric, on families over a finite sample space, as the only Riemannian metric invariant under sufficient statistics, up to a constant factor. Exponential and mixture families are dually flat, and the Kullback–Leibler divergence is the canonical divergence of this structure.",
       short: "Information geometry treats a parametric family of distributions as a Riemannian manifold with the Fisher information as metric.",
       central: ["chentsov-theorem", "exponential-family-dually-flat", "information-pythagorean-theorem"],
       members: {

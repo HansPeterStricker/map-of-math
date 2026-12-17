@@ -31,7 +31,7 @@ window.ANA_THEORIES = {
   title: "Theories and programs of real and complex analysis",
   theories: [
     { id: "lebesgue-integration", name: "Lebesgue integration theory", kind: "theory", importance: 5, complexity: 3, subarea: "measure", field: [28], msc: ["28A"], msc5: "28A25", year: 1902, yearRef: { url: "https://en.wikipedia.org/wiki/Henri_Lebesgue", quote: "His theory was published originally in his dissertation Intégrale, longueur, aire (\"Integral, length, area\") at the University of Nancy during 1902.", accessed: "2026-11-17" }, people: ["henri-lebesgue"],
-      text: "Integration with respect to Lebesgue measure and, more generally, abstract measures: measurable functions are integrated through simple functions, and the integral commutes with limits under monotone or dominated convergence. Multiple integrals reduce to iterated ones. The theory underlies the L<sup>p</sup> spaces, Fourier analysis and probability theory.",
+      text: "Integration with respect to Lebesgue measure and, more generally, abstract measures: measurable functions are integrated through simple functions, and the integral commutes with limits under monotone or dominated convergence. The Fubini–Tonelli theorem reduces multiple integrals to iterated ones. The theory underlies the L<sup>p</sup> spaces, Fourier analysis and probability theory.",
       short: "Lebesgue integration theory integrates measurable functions with respect to measures, with integrals commuting with monotone or dominated limits.",
       central: ["monotone-convergence-theorem", "dominated-convergence", "fubini-tonelli"],
       members: {"concepts":["sigma-algebra", "measure", "outer-measure", "borel-sigma-algebra", "lebesgue-measure", "measurable-function", "simple-function", "lebesgue-integral", "null-set", "product-measure", "absolutely-continuous-measure", "signed-measure", "radon-measure", "fa:lp-space"],"theorems":["monotone-convergence-theorem", "dominated-convergence", "fubini-tonelli", "caratheodory-extension", "lebesgue-measure-existence", "vitali-nonmeasurable", "fatou-lemma", "reverse-fatou-lemma", "radon-nikodym", "lebesgue-differentiation", "pi-lambda-theorem", "egorov-theorem", "lusin-theorem", "monotone-class-theorem", "hahn-decomposition-theorem", "lebesgue-decomposition-theorem", "lebesgue-density-theorem", "vitali-covering-theorem", "lebesgue-monotone-differentiation", "lebesgue-integrability-criterion", "riesz-markov-kakutani", "fa:riesz-fischer-theorem", "fa:continuous-dense-in-lp", "change-of-variables", "holder-inequality", "steinhaus-theorem", "vitali-hahn-saks-theorem"],"methods":["standard-machine", "monotone-class-argument"]} },
@@ -70,7 +70,7 @@ window.ANA_THEORIES = {
         methods: [],
       } },
     { id: "loewner-theory", name: "Loewner theory", kind: "theory", importance: 2, complexity: 4, subarea: "complex", field: [30], msc: ["30C"], msc5: "30C55", year: 1923, yearNote: "Kufarev and Pommerenke developed the theory further.", people: ["charles-loewner"],
-      text: "Describes an increasing family of simply connected domains, a Loewner chain, by the Loewner differential equation for the normalized conformal maps onto them, driven by a function on the boundary circle. With Brownian motion as driving function it produces random conformally invariant curves.",
+      text: "Describes an increasing family of simply connected domains, a Loewner chain, by the Loewner differential equation for the normalized conformal maps onto them, driven by a function on the boundary circle. With Brownian motion as driving function it produces random conformally invariant curves, the Schramm–Loewner evolution.",
       short: "Loewner theory describes an increasing family of simply connected domains by the Loewner differential equation for their conformal maps.",
       central: ["loewner-differential-equation"],
       members: {
@@ -79,7 +79,7 @@ window.ANA_THEORIES = {
         methods: [],
       } },
     { id: "teichmuller-theory", name: "Teichmüller theory", kind: "theory", importance: 3, complexity: 5, subarea: "complex", field: [30, 32], msc: ["30F", "32G"], msc5: "30F60", year: 1939, yearNote: "Ahlfors and Bers developed the theory further.", period: "1939–1960", people: ["oswald-teichmuller"],
-      text: "Studies the Teichmüller space of marked complex structures on a surface of finite type and the action of the mapping class group on it. Between two marked Riemann surfaces there is a unique extremal quasiconformal map in a given homotopy class, and the solutions of the Beltrami equation make Teichmüller space a complex manifold.",
+      text: "Studies the Teichmüller space of marked complex structures on a surface of finite type and the action of the mapping class group on it. Teichmüller's theorem gives a unique extremal quasiconformal map between two marked Riemann surfaces in a given homotopy class, and the measurable Riemann mapping theorem makes Teichmüller space a complex manifold.",
       short: "Teichmüller theory studies the space of marked complex structures on a surface of finite type and the mapping class group action on it.",
       central: ["measurable-riemann-mapping-theorem", "teichmuller-existence-uniqueness"],
       members: {
@@ -97,7 +97,7 @@ window.ANA_THEORIES = {
         methods: [],
       } },
     { id: "hardy-space-theory", name: "Theory of Hardy spaces", kind: "theory", year: "1906/1915", tags: { "wolf-prize": [1999] }, yearNote: "Fatou (1906); Hardy (1915); F. and M. Riesz (1916), F. Riesz (1923). F. Riesz and M. Riesz, Beurling and Carleson developed the theory.", importance: 3, complexity: 4, subarea: "complex", field: [30, 42], msc: ["30H", "42B"], msc5: "30H10", people: ["pierre-fatou", "g-h-hardy"],
-      text: "Studies holomorphic functions on the disc or the half-plane whose integral means on circles are bounded (the spaces H<sup>p</sup>), and their real-variable counterparts. Such functions have boundary values almost everywhere, analytic measures are absolutely continuous, every function factors into an inner and an outer function, and the inner functions describe the invariant subspaces of the shift.",
+      text: "Studies holomorphic functions on the disc or the half-plane whose integral means on circles are bounded (the spaces H<sup>p</sup>), and their real-variable counterparts. Such functions have boundary values almost everywhere (Fatou's theorem), analytic measures are absolutely continuous (F. and M. Riesz theorem), every function factors into an inner and an outer function, and by Beurling's theorem the inner functions describe the invariant subspaces of the shift.",
       short: "The theory of Hardy spaces studies holomorphic functions on the disc or half-plane with bounded integral means on circles, and real analogues.",
       central: ["fatou-boundary-theorem", "f-and-m-riesz-theorem", "fa:beurling-lax-theorem"],
       members: {

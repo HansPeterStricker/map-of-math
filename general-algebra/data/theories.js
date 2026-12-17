@@ -31,7 +31,7 @@ window.GA_THEORIES = {
   title: "Theories and programs of general algebra",
   theories: [
     { id: "domain-theory", name: "Domain theory", kind: "theory", year: "1969/1970", yearNote: "Scott (1969, published 1970).", importance: 3, complexity: 4, subarea: "06B35", field: [6, 68], msc: ["06B", "68Q"], msc5: "06B35", people: ["dana-scott"],
-      text: "The theory of directed-complete partial orders and Scott-continuous maps, a mathematical semantics of programs. Least fixed points of continuous maps interpret recursion, and domains isomorphic to their own function space give models of the untyped λ-calculus.",
+      text: "The theory of directed-complete partial orders and Scott-continuous maps, a mathematical semantics of programs. Least fixed points of continuous maps interpret recursion (Kleene's fixed point theorem), and Scott's construction of a domain D isomorphic to its own function space gives a model of the untyped λ-calculus.",
       short: "Domain theory studies directed-complete partial orders and Scott-continuous maps as a semantics of programs, with recursion as least fixed points.",
       central: ["kleene-fixed-point-theorem", "scott-d-infinity"],
       members: {
@@ -58,7 +58,7 @@ window.GA_THEORIES = {
         methods: [],
       } },
     { id: "formal-concept-analysis", name: "Formal concept analysis", kind: "theory", aliases: ["FCA"], importance: 2, complexity: 2, subarea: "06B99", field: [6], msc: ["06B"], msc5: "06B99", year: 1982, people: ["rudolf-wille"],
-      text: "Derives from a binary relation between objects and attributes the complete lattice of its formal concepts, pairs of an extent and an intent that determine each other. Every complete lattice is isomorphic to such a concept lattice.",
+      text: "Derives from a binary relation between objects and attributes the complete lattice of its formal concepts, pairs of an extent and an intent that determine each other. The basic theorem characterizes these concept lattices among all complete lattices.",
       short: "Formal concept analysis derives from a relation between objects and attributes the complete lattice of its formal concepts.",
       central: ["fca-basic-theorem"],
       members: {

@@ -31,7 +31,7 @@ window.DS_THEORIES = {
   title: "Theories and programs of dynamical systems",
   theories: [
     { id: "kam-theory", name: "KAM theory", kind: "theory", aliases: ["Kolmogorov–Arnold–Moser theory"], importance: 4, complexity: 4, subarea: "37J", field: [37, 70], msc: ["37J", "70H"], msc5: "37J40", year: 1954, tags: { "wolf-prize": [1994, 2001], "shaw-prize": [2008] }, yearNote: "Arnold (1963) and Moser (1962) completed the theory.", period: "1954–1963", people: ["andrey-kolmogorov"],
-      text: "Studies the persistence of quasi-periodic motions when an integrable Hamiltonian system is slightly perturbed. For a non-degenerate integrable system, the invariant tori with Diophantine frequencies survive a small perturbation and fill a set of large measure; the proofs overcome small divisors by a Newton-type iteration. The same holds for invariant circles of area-preserving twist maps of an annulus.",
+      text: "Studies the persistence of quasi-periodic motions when an integrable Hamiltonian system is slightly perturbed. For a non-degenerate integrable system, the invariant tori with Diophantine frequencies survive a small perturbation and fill a set of large measure; the proofs overcome small divisors by a Newton-type iteration. Moser's twist theorem is the version for area-preserving twist maps of an annulus.",
       short: "KAM theory studies the persistence of quasi-periodic invariant tori when an integrable Hamiltonian system is slightly perturbed.",
       central: ["kam-theorem", "moser-twist-theorem"],
       members: {
@@ -40,7 +40,7 @@ window.DS_THEORIES = {
         methods: [],
       } },
     { id: "pesin-theory", name: "Pesin theory", kind: "theory", aliases: ["Theory of nonuniformly hyperbolic systems"], importance: 3, complexity: 5, subarea: "37D", field: [37], msc: ["37D"], msc5: "37D25", year: 1976, period: "1976–1977", people: ["yakov-pesin"],
-      text: "Smooth ergodic theory of systems whose Lyapunov exponents are non-zero almost everywhere. Local stable and unstable manifolds exist along almost every orbit. For an invariant measure absolutely continuous with respect to volume the entropy is the integral of the sum of the positive Lyapunov exponents, and for every invariant measure this sum is an upper bound for the entropy.",
+      text: "Smooth ergodic theory of systems whose Lyapunov exponents are non-zero almost everywhere. Starting from Oseledets' theorem, local stable and unstable manifolds are constructed along almost every orbit. Pesin's entropy formula says that for an invariant measure absolutely continuous with respect to volume the entropy is the integral of the sum of the positive Lyapunov exponents; Ruelle's inequality gives this sum as an upper bound for every invariant measure.",
       short: "Pesin theory is the smooth ergodic theory of systems with non-zero Lyapunov exponents, built on local stable and unstable manifolds.",
       central: ["pesin-stable-manifold-theorem", "pesin-entropy-formula"],
       members: {
@@ -68,7 +68,7 @@ window.DS_THEORIES = {
         methods: [],
       } },
     { id: "conley-index-theory", name: "Conley index theory", kind: "theory", aliases: ["Conley theory"], importance: 2, complexity: 4, subarea: "37B", field: [37], msc: ["37B"], msc5: "37B30", year: 1978, people: ["charles-c-conley"],
-      text: "Assigns to an isolated invariant set of a flow the homotopy type of a pointed space, its Conley index, which does not change under continuation and proves the existence of invariant sets when it is non-trivial. Every flow on a compact metric space decomposes into its chain recurrent set and gradient-like dynamics outside it, described by a complete Lyapunov function.",
+      text: "Assigns to an isolated invariant set of a flow the homotopy type of a pointed space, its Conley index, which does not change under continuation and proves the existence of invariant sets when it is non-trivial. Conley's fundamental theorem of dynamical systems decomposes every flow on a compact metric space into its chain recurrent set and gradient-like dynamics outside it, described by a complete Lyapunov function.",
       short: "Conley index theory assigns to an isolated invariant set of a flow a homotopy type that does not change under continuation.",
       central: ["conley-index-continuation", "conley-fundamental-theorem"],
       members: {
@@ -77,7 +77,7 @@ window.DS_THEORIES = {
         methods: [],
       } },
     { id: "ergodic-ramsey-theory", name: "Ergodic Ramsey theory", kind: "theory", importance: 3, complexity: 4, subarea: "37A", field: [37, 5], msc: ["37A", "05D"], msc5: "37A45", year: 1977, people: ["hillel-furstenberg"], tags: { "abel-prize": [2020], "wolf-prize": [2006] },
-      text: "Proves combinatorial statements about large subsets of the integers by translating them into recurrence statements for measure-preserving systems. A correspondence principle turns a set of positive upper density into a set of positive measure, and multiple recurrence then gives arithmetic progressions and polynomial patterns in such sets.",
+      text: "Proves combinatorial statements about large subsets of the integers by translating them into recurrence statements for measure-preserving systems. Furstenberg's correspondence principle turns a set of positive upper density into a set of positive measure, and the multiple recurrence theorem then gives Szemerédi's theorem on arithmetic progressions; the polynomial Szemerédi theorem extends it to polynomial patterns.",
       short: "Ergodic Ramsey theory proves combinatorial statements about large sets of integers via recurrence statements for measure-preserving systems.",
       central: ["furstenberg-multiple-recurrence", "furstenberg-correspondence-principle"],
       members: {

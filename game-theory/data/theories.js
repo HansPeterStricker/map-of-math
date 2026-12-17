@@ -59,7 +59,7 @@ window.GM_THEORIES = {
       } },
     { id: "nash-program", name: "Nash program", kind: "program", state: "partly-realized", importance: 2, complexity: 3, subarea: "cooperative", field: [91], msc: ["91A"], msc5: "91A12", year: 1953, period: "1953–", people: ["john-forbes-nash-jr"],
       goal: "Derive the solutions of cooperative games, such as the Nash bargaining solution, the core and the Shapley value, as equilibria of non-cooperative games that model the negotiation explicitly.",
-      text: "Aims to found cooperative game theory on non-cooperative game theory: cooperative solutions such as the bargaining solution, the Shapley value and the core are obtained as equilibria of explicit non-cooperative games, such as alternating-offers bargaining.",
+      text: "Aims to found cooperative game theory on non-cooperative game theory: cooperative solutions such as the Nash bargaining solution, the Shapley value and the core are obtained as equilibria of explicit non-cooperative games, such as Rubinstein's alternating-offers bargaining game.",
       short: "The Nash program aims to found cooperative game theory on non-cooperative games, deriving cooperative solutions as equilibria.",
       central: [],
       members: {

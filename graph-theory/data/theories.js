@@ -31,7 +31,7 @@ window.GR_THEORIES = {
   title: "Theories and programs of graph theory",
   theories: [
     { id: "graph-minor-theory", name: "Graph minor theory", kind: "theory", aliases: ["Robertson–Seymour theory"], importance: 3, complexity: 3, subarea: "planarity", field: [5], msc: ["05C"], msc5: "05C83", year: 1983, period: "1983–2004", people: ["neil-robertson", "paul-seymour"],
-      text: "The theory of graphs that exclude a fixed minor. Graphs of large tree-width contain large grid minors, every graph without a K<sub>n</sub> minor is built from pieces almost embeddable in surfaces glued along a tree, and finite graphs are well-quasi-ordered by the minor relation. Consequently every minor-closed class of graphs is characterized by finitely many excluded minors and can be recognized in polynomial time.",
+      text: "The theory of graphs that exclude a fixed minor. The grid theorem says that graphs of large tree-width contain large grid minors, the graph structure theorem builds every graph without a K<sub>n</sub> minor from pieces almost embeddable in surfaces glued along a tree, and the graph minor theorem says that finite graphs are well-quasi-ordered by the minor relation. Consequently every minor-closed class of graphs is characterized by finitely many excluded minors and can be recognized in polynomial time.",
       short: "Graph minor theory studies graphs that exclude a fixed minor; finite graphs are well-quasi-ordered by the minor relation.",
       central: ["grid-theorem", "graph-minor-theorem", "graph-structure-theorem"],
       members: {
@@ -40,7 +40,7 @@ window.GR_THEORIES = {
         methods: [],
       } },
     { id: "graph-limit-theory", name: "Theory of graph limits", kind: "theory", aliases: ["Theory of graphons"], importance: 2, complexity: 4, subarea: "extremal", field: [5], msc: ["05C"], msc5: "05C99", year: 2006, tags: { "abel-prize": [2021], "lean-blueprint": ["graphons"] }, yearNote: "Borgs, Chayes, Sós and Vesztergombi developed the theory further.", period: "2006–2012", people: ["laszlo-lovasz", "balazs-szegedy"],
-      text: "Describes limits of sequences of dense graphs by graphons, symmetric measurable functions [0, 1]<sup>2</sup> → [0, 1]. A sequence of graphs converges if the homomorphism density of every fixed graph converges; every convergent sequence has a graphon as its limit, and the space of graphons up to measure-preserving relabelling is compact in the cut metric.",
+      text: "Describes limits of sequences of dense graphs by graphons, symmetric measurable functions [0, 1]<sup>2</sup> → [0, 1]. A sequence of graphs converges if the homomorphism density of every fixed graph converges; every convergent sequence has a graphon as its limit, and the space of graphons up to measure-preserving relabelling is compact in the cut metric. The weak regularity lemma is the main ingredient of the compactness proof.",
       short: "The theory of graph limits describes limits of sequences of dense graphs by graphons, symmetric measurable functions on the unit square.",
       central: ["graphon-compactness"],
       members: {

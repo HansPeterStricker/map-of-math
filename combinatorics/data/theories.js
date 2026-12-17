@@ -31,7 +31,7 @@ window.CO_THEORIES = {
   title: "Theories and programs of combinatorics",
   theories: [
     { id: "higher-order-fourier-analysis", name: "Higher-order Fourier analysis", kind: "theory", importance: 3, complexity: 5, subarea: "11B", field: [11, 5], msc: ["11B", "05D"], msc5: "11B30", year: 1998, yearNote: "Green, Tao and Ziegler developed the theory.", period: "1998–2012", people: ["timothy-gowers"],
-      text: "Studies the number of linear patterns such as k-term arithmetic progressions in subsets of abelian groups through the Gowers uniformity norms U<sup>k</sup>. Its inverse theorem says that a bounded function with large U<sup>k</sup> norm correlates with a nilsequence of step k − 1; ordinary Fourier analysis is the case k = 2. Together with a counting lemma it gives quantitative bounds for arithmetic progressions in dense sets and asymptotics for systems of linear equations in primes.",
+      text: "Studies the number of linear patterns such as k-term arithmetic progressions in subsets of abelian groups through the Gowers uniformity norms U<sup>k</sup>. Its inverse theorem says that a bounded function with large U<sup>k</sup> norm correlates with a nilsequence of step k − 1; ordinary Fourier analysis is the case k = 2. Together with a counting lemma it gives quantitative proofs of Szemerédi's theorem on arithmetic progressions in dense sets and asymptotics for systems of linear equations in primes.",
       short: "Higher-order Fourier analysis counts linear patterns in subsets of abelian groups through the Gowers uniformity norms and their inverse theorem.",
       central: ["gowers-inverse-theorem"],
       members: {
@@ -40,7 +40,7 @@ window.CO_THEORIES = {
         methods: [],
       } },
     { id: "ehrhart-theory", name: "Ehrhart theory", kind: "theory", importance: 2, complexity: 3, subarea: "52B", field: [52, 5], msc: ["52B", "05A"], msc5: "52B20", year: 1962, yearNote: "Macdonald and Stanley extended the theory.", period: "1962–1980", people: ["eugene-ehrhart"],
-      text: "Counts the lattice points in the integer dilates tP of a lattice polytope P. The count is a polynomial in t of degree dim P whose leading coefficient is the volume of P, and its values at negative t count the interior lattice points up to sign. The theory extends to rational polytopes and cones, and the coefficients of the h*-vector are nonnegative.",
+      text: "Counts the lattice points in the integer dilates tP of a lattice polytope P. The count is a polynomial in t of degree dim P whose leading coefficient is the volume of P, and its values at negative t count the interior lattice points up to sign (Ehrhart–Macdonald reciprocity). Stanley's reciprocity theorem extends this to rational cones, Stanley's nonnegativity theorem says that the coefficients of the h*-vector are nonnegative, and Pick's theorem is the case of lattice polygons.",
       short: "Ehrhart theory counts the lattice points in the integer dilates of a lattice polytope, a polynomial in the dilation factor.",
       central: ["ehrhart-theorem"],
       members: {
@@ -49,7 +49,7 @@ window.CO_THEORIES = {
         methods: [],
       } },
     { id: "hodge-theory-of-matroids", name: "Hodge theory of matroids", kind: "theory", aliases: ["Hodge theory for combinatorial geometries"], importance: 2, complexity: 5, subarea: "05B", field: [5, 14], msc: ["05B", "14C"], msc5: "05B35", year: 2015, tags: { "fields-medal": [2022] }, yearNote: "Braden, Huh, Matherne, Proudfoot and Wang extended the theory.", period: "2015–2020", people: ["karim-adiprasito", "june-huh", "eric-katz"],
-      text: "Attaches to every matroid, realizable or not, a graded Chow ring and proves for it Poincaré duality, the hard Lefschetz theorem and the Hodge–Riemann relations, which hold for the cohomology rings of smooth projective varieties. The Hodge–Riemann relations in degree one give the log-concavity of the coefficients of the characteristic polynomial.",
+      text: "Attaches to every matroid, realizable or not, a graded Chow ring and proves for it Poincaré duality, the hard Lefschetz theorem and the Hodge–Riemann relations, which hold for the cohomology rings of smooth projective varieties. The Hodge–Riemann relations in degree one give the log-concavity of the coefficients of the characteristic polynomial (Heron–Rota–Welsh conjecture).",
       short: "The Hodge theory of matroids attaches a Chow ring to every matroid and proves Poincaré duality, hard Lefschetz and Hodge–Riemann relations for it.",
       central: ["matroid-hodge-riemann", "matroid-log-concavity"],
       members: {

@@ -45,7 +45,7 @@ window.KT_THEORIES = {
         methods: ["eilenberg-swindle", "quillen-theorems-a-b"],
       } },
     { id: "kasparov-kk-theory", name: "KK-theory", kind: "theory", year: 1980, yearNote: "Kasparov (1980).", aliases: ["Kasparov theory", "bivariant K-theory"], importance: 3, complexity: 5, subarea: "19K35", field: [19, 46], msc: ["19K", "46L"], msc5: "19K35", people: ["gennadi-kasparov"],
-      text: "A bivariant K-theory of C*-algebras, which contains K-theory and K-homology. The associative Kasparov product makes it a category; it is the framework of assembly maps from the K-homology of classifying spaces to the K-theory of group C*-algebras.",
+      text: "A bivariant K-theory of C*-algebras, which contains K-theory and K-homology. The associative Kasparov product makes it a category; it is the framework of the Baum–Connes conjecture on the assembly map from the K-homology of classifying spaces to the K-theory of group C*-algebras.",
       short: "KK-theory is a bivariant K-theory of C*-algebras containing K-theory and K-homology, made a category by the associative Kasparov product.",
       uses: ["topological-k-theory"],
       central: ["kasparov-product"],
