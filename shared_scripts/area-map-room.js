@@ -7,7 +7,8 @@
 // until a level is done the nodes of the levels done show, and each level done that changes the picture draws it again.
 //   deps: svg, zoom() (the zoom of the growth, zoomGrowth().z), redraw() (draws the nodes again)
 //   api: decide(D) → Map unit → { place, at, short }: the nodes of D.units answered from the table of D.all, then the units
-//        of D.extra (methods, hexagons of subareas: always shown) placed by NODE_ROOM.placeNodes in the room they leave.
+//        of D.extra (hexagons of subareas: always shown; the methods and theories are candidates of the table since todo
+//        B1393) placed by NODE_ROOM.placeNodes in the room they leave.
 //        D: { all, units, extra, opts }
 //          all: [{ id, key, mx, my, r, kind, ext, imp, ord, linkable, keep, first, label, labelShort }] every candidate of the
 //               table; mx, my the place on the map (units of the <svg>), r the radius at the zoom of opts.GR

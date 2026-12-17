@@ -615,10 +615,13 @@
         tAll.push({ id: u.id, key: u.key, mx: q.x, my: q.y, r: u.r, kind: u.kind, ext: 0, imp: u.imp, ord: u.ord, linkable: u.linkable, keep: u.keep, label: u.label, labelShort: u.labelShort });
         if (inPic || (p.x > V.x - rx && p.x < V.x + V.w + rx && p.y > V.y - ry && p.y < V.y + V.h + ry)) { u.pic = inPic; units.push(u); }
       });
-      const sctm = svg.getScreenCTM(), extra = [];
+      // the methods and theories of the area: candidates of the table like the nodes, by their importance (todo B1393)
+      const sctm = svg.getScreenCTM(), extra = [], placedUnits = [];
       extras.filter((it) => it.g.classList.contains("em-methode")).forEach((it, j) => {
-        const q = new DOMPoint(it.x, it.y).matrixTransform(sctm);
-        extra.push({ it, key: it.key, id: F() + "|" + it.key, x: q.x, y: q.y, r: it.rs || 4, kind: "method", imp: it.imp || 1, ord: 1e6 + j, always: true, label: it.name, labelShort: shortOf(it.name), mx: it.x, my: it.y, pic: true });
+        const q = new DOMPoint(it.x, it.y).matrixTransform(sctm), keep = !!S && S.kind === "node" && S.key === it.key;
+        const u = { it, key: it.key, id: F() + "|" + it.key, x: q.x, y: q.y, r: it.rs || 4, kind: it.kind || "method", ext: 0, imp: it.imp || 1, ord: 1e6 + j, keep, always: keep, linkable: true, label: it.name, labelShort: shortOf(it.name), mx: it.x, my: it.y, pic: true };
+        tAll.push({ id: u.id, key: u.key, mx: u.mx, my: u.my, r: u.r, kind: u.kind, ext: 0, imp: u.imp, ord: u.ord, linkable: true, keep, label: u.label, labelShort: u.labelShort });
+        units.push(u); placedUnits.push(u);
       });
       const all = units.concat(extra);
       const met = names ? ND.nameMetrics(svg, all.flatMap((u) => [u.label, u.labelShort]), 11 * GR.f) : [];
@@ -655,7 +658,8 @@
       // got: Map unit → result (side by side also the units of the other areas), takenAll: the boxes taken of all areas
       function apply(got, takenAll) {
         C.noRoom = C.P.map(() => true);
-        units.forEach((u) => { if (got.has(u)) C.noRoom[u.i] = false; });
+        units.forEach((u) => { if (u.i != null && got.has(u)) C.noRoom[u.i] = false; });
+        placedUnits.forEach((u) => { const hide = !got.has(u); if ((u.it.g.style.display === "none") !== hide) u.it.g.style.display = hide ? "none" : ""; });
         placeAside(got, takenAll || []);
         C.nodeEls.forEach((g, i) => {
           const off = C.hidden[i] || C.noRoom[i];

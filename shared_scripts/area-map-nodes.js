@@ -87,7 +87,7 @@
         // side; todo B260); the group of the name undoes the factor of the node size, so that a unit of the name is a pixel of
         // the screen as at the other nodes
         const k = ms / s;
-        MN.methodItems.push({ g: mg, sh: mg.firstChild, lift: el("g", k === 1 ? {} : { transform: `scale(${(1 / k).toFixed(5)})` }, mg), name: m.name, imp: E.imp, rs: r * nodeScale(), x: E.x, y: E.y, vis: true, key: mkey, folder: E.folder });
+        MN.methodItems.push({ g: mg, sh: mg.firstChild, lift: el("g", k === 1 ? {} : { transform: `scale(${(1 / k).toFixed(5)})` }, mg), name: m.name, imp: E.imp, kind: E.kind, rs: r * nodeScale(), x: E.x, y: E.y, vis: true, key: mkey, folder: E.folder });
         registerNode(mkey, { place: "method", g: mg, x: E.x, y: E.y, r, folder: E.folder, ci: E.ci, src: MM.get(mkey), kind: E.kind, paint });
         // a click selects the method (dir "in"), a right click opens its context menu (todo B487); its picture is always the statements whose
         // proofs use it (dirFor); a double click enlarges (click rule, todo B189)
@@ -555,8 +555,8 @@
       });
       // Which nodes show and where their names stand (NODE_ROOM.placeNodes through the table of thresholds below; todo B260,
       // B1146; user, 7 November 2026: "Beim Zoomen werden jederzeit so viele Knoten angezeigt wie gut Platz haben, bei
-      // gewählter Knoten- und Schriftgröße"). Candidates are the nodes chosen; the methods shown always show and place their
-      // names in the room the nodes leave. "Show all nodes" shows every node chosen.
+      // gewählter Knoten- und Schriftgröße"). Candidates are the nodes chosen, the methods and theories among them by their
+      // importance (todo B1393). "Show all nodes" shows every node chosen.
       const overview = window.AREA_SHOW_RULES.analogySubareas(state);
       const GR = zoomGrowth(), cand = [], ctm = MN.g.getScreenCTM(), named = state.nodeNames && !overview;
       const links = roomLinks();
@@ -592,21 +592,23 @@
         if (it.x > V.x - m && it.x < V.x + V.w + m && it.y > V.y - m && it.y < V.y + V.h + m) { it.cand = true; cand.push(it); }
         else if (it.x > V.x - rx && it.x < V.x + V.w + rx && it.y > V.y - ry && it.y < V.y + V.h + ry) rim.push(it);
       });
-      // the methods shown (button Methods) in the picture, in pixels of the screen
-      const forced = ana() ? ana().forcedPlaced() : new Set();
-      const sctm = svg.getScreenCTM(), meths = placedEntries(forced).filter((E) => {
-        if (overview && links && state.hideOrphans && E.key !== selected && !forced.has(E.key) && !links.has(E.key)) return false;
-        return E.x > V.x - m && E.x < V.x + V.w + m && E.y > V.y - m && E.y < V.y + V.h + m;
-      }).map((E, j) => {
-        const q = new DOMPoint(E.x, E.y).matrixTransform(sctm);
-        return { E, key: E.key, id: E.folder + "|" + E.key, x: q.x, y: q.y, r: E.r * nodeScale(), kind: "method", imp: E.imp, ord: 1e6 + j, always: true, label: E.name, labelShort: cutName(E.name, 30) };
+      // the methods and theories shown (buttons Methods, Theories): candidates of the table like every node, by their importance
+      // (todo B1393; user, 17 December 2026: "B1393 go"; before they took the room the nodes left and so gave way to concepts of
+      // importance 2). In the order of placedEntries, a function of the state; the ends of a dictionary (forced) and the node
+      // selected come first. In pixels of the screen
+      const forced = ana() ? ana().forcedPlaced() : new Set(), sctm = svg.getScreenCTM();
+      const placed = placedEntries(forced).filter((E) => !(overview && links && state.hideOrphans && E.key !== selected && !forced.has(E.key) && !links.has(E.key)))
+        .map((E, j) => ({ E, key: E.key, id: E.folder + "|" + E.key, r: E.r * nodeScale(), kind: E.kind, imp: E.imp, ord: 1e6 + j, keep: forced.has(E.key) || E.key === selected, label: E.name, labelShort: cutName(E.name, 30) }));
+      const meths = placed.filter(({ E }) => E.x > V.x - rx - m && E.x < V.x + V.w + rx + m && E.y > V.y - ry - m && E.y < V.y + V.h + ry + m).map((P) => {
+        const q = new DOMPoint(P.E.x, P.E.y).matrixTransform(sctm);
+        return Object.assign({}, P, { x: q.x, y: q.y, ext: 0, linkable: true });
       });
       const unitOf = (it) => ({ it, key: it.key, id: it.A.folder + "|" + it.key, x: it.sx, y: it.sy, r: it.rs, ring: RMx ? RMx.ringOf(it.imp, it.rs) : 0, kind: it.kind, ext: 0, imp: it.imp, pri: signPri(it), sgn: signRank(it), ord: it.ord, linkable: it.linkable, label: it.label, labelShort: it.labelShort });
       // the hexagons of the subareas with their names (button "Subareas", todo B552; area-subareas.js), radius as drawn
       const SUBN = deps.subareas ? deps.subareas() : null;
       const hexes = SUBN ? SUBN.hexUnits(V, m, ctm, SUB_R * (state.scale || 1)) : [];
       const analogySubareas = overview && state.hideOrphans && ana() ? ana().subareasWithAnalogies() : null;
-      const nodeUnits = cand.concat(rim).map(unitOf), extra = meths.concat(analogySubareas ? hexes.filter((u) => analogySubareas.has(u.key)) : hexes);
+      const nodeUnits = cand.concat(rim).map(unitOf).concat(meths), extra = analogySubareas ? hexes.filter((u) => analogySubareas.has(u.key)) : hexes;
       const units = nodeUnits.concat(extra);
       // a name is measured and placed for the entities with "Show labels" of Entities, for a hexagon with that of subareas
       const wantsName = (u) => (u.hx ? u.named : named), anyNamed = units.some(wantsName);
@@ -629,7 +631,8 @@
       // Gebiet markiert ist, in dem keine Knoten sichtbar sind, dann sollten hier Knoten angezeigt werden, die sonst durch Label
       // aus anderen Gebieten verdeckt würden"): names and nodes of other areas give way to them; a preview (hover) does not
       const S = state.selection, marked = S && S.kind === "area" ? ((window.GRAPH_AREAS || []).find((a) => a.prefix === S.key) || {}).folder || null : null;
-      const tAll = every.map((it) => ({ id: it.A.folder + "|" + it.key, key: it.key, mx: it.x, my: it.y, r: it.rs, kind: it.kind, ext: 0, imp: it.imp, pri: signPri(it), sgn: signRank(it), ord: it.ord, linkable: it.linkable, first: it.A.folder === marked, label: it.label, labelShort: it.labelShort }));
+      const tAll = every.map((it) => ({ id: it.A.folder + "|" + it.key, key: it.key, mx: it.x, my: it.y, r: it.rs, kind: it.kind, ext: 0, imp: it.imp, pri: signPri(it), sgn: signRank(it), ord: it.ord, linkable: it.linkable, first: it.A.folder === marked, label: it.label, labelShort: it.labelShort }))
+        .concat(placed.map((P) => ({ id: P.id, key: P.key, mx: P.E.x, my: P.E.y, r: P.r, kind: P.kind, ext: 0, imp: P.imp, ord: P.ord, linkable: true, keep: P.keep, first: P.E.folder === marked, label: P.label, labelShort: P.labelShort })));
       // the methods shown and the hexagons of the subareas (button "Subareas", todo B552; area-subareas.js) in the room the
       // nodes and their names leave; the names of the subareas alone (hexagons hidden, "Show subareas" with "Show nodes" off)
       // after them in what is left (todo B1136: "Subarea namen dürfen Knoten und Label nicht verdrängen")
@@ -686,7 +689,7 @@
       MN.room = units.filter((u) => !u.hx && (!u.it || u.it.cand)).map((u) => {
         const it = u.it, want = it ? it.wants : true;
         return { zone: "map", key: u.key, folder: it ? it.A.folder : u.E.folder, mx: it ? it.x : u.E.x, my: it ? it.y : u.E.y, name: u.label, short: u.labelShort, kind: u.kind, x: u.x, y: u.y, r: u.r, ext: u.ext || 0, n: 0, side: null,
-          imp: u.imp, keep: false, always: !!u.always, wants: want, room: got.has(u), shown: it ? it.vis : true, names: named, at: got.has(u) ? got.get(u).at : null,
+          imp: u.imp, keep: false, always: !!u.always, wants: want, room: got.has(u), shown: it ? it.vis : got.has(u), names: named, at: got.has(u) ? got.get(u).at : null,
           box: got.get(u) && got.get(u).place ? window.NODE_DRAW.nameBox(got.get(u).short ? u.m1 : u.m, 11 * GR.f, state.fontSize || 1, u.x, u.y, got.get(u).place) : null };
       });
       // Entities first (user, 7 November 2026, screenshot 26: "Sobald Entitäten sichtbar sind, haben sie Vorrang vor
@@ -779,6 +782,9 @@
     // border of the picture are left out, the node stays (todo B1262, answer 6 b; user, 15 December 2026; on the world map only,
     // so the decision of B1146 "names at the border may be cut" stays for every closer view)
     function writeMapNames() {
+      // the methods and theories the decision of the map leaves out (todo B1393); before a decision all stand; in focus the
+      // decision of the inside (area-interior.js) shows those of the area
+      if (MN.names && !svg.classList.contains("gezoomt")) (MN.methodItems || []).forEach((it) => { const hide = !MN.names.has(it.folder + "|" + it.key); if ((it.g.style.display === "none") !== hide) it.g.style.display = hide ? "none" : ""; });
       if (!MN.g || svg.classList.contains("gezoomt")) return;
       const items = MN.items.filter((it) => it.vis).concat(MN.methodItems || []);
       const world = !Z.folder && zoomGrowth().z < Math.SQRT2 - 1e-9, written = [];
