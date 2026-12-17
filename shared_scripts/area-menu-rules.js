@@ -16,7 +16,7 @@
 //        wikipedia(key) an address or null; defaultKind(target) the kind its selection shows without via (the kind chosen,
 //        also for an area or subarea); selected the selection now (or null); recursive(key) the number of nodes the entry
 //        "Follow the premises recursively" draws at a statement (todo B680; 0 or missing: no entry); openCard(key) and
-//        showCard(t) the first entry "Show info card" of every menu of the map (of a node too since todo B1379) with the hint
+//        showCard(t) the entry "Show info card": first in every menu of the map (last and without a hint in the menu of a node, todo B1379) with the hint
 //        "Double-click" at its right, as the shortcut of a menu of Windows (todo B1144; it acts as the double click, todo B1142);
 //        no command "Open in new tab" (removed with todo B1196; Ctrl-click still opens a node in a new tab, todo B1006). The menu of a name in the info card has
 //        its own two entries (area-infocard.js, todo B1158). An item with
@@ -104,10 +104,12 @@
       const pr = ctx.proofActions(target.key).filter((p) => p.items.length).flatMap((p) => [{ heading: p.name }, ...p.items]);
       if (pr.length) sections.push(["Proofs", pr]);
     }
-    // "Show info card" first in every menu of the map, with the hint "Double-click" (todo B1144); also of a node again (todo
-    // B1379; user, 17 December 2026: "Show info card soll auf jeden Fall angeboten werden, wir brauchen es für markierte Knoten";
-    // replaces todo B1154): the click on a selected node ends the selection, this entry opens its card
-    if (ctx.showCard) sections.unshift(["", [{ label: "Show info card", shortcut: "Double-click", run: () => ctx.showCard(base) }]]);
+    // "Show info card" first in the menu of an area, subarea or group, with the hint "Double-click" (todo B1144); in the menu of a
+    // node last, without a hint (todo B1379; user, 17 December 2026: "Soll erscheinen, aber unten, weil es nicht so oft gebraucht
+    // wird. Hinweis Double-Click raus, Infokarte öffnet sich ohnehin schon bei Einfachklick"): the click on a selected node ends
+    // the selection, this entry opens its card
+    if (ctx.showCard && target.kind === "node") sections.push(["", [{ label: "Show info card", run: () => ctx.showCard(base) }]]);
+    else if (ctx.showCard) sections.unshift(["", [{ label: "Show info card", shortcut: "Double-click", run: () => ctx.showCard(base) }]]);
     return sections.filter(([, items]) => items.length).map(([section, items]) => ({ section, items }));
   }
   const API = { LABELS, MAX_PROOFS, typeOf, label, entries, same, edgeLabels: (kind) => (EDGE_LABELS[kind] || []).map((key) => LABELS[key]) };
