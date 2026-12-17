@@ -136,9 +136,10 @@
     });
     return out;
   }
-  // the colours of the groups of the line "Edges" (todo B1378, S590): the theory purple for its own statements, others apart
+  // the colours of the groups of the line "Edges" (todo B1378, S590): the members in the colour of the kind theory, others apart
   // from it and from the kinds of relations; the second stage in the colour of the central statements, lighter (hv-zweite)
-  const GROUP_COLOURS = { central: "#6f58b8", members: "#9e9e9e", definition: "#2e7d32", using: "#a1887f", uses: "#1e88e5", "used-by": "#00acc1", "part-of": "#c2185b", parts: "#c2185b", second: "#6f58b8" };
+  // members in the theory colour of the kind "theory" (user, 17 December 2026: "Members linie doch auch wieder blau")
+  const GROUP_COLOURS = { central: "#d81b60", members: "#6f58b8", definition: "#2e7d32", using: "#9e9e9e", uses: "#1e88e5", "used-by": "#00acc1", "part-of": "#8d6e63", parts: "#8d6e63", second: "#d81b60" };
   function lineGroups(D, key, partners) {
     const I = index(D), central = new Set(I.central.get(key) || []), members = I.members.get(key) || new Set(), defs = I.defs.get(key) || new Set();
     const tg = groups(D, key), of = new Map();
