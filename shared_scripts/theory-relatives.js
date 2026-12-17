@@ -21,6 +21,12 @@
 //                 and "S is a central statement of T" between a theory and one of its central statements (the second stage);
 //                 names as given by D (plain text), for the tooltip of a line (decision 3 b: all lines alike, the kind in the
 //                 tooltip); [] when there is none
+//   THEORY_RELATIVES.lineGroups(D, key, partners)  the entries of the line "Edges" of a selected theory by meaning (todo B1378,
+//                 S589; as SELECTION_EDGES.choose for statements and concepts): writes the id of its group into the fifth field
+//                 of every partner [key, kind, towards, to, group, faint] (partnersOf of area-model.js) and returns { groups:
+//                 [{ id, label, tip, kind: "theory", ends, keys, more: 0 }] } in this order: Central statements, Members,
+//                 Concepts it uses, Using it, the groups of groups() (Builds on, Used by, Part of …), Central
+//                 statements of used theories (the second stage, sixth field true); only groups with partners
 // Loads in the browser as a classic script and in Node (module.exports).
 (function () {
   "use strict";
@@ -35,7 +41,7 @@
   // the edges between theories of the data and the members of every theory, built once per D
   function index(D) {
     if (CACHE && CACHE.has(D)) return CACHE.get(D);
-    const out = { uses: new Map(), usedBy: new Map(), partOf: new Map(), parts: new Map(), central: new Map(), members: new Map(), memberOf: new Map() };
+    const out = { uses: new Map(), usedBy: new Map(), partOf: new Map(), parts: new Map(), central: new Map(), members: new Map(), memberOf: new Map(), defs: new Map() };
     const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(v)) m.get(k).push(v); };
     D.placedIndex().forEach((L, key) => {
       if (L.type !== "theory") return;
@@ -43,6 +49,7 @@
       (e.uses || []).map(yk).filter((k) => D.lookupAny(k)).forEach((k) => { push(out.uses, key, k); push(out.usedBy, k, key); });
       [].concat(e.partOf || []).map(yk).filter((k) => D.lookupAny(k)).forEach((k) => { push(out.partOf, key, k); push(out.parts, k, key); });
       out.central.set(key, (e.central || []).map(tk).filter((k) => D.lookupAny(k)));
+      out.defs.set(key, new Set((e.concepts || []).concat(e.isA || []).map((id) => D.keyOf(false, pre, id))));
       const M = e.members || {};
       const mem = (M.theorems || []).concat(e.central || []).map(tk).concat((M.concepts || []).map((id) => D.keyOf(false, pre, id)), (M.methods || []).map((id) => D.placedKey("method", pre, id)));
       const set = new Set(mem.filter((k) => D.lookupAny(k)));
@@ -126,7 +133,30 @@
     });
     return out;
   }
-  const API = { of: (D, key, shown) => ({ groups: groups(D, key), second: second(D, key, shown), derived: derived(D, key) }), groups, second, derived, between, SECOND_CAP, DERIVED_CAP };
+  function lineGroups(D, key, partners) {
+    const I = index(D), central = new Set(I.central.get(key) || []), members = I.members.get(key) || new Set(), defs = I.defs.get(key) || new Set();
+    const tg = groups(D, key), of = new Map();
+    tg.forEach((g) => g.keys.forEach((k) => { if (!of.has(k)) of.set(k, g); }));
+    const end = (k) => (/^c\|/.test(k) ? "objekt" : /^y\|/.test(k) ? "theory" : /^m\|/.test(k) ? "method" : "theorem");
+    const BACK = { uses: true, "part-of": false, parts: true, "generalization-to": true, "realizes-to": true };
+    const fixed = [
+      { id: "central", label: "Central statements", tip: "The statements the theory is built around, or the guiding conjectures of the program", ends: ["theory", "theorem", "line"] },
+      { id: "members", label: "Members", tip: "The concepts, statements and methods that belong to it", ends: ["theory", "x", "line"] },
+      { id: "definition", label: "Concepts it uses", tip: "The concepts the theory is formulated with", ends: ["theory", "objekt", "line"] },
+      { id: "using", label: "Using it", tip: "Concepts, statements, methods and proofs that name the theory or presuppose it as a whole", ends: ["theory", "x", "line"] },
+    ];
+    const byId = new Map(fixed.map((g) => [g.id, Object.assign({ kind: "theory", keys: [], more: 0 }, g)]));
+    tg.forEach((g) => byId.set(g.id, { id: g.id, label: g.title, tip: "", kind: "theory", keys: [], more: 0, ends: g.id.startsWith("analogy") ? ["theory", "theory", true] : ["theory", "theory"].concat(BACK[g.id] ? ["back"] : g.id in BACK || /-(from|to)$/.test(g.id) ? [] : ["line"]) }));
+    byId.set("second", { id: "second", label: "Central statements of used theories", tip: "Lighter lines: the theories it uses indirectly and the central statements of every theory it uses", kind: "theory", keys: [], more: 0, ends: ["theory", "theorem", "line"] });
+    partners.forEach((p) => {
+      const k = p[0];
+      const id = p[5] ? "second" : of.has(k) ? of.get(k).id : central.has(k) ? "central" : members.has(k) ? "members" : defs.has(k) ? "definition" : "using";
+      p[4] = id;
+      byId.get(id).keys.push(k);
+    });
+    return { groups: [...byId.values()].filter((g) => g.keys.length) };
+  }
+  const API = { lineGroups, of: (D, key, shown) => ({ groups: groups(D, key), second: second(D, key, shown), derived: derived(D, key) }), groups, second, derived, between, SECOND_CAP, DERIVED_CAP };
   if (typeof window !== "undefined") window.THEORY_RELATIVES = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })();

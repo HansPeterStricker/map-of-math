@@ -418,7 +418,11 @@
       // of the standard proof on the map, which since then unfolds the premises after A in the same way
       if (L.t && via === "proof-recursive") list = recursivePartners(key, 0);
       else if (rec && dir !== "out" && L.t) list = recursivePartners(key, recProof(rec));
-      else if (!via && !edgesOn()) { chosen = chosenOf(key); list = chosen ? chosen.partners : allPartners(key, dir, L); }
+      else if (!via && !edgesOn()) {
+        chosen = chosenOf(key); list = chosen ? chosen.partners : allPartners(key, dir, L);
+        // a theory or program: the line "Edges" by meaning (THEORY_RELATIVES.lineGroups; todo B1378, S589)
+        if (!chosen && L.placed && L.type === "theory" && window.THEORY_RELATIVES) { list = list.map((p) => p.slice()); chosen = window.THEORY_RELATIVES.lineGroups(DATA, key, list); }
+      }
       else list = allPartners(key, dir, L, via ? { via } : {}).filter(([, kind]) => kind === K.kind);
       const seen = new Set(), until = Z.facets && Z.facets.until, TLR = window.AREA_TIMELINE_RULES;
       const from = Z.facets && Z.facets.from;
