@@ -16,6 +16,23 @@
 function mapInput(deps) {
   const { controls, applyDisplay, state } = (window.AREA_DEPS || ((d) => d))(deps, "area-toolbar-map-input.js");
   let gapFrame = 0;
+  // a click on the free part of the track of "Node size" or "Font size" moves the value only one small step towards the
+  // click, not to the place of the click; a press on the thumb drags as usual (todo B1366; user, 17 December 2026:
+  // "Klick auf den freien Teil soll nur um 0.1 oder 0.2 pt erhöhen")
+  const CLICK_STEP = { "c-size-all": 0.2, "c-fontsize": 0.1 };
+  controls.addEventListener("pointerdown", (ev) => {
+    const t = ev.target, step = CLICK_STEP[t.id];
+    if (!step || ev.button !== 0) return;
+    const r = t.getBoundingClientRect(), min = +t.min, max = +t.max, v = +t.value, thumb = 16;
+    const x = r.left + thumb / 2 + ((v - min) / (max - min)) * (r.width - thumb);
+    if (Math.abs(ev.clientX - x) <= thumb / 2 + 2) return;
+    ev.preventDefault();
+    const next = Math.min(max, Math.max(min, Math.round((v + (ev.clientX > x ? step : -step)) * 10) / 10));
+    if (next === v) return;
+    t.value = String(next);
+    t.dispatchEvent(new Event("input", { bubbles: true }));
+    t.dispatchEvent(new Event("change", { bubbles: true }));
+  });
   controls.addEventListener("input", (ev) => {
     if (ev.target.id === "c-fontsize") {
       applyDisplay(RULES.setFontSize(state, ev.target.value), ["fontSize"]);
