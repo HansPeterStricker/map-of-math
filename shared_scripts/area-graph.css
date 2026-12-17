@@ -616,6 +616,8 @@ header.leiste #controls .gruppen-knopf.aus { color: #9a9086; border-style: dashe
    (todo B636, nodeName of node-draw.js) stands in copies of the groups of its node, with the classes prefixed "of-" */
 .area-graph .nd-maus text:not(.symbol), .tz-overlay .nd-maus text:not(.symbol),
 .area-graph .of-nd-maus text:not(.symbol), .tz-overlay .of-nd-maus text:not(.symbol) { pointer-events: auto !important; cursor: pointer; }
+/* the names of the copies of a selection take clicks as their nodes (todo B1379): the same menu on a right click */
+.area-graph g.schwebe-praemissen text.hv-name { pointer-events: auto !important; cursor: pointer; }
 /* names of the areas give way to the names of the entities (user, 7 November 2026: "Wenn entity namen angezeigt werden,
    werden gebietsnamen automatisch ausgeblendet"); the points stay, greyed */
 .area-graph.entitaeten-sichtbar:not(.ohne-knotennamen) .knoten-alle .knoten > text:not(.symbol) { display: none; }

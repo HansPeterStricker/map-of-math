@@ -171,7 +171,9 @@
       endPreview();
       mark = -1;
       const compact = target.kind === "node" || target.kind === "proof-node";
-      const title = name || (target.kind === "node" && MD.lookupAny(target.key)?.e.name) || "";
+      // no title for a node: its name stands beside the mouse, and the menu of the node and of its name are the same (todo
+      // B1379; user, 17 December 2026: "Ohne Wiederholung des Knotenlabels"); a menu of its own (proof graph) may name one
+      const title = name || "";
       const entries = own || R.entries(target, ctxOf());
       if (!entries.length) { close(); return; }
       render(entries, String(title).replace(/<[^>]+>/g, "").trim(), compact);

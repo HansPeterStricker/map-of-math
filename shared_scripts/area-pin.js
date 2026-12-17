@@ -143,6 +143,37 @@
       });
       return list;
     }
+    // Copies that overlap are pushed apart (todo B1380, S591; user, 17 December 2026: "Ja, und gleich umsetzen"): the selection
+    // draws every partner at its place, also where the map has no room for it at this scale and leaves it out, so that e.g. 20
+    // pairs of the 54 copies of the Langlands program overlapped. Rounds of the smallest moves: two copies closer than their
+    // radii and GAP px apart each give way by half the overlap along the line between them, a copy at the node (fixed, rT its
+    // radius, the ring of a selection) by the whole; equal places part in a direction by their order. At most ROUNDS rounds;
+    // a copy moves at most MAX_MOVE px from its place, so that it stays by its own region. s: user units per pixel; changes the
+    // copies in place.
+    const GAP = 2, ROUNDS = 40, MAX_MOVE = 40;
+    function pushApart(list, T, rT, s) {
+      if (!list.length) return;
+      const home = list.map((P) => [P.x, P.y]);
+      for (let round = 0; round < ROUNDS; round++) {
+        let moved = false;
+        const all = [T].concat(list);
+        for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+          const A = all[i], B = all[j], ra = A === T ? rT : A.r, rb = B.r, need = (ra + rb + GAP) * s;
+          let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
+          if (d >= need) continue;
+          if (d < 1e-9) { const a = (2 * Math.PI * (j * 0.618)) % (2 * Math.PI); dx = Math.cos(a); dy = Math.sin(a); d = 1; }
+          else { dx /= d; dy /= d; }
+          const over = need - (d < 1e-9 ? 0 : d), fa = A === T ? 0 : 0.5, fb = A === T ? 1 : 0.5;
+          A.x -= dx * over * fa; A.y -= dy * over * fa; B.x += dx * over * fb; B.y += dy * over * fb;
+          moved = true;
+        }
+        list.forEach((P, i) => {
+          const hx = P.x - home[i][0], hy = P.y - home[i][1], m = Math.hypot(hx, hy), cap = MAX_MOVE * s;
+          if (m > cap) { P.x = home[i][0] + (hx / m) * cap; P.y = home[i][1] + (hy / m) * cap; }
+        });
+        if (!moved) break;
+      }
+    }
     function neighbourhood(key, dir, via, rec) {
       if (NB) { NB.g.remove(); svg.classList.remove("hover-solo"); NB = null; }
       if (window.AREA_NODE_COUNT) window.AREA_NODE_COUNT.selectionEdges(null);
@@ -211,6 +242,7 @@
       const all0 = spreadAtArea(prem.map(([k, kind, towards, to, group, faint]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group, faint: !!faint }, to ? { to } : {}); }).filter(Boolean), T, s)
         .filter((P) => !(P.x === T.x && P.y === T.y));
       const items = all0.filter((P) => !P.stub), stubs = all0.filter((P) => P.stub);
+      pushApart(items, T, selected ? selectionRadius : T.r, s);
       const tr = T.r;
       const edgeRadius = (p, padding) => (selected && p === T ? selectionRadius : p.r + padding) * s;
       // arrows from the used node to the using node: into the node for "in", out of it for "out"; a partner with towards (a
@@ -364,10 +396,25 @@
       if (Z.folder) return it && it.place === "focus" && !(contents().hidden && contents().hidden[it.src]) ? it.g : null;
       return it && it.src.vis ? it.src.g : null;
     }
+    // The names of the copies (text.hv-name) take clicks, right clicks and double clicks as their copies (todo B1379: the same
+    // context menu on the node and on its name), but no mouse over: resting NAME_TIP ms on a name shows the tooltip of its node
+    // and nothing else (as the names of node-draw.js, todo B454, B1065).
+    const NAME_TIP = 800;
+    let nameTimer = 0;
     function copyEvents(g) {
       const pass = (ev, type) => {
         const c = ev.target.closest && ev.target.closest("[data-key]");
         if (!c) return;
+        if (c.classList.contains("hv-name")) {
+          ev.stopPropagation();
+          if (type === "mouseenter" || type === "mousemove") {
+            if (type === "mouseenter" || !nameTimer) { clearTimeout(nameTimer); const k = c.getAttribute("data-key"), L = lookupAny(k), e0 = ev; nameTimer = setTimeout(() => { if (L && c.isConnected) deps.showKeyTip(k, () => entityTipCls(L.e.name, classTitle(k), kindOfKey(k, L), L.e.importance, L.e, k), e0); }, NAME_TIP); }
+            api.moveTip(ev);
+            return;
+          }
+          if (type === "mouseleave") { clearTimeout(nameTimer); nameTimer = 0; api.tip.hidden = true; return; }
+          clearTimeout(nameTimer); nameTimer = 0;
+        }
         const k = c.getAttribute("data-key"), o = origOf(k);
         if (type === "mouseleave" && ev.relatedTarget && c.contains(ev.relatedTarget)) return;
         if (type === "mouseenter" && ev.relatedTarget && c.contains(ev.relatedTarget)) return;
