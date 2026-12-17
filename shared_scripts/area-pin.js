@@ -50,7 +50,8 @@
       const withEntry = (n, q, r) => Object.assign(base, { x: q.x, y: q.y, r, kind: n.kind || kind }, n.paint && n.paint.fill ? { paint: n.paint } : {});
       // a method or theory where it is drawn (buttons Methods, Theories), else, like a premise without room, at the point
       // of its area
-      if (Lk && Lk.placed) { const m = findNode(k, "method"); return m && m.src ? withEntry(m, m.src, m.r * f) : u ? Object.assign(base, { x: u.x, y: u.y }) : null; }
+      // (atArea: the copy has no place of its own; neighbourhood spreads such copies around the point, todo B1377)
+      if (Lk && Lk.placed) { const m = findNode(k, "method"); return m && m.src ? withEntry(m, m.src, m.r * f) : u ? Object.assign(base, { x: u.x, y: u.y, atArea: true }) : null; }
       const n = isPlacedKey(k) ? null : findNode(k);
       if (n && n.place === "focus") { const C = contents(), i = n.src; return withEntry(n, C.P[i], ND.radius(C.imp ? C.imp[i] : 3, f)); }
       // side by side (todo B102): a node of an area shown at its moved place; any other partner has no copy, its line ends as
@@ -59,7 +60,7 @@
       if (frame) { const it0 = n && n.src; const q = it0 && it0.x != null ? it0 : u; return q ? Object.assign(base, { x: q.x, y: q.y, stub: true }) : null; }
       const it = n && n.src;
       if (it) return withEntry(n, it, it.rs || base.r);
-      return u ? Object.assign(base, { x: u.x, y: u.y }) : null;
+      return u ? Object.assign(base, { x: u.x, y: u.y, atArea: true }) : null;
     }
     // The tooltip of a line of a relation (todo B505; user, 17 November 2026: "Die Linie müsste mouse-sensitive sein und in
     // einem Satz erklären: X ist special case von Y"): the sentence of its kind (RELATION_SENTENCE of relation-kinds.js, the one
@@ -122,6 +123,24 @@
     // the reconstructions of an area loaded for the key steps of a selection (chosenOf of area-model.js): the neighbourhood shown
     // is drawn again with the same arguments, now with its key steps
     window.addEventListener("area-proofs-loaded", () => { if (NB) neighbourhood(NB.key, NB.dir, NB.via, NB.rec); });
+    // Copies without a place of their own (atArea: a method or theory while its button is off, a node without room) lie on the
+    // point of their area. Several on one point, or one on the point of the node itself, are spread on a ring around it, the
+    // first at the top, clockwise in the order of the partners, so that none is left out (todo B1377; until then a partner on
+    // the point of the node was dropped: the theories of the area of a selected theory were missing). The radius keeps
+    // neighbours 10 px apart on the screen and clear of the node; s: user units per pixel. Changes the copies in place.
+    function spreadAtArea(list, T, s) {
+      const groups = new Map();
+      list.forEach((P) => { if (!P.atArea || P.stub) return; const id = P.x + "," + P.y; if (!groups.has(id)) groups.set(id, []); groups.get(id).push(P); });
+      groups.forEach((G) => {
+        const centre = G[0].x === T.x && G[0].y === T.y;
+        if (G.length < 2 && !centre) return;
+        const r = Math.max(...G.map((P) => P.r)), n = G.length;
+        const R = Math.max((centre ? T.r : r) + r + 12, n > 1 ? (n * (2 * r + 10)) / (2 * Math.PI) : 0) * s;
+        const x0 = G[0].x, y0 = G[0].y;
+        G.forEach((P, i) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / n; P.x = x0 + R * Math.cos(a); P.y = y0 + R * Math.sin(a); });
+      });
+      return list;
+    }
     function neighbourhood(key, dir, via, rec) {
       if (NB) { NB.g.remove(); svg.classList.remove("hover-solo"); NB = null; }
       if (window.AREA_NODE_COUNT) window.AREA_NODE_COUNT.selectionEdges(null);
@@ -183,7 +202,8 @@
         marker.firstElementChild.remove();
         selectionRadius = +ring.getAttribute("r") + +ring.getAttribute("stroke-width") / 2;
       }
-      const all0 = prem.map(([k, kind, towards, to, group, faint]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group, faint: !!faint }, to ? { to } : {}); }).filter((P) => P && !(P.x === T.x && P.y === T.y));
+      const all0 = spreadAtArea(prem.map(([k, kind, towards, to, group, faint]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group, faint: !!faint }, to ? { to } : {}); }).filter(Boolean), T, s)
+        .filter((P) => !(P.x === T.x && P.y === T.y));
       const items = all0.filter((P) => !P.stub), stubs = all0.filter((P) => P.stub);
       const tr = T.r;
       const edgeRadius = (p, padding) => (selected && p === T ? selectionRadius : p.r + padding) * s;
