@@ -103,7 +103,8 @@
       let entries;
       // a group cut by its upper bound names the rest: "Used by (3 of 41)" (todo B1383; user, 17 December 2026: "Grenze 3 lassen,
       // Rest in der Zeile nennen")
-      if (C) entries = C.groups.map((g) => { const n = drawnIn(g.id); return { id: g.id, label: g.more > 0 && n > 0 ? g.label + " (" + n + " of " + (n + g.more) + ")" : g.label, tip: g.tip, kind: g.kind, ends: g.ends, n }; }).filter((e) => e.n > 0);
+      // a group with legend: false has lines but no entry (the second stage of a theory, todo B1386)
+      if (C) entries = C.groups.filter((g) => g.legend !== false).map((g) => { const n = drawnIn(g.id); return { id: g.id, label: g.more > 0 && n > 0 ? g.label + " (" + n + " of " + (n + g.more) + ")" : g.label, tip: g.tip, kind: g.kind, ends: g.ends, n }; }).filter((e) => e.n > 0);
       else entries = [...new Set(items.concat(stubs).map((P) => P.edge))].map((k) => {
         const K = KIND_ROW(k), R = RK[k], P0 = items.concat(stubs).find((P) => P.edge === k), into = (P0.towards || dir) !== "out";
         // the selected node at the left: an edge into it (the node uses the partner) has its arrow head at the left ("back")
@@ -244,7 +245,7 @@
         marker.firstElementChild.remove();
         selectionRadius = +ring.getAttribute("r") + +ring.getAttribute("stroke-width") / 2;
       }
-      const all0 = spreadAtArea(prem.map(([k, kind, towards, to, group]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group }, to ? { to } : {}); }).filter(Boolean), T, s)
+      const all0 = spreadAtArea(prem.map(([k, kind, towards, to, group, faint]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group, faint: !!faint }, to ? { to } : {}); }).filter(Boolean), T, s)
         .filter((P) => !(P.x === T.x && P.y === T.y));
       const items = all0.filter((P) => !P.stub), stubs = all0.filter((P) => P.stub);
       pushApart(items, T, selected ? selectionRadius : T.r, s);
@@ -289,7 +290,8 @@
         // none (todo B680.1, decision of the coordinator after the user's tendency: "mit/ohne Pfeile? Tendenz: ohne")
         const long = arrowFits(Math.hypot(B.x - A.x, B.y - A.y), ra, rb, s), arrow = long && !rec && (P.towards || ARROW_KINDS.includes(P.edge));
         const d0 = Q === T && !selected ? drawnPath(P, A, B, arrow) : null;
-        Ln.line = pinLine(gl, d0 || edgeCurve(A, B, edgeRadius(A, 2), edgeRadius(B, 3), P.edge).d, P.edge, s, { drawn: !!d0 });
+        // the second stage of a theory (todo B1352, decision 2 a) with lighter lines (class hv-zweite, area-graph.css)
+        Ln.line = pinLine(gl, d0 || edgeCurve(A, B, edgeRadius(A, 2), edgeRadius(B, 3), P.edge).d, P.edge, s, { drawn: !!d0, cls: P.faint ? "hv-zweite" : "" });
         // the arrow head: the same path without a stroke, in the layer over the names; it ends where the line ends, before the
         // shape of the node it points at (todo B505)
         if (groupColour.has(P.group)) Ln.line.setAttribute("stroke", groupColour.get(P.group));

@@ -7,28 +7,35 @@
 //                 Builds on (uses), Used by, Part of (partOf), Has parts, then every kind of RELATION_KINDS with a theory at
 //                 the other end (Special cases, Is special case of, Realizes, Realized by, Analogies …); only groups with keys
 //                 (decision 1 a: everything stored; decision 4 a: one section, grouped by kind)
+//     second      [[key, joinedTo]] the second stage of the selection on the map (decision 2 a: the central statements of the
+//                 theories used, lighter lines): along `uses` from the theory, breadth first, every theory reached from the
+//                 second step on ([theory, the theory using it]) and the central statements of every theory reached
+//                 ([statement, its theory]); without the key itself and without what stage 1 shows already; at most SECOND_CAP
+//                 entries. Anlass S585: Arithmetic tensor geometry builds on Euclidean tensor geometry, which builds on
+//                 Strassen's theory of asymptotic spectra with its central Strassen spectral theorem.
 //     derived     [{ id, title, items: [{ key, n, what }] }] the relations that follow from the data without being stored,
 //                 only on the info card (decision 1 a): "Shared members" (theories with a member in common, n members) and
 //                 "Linked by proofs" (theories whose statements are premises of proofs of statements of this theory, or the
 //                 other way round, n premises); without the theories of groups; at most DERIVED_CAP each, the largest n first
 //   THEORY_RELATIVES.between(D, a, b)  the sentences of every stored relation between the theories a and b (both "y|…"),
-//                 and "S is a central statement of T" between a theory and one of its central statements;
+//                 and "S is a central statement of T" between a theory and one of its central statements (the second stage);
 //                 names as given by D (plain text), for the tooltip of a line (decision 3 b: all lines alike, the kind in the
 //                 tooltip); [] when there is none
 //   THEORY_RELATIVES.lineGroups(D, key, partners)  the entries of the line "Edges" of a selected theory by meaning (todo B1378,
 //                 S589; as SELECTION_EDGES.choose for statements and concepts): writes the id of its group into the fifth field
-//                 of every partner [key, kind, towards, to, group] (partnersOf of area-model.js) and returns { groups:
+//                 of every partner [key, kind, towards, to, group, faint] (partnersOf of area-model.js) and returns { groups:
 //                 [{ id, label, tip, kind: "theory", colour, ends, keys, more: 0 }] } in this order: Central statements, Members,
-//                 Concepts it uses, Using it, the groups of groups() (Builds on, Used by, Part of …); only groups with partners
-//                 (the second stage "Central statements of used theories" of B1352 is gone, todo B1386; user, 17 December 2026,
-//                 S594: "kann komplett weg, kann nicht vom Nutzer aufgelöst werden"). Each group
+//                 Concepts it uses, Using it, the groups of groups() (Builds on, Used by, Part of …), Central
+//                 statements of used theories (the second stage, sixth field true; legend: false, its lines without an entry in
+//                 the line "Edges": todo B1386; user, 17 December 2026, S594: "kann komplett weg, kann nicht vom Nutzer
+//                 aufgelöst werden", "nur den Eintrag in der Legende entfernen nicht die Knoten!!"); only groups with partners. Each group
 //                 has a colour of its own (GROUP_COLOURS; a relation the colour of its kind in RELATION_KINDS; user, 17 December
 //                 2026, S590: "die kanten müssen sich wenigstens in der Farbe unterscheiden"; replaces decision 3 b of B1350,
 //                 "all lines alike")
 // Loads in the browser as a classic script and in Node (module.exports).
 (function () {
   "use strict";
-  const DERIVED_CAP = 8;
+  const SECOND_CAP = 24, DERIVED_CAP = 8;
   const BASIC = [
     { id: "uses", title: "Builds on", sentence: "{a} builds on {b}.", tip: "The theories it presupposes as a whole" },
     { id: "used-by", title: "Used by", sentence: "{b} builds on {a}.", tip: "The theories that presuppose it as a whole" },
@@ -76,6 +83,22 @@
     });
     return out;
   }
+  function second(D, key, shown) {
+    const I = index(D), seen = new Set([key].concat(shown || [])), out = [];
+    groups(D, key).forEach((g) => g.keys.forEach((k) => seen.add(k)));
+    const add = (k, to) => { if (out.length >= SECOND_CAP || seen.has(k)) return false; seen.add(k); out.push([k, to]); return true; };
+    // breadth first along uses; depth 1 are the theories of stage 1
+    let level = (I.uses.get(key) || []).slice(), done = new Set([key].concat(level));
+    while (level.length && out.length < SECOND_CAP) {
+      const next = [];
+      level.forEach((t) => {
+        (I.central.get(t) || []).forEach((s) => add(s, t));
+        (I.uses.get(t) || []).forEach((u) => { if (done.has(u)) return; done.add(u); add(u, t); next.push(u); });
+      });
+      level = next;
+    }
+    return out;
+  }
   function derived(D, key) {
     const I = index(D), mine = I.members.get(key) || new Set(), out = [], stored = new Set(groups(D, key).flatMap((g) => g.keys));
     const top = (m, what) => [...m.entries()].filter(([k]) => k !== key && !stored.has(k)).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, DERIVED_CAP).map(([k, n]) => ({ key: k, n, what: what(n) }));
@@ -116,9 +139,9 @@
     return out;
   }
   // the colours of the groups of the line "Edges" (todo B1378, S590): the members in the colour of the kind theory, others apart
-  // from it and from the kinds of relations
+  // from it and from the kinds of relations; the second stage in the colour of the central statements, lighter (hv-zweite)
   // members in the theory colour of the kind "theory" (user, 17 December 2026: "Members linie doch auch wieder blau")
-  const GROUP_COLOURS = { central: "#d81b60", members: "#6f58b8", definition: "#2e7d32", using: "#9e9e9e", uses: "#1e88e5", "used-by": "#00acc1", "part-of": "#8d6e63", parts: "#8d6e63" };
+  const GROUP_COLOURS = { central: "#d81b60", members: "#6f58b8", definition: "#2e7d32", using: "#9e9e9e", uses: "#1e88e5", "used-by": "#00acc1", "part-of": "#8d6e63", parts: "#8d6e63", second: "#d81b60" };
   function lineGroups(D, key, partners) {
     const I = index(D), central = new Set(I.central.get(key) || []), members = I.members.get(key) || new Set(), defs = I.defs.get(key) || new Set();
     const tg = groups(D, key), of = new Map();
@@ -136,16 +159,17 @@
     // every entry has a tooltip (todo B1378: "Builds on" and "Has parts" had none): the basic ones from BASIC, a relation its help
     const tipOf = (g) => ((BASIC.find((b) => b.id === g.id) || {}).tip || (RK[g.kind] || {}).help || "");
     tg.forEach((g) => byId.set(g.id, { id: g.id, label: g.title, tip: tipOf(g), kind: "theory", colour: GROUP_COLOURS[g.id] || (RK[g.kind] || {}).colour, keys: [], more: 0, ends: g.id.startsWith("analogy") ? ["theory", "theory", true] : ["theory", "theory"].concat(BACK[g.id] ? ["back"] : g.id in BACK || /-(from|to)$/.test(g.id) ? [] : ["line"]) }));
+    byId.set("second", { id: "second", label: "Central statements of used theories", tip: "Lighter lines: the theories it uses indirectly and the central statements of every theory it uses", kind: "theory", keys: [], more: 0, ends: ["theory", "theorem", "line"], legend: false });
     partners.forEach((p) => {
       const k = p[0];
-      const id = of.has(k) ? of.get(k).id : central.has(k) ? "central" : members.has(k) ? "members" : defs.has(k) ? "definition" : "using";
+      const id = p[5] ? "second" : of.has(k) ? of.get(k).id : central.has(k) ? "central" : members.has(k) ? "members" : defs.has(k) ? "definition" : "using";
       p[4] = id;
       byId.get(id).keys.push(k);
     });
     byId.forEach((g) => { if (!g.colour) g.colour = GROUP_COLOURS[g.id] || GROUP_COLOURS.central; });
     return { groups: [...byId.values()].filter((g) => g.keys.length) };
   }
-  const API = { GROUP_COLOURS, lineGroups, of: (D, key) => ({ groups: groups(D, key), derived: derived(D, key) }), groups, derived, between, DERIVED_CAP };
+  const API = { GROUP_COLOURS, lineGroups, of: (D, key, shown) => ({ groups: groups(D, key), second: second(D, key, shown), derived: derived(D, key) }), groups, second, derived, between, SECOND_CAP, DERIVED_CAP };
   if (typeof window !== "undefined") window.THEORY_RELATIVES = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })();
