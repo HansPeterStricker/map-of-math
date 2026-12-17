@@ -113,7 +113,9 @@
       });
       // own: the selected node as the map draws it, the left end of every sample (todo B1036)
       const own = T && T.paint ? { kind: T.kind, fill: T.paint.fill, rim: T.paint.rim } : null;
-      return { entries: entries.map((e) => Object.assign(e, { colour: KIND_COLOUR(e.kind) })), own, hover: highlightGroup };
+      // a group with a colour of its own (the groups of a theory, THEORY_RELATIVES.lineGroups; todo B1378, S590)
+      const own2 = C ? new Map(C.groups.map((g) => [g.id, g.colour])) : new Map();
+      return { entries: entries.map((e) => Object.assign(e, { colour: own2.get(e.id) || KIND_COLOUR(e.kind) })), own, hover: highlightGroup };
     }
     function highlightGroup(id) {
       if (!NB) return;
@@ -173,9 +175,13 @@
       const g = el("g", { class: "schwebe-praemissen" }, svg);
       const defs = el("defs", {}, g);
       // a marker per kind with an arrow head: the kinds of ARROW_KINDS and every kind of a partner with towards (todo B377.7)
-      const arrowKinds = [...new Set(ARROW_KINDS.concat(prem.filter((p) => p[2]).map((p) => p[1])))];
-      arrowMarkers(defs, "hv-pfeil-", arrowKinds, s, KIND_COLOUR);
-      if (selected) arrowMarkers(defs, "hv-auswahl-pfeil-", arrowKinds, s, KIND_COLOUR, true);
+      // a group with a colour of its own (todo B1378, S590) draws its lines in it and has a marker "grp-<id>"
+      const groupColour = new Map(((prem.groups && prem.groups.groups) || []).filter((x) => x.colour).map((x) => [x.id, x.colour]));
+      const markerOf = (P) => (groupColour.has(P.group) ? "grp-" + P.group : P.edge);
+      const colourOf = (k) => (/^grp-/.test(k) ? groupColour.get(k.slice(4)) : KIND_COLOUR(k));
+      const arrowKinds = [...new Set(ARROW_KINDS.concat(prem.filter((p) => p[2]).map((p) => p[1])).concat([...groupColour.keys()].map((id) => "grp-" + id)))];
+      arrowMarkers(defs, "hv-pfeil-", arrowKinds, s, colourOf);
+      if (selected) arrowMarkers(defs, "hv-auswahl-pfeil-", arrowKinds, s, colourOf, true);
       NB = { g, key, dir, via, rec: rec || false };
       copyEvents(g);
       // layers: lines, nodes, names, and the arrow heads over the names (todo B505; user, 17 November 2026: "eine Pfeilspitze
@@ -250,13 +256,14 @@
         Ln.line = pinLine(gl, d0 || edgeCurve(A, B, edgeRadius(A, 2), edgeRadius(B, 3), P.edge).d, P.edge, s, { drawn: !!d0, cls: P.faint ? "hv-zweite" : "" });
         // the arrow head: the same path without a stroke, in the layer over the names; it ends where the line ends, before the
         // shape of the node it points at (todo B505)
-        if (arrow) Ln.head = arrowHead(ga, Ln.line, selected && B === T ? "hv-auswahl-pfeil-" : "hv-pfeil-", P.edge);
+        if (groupColour.has(P.group)) Ln.line.setAttribute("stroke", groupColour.get(P.group));
+        if (arrow) Ln.head = arrowHead(ga, Ln.line, selected && B === T ? "hv-auswahl-pfeil-" : "hv-pfeil-", markerOf(P));
         // the group of the line "Edges" it belongs to (todo B1007): hovering its entry highlights it
         [Ln.line, Ln.head].forEach((x) => { if (x) x.setAttribute("data-group", P.group || P.edge); });
         // a line of a relation takes the mouse along a wider, invisible twin: its tooltip says in one sentence what holds
         const rel = Q === T ? relationOf(key, P) : null;
         // a line of a theory to another theory or to a central statement says in its tooltip what joins them, all kinds of
-        // relation together (THEORY_RELATIVES.between; todo B1352, decision 3 b: all lines alike, the kind in the tooltip)
+        // relation together (THEORY_RELATIVES.between; todo B1352; the colour of a line is the one of its group, todo B1378)
         const qk = Q === T ? key : Q.key, TR = window.THEORY_RELATIVES, tt = P.edge === "theory" && TR && (/^y\|/.test(qk) || /^y\|/.test(P.key)) ? TR.between(window.AREA_DATA.get(), qk, P.key) : [];
         if (rel) Ln.hit = relationHit(gl, Object.assign({}, P, { line: Ln.line }), relationTip(key, P.key, rel));
         else if (tt.length) Ln.hit = relationHit(gl, Object.assign({}, P, { line: Ln.line }), window.AREA_TIP.mathBox(tt.map((x) => richHtml(x)).join("<br>"), "tip-satz"));
@@ -271,7 +278,7 @@
       if (frame && ST) stubs.forEach((P) => {
         const o = way(P) === "out", A = o ? T : P, B = o ? P : T, cv = edgeCurve(A, B, o ? edgeRadius(T, 2) : 0, o ? 0 : edgeRadius(T, 3), P.edge);
         const st = ST.cut(cv, (q) => ST.inPoly(frame.poly, q), 40 * frame.px, !o, (q) => ST.outlineDist(frame.poly, q));
-        if (st) P.line = pinLine(gl, st.d, P.edge, s, { cls: "hv-stummel", attrs: { "data-group": P.group || P.edge } });
+        if (st) P.line = pinLine(gl, st.d, P.edge, s, { cls: "hv-stummel", attrs: Object.assign({ "data-group": P.group || P.edge }, groupColour.has(P.group) ? { stroke: groupColour.get(P.group) } : {}) });
       });
       // the line "Edges" while the node is selected (todo B1007, decision 8 a), not during the preview of the mouse over
       if (selected && window.AREA_NODE_COUNT) window.AREA_NODE_COUNT.selectionEdges(edgeLine(prem, items, stubs.filter((P) => P.line), dir, T));

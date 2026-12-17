@@ -24,9 +24,12 @@
 //   THEORY_RELATIVES.lineGroups(D, key, partners)  the entries of the line "Edges" of a selected theory by meaning (todo B1378,
 //                 S589; as SELECTION_EDGES.choose for statements and concepts): writes the id of its group into the fifth field
 //                 of every partner [key, kind, towards, to, group, faint] (partnersOf of area-model.js) and returns { groups:
-//                 [{ id, label, tip, kind: "theory", ends, keys, more: 0 }] } in this order: Central statements, Members,
+//                 [{ id, label, tip, kind: "theory", colour, ends, keys, more: 0 }] } in this order: Central statements, Members,
 //                 Concepts it uses, Using it, the groups of groups() (Builds on, Used by, Part of …), Central
-//                 statements of used theories (the second stage, sixth field true); only groups with partners
+//                 statements of used theories (the second stage, sixth field true); only groups with partners. Each group
+//                 has a colour of its own (GROUP_COLOURS; a relation the colour of its kind in RELATION_KINDS; user, 17 December
+//                 2026, S590: "die kanten müssen sich wenigstens in der Farbe unterscheiden"; replaces decision 3 b of B1350,
+//                 "all lines alike")
 // Loads in the browser as a classic script and in Node (module.exports).
 (function () {
   "use strict";
@@ -73,7 +76,7 @@
       [["from", K.out], ["to", K.in], [null, K.out]].forEach(([side, title]) => {
         if (!title || (side === null) === !!K.directed) return;
         const keys = [...new Set(rel.filter((x) => x.kind === k && x.side === side).map((x) => x.partner))];
-        if (keys.length) out.push({ id: k + "-" + (side || "u"), title: keys.length === 1 ? ({ "Special cases": "Special case", Analogies: "Analogy" })[title] || title : title, keys });
+        if (keys.length) out.push({ id: k + "-" + (side || "u"), kind: k, title: keys.length === 1 ? ({ "Special cases": "Special case", Analogies: "Analogy" })[title] || title : title, keys });
       });
     });
     return out;
@@ -133,6 +136,9 @@
     });
     return out;
   }
+  // the colours of the groups of the line "Edges" (todo B1378, S590): the theory purple for its own statements, others apart
+  // from it and from the kinds of relations; the second stage in the colour of the central statements, lighter (hv-zweite)
+  const GROUP_COLOURS = { central: "#6f58b8", members: "#9e9e9e", definition: "#2e7d32", using: "#a1887f", uses: "#1e88e5", "used-by": "#00acc1", "part-of": "#c2185b", parts: "#c2185b", second: "#6f58b8" };
   function lineGroups(D, key, partners) {
     const I = index(D), central = new Set(I.central.get(key) || []), members = I.members.get(key) || new Set(), defs = I.defs.get(key) || new Set();
     const tg = groups(D, key), of = new Map();
@@ -146,7 +152,8 @@
       { id: "using", label: "Using it", tip: "Concepts, statements, methods and proofs that name the theory or presuppose it as a whole", ends: ["theory", "x", "line"] },
     ];
     const byId = new Map(fixed.map((g) => [g.id, Object.assign({ kind: "theory", keys: [], more: 0 }, g)]));
-    tg.forEach((g) => byId.set(g.id, { id: g.id, label: g.title, tip: "", kind: "theory", keys: [], more: 0, ends: g.id.startsWith("analogy") ? ["theory", "theory", true] : ["theory", "theory"].concat(BACK[g.id] ? ["back"] : g.id in BACK || /-(from|to)$/.test(g.id) ? [] : ["line"]) }));
+    const RK = (typeof window !== "undefined" ? window : globalThis).RELATION_KINDS || {};
+    tg.forEach((g) => byId.set(g.id, { id: g.id, label: g.title, tip: "", kind: "theory", colour: GROUP_COLOURS[g.id] || (RK[g.kind] || {}).colour, keys: [], more: 0, ends: g.id.startsWith("analogy") ? ["theory", "theory", true] : ["theory", "theory"].concat(BACK[g.id] ? ["back"] : g.id in BACK || /-(from|to)$/.test(g.id) ? [] : ["line"]) }));
     byId.set("second", { id: "second", label: "Central statements of used theories", tip: "Lighter lines: the theories it uses indirectly and the central statements of every theory it uses", kind: "theory", keys: [], more: 0, ends: ["theory", "theorem", "line"] });
     partners.forEach((p) => {
       const k = p[0];
@@ -154,9 +161,10 @@
       p[4] = id;
       byId.get(id).keys.push(k);
     });
+    byId.forEach((g) => { if (!g.colour) g.colour = GROUP_COLOURS[g.id] || GROUP_COLOURS.central; });
     return { groups: [...byId.values()].filter((g) => g.keys.length) };
   }
-  const API = { lineGroups, of: (D, key, shown) => ({ groups: groups(D, key), second: second(D, key, shown), derived: derived(D, key) }), groups, second, derived, between, SECOND_CAP, DERIVED_CAP };
+  const API = { GROUP_COLOURS, lineGroups, of: (D, key, shown) => ({ groups: groups(D, key), second: second(D, key, shown), derived: derived(D, key) }), groups, second, derived, between, SECOND_CAP, DERIVED_CAP };
   if (typeof window !== "undefined") window.THEORY_RELATIVES = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })();
