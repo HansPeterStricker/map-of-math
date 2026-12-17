@@ -412,7 +412,9 @@
       const word = e.formal ? "Formal system" : e.kind === "program" ? (st ? st.charAt(0).toUpperCase() + st.slice(1) + " program" : "Program") : window.AREA_DATA.drawKindOf(e, "theory") === "theory-claimed" ? "Theory with claimed central results" : "Theory";
       // a theory whose central statements are only claimed names it in the line of its kind (todo B1342, as B1347 for programs)
       const tk = (id) => keyOf(true, L.pre, id), ck = (id) => keyOf(false, L.pre, id), mk = (id) => D.placedKey("method", L.pre, id);
-      let html = head(richHtml(e.name), `${word}${pl ? " in " + pl : ""}`, ratingRow(e));
+      // no line of the ratings on the card of a theory or program for now (todo B1390; user, 17 December 2026: "für theorien
+      // stehen auf der Infokarte noch Imp und Diff. Wir wollten das erst mal weglassen")
+      let html = head(richHtml(e.name), `${word}${pl ? " in " + pl : ""}`, "");
       html += aliasRow(e) + creditRows(e, "theory");
       if (e.kind === "program") html += section("Goal", (window.AREA_TIP.mathBox(mathText(e.goal)) || `<span class="ik-leise">none</span>`), true);
       html += section("Description", entityContent(e) || `<span class="ik-leise">none</span>`, true);

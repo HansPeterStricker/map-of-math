@@ -1157,6 +1157,7 @@ window.PERSONS = { persons: [
   { id: "heinrich-tietze", name: "Heinrich Tietze", short: "Tietze", wikipedia: "https://en.wikipedia.org/wiki/Heinrich_Tietze", wikidata: "Q84554", born: 1880, died: 1964 },
   { id: "heinrich-wolfgang-leopoldt", name: "Heinrich-Wolfgang Leopoldt", short: "Leopoldt", wikipedia: "https://en.wikipedia.org/wiki/Heinrich-Wolfgang_Leopoldt", wikidata: "Q89055", born: 1927, died: 2011 },
   { id: "heinz-bruggesser", name: "Heinz Bruggesser", short: "Bruggesser" },
+  { id: "heinz-huber", name: "Heinz Huber", short: "Huber" },
   { id: "heinz-hopf", name: "Heinz Hopf", short: "Hopf", wikipedia: "https://en.wikipedia.org/wiki/Heinz_Hopf", wikidata: "Q78448", born: 1894, died: 1971 },
   { id: "heinz-konig", name: "Heinz König", short: "König", wikidata: "Q1597783", born: 1929, died: 2024 },
   { id: "heinz-otto-kreiss", name: "Heinz-Otto Kreiss", short: "Kreiss", wikipedia: "https://en.wikipedia.org/wiki/Heinz-Otto_Kreiss", wikidata: "Q1599941", born: 1930, died: 2015 },

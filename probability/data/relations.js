@@ -19,6 +19,13 @@ window.PR_RELATIONS = {
       text: "The triangular array X<sub>n,k</sub> = (X<sub>k</sub> − μ)/(σ√n) of an i.i.d. sequence with finite variance, which satisfies the Lindeberg condition." },
     { kind: "generalization", from: "pr:strong-law-of-large-numbers", to: "pr:weak-law-of-large-numbers",
       text: "Almost sure convergence implies convergence in probability; the Chebyshev bound in the formula of the weak law is not contained." },
+    // B1389.3 (2026-12-17): first analogies of areas without one
+    { kind: "analogy", a: "pr:normal-distribution", b: "pr:semicircle-distribution",
+      text: "The semicircle distribution plays in free probability the role of the normal distribution: it is the limit in the free central limit theorem, it is stable under free convolution, and its free cumulants vanish beyond the second, as the classical cumulants of the normal distribution do. Its moments count the non-crossing pairings (Catalan numbers), those of the normal distribution all pairings." },
+    { kind: "analogy", a: "pr:polya-recurrence-theorem", b: "sta:stein-inadmissibility", who: "Brown", year: 1971,
+      text: "Simple random walk is recurrent in dimensions 1 and 2 and transient from dimension 3 on; the sample mean of a normal distribution with identity covariance is admissible in dimensions 1 and 2 and inadmissible from dimension 3 on. Brown related the admissibility of generalized Bayes estimators to the recurrence of an associated diffusion, which explains the common threshold." },
+    { kind: "analogy", a: "pr:galton-watson-extinction", b: "bio:kermack-mckendrick-threshold",
+      text: "A branching process survives with positive probability exactly when the mean number of children exceeds 1; an epidemic in the SIR model takes off exactly when the basic reproduction number times the initial susceptible fraction exceeds 1. In its early phase a stochastic epidemic is close to a branching process; the deterministic SIR model has no extinction by chance." },
   ],
   subareaAnalogies: [],
 };

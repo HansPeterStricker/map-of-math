@@ -19,6 +19,11 @@ window.ANA_RELATIONS = {
       text: "n = 0, the Lagrange remainder of order 1; our statement of Taylor's theorem asks f to be differentiable at the end points as well." },
     { kind: "generalization", from: "ana:cauchy-residue-theorem", to: "ana:cauchy-integral-theorem",
       text: "A function without singularities, so that the sum of residues is empty." },
+    // B1389.3 (2026-12-17): first analogies of areas without one
+    { kind: "analogy", a: "ana:hardy-littlewood-maximal-inequality", b: "pr:doob-maximal-inequality",
+      text: "Both bound a maximal function by a weak-type estimate: the supremum of the averages over balls for the Hardy–Littlewood maximal function, the running maximum of a submartingale for Doob's inequality. For averages over dyadic cubes the maximal function is the maximum of a martingale and Doob's inequality applies directly; for balls a covering lemma takes the place of the stopping time." },
+    { kind: "analogy", a: "ana:lebesgue-differentiation", b: "pr:martingale-convergence-theorem",
+      text: "The averages of an integrable function over shrinking balls converge almost everywhere; a martingale bounded in L<sup>1</sup>, such as the conditional expectations of a function on finer and finer σ-algebras, converges almost surely. For dyadic cubes the averages form a martingale; for balls there is no martingale, and the proof uses the Hardy–Littlewood maximal inequality instead of upcrossings." },
   ],
   subareaAnalogies: [
     // B410.5 (2026-11-16): Sullivan's dictionary, with new nodes in analysis/data

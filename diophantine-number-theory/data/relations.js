@@ -5,9 +5,6 @@ window.DIO_RELATIONS = {
   relations: [
     { kind: "analogy", a: "dio:abc-conjecture", b: "fnt:mason-stothers",
       text: "For coprime polynomials a + b = c the Mason–Stothers theorem bounds the largest degree by the number of distinct roots of abc minus one; the abc conjecture is the counterpart for integers, with the logarithm in place of the degree and the logarithm of the radical in place of the number of distinct roots. The polynomial version is proved with derivatives, which have no counterpart over ℤ; for the integer version a disputed proof (Mochizuki, 2012) and an unconfirmed AI proof (OpenAI, December 2026) exist." },
-    { kind: "analogy", a: "dio:roth-theorem", b: "ana:nevanlinna-second-main-theorem",
-      text: "Vojta's dictionary between Diophantine approximation and value distribution theory matches an infinite set of algebraic points with a non-constant meromorphic function, the height h(x) with the characteristic T(r, f), the approximation of a fixed number α at the places in S with the proximity function m(r, a), and the remaining places with the counting function. In this dictionary Roth's theorem, which bounds the approximation term at α by (2 + ε)·h(x) for all but finitely many x, corresponds to the second main theorem, which bounds the sum of the proximity functions of q distinct values by 2·T(r, f) up to an error term outside an exceptional set; in both cases the 2 is the degree of the anticanonical divisor of the projective line. The analogy was noted by Osgood (1981) and worked out by Vojta (1987); Vojta's conjecture is the counterpart of the second main theorem in higher dimension.",
-      refs: [{ work: "Vojta1987" }] },
     // B377.6 (2026-11-16): 6 relations transferred
     { kind: "generalization", from: "dio:jacobi-four-squares", to: "dio:lagrange-four-squares",
       text: "Jacobi's formula makes r<sub>4</sub>(n) eight times a non-empty divisor sum, so every n ≥ 1 has at least one representation as a sum of four squares." },
@@ -67,5 +64,25 @@ window.DIO_RELATIONS = {
     { kind: "partial-result", from: "dio:hasse-minkowski", to: "ag:colliot-thelene-conjecture",
       text: "The case of smooth projective quadrics: the Hasse principle and weak approximation hold for them, so the Brauer–Manin set is all of X(𝔸<sub>K</sub>) and equals the closure of X(K)." },
   ],
-  subareaAnalogies: [],
+  subareaAnalogies: [
+    // B1389.2 (2026-12-17): Vojta's dictionary; the pair dio:roth-theorem – ana:nevanlinna-second-main-theorem moved here from
+    // relations. Further rows need ends in other areas (Weil height and product formula, Cartan's second main theorem and
+    // Schmidt's subspace theorem, Griffiths' conjecture and Vojta's conjecture) and are not entered
+    {
+      id: "vojta-dictionary",
+      name: "Vojta's dictionary",
+      text: "Vojta's dictionary between Diophantine approximation and Nevanlinna's theory of value distribution: an infinite set of rational or algebraic points corresponds to a non-constant meromorphic function, the height of a point to the characteristic T(r, f), the approximation of given numbers at the places in a finite set S to the proximity function and the remaining places to the counting function. Theorems on one side then read as theorems on the other; the dictionary predicts Diophantine statements from known analytic ones, most of them open, such as Vojta's conjecture.",
+      subareas: ["dio|11J", "ana|30D"],
+      refs: [{ work: "Vojta1987" }],
+      pairs: [
+        { a: "dio:naive-height", b: "ana:nevanlinna-characteristic",
+          text: "The height of a rational or algebraic number measures its arithmetic size as the characteristic T(r, f) measures the growth of a meromorphic function; a point of large height corresponds to the values of f on a circle of large radius r. As T(r, f) is the sum of the proximity and the counting function, the logarithmic height is the sum of local terms over all places." },
+        { a: "dio:roth-theorem", b: "ana:nevanlinna-second-main-theorem",
+          text: "Vojta's dictionary between Diophantine approximation and value distribution theory matches an infinite set of algebraic points with a non-constant meromorphic function, the height h(x) with the characteristic T(r, f), the approximation of a fixed number α at the places in S with the proximity function m(r, a), and the remaining places with the counting function. In this dictionary Roth's theorem, which bounds the approximation term at α by (2 + ε)·h(x) for all but finitely many x, corresponds to the second main theorem, which bounds the sum of the proximity functions of q distinct values by 2·T(r, f) up to an error term outside an exceptional set; in both cases the 2 is the degree of the anticanonical divisor of the projective line. The analogy was noted by Osgood (1981) and worked out by Vojta (1987); Vojta's conjecture is the counterpart of the second main theorem in higher dimension.",
+          refs: [{ work: "Vojta1987" }] },
+        { a: "dio:siegel-integral-points", b: "ana:little-picard",
+          text: "A non-constant entire function omits at most one value, so a holomorphic map from ℂ to the projective line without three points is constant; correspondingly the projective line without three points, and every affine curve of genus at least 1, has only finitely many integral points (Siegel). Both follow from the second main theorem and from Roth's theorem respectively, which correspond to each other in the dictionary." },
+      ],
+    },
+  ],
 };

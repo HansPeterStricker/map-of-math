@@ -15,6 +15,11 @@ window.FA_RELATIONS = {
       text: "The case of operators that commute with a non-zero compact operator." },
     { kind: "generalization", from: "fa:stone-weierstrass", to: "apt:weierstrass-approximation-theorem",
       text: "The compact space [a, b] and the algebra of polynomials, which contains the constants and separates points." },
+    // B1389.3 (2026-12-17): first analogies of areas without one
+    { kind: "analogy", a: "fa:free-central-limit-theorem", b: "pr:central-limit-theorem",
+      text: "Normalized sums of freely independent, identically distributed non-commutative random variables converge to the semicircle law, as normalized sums of independent, identically distributed random variables converge to the normal distribution. Voiculescu built free probability by putting free independence in the place of independence; the proofs run in parallel, with free cumulants in place of classical cumulants." },
+    { kind: "analogy", a: "fa:free-independence", b: "pr:independence",
+      text: "Free independence of subalgebras of a non-commutative probability space is the counterpart of independence of σ-algebras: both determine the joint moments from the separate distributions. Free independence occurs for the free product of groups and, asymptotically, for independent large random matrices; two freely independent elements that commute have one of them constant." },
   ],
   subareaAnalogies: [],
 };

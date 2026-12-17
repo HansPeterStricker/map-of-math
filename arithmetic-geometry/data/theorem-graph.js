@@ -465,6 +465,16 @@ window.AR_THEOREMS = {
       short: "For every N, the smallest positive eigenvalue of the Laplacian on Γ<sub>0</sub>(N)\\ℍ is at least 1/4.",
       concepts: ["congruence-subgroup", "maass-form", "de:laplace-beltrami-operator", "geo:hyperbolic-plane"],
       year: 1965, people: ["atle-selberg"] },
+    // B1389.2 (2026-12-17): end of the analogy ar:selberg-and-riemann
+    { id: "prime-geodesic-theorem", name: "Prime geodesic theorem", kind: "theorem", types: ["asymptotics"], importance: 2, statementComplexity: 3, subarea: "11F", field: [11, 37], msc: ["11F", "37D"], msc5: "11F72",
+      proofs: [
+        { id: "prime-geodesic-theorem/selberg-zeta", name: "Via the Selberg zeta function", premises: ["arthur-selberg-trace-formula"], idea: "Selberg's trace formula for X shows that the Selberg zeta function extends to an entire function whose zeros come from the eigenvalues $\\lambda_j = s_j(1 - s_j)$ of the Laplacian: a simple zero at $s = 1$ from $\\lambda_0 = 0$ and no other zero on $\\operatorname{Re} s = 1$. Its logarithmic derivative is a Dirichlet series over the closed geodesics, and the contour argument of the prime number theorem gives $\\psi_X(x) \\sim x$, with error terms $x^{s_j}$ from the small eigenvalues.", complexity: 4 },
+      ],
+      formula: String.raw`\pi_X(x) \sim \frac{x}{\log x}`,
+      text: "For every compact hyperbolic surface X, the number π<sub>X</sub>(x) of oriented primitive closed geodesics γ of X with e<sup>ℓ(γ)</sup> ≤ x, where ℓ(γ) is the length, is asymptotic to x/log x as x → ∞. The same holds for hyperbolic surfaces of finite area such as the modular surface.",
+      short: "For every compact hyperbolic surface X, the number of oriented primitive closed geodesics with e<sup>ℓ</sup> ≤ x is asymptotic to x/log x.",
+      concepts: ["gan:closed-geodesic", "geo:hyperbolic-plane", "lie:lattice-in-lie-group"],
+      year: 1959, people: ["heinz-huber"], yearNote: "Huber (Math. Ann. 138, 1959) for compact hyperbolic surfaces; Selberg obtained it from his trace formula with an error term." },
     { id: "ogg-supersingular-primes", name: "Ogg's theorem on supersingular primes", kind: "theorem", types: ["classification", "characterization"], importance: 2, statementComplexity: 4, foundation: true, subarea: "11F", field: [11], msc: ["11F", "11G"], msc5: "11F06",
       proofs: [
         { id: "ogg-supersingular-primes/genus-formula", name: "Via genus formula and supersingular points", premises: ["ag:hurwitz-formula", "atkin-lehner", "deuring-supersingular"], idea: "The genus of $X_{0}(p)$ and of its quotient by $w_{p}$ follow from the Riemann–Hurwitz formula with the fixed points of $w_{p}$, counted by class numbers; the comparison with supersingular j-invariants uses Deuring's theorem that they lie in $\\mathbb{F}_{p^{2}}$, with their number, and the action of Frobenius on them.", complexity: 4 },

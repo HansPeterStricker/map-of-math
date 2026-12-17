@@ -8,6 +8,11 @@ window.LA_RELATIONS = {
       text: "Cauchy–Binet for the 2 × n matrix M with rows a and b: det(MM<sup>T</sup>) = |a|<sup>2</sup>|b|<sup>2</sup> − ⟨a, b⟩<sup>2</sup> is the sum of the squares of the 2 × 2 minors of M." },
     { kind: "generalization", from: "la:courant-fischer-min-max", to: "la:rayleigh-ritz-theorem",
       text: "The cases k = 1 and k = n of the min-max formula give the largest and the smallest eigenvalue as the maximum and the minimum of the Rayleigh quotient." },
+    // B1389.3 (2026-12-17): first analogies of areas without one
+    { kind: "analogy", a: "la:basis", b: "gr:spanning-tree", who: "Whitney", year: 1935,
+      text: "Linearly independent sets of vectors behave like edge sets without cycles: a basis is a maximal independent set, as a spanning tree is a maximal edge set without a cycle in a connected graph, and in both cases all maximal sets have the same size. Whitney took these common properties as the axioms of a matroid, which contains both." },
+    { kind: "analogy", a: "la:spectral-theorem", b: "de:sturm-liouville-theorem",
+      text: "A real symmetric matrix has real eigenvalues and an orthonormal basis of eigenvectors; a regular Sturm–Liouville operator, a symmetric differential operator, has real eigenvalues and an orthonormal basis of eigenfunctions in L<sup>2</sup>. In the infinite-dimensional case there are infinitely many eigenvalues tending to ∞; the spectral theorem for compact self-adjoint operators, applied to the inverse, contains both." },
   ],
   subareaAnalogies: [],
 };

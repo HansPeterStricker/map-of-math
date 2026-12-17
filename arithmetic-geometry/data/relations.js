@@ -3,6 +3,11 @@
 window.AR_RELATIONS = {
   title: "Relations with their home in arithmetic geometry",
   relations: [
+    // B1389.1 (2026-12-17): analogy between the two programs; the conjecture pair ant:langlands-reciprocity-conjecture –
+    // lie:geometric-langlands-conjecture stays (algebraic-number-theory/data/relations.js). lie:geometric-langlands-program also
+    // has partOf ar:langlands-program (question O306)
+    { kind: "analogy", a: "ar:langlands-program", b: "lie:geometric-langlands-program",
+      text: "The geometric Langlands program replaces a number field by a curve over a finite field or over ℂ: automorphic forms become sheaves on the moduli stack of G-bundles on the curve, and Galois representations become local systems for the dual group on the curve. Over a finite field the two sides meet through the function–sheaf dictionary, traces of Frobenius on ℓ-adic sheaves giving automorphic functions; over ℂ there are no functions and the statements concern sheaves and categories only." },
     // B1363.4 (2026-12-17): Yun–Zhang and Gross–Zagier (arXiv 1512.02683, abstract)
     { kind: "analogy", a: "ar:yun-zhang-higher-gross-zagier", b: "ar:gross-zagier", who: "Yun and Zhang", year: 2015,
       text: "The Gross–Zagier formula expresses the first central derivative of an L-function over ℚ by the height of a Heegner point; Yun and Zhang express the central derivatives of every even order of a base-change L-function over a function field by self-intersection numbers of Heegner–Drinfeld cycles on moduli stacks of shtukas with r legs. Over number fields no counterpart of moduli of shtukas with several legs is known, and no such formula for derivatives of order at least 2." },
@@ -25,9 +30,6 @@ window.AR_RELATIONS = {
       text: "The Ihara zeta function of a finite graph is an Euler product over the prime cycles, the equivalence classes of primitive closed walks without backtracking, with the length in place of log p, as the Riemann zeta function is an Euler product over the primes." },
     { kind: "analogy", a: "ar:gross-zagier", b: "lie:gan-gross-prasad-conjecture",
       text: "The Gan–Gross–Prasad conjecture relates periods of automorphic forms over a subgroup to central values of L-functions; its smallest case contains Waldspurger's formula. The Gross–Zagier formula is the arithmetic counterpart of that case: heights of Heegner points take the place of periods and the first derivative at the centre the place of the central value. Gan, Gross and Prasad also stated an arithmetic version whose smallest case is the Gross–Zagier formula." },
-    { kind: "analogy", a: "ar:mazur-torsion", b: "ds:morton-silverman-conjecture",
-      text: "Preperiodic points of a rational map correspond to torsion points of an elliptic curve: for a Lattès map they are the images of the torsion points. The Morton–Silverman conjecture is the counterpart for all rational maps of the uniform boundedness of torsion over number fields of fixed degree, Mazur's theorem over ℚ and Merel's in general; for rational maps it is open even over ℚ.",
-      refs: [{ work: "Silverman2007", loc: "Conj. 3.15; ch. 6" }] },
     // B377.6 (2026-11-16): 24 relations transferred
     { kind: "generalization", from: "ar:euler-zeta-even", to: "ana:basel-problem",
       text: "The case k = 1 of Euler's formula, with B<sub>2</sub> = 1/6." },
@@ -102,12 +104,6 @@ window.AR_RELATIONS = {
     // B410.5 (2026-11-16): row of the analogy of number fields and function fields whose ends lie in 11N and 11T
     { kind: "analogy", a: "ar:prime-number-theorem", b: "ft:irreducible-polynomials-count",
       text: "The monic irreducible polynomials of 𝔽<sub>q</sub>[t] play the role of the primes, the degree that of the logarithm: the number of those of degree n is q<sup>n</sup>/n + O(q<sup>n/2</sup>/n), as the number of primes up to x is about x/log x. On the polynomial side the error term is as good as the Riemann hypothesis predicts for the primes, and the proof is an exact formula." },
-    // B486.5 (2026-11-17): a row of the arithmetical/dynamical dictionary (Silverman); with ar:mazur-torsion –
-    // ds:morton-silverman-conjecture above two rows, the third needs new nodes; sources in
-    // reports/B486 2026-11-17 Woerterbuecher/sammlung.md, checked in pruefung.md
-    { kind: "analogy", a: "ar:canonical-height", b: "ds:call-silverman-canonical-height",
-      refs: [{ work: "BIJMST2019", loc: "§16, Definition 16.1 and the remark after it" }],
-      text: "The dynamical canonical height, the limit of h(f<sup>n</sup>(P))/d<sup>n</sup> for a morphism f of degree d, is modeled on Tate's limit construction of the Néron–Tate height and vanishes exactly at the preperiodic points, as the Néron–Tate height vanishes exactly at the torsion points." },
     // B602.5 (2026-11-22): relations of the older model at the transferred entries (plan B602.3, section 7, rows 1 to 18)
     { kind: "partial-result", from: "ar:faltings-theorem", to: "ar:bombieri-lang-conjecture",
       text: "The case of curves: the curves of general type are exactly the curves of genus at least 2, and a finite set of points is not Zariski dense." },
@@ -171,5 +167,45 @@ window.AR_RELATIONS = {
     { kind: "generalization", from: "co:green-tao-ziegler-linear-equations", to: "ar:green-tao-theorem",
       text: "The system of the k linear forms n<sub>1</sub> + j n<sub>2</sub>, 0 ≤ j < k, which has finite complexity; the positive main term of the count gives progressions of every length." },
   ],
-  subareaAnalogies: [],
+  subareaAnalogies: [
+    // B1389.2 (2026-12-17): Silverman's arithmetical/dynamical dictionary; the pairs ar:mazur-torsion – ds:morton-silverman-conjecture
+    // and ar:canonical-height – ds:call-silverman-canonical-height moved here from relations (B486.5, sources in
+    // reports/B486 2026-11-17 Woerterbuecher/sammlung.md), the pair of the two heights added
+    {
+      id: "arithmetic-geometry-and-dynamics",
+      name: "Arithmetic geometry and arithmetic dynamics",
+      text: "Silverman's dictionary between the arithmetic of abelian varieties and the arithmetic of iterated rational maps: the points of a variety under a morphism take the place of the points of an abelian variety under its group law, preperiodic points the place of torsion points, and the dynamical canonical height the place of the Néron–Tate height. For a Lattès map, which comes from an elliptic curve, the two sides coincide; for general maps most dynamical counterparts of the classical theorems are open.",
+      subareas: ["ar|11G", "ds|37P"],
+      refs: [{ work: "Silverman2007", loc: "§6.5" }, { work: "BIJMST2019", loc: "Table 1" }],
+      pairs: [
+        { a: "ar:mazur-torsion", b: "ds:morton-silverman-conjecture",
+          text: "Preperiodic points of a rational map correspond to torsion points of an elliptic curve: for a Lattès map they are the images of the torsion points. The Morton–Silverman conjecture is the counterpart for all rational maps of the uniform boundedness of torsion over number fields of fixed degree, Mazur's theorem over ℚ and Merel's in general; for rational maps it is open even over ℚ.",
+          refs: [{ work: "Silverman2007", loc: "Conj. 3.15; ch. 6" }] },
+        { a: "ar:canonical-height", b: "ds:call-silverman-canonical-height",
+          refs: [{ work: "BIJMST2019", loc: "§16, Definition 16.1 and the remark after it" }],
+          text: "The dynamical canonical height, the limit of h(f<sup>n</sup>(P))/d<sup>n</sup> for a morphism f of degree d, is modeled on Tate's limit construction of the Néron–Tate height and vanishes exactly at the preperiodic points, as the Néron–Tate height vanishes exactly at the torsion points." },
+        { a: "ar:neron-tate-height", b: "ds:dynamical-canonical-height",
+          text: "The canonical height of a morphism φ of degree d satisfies ĥ<sub>φ</sub>(φ(P)) = d·ĥ<sub>φ</sub>(P) and differs from the Weil height by a bounded function, as the Néron–Tate height satisfies ĥ(2P) = 4ĥ(P) on an elliptic curve; both vanish exactly at the points with finite orbit, the preperiodic points and the torsion points." },
+      ],
+    },
+    // B1389.2 (2026-12-17): Selberg's analogy between the Riemann zeta function and the Selberg zeta function of a hyperbolic
+    // surface (new nodes ar:selberg-zeta, ar:prime-geodesic-theorem); the row prime number – closed geodesic stands in
+    // elementary-number-theory/data/relations.js because its ends lie outside arithmetic geometry
+    {
+      id: "selberg-and-riemann",
+      name: "Selberg zeta function and Riemann zeta function",
+      text: "Selberg found that the lengths of the closed geodesics of a hyperbolic surface and the eigenvalues of its Laplacian are related as the primes and the zeros of the Riemann zeta function: his trace formula has the shape of the explicit formula, primitive closed geodesics take the place of the primes, the numbers s with s(1 − s) an eigenvalue the place of the zeros. On the geometric side the counterpart of the Riemann hypothesis is the absence of small eigenvalues of the Laplacian, which holds for some surfaces and fails for others.",
+      subareas: ["ar|11M", "ar|11F"],
+      pairs: [
+        { a: "ar:riemann-zeta", b: "ar:selberg-zeta",
+          text: "The Selberg zeta function is a product over the primitive closed geodesics with e<sup>−sℓ</sup> in place of p<sup>−s</sup>, as the Riemann zeta function is the Euler product over the primes; both extend meromorphically with a functional equation. The zeros of the Selberg zeta function are known: they come from the eigenvalues of the Laplacian." },
+        { a: "ar:explicit-formula", b: "ar:arthur-selberg-trace-formula",
+          text: "Selberg's trace formula for a compact hyperbolic surface equates a sum over the eigenvalues of the Laplacian with a sum over the lengths of the closed geodesics, as the explicit formula equates a sum over the zeros of ζ with a sum over the prime powers; Weil's form of the explicit formula with a test function makes the parallel exact." },
+        { a: "ar:prime-number-theorem", b: "ar:prime-geodesic-theorem",
+          text: "The number of primitive closed geodesics with e<sup>ℓ</sup> ≤ x is asymptotic to x/log x, as the number of primes up to x is. On the geometric side the error term is controlled by the small eigenvalues of the Laplacian, as on the arithmetic side by the zeros of ζ." },
+        { a: "ar:riemann-hypothesis", b: "ar:selberg-eigenvalue-conjecture",
+          text: "An eigenvalue λ = s(1 − s) of the Laplacian with λ ≥ 1/4 gives zeros of the Selberg zeta function on the line Re s = 1/2, a small eigenvalue 0 < λ < 1/4 a real zero off it. Selberg's conjecture that congruence subgroups have no small eigenvalues is therefore the analogue of the Riemann hypothesis for the Selberg zeta functions of the congruence surfaces; for general compact surfaces it fails." },
+      ],
+    },
+  ],
 };

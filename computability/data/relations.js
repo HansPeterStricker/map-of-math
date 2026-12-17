@@ -11,6 +11,9 @@ window.CC_RELATIONS = {
     // B377.5 (2026-11-16): 1 relation collected, sources in reports/B377 2026-11-16 Relationen umsetzen/vorschlaege.json
     { kind: "partial-result", from: "cc:strassen-algorithm", to: "cc:omega-equals-two",
       text: "The weaker bound ω ≤ log<sub>2</sub> 7 ≈ 2.807." },
+    // B1389.3 (2026-12-17): first analogies of areas without one
+    { kind: "analogy", a: "st:cantor-theorem", b: "cc:halting-problem-undecidable", who: "Turing", year: 1936,
+      text: "Both are proved by diagonalization: the set of the x not in f(x) shows that no map onto the power set exists, and a program that does the opposite of what a supposed halting decider predicts for its own code shows that no decider exists. Turing presented his argument as an application of Cantor's diagonal process; Lawvere's fixed point theorem contains both." },
   ],
   subareaAnalogies: [],
 };

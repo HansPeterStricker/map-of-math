@@ -3,6 +3,9 @@
 window.ENT_RELATIONS = {
   title: "Relations with their home in elementary number theory",
   relations: [
+    // B1389.2 (2026-12-17): row of the analogy ar:selberg-and-riemann whose ends lie outside arithmetic geometry
+    { kind: "analogy", a: "ent:prime-number", b: "gan:closed-geodesic",
+      text: "In Selberg's analogy the primitive closed geodesics of a compact hyperbolic surface play the part of the primes, and e<sup>ℓ</sup> for the length ℓ the part of p: the Selberg zeta function is a product over them as the Riemann zeta function is a product over the primes, and the prime geodesic theorem counts them as the prime number theorem counts the primes. Multiples of a closed geodesic correspond to prime powers." },
     { kind: "analogy", a: "ent:prime-number", b: "top:knot",
       text: "In arithmetic topology a prime p, the closed point of Spec ℤ, corresponds to a knot in the 3-sphere, which corresponds to Spec ℤ: Spec 𝔽<sub>p</sub> has the profinite completion of ℤ as étale fundamental group as a circle has ℤ. The Legendre symbol corresponds to the linking number of two knots and quadratic reciprocity to its symmetry. The dictionary for number fields is the analogy Primes and knots (ant:primes-and-knots)." },
     // B1340 (2026-12-16): quadratic reciprocity from Artin reciprocity

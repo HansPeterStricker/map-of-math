@@ -3,6 +3,9 @@
 window.ANT_RELATIONS = {
   title: "Relations with their home in algebraic number theory",
   relations: [
+    // B1389.1 (2026-12-17): analogy between two theories (Iwasawa's guiding analogy)
+    { kind: "analogy", a: "ant:iwasawa-theory", b: "ag:varieties-over-finite-fields",
+      text: "Iwasawa modelled his theory on Weil's theory of curves over a finite field 𝔽<sub>q</sub>: the cyclotomic ℤ<sub>p</sub>-extension of a number field plays the part of the extension of 𝔽<sub>q</sub> to its algebraic closure, a topological generator of its Galois group the part of Frobenius, and the Iwasawa module, the inverse limit of the p-parts of the class groups along the tower, the part of the Tate module of the Jacobian. The Iwasawa main conjecture, proved by Mazur and Wiles over ℚ, is the counterpart of Weil's expression of the zeta function by the characteristic polynomial of Frobenius on the Tate module; on the number field side a p-adic L-function takes the place of the zeta function." },
     { kind: "analogy", a: "ant:langlands-reciprocity-conjecture", b: "lie:geometric-langlands-conjecture",
       text: "Through the function–sheaf dictionary (traces of Frobenius on ℓ-adic sheaves give functions), the geometric conjecture for a curve corresponds to the Langlands correspondence for the function field of a curve over a finite field: Hecke eigensheaves on the moduli stack of G-bundles take the place of automorphic forms, local systems the place of Galois representations. Over ℂ there is no Frobenius, and the statement becomes an equivalence of categories." },
     // B377.6 (2026-11-16): 7 relations transferred
