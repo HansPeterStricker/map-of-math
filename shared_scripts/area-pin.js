@@ -244,7 +244,7 @@
         marker.firstElementChild.remove();
         selectionRadius = +ring.getAttribute("r") + +ring.getAttribute("stroke-width") / 2;
       }
-      const all0 = spreadAtArea(prem.map(([k, kind, towards, to, group, faint]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group, faint: !!faint }, to ? { to } : {}); }).filter(Boolean), T, s)
+      const all0 = spreadAtArea(prem.map(([k, kind, towards, to, group]) => { const P = asStatement(placeOf(k)); return P && Object.assign(P, { edge: kind, key: k, towards, group }, to ? { to } : {}); }).filter(Boolean), T, s)
         .filter((P) => !(P.x === T.x && P.y === T.y));
       const items = all0.filter((P) => !P.stub), stubs = all0.filter((P) => P.stub);
       pushApart(items, T, selected ? selectionRadius : T.r, s);
@@ -289,8 +289,7 @@
         // none (todo B680.1, decision of the coordinator after the user's tendency: "mit/ohne Pfeile? Tendenz: ohne")
         const long = arrowFits(Math.hypot(B.x - A.x, B.y - A.y), ra, rb, s), arrow = long && !rec && (P.towards || ARROW_KINDS.includes(P.edge));
         const d0 = Q === T && !selected ? drawnPath(P, A, B, arrow) : null;
-        // the second stage of a theory (todo B1352, decision 2 a) with lighter lines (class hv-zweite, area-graph.css)
-        Ln.line = pinLine(gl, d0 || edgeCurve(A, B, edgeRadius(A, 2), edgeRadius(B, 3), P.edge).d, P.edge, s, { drawn: !!d0, cls: P.faint ? "hv-zweite" : "" });
+        Ln.line = pinLine(gl, d0 || edgeCurve(A, B, edgeRadius(A, 2), edgeRadius(B, 3), P.edge).d, P.edge, s, { drawn: !!d0 });
         // the arrow head: the same path without a stroke, in the layer over the names; it ends where the line ends, before the
         // shape of the node it points at (todo B505)
         if (groupColour.has(P.group)) Ln.line.setAttribute("stroke", groupColour.get(P.group));

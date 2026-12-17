@@ -360,13 +360,12 @@
       const relOn = (x) => { const K = RK[x.kind]; return !!K && K.page && (!K.menuOnly || o.via === x.kind) && !(o.via === x.kind && x.side && (x.side === "from") !== (dir === "out")) && (x.kind !== "analogy" || D.analogyShown(key, x.partner)); };
       // a theory or program (todo B1352; decisions 1 a, 2 a, 3 b of todo B1350): every stored relation with another theory, of
       // every kind and without the context menu, as a line of the kind "theory" like uses and partOf (all lines alike, the kind
-      // in the tooltip, THEORY_RELATIVES.between); then the second stage (THEORY_RELATIVES.second): the theories reached along
-      // uses and their central statements, each joined to its theory (fourth field) with a lighter line (sixth field)
+      // in the tooltip, THEORY_RELATIVES.between); without a second stage (todo B1386, S594)
       const TR = window.THEORY_RELATIVES, theory = L.placed && L.type === "theory" && TR && (!o.via || o.via === "theory");
       const rels = D.relationIndex().of(key);
       if (theory) {
         const tt = rels.filter((x) => /^y\|/.test(x.partner)).map((x) => [x.partner, "theory", x.side ? (x.side === "from" ? "out" : "in") : undefined]);
-        list = list.concat(tt, TR.second(D, key, list.map((p) => p[0]).concat(tt.map((p) => p[0]))).map(([k, to]) => [k, "theory", /^y\|/.test(k) ? "in" : undefined, [to], "theory", true]));
+        list = list.concat(tt);
       }
       return list.concat(rels.filter((x) => relOn(x) && !(theory && /^y\|/.test(x.partner))).map((x) => (x.side && x.partner[0] === key[0] ? [x.partner, x.kind, x.side === "from" ? "out" : "in"] : [x.partner, x.kind])));
     }
