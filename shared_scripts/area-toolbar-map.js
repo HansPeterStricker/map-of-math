@@ -32,7 +32,10 @@ function map(deps) {
   // the titles as in the tabs of the legend (todo B851; user, 1 December 2026: "Vereinheitlichen Nodes -> Entities, Edges -> Relations")
   // the tabs "Nodes" and "Edges" (todo B1203; user, 13 December 2026: "Entities -> Nodes , Relations -> Edges")
   const CONTENT_TITLE = { areas: "Areas", nodes: "Nodes", edges: "Edges", experimental: "Experimental" }, CONTENT_KEY = "areas-content-tab";
-  let contentTab = (() => { try { const v = localStorage.getItem(CONTENT_KEY); return ["areas", "nodes", "edges"].includes(v) ? v : null; } catch (e) { return null; } })();
+  // the tab kept in the browser is opened again only on a load without a state in the address or on a reload; a link with a
+  // state opens no tab it does not name (todo B1388; user, 17 December 2026: "Das soll nicht sein", option a)
+  const keepTab = () => { try { const nav = performance.getEntriesByType("navigation")[0]; return !/[#&]\w+=/.test(location.hash) || (nav && nav.type === "reload"); } catch (e) { return true; } };
+  let contentTab = (() => { try { const v = localStorage.getItem(CONTENT_KEY); return keepTab() && ["areas", "nodes", "edges"].includes(v) ? v : null; } catch (e) { return null; } })();
   // the fourth tab "Experimental" (background, shape of the borders, gap, hexagon cells, threshold of the bands; todo B928) is
   // hidden; the key Shift+E (not Ctrl+E, which the browsers take for the search of the address bar) shows it with its panel
   // open, pressing it again hides it (todo B909; user, 3 December 2026, S379: "Experimental erst mal verstecken, gehört nicht
