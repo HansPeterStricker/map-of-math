@@ -93,7 +93,7 @@
   }
   // lines of at most width characters of plain text (a longer word stands alone), as the former lines of proof-tree.js
   function wrap(name, width) {
-    const plain = (x) => String(x).replace(/<[^>]+>/g, ""), out = [];
+    const plain = (x) => String(x).replace(/<\/?[A-Za-z][^>]*>/g, ""), out = [];
     words(name).forEach((w) => { const l = out[out.length - 1]; if (l != null && plain(l + " " + w).length <= width) out[out.length - 1] = l + " " + w; else out.push(w); });
     return out;
   }

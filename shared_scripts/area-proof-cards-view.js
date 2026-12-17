@@ -129,7 +129,7 @@
       const f = window.PROOF_GRAPH_SECTIONS.facts(ctx.model, ctx.P, k);
       // a part named after a proved theorem of the graph (not the root) is headed "Proof of …" (todo B932; user, 4 December 2026:
       // answer a; since todo B927 the theorem lies in its part)
-      const plain = (n) => String(n.name || n.label || n.id).replace(/^((?:<[^>]+>|s)*)([a-z])/, (m, x, c) => x + c.toUpperCase()).replace(/<[^>]+>/g, "");
+      const plain = (n) => String(n.name || n.label || n.id).replace(/^((?:<[^>]+>|s)*)([a-z])/, (m, x, c) => x + c.toUpperCase()).replace(/<\/?[A-Za-z][^>]*>/g, "");
       const ofTheorem = ctx.model.nodes.some((n) => n.type === "theorem" && !n.intermediate && ctx.P.partOf.get(n.id) === k && n.id !== ctx.model.nodes[0].id && plain(n) === ctx.P.title(k));
       return { title: (ofTheorem ? "Proof of " : "") + esc(ctx.P.title(k)), lo: f.lo, hi: f.hi, core: f.core, number: (n, core) => PT.numberHtml(n, core, ctx.max) };
     }

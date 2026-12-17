@@ -82,7 +82,7 @@
   const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
   // names may contain <sub> and <sup>: kept in the tooltips (HTML), tspans with baseline-shift in SVG text
-  const plain = (s) => String(s).replace(/<[^>]+>/g, "");
+  const plain = (s) => String(s).replace(/<\/?[A-Za-z][^>]*>/g, "");
   const richHtml = (s) => esc(s).replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>");
   function richText(t, s) {
     while (t.firstChild) t.removeChild(t.firstChild);

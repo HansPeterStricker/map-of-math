@@ -40,7 +40,7 @@
   const PC = () => W.PROOF_CARDS || (typeof require === "function" ? require("./proof-cards.js") : null);
   const PSD = () => W.PROOF_STEP_DATA || (typeof require === "function" ? require("./proof-step-data.js") : null);
   const list = (x) => (Array.isArray(x) ? x : []);
-  const plain = (x) => String(x == null ? "" : x).replace(/<[^>]+>/g, "").trim();
+  const plain = (x) => String(x == null ? "" : x).replace(/<\/?[A-Za-z][^>]*>/g, "").trim();
   // nothing visible starts with a lower-case letter (STYLEGUIDE.md A3)
   const capFirst = (x) => String(x == null ? "" : x).replace(/^((?:<[^>]+>|\s)*)([a-z])/, (m, pre, c) => pre + c.toUpperCase());
   function entries(model, o) {

@@ -32,7 +32,7 @@ window.FA_METHODS = {
       people: ["hans-hahn", "stefan-banach"] },
     { id: "mollification", name: "Mollification", size: "step", importance: 2, complexity: 3, subarea: "function-spaces", field: [46], msc: ["46E"], msc5: "46E35",
       text: "Convolves a function with a smooth approximate identity to obtain smooth functions that converge to it in L<sup>p</sup> or Sobolev norm. Proves density of smooth functions and regularity statements for weak solutions.",
-      short: "Mollification convolves a function with a smooth approximate identity to get smooth functions converging to it in L^p or Sobolev norm.",
+      short: "Mollification convolves a function with a smooth approximate identity to get smooth functions converging to it in L<sup>p</sup> or Sobolev norm.",
       example: "fa:meyers-serrin",
       year: 1944, tags: { "lean-blueprint": ["numerics-vector-potentials"] },
       people: ["kurt-otto-friedrichs"] },

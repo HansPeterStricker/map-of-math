@@ -117,7 +117,7 @@
   const CENTURY_TEXT = new RegExp("\\b(" + ORDINALS.join("|") + "|\\d{1,2}(?:st|nd|rd|th))[ -]century(\\s+(?:BCE?\\b|B\\.C\\.))?", "gi");
   function yearsIn(text) {
     const out = [], add = (from, to) => { out.push({ from, to }); return " "; };
-    let s = String(text === undefined || text === null ? "" : text).replace(/<[^>]+>/g, " ");
+    let s = String(text === undefined || text === null ? "" : text).replace(/<\/?[A-Za-z][^>]*>/g, " ");
     s = s.replace(CENTURY_TEXT, (m, w, bc) => {
       const i = ORDINALS.indexOf(w.toLowerCase()), k = i >= 0 ? i + 1 : parseInt(w, 10);
       if (!(k >= 1)) return " ";

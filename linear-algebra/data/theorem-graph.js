@@ -784,7 +784,7 @@ window.LA_THEOREMS = {
       year: 1929, people: ["john-von-neumann"] },
     { id: "polar-decomposition", name: "Polar decomposition", kind: "theorem", types: ["structure", "uniqueness"], importance: 2, statementComplexity: 2, subarea: "forms", field: [15], msc: ["15A"], msc5: "15A23",
       proofs: [
-        { id: "polar-decomposition/p-a-a-and-u-ap", name: "Via P = (A*A)^½ and U = AP⁻¹", premises: ["positive-square-root"], idea: "‖Pv‖<sup>2</sup> = ⟨A*Av, v⟩ = ‖Av‖<sup>2</sup>, so Pv ↦ Av is a well-defined isometry from im P onto im A. Extend it to a unitary U on the whole space by an isometry between the orthogonal complements, which have the same dimension.", complexity: 2 },
+        { id: "polar-decomposition/p-a-a-and-u-ap", name: "Via P = (A*A)<sup>1/2</sup> and U = AP⁻¹", premises: ["positive-square-root"], idea: "‖Pv‖<sup>2</sup> = ⟨A*Av, v⟩ = ‖Av‖<sup>2</sup>, so Pv ↦ Av is a well-defined isometry from im P onto im A. Extend it to a unitary U on the whole space by an isometry between the orthogonal complements, which have the same dimension.", complexity: 2 },
       ],
       formula: String.raw`A = U P,\quad U \text{ unitary},\ P = (A^* A)^{1/2}`,
       text: "Every complex square matrix A is the product of a unitary matrix U and the positive semidefinite matrix P = (A*A)<sup>1/2</sup>; P is unique, and U is unique when A is invertible. It is the matrix analogue of z = e<sup>iθ</sup>|z|.",

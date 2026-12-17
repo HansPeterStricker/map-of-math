@@ -55,7 +55,7 @@
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     // names may contain <sub> and <sup> (convention of the project): in SVG text as tspans with baseline-shift, in the
     // tooltips (HTML) kept, everything else escaped; plain() for lengths and cuts
-    const plain = (s) => String(s).replace(/<[^>]+>/g, "");
+    const plain = (s) => String(s).replace(/<\/?[A-Za-z][^>]*>/g, "");
     const richHtml = (s) => esc(s).replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>");
     function richText(t, s) {
       while (t.firstChild) t.removeChild(t.firstChild);

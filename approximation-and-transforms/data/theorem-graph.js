@@ -710,7 +710,7 @@ window.APT_THEOREMS = {
       year: "1899/1937", yearNote: "Borel (1899); Doetsch (1937).", folklore: true },
     { id: "lerch-uniqueness", name: "Lerch's uniqueness theorem", kind: "theorem", types: ["uniqueness"], importance: 1, statementComplexity: 2, subarea: "transforms", field: [44], msc: ["44A"], msc5: "44A10",
       proofs: [
-        { id: "lerch-uniqueness/substitution-x-e-t-and-moments", name: "Via substitution x = e^{−t} and moments on [0, 1]", premises: ["weierstrass-approximation-theorem", "ana:change-of-variables"], methods: ["fa:density-argument"], idea: "Let $\\varphi(t) = \\int_{0}^{t} f(u)e^{-s_{0}u} du$; integration by parts expresses the hypothesis through $\\varphi$. The substitution $x = e^{-{\\delta}t}$ turns it into $\\int_{0}^{1} x^{n}$ $\\psi(x) dx = 0$ for a continuous $\\psi$ on [0, 1]. By the Weierstrass approximation theorem $\\int \\psi^{2}$ is a limit of such integrals, so $\\psi = 0$ and hence $f = 0$.", complexity: 2 },
+        { id: "lerch-uniqueness/substitution-x-e-t-and-moments", name: "Via substitution x = e<sup>−t</sup> and moments on [0, 1]", premises: ["weierstrass-approximation-theorem", "ana:change-of-variables"], methods: ["fa:density-argument"], idea: "Let $\\varphi(t) = \\int_{0}^{t} f(u)e^{-s_{0}u} du$; integration by parts expresses the hypothesis through $\\varphi$. The substitution $x = e^{-{\\delta}t}$ turns it into $\\int_{0}^{1} x^{n}$ $\\psi(x) dx = 0$ for a continuous $\\psi$ on [0, 1]. By the Weierstrass approximation theorem $\\int \\psi^{2}$ is a limit of such integrals, so $\\psi = 0$ and hence $f = 0$.", complexity: 2 },
       ],
       formula: String.raw`\mathcal L f(s_0 + n\delta) = 0 \ (n = 1, 2, \dots) \;\Rightarrow\; f = 0 \text{ a.e.}`,
       text: "If the Laplace transform of a continuous (or locally integrable) function f vanishes at an arithmetic progression s<sub>0</sub> + nδ, n = 1, 2, …, inside the half-plane of convergence, then f = 0 (almost everywhere); in particular f is determined by ℒf (Lerch 1903).",
@@ -719,7 +719,7 @@ window.APT_THEOREMS = {
       year: 1903, people: ["mathias-lerch"] },
     { id: "bromwich-inversion", name: "Bromwich inversion formula", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 3, subarea: "transforms", field: [44], msc: ["44A"], msc5: "44A10",
       proofs: [
-        { id: "bromwich-inversion/fourier-inversion-of-f-t-e-ct", name: "Via Fourier inversion of f(t)e^{−ct}", premises: ["ana:fourier-inversion"], idea: "On the line $s = c + 2{\\pi}i\\xi$, F is the Fourier transform of the integrable function $t \\mapsto f(t)e^{-ct}$ (extended by 0 to $t < 0$). Fourier inversion gives $f(t)e^{-ct} = \\int F(c + 2{\\pi}i\\xi)e^{2{\\pi}i{\\xi}t}$ $d\\xi$, which is the formula.", complexity: 2 },
+        { id: "bromwich-inversion/fourier-inversion-of-f-t-e-ct", name: "Via Fourier inversion of f(t)e<sup>−ct</sup>", premises: ["ana:fourier-inversion"], idea: "On the line $s = c + 2{\\pi}i\\xi$, F is the Fourier transform of the integrable function $t \\mapsto f(t)e^{-ct}$ (extended by 0 to $t < 0$). Fourier inversion gives $f(t)e^{-ct} = \\int F(c + 2{\\pi}i\\xi)e^{2{\\pi}i{\\xi}t}$ $d\\xi$, which is the formula.", complexity: 2 },
       ],
       formula: String.raw`f(t) = \frac{1}{2\pi i} \int_{c - i\infty}^{c + i\infty} F(s)\, e^{st}\, ds`,
       text: "If F = ℒf converges absolutely on the line Re s = c and F is integrable there, then f is recovered by the complex inversion integral shown at every point of continuity (Riemann 1859 in a special case, Mellin 1902, Bromwich 1916). Evaluated by residues, it inverts transforms of rational functions.",
@@ -786,7 +786,7 @@ window.APT_THEOREMS = {
     // ------------------------------------------------------------ 44 Mellin, Hilbert and Radon transforms
     { id: "mellin-inversion", name: "Mellin inversion formula", kind: "theorem", types: ["formula"], importance: 2, statementComplexity: 3, subarea: "transforms", field: [44], msc: ["44A"], msc5: "44A15",
       proofs: [
-        { id: "mellin-inversion/substitution-x-e-t", name: "Via substitution x = e^{−t}", premises: ["ana:fourier-inversion", "ana:change-of-variables"], idea: "With $x = e^{-t}$, $\\mathcal{M}f(c + 2{\\pi}i\\xi)$ is the Fourier transform of $t \\mapsto f(e^{-t})e^{-ct}$; Fourier inversion and the substitution back give the formula.", complexity: 2 },
+        { id: "mellin-inversion/substitution-x-e-t", name: "Via substitution x = e<sup>−t</sup>", premises: ["ana:fourier-inversion", "ana:change-of-variables"], idea: "With $x = e^{-t}$, $\\mathcal{M}f(c + 2{\\pi}i\\xi)$ is the Fourier transform of $t \\mapsto f(e^{-t})e^{-ct}$; Fourier inversion and the substitution back give the formula.", complexity: 2 },
       ],
       formal: [
         { system: "lean", library: "mathlib", level: "complete", decl: "mellinInv_mellin_eq", links: [{ kind: "statement", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/MellinInversion.html#mellinInv_mellin_eq" }], source: { work: "Mathlib", url: "https://leanprover-community.github.io/1000.html#Q6813106", loc: "docs/1000.yaml" }, accessed: "2026-11-15" },

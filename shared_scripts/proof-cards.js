@@ -58,7 +58,7 @@
   "use strict";
   const W = typeof window !== "undefined" ? window : globalThis;
   const LONG = 190;
-  const plain = (s) => String(s == null ? "" : s).replace(/<[^>]+>/g, "");
+  const plain = (s) => String(s == null ? "" : s).replace(/<\/?[A-Za-z][^>]*>/g, "");
 
   function merge(model) {
     const nodes = (model && model.nodes) || [], edges = (model && model.edges) || [], byNode = new Map(nodes.map((n) => [n.id, n]));

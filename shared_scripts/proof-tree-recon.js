@@ -420,7 +420,7 @@
     const byId = new Map(nodes.map((n) => [n.id, n])), users = new Map(nodes.map((n) => [n.id, []]));
     edges.forEach(([a, b]) => { if (users.has(a) && byId.has(b)) users.get(a).push(b); });
     const part = new Map(), bp = rec === "BP";
-    const nameOf = (k) => { const n = byId.get(k); return n ? String(n.name || n.label || k).replace(/^((?:<[^>]+>|\s)*)([a-z])/, (m, a, c) => a + c.toUpperCase()).replace(/<[^>]+>/g, "") : k; };
+    const nameOf = (k) => { const n = byId.get(k); return n ? String(n.name || n.label || k).replace(/^((?:<[^>]+>|\s)*)([a-z])/, (m, a, c) => a + c.toUpperCase()).replace(/<\/?[A-Za-z][^>]*>/g, "") : k; };
     nodes.forEach((n) => {
       if (n.type !== "theorem" || n.id === root) return;
       if (n.intermediate) { if (!bp && n.of && n.of !== root) part.set(n.id, nameOf(n.of)); else if (n.section) part.set(n.id, n.section); return; }

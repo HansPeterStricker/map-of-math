@@ -165,7 +165,7 @@
     const onMap = deps.onMap || (() => false);
     const stepsOf = deps.steps || (() => []);
     const grey = (html) => `<div class="ik-leise">${html}</div>`;
-    const plain = (x) => String(x).replace(/<[^>]+>/g, "");
+    const plain = (x) => String(x).replace(/<\/?[A-Za-z][^>]*>/g, "");
     // an idea: the one drawer of idea text (IDEA_TEX.html, todo B638), its formulas with KaTeX; cap: capital first letter
     const ideaHtml = (x, cap) => (window.IDEA_TEX ? window.IDEA_TEX.html(x, { cap }) : richHtml(x));
     // the row "Proof graph:" with the switch "Diagram | On the map" (todo B977; see the head): rec the reconstruction the part

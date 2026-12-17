@@ -183,7 +183,7 @@
         !!document.querySelector('g.schwebe-praemissen .hv-knoten[data-key="' + String(target.key).replace(/"/g, '\\"') + '"]');
       const entries = own || (partner ? [{ section: "", items: [{ label: "Show info card", run: () => S.cardOnly(target) }] }] : R.entries(target, ctxOf()));
       if (!entries.length) { close(); return; }
-      render(entries, String(partner ? "" : title).replace(/<[^>]+>/g, "").trim(), compact);
+      render(entries, String(partner ? "" : title).replace(/<\/?[A-Za-z][^>]*>/g, "").trim(), compact);
       // the object of the menu, for the tests (tests/ui-helpers.js, rightOut)
       box.dataset.target = JSON.stringify(target);
       box.hidden = false;

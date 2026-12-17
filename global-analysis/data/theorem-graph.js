@@ -140,9 +140,9 @@ window.GAN_THEOREMS = {
       year: 1970, yearNote: "Named in connection with this result: Eells, Elworthy (1970); Burghelea, Kuiper (1969); Moulis (1968)." },
 
     // ------------------------------------------------------------ 58D Spaces of maps
-    { id: "whitney-topology-baire", name: "The Whitney C^∞ topology is a Baire space", kind: "theorem", types: ["property"], importance: 1, statementComplexity: 4, subarea: "58D", field: [58], msc: ["58D"], msc5: "58D15",
+    { id: "whitney-topology-baire", name: "The Whitney C<sup>∞</sup> topology is a Baire space", kind: "theorem", types: ["property"], importance: 1, statementComplexity: 4, subarea: "58D", field: [58], msc: ["58D"], msc5: "58D15",
       proofs: [
-        { id: "whitney-topology-baire/complete-metrics-on-the-c-k", name: "Via complete metrics on the C^k parts", premises: ["top:baire-category-theorem"], idea: "Exhaust M by compact sets and choose metrics on the jet bundles. A decreasing sequence of Whitney neighbourhoods can be chosen whose closures are complete for a metric that controls all derivatives on each compact set; the argument of Baire's theorem for complete metric spaces then goes through.", complexity: 3 },
+        { id: "whitney-topology-baire/complete-metrics-on-the-c-k", name: "Via complete metrics on the C<sup>k</sup> parts", premises: ["top:baire-category-theorem"], idea: "Exhaust M by compact sets and choose metrics on the jet bundles. A decreasing sequence of Whitney neighbourhoods can be chosen whose closures are complete for a metric that controls all derivatives on each compact set; the argument of Baire's theorem for complete metric spaces then goes through.", complexity: 3 },
       ],
       formula: String.raw`\bigcap_{n} U_n \text{ dense},\quad U_n \subseteq C^\infty(M, N) \text{ open dense}`,
       text: "For manifolds M and N, the space C<sup>∞</sup>(M, N) of smooth maps with the Whitney C<sup>∞</sup> topology is a Baire space: countable intersections of open dense sets are dense. Generic properties defined by countably many open dense conditions are therefore dense.",
@@ -160,14 +160,14 @@ window.GAN_THEOREMS = {
       year: 1966, yearNote: "Palais and Hamilton (1982) treated further cases.", people: ["james-eells"] },
     { id: "diffeomorphism-group-lie-group", name: "The diffeomorphism group is a Fréchet Lie group", kind: "theorem", types: ["property"], importance: 2, statementComplexity: 4, subarea: "58D", field: [58, 22], msc: ["58D"], msc5: "58D05",
       proofs: [
-        { id: "diffeomorphism-group-lie-group/open-subset-of-c-m-m", name: "Via open subset of C^∞(M, M) with smooth composition", premises: ["mapping-space-frechet-manifold", "ana:inverse-function-theorem"], idea: "A smooth map close to the identity in $C^{1}$ has invertible differential everywhere and is injective by compactness, so it is a diffeomorphism by the inverse function theorem; composing with a fixed diffeomorphism moves this to every point. Composition is smooth in the charts given by the exponential map, and inversion is smooth because its derivative is computed from that of composition.", complexity: 4 },
+        { id: "diffeomorphism-group-lie-group/open-subset-of-c-m-m", name: "Via open subset of C<sup>∞</sup>(M, M) with smooth composition", premises: ["mapping-space-frechet-manifold", "ana:inverse-function-theorem"], idea: "A smooth map close to the identity in $C^{1}$ has invertible differential everywhere and is injective by compactness, so it is a diffeomorphism by the inverse function theorem; composing with a fixed diffeomorphism moves this to every point. Composition is smooth in the charts given by the exponential map, and inversion is smooth because its derivative is computed from that of composition.", complexity: 4 },
       ],
       formula: String.raw`\operatorname{Diff}(M) \subseteq C^\infty(M, M) \text{ open},\quad (\varphi, \psi) \mapsto \varphi \circ \psi^{-1} \text{ smooth}`,
       text: "For a compact manifold M, the diffeomorphisms form an open subset of the Fréchet manifold C<sup>∞</sup>(M, M), and composition and inversion are smooth: Diff(M) is a Fréchet Lie group whose Lie algebra is the space of vector fields.",
       short: "For compact M, Diff(M) is open in C<sup>∞</sup>(M, M) with smooth composition and inversion: a Fréchet Lie group whose Lie algebra is the vector fields.",
       concepts: ["diffeomorphism-group", "mapping-space"],
       year: 1967, yearNote: "Leslie (1967); Ebin and Marsden (1970). Also named in connection with this result: Hamilton (1982).", people: ["j-a-leslie"] },
-    { id: "diff-exp-not-locally-onto", name: "The exponential map of Diff(S^1) is not locally onto", kind: "theorem", types: ["nonexistence"], importance: 1, statementComplexity: 4, subarea: "58D", field: [58, 37], msc: ["58D"], msc5: "58D05",
+    { id: "diff-exp-not-locally-onto", name: "The exponential map of Diff(S<sup>1</sup>) is not locally onto", kind: "theorem", types: ["nonexistence"], importance: 1, statementComplexity: 4, subarea: "58D", field: [58, 37], msc: ["58D"], msc5: "58D05",
       proofs: [
         { id: "diff-exp-not-locally-onto/time-1-maps-of-flows", name: "Via time-1 maps of flows on the circle", premises: ["de:picard-lindelof"], idea: "The flow of a vector field X on the circle exists by Picard–Lindelöf. If X has a zero, every orbit is monotone between zeros, so the only periodic points of its time-1 map are fixed points. If X has no zero, the flow is smoothly conjugate to a rotation, so if its time-1 map has a periodic point of period n, all points are periodic. A small perturbation of the rotation by $1/n$ with exactly one periodic orbit of period n satisfies neither.", complexity: 3 },
       ],
@@ -176,7 +176,7 @@ window.GAN_THEOREMS = {
       short: "Arbitrarily close to the identity in Diff(S<sup>1</sup>) are diffeomorphisms that are not time-1 maps of smooth flows, so its exponential map is not locally onto.",
       concepts: ["diffeomorphism-group", "ds:flow-of-vector-field"],
       year: 1982, yearNote: "Named in connection with this result: Milnor; Hamilton (1982)." },
-    { id: "path-space-hilbert-manifold", name: "Spaces of H^1 paths are Hilbert manifolds", kind: "theorem", types: ["property"], importance: 1, statementComplexity: 4, subarea: "58D", field: [58], msc: ["58D"], msc5: "58D15",
+    { id: "path-space-hilbert-manifold", name: "Spaces of H<sup>1</sup> paths are Hilbert manifolds", kind: "theorem", types: ["property"], importance: 1, statementComplexity: 4, subarea: "58D", field: [58], msc: ["58D"], msc5: "58D15",
       proofs: [
         { id: "path-space-hilbert-manifold/charts-by-the-exponential-map", name: "Via charts by the exponential map along smooth paths", premises: ["fa:morrey-inequality", "geo:exponential-map-local-diffeomorphism"], idea: "$H^{1}$ functions on an interval are continuous (Morrey's inequality in dimension 1), so $H^{1}$ paths have a well-defined image. Around a smooth path $\\gamma$, a chart sends an $H^{1}$ vector field $\\xi$ along $\\gamma$ with small sup norm to $t \\mapsto \\exp_{\\gamma(t)}\\xi(t)$; smooth paths are dense, and transition maps are smooth because they are given by a smooth fibre map. The homotopy equivalence comes from approximating continuous paths by broken geodesics.", complexity: 4 },
       ],

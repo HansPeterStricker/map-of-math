@@ -17,7 +17,7 @@
   const text = (s) => typeof s === "string" && s.trim() !== "";
   const low = (s) => String(s || "").trim().toLowerCase();
   const cap = (s) => { s = String(s == null ? "" : s); return s.charAt(0).toUpperCase() + s.slice(1); };
-  const plain = (s) => String(s).replace(/<sub>(.*?)<\/sub>/g, "_$1").replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<[^>]+>/g, "")
+  const plain = (s) => String(s).replace(/<sub>(.*?)<\/sub>/g, "_$1").replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<\/?[A-Za-z][^>]*>/g, "")
     .replace(/the second AI/g, "the second model").replace(/second AI/g, "second model");
   const SHORT = { B1: "B", B2: "the second model", C: "the Lean check", A: "A" };
   const WEIGHT = { B1: 1, B2: 2, C: 2, A: 1 };

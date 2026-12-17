@@ -335,7 +335,7 @@ window.NUM_THEOREMS = {
       year: 1814, yearNote: "Gauss gave the first proof, with continued fractions, in 'Methodus nova integralium valores per approximationem inveniendi' (dated 1814; Comm. Soc. Sci. Göttingen Math. 3, 1815, pp. 29–76). Jacobi (1826) and Christoffel (1858) gave the proof by orthogonal polynomials.", people: ["carl-friedrich-gauss"] },
     { id: "gauss-weights-positive", name: "Positivity of the Gaussian weights", kind: "theorem", types: ["property", "formula"], importance: 1, statementComplexity: 2, subarea: "65D", field: [65], msc: ["65D"], msc5: "65D32",
       proofs: [
-        { id: "gauss-weights-positive/apply-the-rule-to-i", name: "Via apply the rule to ℓ_i²", premises: ["gauss-quadrature-exactness"], idea: "$\\ell_{i}^{2}$ has degree $2n - 2$ and is integrated exactly; the rule gives $w_{i}$ because $\\ell_{i}^{2}$ is 1 at $x_{i}$ and 0 at the other nodes.", complexity: 1 },
+        { id: "gauss-weights-positive/apply-the-rule-to-i", name: "Via apply the rule to ℓ<sub>i</sub>²", premises: ["gauss-quadrature-exactness"], idea: "$\\ell_{i}^{2}$ has degree $2n - 2$ and is integrated exactly; the rule gives $w_{i}$ because $\\ell_{i}^{2}$ is 1 at $x_{i}$ and 0 at the other nodes.", complexity: 1 },
       ],
       formula: String.raw`w_i = \int_a^b \ell_i(x)^2\, w(x)\, dx > 0`,
       text: "All weights of a Gaussian quadrature rule are positive, and they sum to ∫ w.",

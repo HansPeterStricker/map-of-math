@@ -622,7 +622,7 @@ window.GL = (function () {
 // `methods` on proofs, list `methods`, field `classification` on nodes).
 (function (GL) {
   "use strict";
-  const withoutTags = (s) => String(s).replace(/<[^>]+>/g, "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const withoutTags = (s) => String(s).replace(/<\/?[A-Za-z][^>]*>/g, "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   // Row „Methode: …“ for a proof. list: list `methods` of the folder (default: window.AG.methods).
   GL.methodsHtml = function (b, list) {
     if (!b.methods || !b.methods.length) return "";
@@ -674,7 +674,7 @@ window.GL = (function () {
   // statement is not shown
   GL.hoverHtml = function (k, history) {
     const c = GL.creditLine(k, history), conj = k.type === "vermutung";
-    const mark = conj && !/vermutung|conjecture/i.test(String(k.name).replace(/<[^>]+>/g, "")) ? ` <span style="font-weight:normal">${T("(Vermutung)")}</span>` : "";
+    const mark = conj && !/vermutung|conjecture/i.test(String(k.name).replace(/<\/?[A-Za-z][^>]*>/g, "")) ? ` <span style="font-weight:normal">${T("(Vermutung)")}</span>` : "";
     const short = conj ? String(k.short || "").replace(/^\s*(Vermutung|Conjecture)\s*:\s*/i, "") : k.short;
     return `<div class="titel">${k.name}${mark}</div>` + (c ? `<div class="zusatz">${c}</div>` : "") + (short ? `<div class="kurz">${short}</div>` : "") +
       (k.formula && window.katex ? tex(k.formula) : "");

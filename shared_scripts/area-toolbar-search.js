@@ -37,7 +37,7 @@
     // click on the node in focus (theorem, concept, method: the node shown, the chips unchanged, the card opens) or like a click
     // in the info card on a proof under "Used in proofs" (proof: its card with the proof unfolded; todos B259, B584). "/" jumps
     // into the field.
-    const norm = (t) => String(t || "").replace(/<[^>]+>/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`´]/g, "").replace(/[-‐‑–—_/,.;:()]/g, " ").replace(/\s+/g, " ").trim();
+    const norm = (t) => String(t || "").replace(/<\/?[A-Za-z][^>]*>/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`´]/g, "").replace(/[-‐‑–—_/,.;:()]/g, " ").replace(/\s+/g, " ").trim();
     let SIDX = null;
     function searchIndex() {
       if (SIDX) return SIDX;

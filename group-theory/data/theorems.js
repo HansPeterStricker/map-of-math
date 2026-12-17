@@ -119,7 +119,7 @@ window.THEORY = {
       text: "Für jede Untergruppe H einer endlichen Gruppe G gilt |G| = [G:H] · |H|. Insbesondere teilt |H| die Gruppenordnung |G|." },
     { id: "ordTeilt", type: "satz", kind: "Korollar", field: "gruppen", name: "ord(g) teilt |G|", uses: ["ordEl", "ordG", "teil"],
       text: "In einer endlichen Gruppe teilt die Ordnung jedes Elements die Gruppenordnung." },
-    { id: "hochOrd", type: "satz", kind: "Korollar", field: "gruppen", name: "g^|G| = e", uses: ["potenz", "ordG", "neutral"],
+    { id: "hochOrd", type: "satz", kind: "Korollar", field: "gruppen", name: "g<sup>|G|</sup> = e", uses: ["potenz", "ordG", "neutral"],
       text: "In einer endlichen Gruppe G gilt g^|G| = e für alle g ∈ G." },
     { id: "primZyk", type: "satz", kind: "Korollar", field: "gruppen", name: "Primzahlordnung ⇒ zyklisch", uses: ["zyk", "prim", "ordG"],
       text: "Jede Gruppe, deren Ordnung eine Primzahl ist, ist zyklisch und wird von jedem Element g ≠ e erzeugt." },

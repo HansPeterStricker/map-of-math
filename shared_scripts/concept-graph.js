@@ -99,7 +99,7 @@
   const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "+": "⁺", "-": "⁻", "−": "⁻", n: "ⁿ", i: "ⁱ", d: "ᵈ", k: "ᵏ", m: "ᵐ", p: "ᵖ", e: "ᵉ", r: "ʳ", x: "ˣ", "*": "*" };
   const SUB = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉", "+": "₊", "-": "₋", "−": "₋", n: "ₙ", k: "ₖ", p: "ₚ", i: "ᵢ", m: "ₘ", e: "ₑ", x: "ₓ" };
   const conv = (t, map, mark) => ([...t].every((ch) => map[ch]) ? [...t].map((ch) => map[ch]).join("") : mark + t);
-  const plainName = (n) => n.replace(/<sup>(.*?)<\/sup>/g, (m, t) => conv(t, SUP, "^")).replace(/<sub>(.*?)<\/sub>/g, (m, t) => conv(t, SUB, "_")).replace(/<[^>]+>/g, "");
+  const plainName = (n) => n.replace(/<sup>(.*?)<\/sup>/g, (m, t) => conv(t, SUP, "^")).replace(/<sub>(.*?)<\/sub>/g, (m, t) => conv(t, SUB, "_")).replace(/<\/?[A-Za-z][^>]*>/g, "");
   // Formulas (user, 3 November 2026): no line break inside a formula; a formula with several parts separated by
   // ",\quad", "\quad", ",\;" or ",\ \ " at the outer level is split there, and every part is set on its own as one
   // unbreakable piece (one per line in the panel); the commas are dropped.
@@ -1742,7 +1742,7 @@
   // Matches the name (case and accents ignored, every typed word must occur); hits are marked in the graph while
   // typing. Arrow keys move in the list, Enter or a click selects the concept and moves it into the middle of the view.
   const searchBox = document.getElementById("search"), resultList = document.getElementById("search-results");
-  const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/<[^>]+>/g, "").toLowerCase();
+  const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/<\/?[A-Za-z][^>]*>/g, "").toLowerCase();
   let hits = [], active = 0;
   function centerOn(id, zoom) {
     const p = pos.get(id);
