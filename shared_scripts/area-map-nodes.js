@@ -21,7 +21,7 @@
     const { INTER, MN, Z, allAreas, api, state, svg, hoverLeave, hoverEnter, layerOrder, click, menu, openTarget, focusArea, redrawSelection, syncNodeBoxes, util, model, geometry, nodes, view } = (window.AREA_DEPS || ((d) => d))(deps, "area-map-nodes.js");
     const from = (o, name) => (window.AREA_DEPS || ((d) => d))(o, "area-map-nodes.js, " + name);
     const { arrowFits, arrowHead, arrowMarkers, pinLine, cutName, edgeCurve, edgePath, el, esc, hsl, inSel, richHtml, richText, starsHtml } = from(util, "util");
-    const { ARROW_KINDS, centralEdges, centralOf, areaBandsAllowed, IMP_FACTOR, KIND_COLOUR, TZ, cxT, edgesOn, entitiesShown, drawnEdges, kindShown, facetPass, lookup, methodEdgesOn, methodIndex, nodeData, nodeImportance, placedShown, proofsOfItem, statementShown, roomLinks, shownEnds, linkedKeys, rankOfKey, showNode, subEdges, diffPass, drawKindAt } = from(model, "model");
+    const { ARROW_KINDS, centralEdges, centralOf, areaBandsAllowed, IMP_FACTOR, KIND_COLOUR, TZ, cxT, edgesOn, entitiesShown, drawnEdges, kindShown, facetPass, lookup, methodEdgesOn, methodIndex, nodeData, nodeImportance, placedShown, proofsOfItem, statementShown, roomLinks, roomKey, shownEnds, linkedKeys, rankOfKey, showNode, subEdges, diffPass, drawKindAt } = from(model, "model");
     // the importance a sign of a proof graph is drawn with (todo B1234)
     const SIGN_IMP = 4;
     const { MAPDATA, ZL, areaOf, areaPlaces, classShades, interior, isT, methodClass, smoothUnits, splitMsc, subareaName } = from(geometry, "geometry");
@@ -104,7 +104,7 @@
     // forced: keys drawn whatever the buttons and filters (the theories at the ends of a dictionary, todo B486, P4)
     function placedEntries(forced) {
       const out = [], must = forced || new Set();
-      const overview = window.AREA_SHOW_RULES.analogyOverview(state.show, [...state.kinds][0]);
+      const overview = window.AREA_SHOW_RULES.analogyOverview(state.show, window.AREA_SHOW_RULES.soleKind(state));
       const TYPES = window.AREA_DATA.TYPES, on = (t) => state.show.has(TYPES[t].group) && !(overview && TYPES[t].group === "methods"), types = Object.keys(TYPES).filter((t) => TYPES[t].placed && (on(t) || [...must].some((k) => k[0] === TYPES[t].letter)));
       if (!types.length) return out;
       const ZS = zones(), NSH = window.NODE_SHAPES, cap1 = (w) => w.charAt(0).toUpperCase() + w.slice(1);
@@ -167,13 +167,19 @@
     }
     // a kind switched on with the placed nodes (methods, theories) shown, for the kind chosen: "method" an edge from every
     // method drawn to every statement shown whose proofs use it; "theory" (todo B314) the edges of AREA_DATA.theoryIndex whose two ends
-    // are drawn, one of them a theory. Curved like all edges between nodes,
-    // without arrow heads (as the other edges of a kind switched on), in the colour of the chip; below the placed nodes
+    // are drawn, one of them a theory, and the relations between two theories drawn (THEORY_RELATIVES.relationPairs), each line
+    // in the colour of its group of the line "Edges" (THEORY_RELATIVES.edgeGroup, attribute data-group; todo B1392, decisions
+    // 1 a, 2 a). Curved like all edges between nodes, without arrow heads (as the other edges of a kind switched on), the
+    // methods in the colour of the chip; below the placed nodes
+    // several kinds at once (todo B1392, decision 3 a): one layer per kind of methods, theories or analogies switched on
     function drawPlacedEdges(g, s) {
+      if (!state.show.has("edges")) return;
+      ["method", "theory", "analogy"].filter((k) => state.kinds.has(k)).forEach((k) => drawPlacedKind(g, s, k));
+    }
+    function drawPlacedKind(g, s, kind) {
       const ref = api.zoomReference(), edgeScale = ref ? ref.s : s;
       const growthRatio = ref ? ref.g / zoomGrowth().g : 1;
-      if (!state.show.has("edges")) return;
-      const kind = [...state.kinds][0], ofTheories = kind === "theory", analogy = kind === "analogy";
+      const ofTheories = kind === "theory", analogy = kind === "analogy";
       if (ofTheories || analogy) {
         if (!state.show.has("theories")) return;
       } else if (!methodEdgesOn() || !state.show.has("statements")) return;
@@ -189,14 +195,20 @@
       g.insertBefore(ge, g.firstChild);
       // an end: a placed node where it is drawn, else a node of the map or of the inside; rad the distance its line keeps
       const end = (k) => { const q = MM.get(k); if (q) return { x: q.x, y: q.y, g: q.g, rad: (q.r * nodeScale() * growthRatio + 1.5) * edgeScale }; const T = target(k); return T && { x: T.x, y: T.y, g: T.g, rad: T.r + 2.5 * edgeScale }; };
-      const line = (a, b) => {
+      const TR = ofTheories ? window.THEORY_RELATIVES : null, D0 = window.AREA_DATA.get();
+      const line = (a, b, rel) => {
         const A = end(a), B = end(b);
         if (A && B) {
           const edge = window.AREA_EDGE_ENDS.link(edgePath(ge, edgeCurve(A, B, A.rad, B.rad, kind).d, { kind, cls: "em-kante", colour: "stroke" }), A.g, B.g);
+          if (TR) { const grp = rel || TR.edgeGroup(D0, a, b); edge.setAttribute("stroke", TR.groupColour(grp)); edge.setAttribute("data-group", grp); }
           if (analogy && ana()) { ana().wirePair(edge, a, b); return; }
           const tips = window.AREA_TIP;
           const name = (key) => { const entry = model.lookupAny(key); return entry && entry.e && entry.e.name; };
-          tips.wireEdge(edge, () => tips.mapEdge(kind, name(a), name(b)), api);
+          // a line of a theory says what its group means (THEORY_RELATIVES.between, else the sentence of the group)
+          const said = () => { if (!TR) return ""; const t = /^y\|/.test(a) ? a : b, x = t === a ? b : a, bt = TR.between(D0, a, b); if (bt.length) return tips.mathBox(bt.map((q) => tips.plain(q)).join(" "), "tip-satz");
+            const S = { members: "{x} belongs to {t}.", definition: "{t} is formulated with {x}.", using: "{x} uses {t}." }[rel || TR.edgeGroup(D0, a, b)];
+            return S ? tips.mathBox(S.replace("{x}", "<b>" + tips.plain(name(x)) + "</b>").replace("{t}", "<b>" + tips.plain(name(t)) + "</b>"), "tip-satz") : ""; };
+          tips.wireEdge(edge, () => said() || tips.mapEdge(kind, name(a), name(b)), api);
         }
       };
       const pairs = [];
@@ -205,6 +217,7 @@
       else { const MI = methodIndex(); MM.forEach((q, mkey) => (MI.usedIn.get(mkey) || []).forEach((tk) => { if (target(tk)) pairs.push([mkey, tk]); })); }
       // the upper bound of a kind switched on (capEdges of area-graph-build.js, todo B630)
       window.AREA_GRAPH_BUILD.capEdges(pairs, (p) => p, rankOfKey).forEach(([x, y]) => line(x, y));
+      if (TR) TR.relationPairs(D0).forEach(([x, y, rk]) => { if ((MM.has(x) || MM.has(y)) && end(x) && end(y)) line(x, y, rk); });
     }
     // the edges drawn on the map (the neighbourhood of a pinned node is a layer of its own, todo B164): with a kind switched on all of its edges; with "Show edges" and
     // entities shown the edges between the entities shown (S6). Lines from the user to the used node with an arrow head;
@@ -220,7 +233,8 @@
       let list = [];
       // the analogies (todo B377.7) are edges between entities as well, without a direction (a wavy line, edgePath)
       // the premise edges from the reconstruction of the facet "Edges from statement to statement" (drawnEdges of area-model.js, todo B540.8)
-      const all = state.kinds.has("analogy") ? window.AREA_DATA.get().analogyEdges(edgesOn()) : drawnEdges();
+      // several kinds at once (todo B1392, decision 3 a): the analogies beside the edges of the other kinds
+      const all = (state.kinds.has("analogy") ? window.AREA_DATA.get().analogyEdges(edgesOn()) : []).concat([...state.kinds].some((k) => k !== "analogy") ? drawnEdges() : []);
       // a list with central nodes chosen in Explore (todo B610.8): a kind switched on draws only the edges between a central node
       // and the other members (centralEdges of area-model.js), with arrow heads where the kind has them (ARROW_KINDS)
       const central = edgesOn() && entitiesShown() ? centralEdges() : null;
@@ -542,7 +556,7 @@
       // B1146; user, 7 November 2026: "Beim Zoomen werden jederzeit so viele Knoten angezeigt wie gut Platz haben, bei
       // gewählter Knoten- und Schriftgröße"). Candidates are the nodes chosen; the methods shown always show and place their
       // names in the room the nodes leave. "Show all nodes" shows every node chosen.
-      const overview = window.AREA_SHOW_RULES.analogyOverview(state.show, [...state.kinds][0]);
+      const overview = window.AREA_SHOW_RULES.analogyOverview(state.show, window.AREA_SHOW_RULES.soleKind(state));
       const GR = zoomGrowth(), cand = [], ctm = MN.g.getScreenCTM(), named = state.nodeNames && !overview;
       const links = roomLinks();
       const selected = state.selection && state.selection.kind === "node" ? state.selection.key : null;
@@ -624,7 +638,7 @@
       const pic = MN.g.ownerSVGElement || document.querySelector("svg.area-graph");
       if (pic) pic.classList.toggle("tg-namen-innen", hexLater && !window.AREA_SHOW_RULES.subareaNamesOnly(state));
       const got = ROOM.decide({ all: tAll, units: nodeUnits, extra: hexLater ? extra.filter((u) => !u.hx) : extra, opts: { GR, s, gnf, named, all: Z.allNodes, ends: shownEnds(tAll), links,
-        linkKey: links ? "kind:" + [...state.kinds][0] : "", ringOf: RMx ? (imp, r) => RMx.ringOf(imp, r) : null, ringKey: RMx ? "roadmap" : "", frame: window.NODE_ROOM.FREE, taken: [], namesExtra: anyNamed, linkedOf: linkedKeys } });
+        linkKey: links ? roomKey() : "", ringOf: RMx ? (imp, r) => RMx.ringOf(imp, r) : null, ringKey: RMx ? "roadmap" : "", frame: window.NODE_ROOM.FREE, taken: [], namesExtra: anyNamed, linkedOf: linkedKeys } });
       if (hexLater) {
         const boxes = [];
         got.forEach((v, u) => {

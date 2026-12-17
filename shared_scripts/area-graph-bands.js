@@ -63,7 +63,9 @@
   // the bands of the area selected show the kind of its via (chosen in the context menu, todo B487, P1), else the kind chosen
   const pointKind = () => window.AREA_SELECTION.viaOf(hooks.shownTarget ? hooks.shownTarget() : state.selection, [...state.kinds][0]);
   const pointShown = (e) => pointBand(e) && e.kind === pointKind();
-  const shown = (e) => strength(e) > 0 && strength(e) >= state.min[state.level] && ((state.kinds.has(e.kind) && bandsOn() && ofFocus(e)) || pointShown(e)) && !(state.layout === "e2" && hooks.nodeSelected && hooks.nodeSelected());
+  // the bands show the first kind switched on (todo B1392, decision 3 a: several kinds only for the lines between nodes)
+  const bandKind = () => [...state.kinds][0];
+  const shown = (e) => strength(e) > 0 && strength(e) >= state.min[state.level] && ((e.kind === bandKind() && bandsOn() && ofFocus(e)) || pointShown(e)) && !(state.layout === "e2" && hooks.nodeSelected && hooks.nodeSelected());
   // the entries of the context menu of the point of an area (todo B487, P3, P5): per kind of edges and direction the number of
   // bands its selection would show ([{ kind, dir, n }], n > 0; an undirected kind only "in"); none while no bands of a point show
   function bandCounts(unitKey) {
@@ -255,7 +257,7 @@
     });
     placeBands();
   }
-  const visibleEdges = () => [...G.edges[state.level].values()].filter((e) => state.kinds.has(e.kind) && strength(e) > 0);
+  const visibleEdges = () => [...G.edges[state.level].values()].filter((e) => e.kind === bandKind() && strength(e) > 0);
   const edgeTip = (e) => {
     const k = kindOrProof(e.kind);
     const t = k.text.charAt(0).toUpperCase() + k.text.slice(1);

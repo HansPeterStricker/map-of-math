@@ -223,21 +223,47 @@
       if (isT(id)) return D0 && D0.get(D0.resolve(id.slice(2), folder));
       return conceptOf(window.AREA_DATA.hasPrefix(id) ? id : (a ? a.prefix : "") + ":" + id);
     }
-    // the partners of each node for the placement of the nodes (todo B241): with a kind of edges switched on between
-    // entities chosen, key → set of the keys joined to it by an edge of that kind (both directions, entityIndex); else null.
+    // the partners of each node for the placement of the nodes (todo B241): with kinds of edges switched on between entities
+    // chosen, key → set of the keys joined to it by an edge of one of these kinds (both directions, entityIndex); else null.
     // NODE_ROOM.placeNodes gives room first to the nodes with a partner among its candidates (map, focus, side by side alike).
+    // Several kinds at once (todo B1392, decision 3 a): the union of the kinds; roomKey names them for the memo of the room.
     const LINKS = new Map();
-    function roomLinks() {
-      const k = [...state.kinds][0];
-      if (!edgesOn() || !insideKinds("both").some((x) => x.key === k)) return null;
+    const isRoomKind = (k) => insideKinds("both").some((x) => x.key === k);
+    function linksOfKind(k) {
       if (LINKS.has(k)) return LINKS.get(k);
-      const m = new Map(), add = (a, b) => { if (!m.has(a)) m.set(a, new Set()); m.get(a).add(b); };
-      // the analogies too (todo B377.7: kind "analogy", AREA_DATA.analogyEdges)
-      const edges = k === "analogy" ? DATA.analogyEdges(true) : entityIndex().edges;
-      edges.forEach((e) => { if (e[2] === k && e[0] !== e[1]) { add(e[0], e[1]); add(e[1], e[0]); } });
+      let m = null;
+      const add = (a, b) => { if (!m.has(a)) m.set(a, new Set()); m.get(a).add(b); };
+      if (isRoomKind(k)) {
+        m = new Map();
+        // the analogies too (todo B377.7: kind "analogy", AREA_DATA.analogyEdges)
+        const edges = k === "analogy" ? DATA.analogyEdges(true) : entityIndex().edges;
+        edges.forEach((e) => { if (e[2] === k && e[0] !== e[1]) { add(e[0], e[1]); add(e[1], e[0]); } });
+      } else if (k === "method" || k === "theory") {
+        m = new Map();
+        if (k === "method") methodIndex().usedIn.forEach((users, mk) => users.forEach((t) => { add(mk, t); add(t, mk); }));
+        else DATA.theoryIndex().edges.forEach((e) => { add(e[0], e[1]); add(e[1], e[0]); });
+      }
       LINKS.set(k, m);
       return m;
     }
+    const UNIONS = new Map();
+    function unionOf(kinds) {
+      const ms = kinds.map(linksOfKind).filter(Boolean);
+      if (!ms.length) return null;
+      if (ms.length === 1) return ms[0];
+      const id = kinds.join(",");
+      if (UNIONS.has(id)) return UNIONS.get(id);
+      const m = new Map();
+      ms.forEach((x) => x.forEach((set, a) => { if (!m.has(a)) m.set(a, new Set()); set.forEach((b) => m.get(a).add(b)); }));
+      UNIONS.set(id, m);
+      return m;
+    }
+    const roomKinds = () => [...state.kinds].filter(isRoomKind);
+    function roomLinks() {
+      if (!edgesOn()) return null;
+      return unionOf(roomKinds());
+    }
+    const roomKey = () => "kind:" + roomKinds().join(",");
     // importance and ease (6 − difficulty) of a node by its key, for the upper bound of a kind switched on (todo B630)
     const rankOfKey = (k) => { const L = DATA.lookupAny(k), e = L && (L.e || L.m), D = e && window.NODE_SHAPES.difficulty(e); return e ? { imp: e.importance || 0, ease: D ? 6 - D.d : 0 } : null; };
     // "Show all edges" (todo B1056; user, 8 December 2026: "es sollen auch alle z.Zt. nicht sichtbaren Knoten eingeblendet
@@ -246,26 +272,17 @@
     // of one decision (map, focus, areas side by side), after buttons, filters and lists; the edges of the kind between two of
     // them, at most EDGE_CAP with the most important ends (capEdges of area-graph-build.js, as drawn). Returns the Set of the
     // keys of their ends, or null.
-    const PLACED_LINKS = new Map();
-    function kindLinks(k) {
-      const L = roomLinks();
-      if (L || (k !== "method" && k !== "theory")) return L;
-      if (PLACED_LINKS.has(k)) return PLACED_LINKS.get(k);
-      const m = new Map(), add = (a, b) => { if (!m.has(a)) m.set(a, new Set()); m.get(a).add(b); };
-      if (k === "method") methodIndex().usedIn.forEach((users, mk) => users.forEach((t) => { add(mk, t); add(t, mk); }));
-      else DATA.theoryIndex().edges.forEach((e) => { add(e[0], e[1]); add(e[1], e[0]); });
-      PLACED_LINKS.set(k, m);
-      return m;
-    }
+    // the partners by every kind switched on, those of methods and theories included
+    const kindLinks = () => unionOf([...state.kinds]);
     // a method or theory shown on the map: an extra unit, placed after the candidates and always drawn while its group is on
     const placedOn = (b) => { const t = DATA.typeOfKey(b), T = t && window.AREA_DATA.TYPES[t]; return !!T && !!T.placed && state.show.has(T.group); };
     function shownEnds(units) {
       if (!Z.allEdges || !edgesOn()) return null;
-      const L = kindLinks([...state.kinds][0]);
+      const L = kindLinks();
       if (!L) return null;
       const keys = new Set(units.filter((u) => u.key != null && !u.hx && u.linkable !== false).map((u) => u.key)), pairs = [];
       // an edge to a method or theory shown counts too: the units are the concepts and statements of one decision, the methods
-      // and theories come later as extras (todo B1392, S597: with "Members of theories" only 18 of the 37 partners of the
+      // and theories come later as extras (todo B1392, S597: with the kind of theories only 18 of the 37 partners of the
       // Langlands program in Arithmetic geometry and Lie theory were drawn)
       keys.forEach((a) => (L.get(a) || []).forEach((b) => { if ((a < b && keys.has(b)) || (!keys.has(b) && placedOn(b))) pairs.push([a, b]); }));
       const out = new Set();
@@ -279,7 +296,7 @@
     // not act. AREA_MAP_ROOM.decide calls it with all candidates of one decision (map, focus, areas side by side together).
     function linkedKeys(units) {
       if (!window.AREA_SHOW_RULES.orphansActive(state)) return null;
-      const L = kindLinks([...state.kinds][0]);
+      const L = kindLinks();
       if (!L) return null;
       const keys = new Set(units.filter((u) => u.key != null && u.linkable !== false).map((u) => u.key)), out = new Set();
       keys.forEach((a) => { for (const b of L.get(a) || []) if (b !== a && (keys.has(b) || placedOn(b))) { out.add(a); break; } });
@@ -570,7 +587,7 @@
     // order of the chips of the kinds: the order of the table
     const KIND_ORDER = DATA_KINDS;
     const TZ = window.THEOREM_ZOOM;
-    return { centralOf, centralEdges, diffPass, collectionIndex, listGroups, facetPass, filterGroups, edgesOf, drawnEdges, depthFill, depthStroke, cxT, EDGE_KINDS, KIND_NAMES, checkChoice, groupChosen, showNode, entitiesShown, entityGroupsShown, areaBandsAllowed, edgesOn, IMP_FACTOR, IMP_CUM, conceptOf, nodeImportance, nodeData, entityIndex, roomLinks, shownEnds, linkedKeys, rankOfKey, edgeColour, KIND_COLOUR, lookup, keyOf, methodIndex, isMethodKey, isPlacedKey, placedShown, proofsUsing, lookupAny, kindOfKey, drawKindAt, ARROW_KINDS, dirFor, methodEdgesOn, partnersOf, kindsAt, kindShown, passingProofs, proofsOfItem, statementShown, subEdges, GROUPS, KIND_SHORT, KIND_HELP, KIND_ORDER, TZ };
+    return { centralOf, centralEdges, diffPass, collectionIndex, listGroups, facetPass, filterGroups, edgesOf, drawnEdges, depthFill, depthStroke, cxT, EDGE_KINDS, KIND_NAMES, checkChoice, groupChosen, showNode, entitiesShown, entityGroupsShown, areaBandsAllowed, edgesOn, IMP_FACTOR, IMP_CUM, conceptOf, nodeImportance, nodeData, entityIndex, roomLinks, roomKey, shownEnds, linkedKeys, rankOfKey, edgeColour, KIND_COLOUR, lookup, keyOf, methodIndex, isMethodKey, isPlacedKey, placedShown, proofsUsing, lookupAny, kindOfKey, drawKindAt, ARROW_KINDS, dirFor, methodEdgesOn, partnersOf, kindsAt, kindShown, passingProofs, proofsOfItem, statementShown, subEdges, GROUPS, KIND_SHORT, KIND_HELP, KIND_ORDER, TZ };
   } };
   // The rule of statementShown (todo B360.8; plan reports/B360 2026-11-16 Personen/plan.md, task 9, decision F3; todo B589: no
   // stack of proofs on the map, the circle stands for the proofs of the person), pure, also for the copies of the

@@ -51,9 +51,11 @@
     // Concept, Staement, methode. Die kanten bündeln alle betiehungen"; "Wir lassen es trotzdem beim Knopf x -> T, aber nur einer. Aber
     // kein Pfeilspitzen wo es nicht nötig ist"): one chip X → Theory, the end "x" drawn as the letter X; its lines carry no
     // arrow head (ARROW_KINDS of area-model.js); the single edges are those of AREA_DATA.theoryIndex
-    { key: "theory", name: "Members of theories", short: "theories", text: "a concept, statement or method of X belongs to a theory of Y or uses it", color: "#6f58b8",
+    // named "Theories" since todo B1392 (decision 1 a; before "Members of theories"): its lines carry the colours of the groups of
+    // the line "Edges" of a selected theory (THEORY_RELATIVES.edgeGroup), and the relations between two theories are drawn with it
+    { key: "theory", name: "Theories", short: "theories", text: "a concept, statement or method of X belongs to a theory of Y or uses it", color: "#6f58b8",
       inside: "theory", ends: ["x", "theory"], pair: "Any entity → Theory", verb: "belongs to or uses", out: "Belongs to theories", in: "Members", weight: false,
-      tip: "Joins a theory or program to every concept, statement and method that belongs to it or uses it, and to the theories it builds on." },
+      tip: "Joins a theory or program to its central statements, its members, the concepts it is formulated with and everything that uses it, and to the theories it builds on, belongs to or is related to. Each group in its own colour, as for a selected theory." },
     // the analogies (todo B178, B377.7, B566; graphs/DATENMODELL.md 2.8): the rows of the dictionaries and the pairs of two
     // theories, without a direction (undirected: no arrow heads, bands of one width, a wavy line, edgeCurve of area-util.js); counted once per pair
     // and without weight for the order of the areas; the colour is the one of RELATION_KINDS.analogy (relation-kinds.js)

@@ -131,7 +131,7 @@
       const list = u.items.filter((it) => u.gray || it.moved);
       html += `<details class="liste"><summary>${u.gray ? "Nodes of this class, provisionally in other folders" : "Nodes counted here from other folders (area “basic”)"} (${list.length})</summary><ul class="einzel">${list.map((it) => `<li>${link(it)} <span class="meta">MSC ${(it.d.msc || []).join(", ")}</span></li>`).join("")}</ul></details>`;
     }
-    G.KINDS.filter((k) => state.kinds.has(k.key)).forEach((k) => {
+    G.KINDS.filter((k) => k.key === [...state.kinds][0]).forEach((k) => {
       const es = visibleEdges().filter((e) => e.kind === k.key && (e.from === u || e.to === u));
       if (!es.length) return;
       html += kindHead(k);
@@ -149,7 +149,7 @@
     const label = (k) => (U.get(k) || G.units.areas.get(k) || { label: k }).label;
     let html = `<h2>${esc(label(p.from))} → ${esc(label(p.to))}</h2><p class="meta">What ${esc(label(p.to))} uses from ${esc(label(p.from))}. <a href="#" data-swap="1">Other direction</a></p>`;
     let any = false;
-    G.KINDS.filter((k) => state.kinds.has(k.key)).forEach((k) => {
+    G.KINDS.filter((k) => k.key === [...state.kinds][0]).forEach((k) => {
       const es = visibleEdges().filter((e) => e.kind === k.key && pairMatch(e));
       if (!es.length) return;
       any = true;
@@ -164,7 +164,7 @@
   function overview() {
     const A = GROUPS.areas.flat(), m = new Map();
     let max = 1;
-    [...G.edges.areas.values()].filter((e) => state.kinds.has(e.kind)).forEach((e) => {
+    [...G.edges.areas.values()].filter((e) => e.kind === [...state.kinds][0]).forEach((e) => {
       const k = e.from.key + ">" + e.to.key, v = (m.get(k) || 0) + strength(e);
       m.set(k, v);
       max = Math.max(max, v);
@@ -175,7 +175,7 @@
       const v = m.get(x.key + ">" + y.key) || 0;
       return x === y ? `<td class="leer"></td>` : `<td${v ? ` data-from="${x.key}" data-to="${y.key}" title="${esc(x.label)} → ${esc(y.label)}" style="background:rgba(120,90,50,${(0.08 + 0.75 * Math.log(1 + v) / Math.log(1 + max)).toFixed(2)})${Math.log(1 + v) / Math.log(1 + max) > 0.55 ? ";color:#fff" : ""}"` : ""}>${v || ""}</td>`;
     }).join("")}</tr>`).join("");
-    const totals = G.KINDS.filter((k) => state.kinds.has(k.key)).map((k) => {
+    const totals = G.KINDS.filter((k) => k.key === [...state.kinds][0]).map((k) => {
       const n = [...G.edges.areas.values()].filter((e) => e.kind === k.key).reduce((s, e) => s + strength(e), 0);
       return `<span class="summe"><i style="background:${k.color}"></i>${k.name}: ${fmtN(n)}</span>`;
     }).join("");

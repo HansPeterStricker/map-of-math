@@ -258,8 +258,15 @@
     const C = window.AREA_TOOLBAR.common;
     window.AREA_NODE_COUNT.relationEdges(() => {
       if (!state.show.has("edges")) return null;
-      const K = C.kindRow(edgeKind());
-      return { entries: [{ id: K.key, label: K.name, tipHtml: C.edgeTip(K.key), kind: K.key, ends: C.edgeEnds(K.key), colour: K.color }] };
+      // every kind switched on, in the order chosen (todo B1392, decision 3 a); the kind "theory" with one entry per group of its
+      // lines, named, coloured and drawn as in the line "Edges" of a selected theory (THEORY_RELATIVES.kindGroups, decision 1 a)
+      const entries = [...state.kinds].flatMap((k) => {
+        const K = C.kindRow(k);
+        if (!K.key) return [];
+        if (K.key === "theory" && window.THEORY_RELATIVES) return window.THEORY_RELATIVES.kindGroups(window.AREA_DATA.get()).map((g) => ({ id: g.id, label: g.label, tip: g.tip, kind: "theory", ends: g.ends, colour: g.colour }));
+        return [{ id: K.key, label: K.name, tipHtml: C.edgeTip(K.key), kind: K.key, ends: C.edgeEnds(K.key), colour: K.color }];
+      });
+      return { entries };
     });
   }
   // the button "↶ Back" of the toolbar and the steps that load the page again (area-toolbar-map.js)

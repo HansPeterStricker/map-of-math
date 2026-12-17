@@ -116,14 +116,15 @@
       // a selected subarea: its bands again when the scale changed (todo B146)
       if (subShown) { if (MN.subScale !== subScale()) drawSubBands(subShown); return; }
       const on = state.show.has("edges") && window.AREA_SHOW_RULES.subareasChosen(state) && !Z.folder && areaBandsAllowed();
-      const sig = on ? [...state.kinds].sort().join(",") + "|" + state.min.areas : "";
+      const sig = on ? [...state.kinds][0] + "|" + state.min.areas : "";
       // counted again only when kinds, threshold or buttons change; drawn again also when the scale changes (todo B146)
       if (MN.subSig === sig && (!on || MN.subScale === subScale())) return;
       if (MN.subSig !== sig || !MN.subCnt) {
         MN.subSig = sig;
         MN.subCnt = new Map();
         if (on) subEdges().forEach(([a, b, k]) => {
-          if (!state.kinds.has(k)) return;
+          // the first kind switched on, as the bands between areas (todo B1392)
+          if (k !== [...state.kinds][0]) return;
           let sa = MN.subKey.get(a), sb = MN.subKey.get(b);
           if (!sa || !sb || sa === sb || dictBand(sa, sb, k)) return;
           // an undirected kind: one band per pair of subareas

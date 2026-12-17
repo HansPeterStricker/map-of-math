@@ -32,6 +32,17 @@
 //                 has a colour of its own (GROUP_COLOURS; a relation the colour of its kind in RELATION_KINDS; user, 17 December
 //                 2026, S590: "die kanten müssen sich wenigstens in der Farbe unterscheiden"; replaces decision 3 b of B1350,
 //                 "all lines alike")
+//   THEORY_RELATIVES.edgeGroup(D, a, b)  the group of one line of the kind "theory" on the map, with a theory at one end at
+//                 least (todo B1392, decision 1 a; user, 17 December 2026: "B1392 go wie empfohlen"): "central", "members",
+//                 "definition", "using" from the theory to a concept, statement or method; "uses" (Builds on), "part-of" or the
+//                 kind of a relation between two theories. The same group as the line "Edges" of a selected theory gives it.
+//   THEORY_RELATIVES.relationPairs(D)  [[a, b, kind]] every stored relation between two theories or programs except the
+//                 analogies (their own kind of edges): drawn with the kind "theory" in the colour of their relation (decision 2 a);
+//                 they do not count for the bands (DATENMODELL.md 2.8, T9)
+//   THEORY_RELATIVES.kindGroups(D)  the entries of the line "Edges" while the kind "theory" is switched on without a selection
+//                 ([{ id, label, tip, colour, ends }]): the groups of edgeGroup that the data have, in the order of lineGroups,
+//                 named, coloured and drawn as there (decision 1 a: "dass ihre Benennung (und ggf. die Symbolik) mit der
+//                 Kantenlegende übereinstimmt")
 // Loads in the browser as a classic script and in Node (module.exports).
 (function () {
   "use strict";
@@ -169,7 +180,51 @@
     byId.forEach((g) => { if (!g.colour) g.colour = GROUP_COLOURS[g.id] || GROUP_COLOURS.central; });
     return { groups: [...byId.values()].filter((g) => g.keys.length) };
   }
-  const API = { GROUP_COLOURS, lineGroups, of: (D, key, shown) => ({ groups: groups(D, key), second: second(D, key, shown), derived: derived(D, key) }), groups, second, derived, between, SECOND_CAP, DERIVED_CAP };
+  function edgeGroup(D, a, b) {
+    const I = index(D), has = (m, x, y) => (m.get(x) || []).includes(y);
+    if (isTheory(a) && isTheory(b)) {
+      if (has(I.uses, a, b) || has(I.uses, b, a)) return "uses";
+      if (has(I.partOf, a, b) || has(I.partOf, b, a)) return "part-of";
+      const r = relationsOf(D, a).find((x) => x.partner === b && x.kind !== "analogy");
+      return r ? r.kind : "uses";
+    }
+    const [t, x] = isTheory(a) ? [a, b] : [b, a];
+    if ((I.central.get(t) || []).includes(x)) return "central";
+    if ((I.members.get(t) || new Set()).has(x)) return "members";
+    if ((I.defs.get(t) || new Set()).has(x)) return "definition";
+    return "using";
+  }
+  const PAIRS = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+  function relationPairs(D) {
+    if (PAIRS && PAIRS.has(D)) return PAIRS.get(D);
+    const seen = new Set(), out = [];
+    D.relationIndex().list.forEach((x) => {
+      if (x.kind === "analogy" || !isTheory(x.from) || !isTheory(x.to)) return;
+      const id = x.kind + "|" + x.from + "|" + x.to;
+      if (!seen.has(id)) { seen.add(id); out.push([x.from, x.to, x.kind]); }
+    });
+    if (PAIRS) PAIRS.set(D, out);
+    return out;
+  }
+  // the entries of the kind seen from no theory in particular: the names of lineGroups for the side of the theory ("Builds on",
+  // "Part of", the first name of a relation)
+  function kindGroups(D) {
+    const RK = (typeof window !== "undefined" ? window : globalThis).RELATION_KINDS || {}, I = index(D);
+    const out = [
+      { id: "central", label: "Central statements", tip: "From a theory to the statements it is built around, or from a program to its guiding conjectures", ends: ["theory", "theorem", "line"], has: [...I.central.values()].some((l) => l.length) },
+      { id: "members", label: "Members", tip: "From a theory to the concepts, statements and methods that belong to it", ends: ["theory", "x", "line"], has: true },
+      { id: "definition", label: "Concepts it uses", tip: "From a theory to the concepts it is formulated with", ends: ["theory", "objekt", "line"], has: [...I.defs.values()].some((l) => l.size) },
+      { id: "using", label: "Using it", tip: "From a theory to the concepts, statements, methods and proofs that name it or presuppose it as a whole", ends: ["theory", "x", "line"], has: true },
+      { id: "uses", label: "Builds on", tip: BASIC[0].tip.replace("The theories it", "Between two theories: the one that the other"), ends: ["theory", "theory", "back"], has: I.uses.size > 0 },
+      { id: "part-of", label: "Part of", tip: BASIC[2].tip.replace("The larger theories or programs it belongs to", "Between two theories: a part and the larger theory or program it belongs to"), ends: ["theory", "theory"], has: I.partOf.size > 0 },
+    ].filter((g) => g.has).map((g) => ({ id: g.id, label: g.label, tip: g.tip, ends: g.ends, colour: GROUP_COLOURS[g.id] }));
+    const kinds = [...new Set(relationPairs(D).map((p) => p[2]))];
+    Object.keys(RK).filter((k) => kinds.includes(k)).forEach((k) => out.push({ id: k, label: RK[k].out, tip: RK[k].help || "", ends: ["theory", "theory"].concat(RK[k].directed ? [] : ["line"]), colour: RK[k].colour }));
+    return out;
+  }
+  // the colour of a group of edgeGroup: its own (GROUP_COLOURS) or the one of its relation
+  const groupColour = (id) => GROUP_COLOURS[id] || (((typeof window !== "undefined" ? window : globalThis).RELATION_KINDS || {})[id] || {}).colour || GROUP_COLOURS.members;
+  const API = { GROUP_COLOURS, lineGroups, edgeGroup, relationPairs, kindGroups, groupColour, of: (D, key, shown) => ({ groups: groups(D, key), second: second(D, key, shown), derived: derived(D, key) }), groups, second, derived, between, SECOND_CAP, DERIVED_CAP };
   if (typeof window !== "undefined") window.THEORY_RELATIVES = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })();

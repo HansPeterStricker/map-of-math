@@ -36,8 +36,11 @@
   const besideKind = (kind, g) => g === "theories" && kind === "analogy";
   const analogyOverview = (show, kind) => show.has("edges") && kind === "analogy";
   const ANALOGY_GROUPS = [["subareas", "theories"], ["statements", "concepts"]];
+  // the kind when exactly one is switched on, else null (todo B1392): the overview of the analogies and Theories beside
+  // Subareas hold only for the analogies alone
+  const soleKind = (state) => (state.kinds && state.kinds.size === 1 ? [...state.kinds][0] : null);
   const beside = (state, g) => {
-    const kind = state.kinds ? [...state.kinds][0] : null;
+    const kind = soleKind(state);
     return (g === "methods" && analogyOverview(state.show, kind)) || besideKind(kind, g);
   };
   // Areas is off by default beside entities and Subareas and in focus (todo B226), for the address only: it names Areas where
@@ -95,7 +98,7 @@
     const b = snap(state);
     if (key === "areas") { if (!on || !kindShown(state)) state.areasOff = !on; }
     else if (on) state.show.add(key); else state.show.delete(key);
-    if (on && analogyOverview(state.show, kindOf(state))) state.show = normKinds(state.show, kindOf(state), key);
+    if (on && analogyOverview(state.show, soleKind(state))) state.show = normKinds(state.show, kindOf(state), key);
     return diff(state, b);
   }
 
@@ -143,11 +146,13 @@
   const edgesHatched = (state) => state.show.has("edges") && missingFor(state, kindOf(state)).length > 0;
 
   // the Result of a setter from a snapshot of show, areasOff, the kind and ext
-  function snap(state) { return { show: new Set(state.show), areasOff: state.areasOff, kind: kindOf(state), ext: !!state.ext, orphans: !!state.hideOrphans }; }
+  // all kinds switched on, in the order chosen (todo B1392, decision 3 a)
+  const kindsKey = (state) => [...state.kinds].join(",");
+  function snap(state) { return { show: new Set(state.show), areasOff: state.areasOff, kind: kindsKey(state), ext: !!state.ext, orphans: !!state.hideOrphans }; }
   function diff(state, b) {
     const changed = [...new Set([...b.show, ...state.show])].filter((k) => b.show.has(k) !== state.show.has(k));
     if (b.areasOff !== state.areasOff) changed.push("areas");
-    if (b.kind !== kindOf(state)) changed.push("uses");
+    if (b.kind !== kindsKey(state)) changed.push("uses");
     if (b.ext !== !!state.ext) changed.push("ext");
     if (b.orphans !== !!state.hideOrphans) changed.push("orphans");
     return { changed, on: [], off: [] };
@@ -156,9 +161,10 @@
   function setEdgeKind(state, kind) {
     // a kind without an entry in EDGE_NEEDS left the button without effect and without a word (todo B295, R7)
     if (!EDGE_NEEDS[kind] && typeof console !== "undefined") console.warn("setEdgeKind: no entry in EDGE_NEEDS for the kind \"" + kind + "\"");
-    if (!EDGE_NEEDS[kind] || kind === kindOf(state)) return { changed: [], on: [], off: [] };
+    if (!EDGE_NEEDS[kind] || (kind === kindOf(state) && state.kinds.size === 1)) return { changed: [], on: [], off: [] };
     const b = snap(state);
     state.kinds = new Set([kind]);
+    state.kindAdded = {};
     if (analogyOverview(state.show, kind)) state.show = normKinds(state.show, kind);
     return diff(state, b);
   }
@@ -166,13 +172,31 @@
   // zeigt Auswahl einer Kantenart sofort alle Kanten"; answers 1 a, 3 a): the kind not switched on is chosen and switched on
   // (all edges of the kind at once, "edges" in state.show), the kind switched on is switched off; then no edges are drawn. The
   // kind chosen last stays in state.kinds. The rows edges-<kind> and orphans of graphs/ACTIONS.md follow "edges".
+  // Several kinds at once (todo B1392, decision 3 a; user, 17 December 2026: "Es könnte jetzt doch besser sein, auch mehrere
+  // Kantentypen gleichzeitig zu wählen", "B1392 go wie empfohlen"): while edges are drawn, a segment not switched on is added
+  // to the kinds, one switched on is taken out; the last one taken out switches the edges off and stays in state.kinds. The
+  // first kind chosen holds for the bands, the circle, the matrix and the rows edges-<kind> of graphs/ACTIONS.md (kindOf); a
+  // kind added beside it switches on the groups of nodes it shows (EDGE_GROUPS, never off), and taking it out again switches
+  // off those of them that no other kind shows (state.kindAdded; the rule "undoing restores", graphs/CLAUDE.md)
   function toggleEdgeKind(state, kind) {
     if (!EDGE_NEEDS[kind] && typeof console !== "undefined") console.warn("toggleEdgeKind: no entry in EDGE_NEEDS for the kind \"" + kind + "\"");
     if (!EDGE_NEEDS[kind]) return { changed: [], on: [], off: [] };
-    const b = snap(state);
-    if (state.show.has("edges") && kind === kindOf(state)) state.show.delete("edges");
-    else { state.kinds = new Set([kind]); state.show.add("edges"); }
-    if (analogyOverview(state.show, kind)) state.show = normKinds(state.show, kind);
+    const b = snap(state), on = state.show.has("edges");
+    if (!state.kindAdded) state.kindAdded = {};
+    if (on && state.kinds.has(kind) && state.kinds.size > 1) {
+      state.kinds.delete(kind);
+      const rest = [...state.kinds].flatMap((k) => (EDGE_GROUPS[k] ? EDGE_GROUPS[k].shows : []));
+      (state.kindAdded[kind] || []).forEach((g) => { if (!rest.includes(g)) state.show.delete(g); });
+      delete state.kindAdded[kind];
+    } else if (on && state.kinds.has(kind)) state.show.delete("edges");
+    else if (on) {
+      state.kinds.add(kind);
+      // the groups of the kind added, only beside entities and not for the analogies (their groups are the subareas)
+      const add = kind === "analogy" || !entityGroupsOn(state) ? [] : EDGE_GROUPS[kind].shows.filter((g) => !state.show.has(g));
+      add.forEach((g) => state.show.add(g));
+      state.kindAdded[kind] = add;
+    } else { state.kinds = new Set([kind]); state.show.add("edges"); state.kindAdded = {}; }
+    if (state.kinds.size === 1 && analogyOverview(state.show, kindOf(state))) state.show = normKinds(state.show, kindOf(state));
     return diff(state, b);
   }
   // whether the kind is switched on (the segment shows as chosen; todo B985)
@@ -211,7 +235,7 @@
     return new Set((nodes || []).filter((n) => !joined.has(n)));
   }
 
-  const RULES = { normKinds, beside, analogyOverview, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, subareaNamesInside, namesAll, namesNear, NAMES_NEAR_ON, NAMES_NEAR_OFF, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
+  const RULES = { normKinds, beside, analogyOverview, soleKind, kindsKey, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, subareaNamesInside, namesAll, namesNear, NAMES_NEAR_ON, NAMES_NEAR_OFF, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
   if (typeof window !== "undefined") window.AREA_SHOW_RULES = RULES;
   if (typeof module !== "undefined") module.exports = RULES;
 })();

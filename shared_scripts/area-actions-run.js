@@ -84,7 +84,8 @@
       if (name.startsWith("show:")) { const g = name.slice(5); if (on) state.show.add(g); else state.show.delete(g); return { show: g }; }
       if (name === "areas") { state.areasOff = !on; return { show: "areas" }; }
       if (name === "orphans") { state.hideOrphans = on; return { show: "orphans" }; }
-      if (name === "edgeKind") { state.kinds = new Set([v]); return { show: "uses" }; }
+      // the setting is the first kind (todo B1392: several kinds at once); a kind switched on already stays where it is
+      if (name === "edgeKind") { if ([...state.kinds][0] !== v) { state.kinds = new Set([v]); state.kindAdded = {}; } return { show: "uses" }; }
       if (name === "subregions") { state.subregions = on; return { show: "subregions" }; }
       if (name === "classNames") { state.classNames = on; return { show: "classNames" }; }
       if (name === "names") { state.names = on; return { show: "names" }; }

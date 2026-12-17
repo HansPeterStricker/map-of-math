@@ -27,7 +27,7 @@
     const { Z, api, state, svg, removeInterior, click, menu, hoverEnter, hoverLeave, openTarget, selClass, util, model, geometry, nodes, view } = (window.AREA_DEPS || ((d) => d))(deps, "area-interior.js");
     const from = (o, name) => (window.AREA_DEPS || ((d) => d))(o, "area-interior.js, " + name);
     const { TAU, angDist, cutName, degrees, edgeCurve, edgePath, el, esc, hexHsl, hsl, inSel, insetPoly, num, outCurve } = from(util, "util");
-    const { areaBandsAllowed, IMP_CUM, KIND_COLOUR, TZ, conceptOf, cxT, edgeColour, edgesOf, edgesOn, entitiesShown, keyOf, facetPass, nodeData, statementShown, roomLinks, shownEnds, linkedKeys, showNode, diffPass, drawKindAt } = from(model, "model");
+    const { areaBandsAllowed, IMP_CUM, KIND_COLOUR, TZ, conceptOf, cxT, edgeColour, edgesOf, edgesOn, entitiesShown, keyOf, facetPass, nodeData, statementShown, roomLinks, roomKey, shownEnds, linkedKeys, showNode, diffPass, drawKindAt } = from(model, "model");
     const { KQ, areaOf, classRegions, classShades, diskPt, frameMap, interior, isT, mapLayout, outlinePts, ptsD, splitMsc, subareaName, unitOf, usesMap, viewOf } = from(geometry, "geometry");
     const { entityTip, forgetNodes, nodeScale, registerNode, wireNode, zoomGrowth } = from(nodes, "nodes");
     const { visible } = from(view, "view");
@@ -627,7 +627,7 @@
         if (names) { u.m = met[2 * j]; u.m1 = u.labelShort !== u.label ? met[2 * j + 1] : null; }
       });
       const links = roomLinks();
-      const opts = { GR, s: api.scale(), gnf: state.fontSize || 1, named: names, all: Z.allNodes, ends: shownEnds(tAll), links, linkKey: links ? "kind:" + [...state.kinds][0] : "",
+      const opts = { GR, s: api.scale(), gnf: state.fontSize || 1, named: names, all: Z.allNodes, ends: shownEnds(tAll), links, linkKey: links ? roomKey() : "",
         ringOf: RMx ? (imp, r) => RMx.ringOf(imp, r) : null, ringKey: RMx ? "roadmap" : "", frame: window.NODE_ROOM.FREE, taken: [], namesExtra: names, linkedOf: linkedKeys };
       // Side by side one decision for the nodes of all areas shown (todo B463, S167; R3): deps.room (area-multi-areas.js) gathers
       // the jobs of every inside, decides once with all of them (one table) and gives each inside the common result (apply);

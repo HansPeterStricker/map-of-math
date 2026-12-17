@@ -242,7 +242,7 @@
       const svgAll = document.querySelector("svg.area-graph");
       if (svgAll) {
         svgAll.classList.toggle("alle-knoten", !!Z.allNodes);
-        svgAll.classList.toggle("analogy-overview", SHOW_RULES.analogyOverview(state.show, [...state.kinds][0]) && SHOW_RULES.kindShown(state));
+        svgAll.classList.toggle("analogy-overview", SHOW_RULES.analogyOverview(state.show, SHOW_RULES.soleKind(state)) && SHOW_RULES.kindShown(state));
       }
       // Areas and Subareas on beside entities stand only faint behind them (todo B184), the points of the areas also in focus
       // (todo B226, areasFaint): their button has the class blass (todo B175)
@@ -258,7 +258,7 @@
       // sections 2 and 4, decision 4; only on the map layout, where nodes are drawn)
       const missing = state.layout === "e2" && SHOW_RULES.edgesHatched(state) ? SHOW_RULES.missingFor(state, [...state.kinds][0]) : [];
       api.controls.querySelectorAll("button[data-ends]").forEach((b) => {
-        const k = b.dataset.ends, hatched = missing.length > 0 && state.kinds.has(k);
+        const k = b.dataset.ends, hatched = missing.length > 0 && k === [...state.kinds][0];
         // the name of the kind (todo B772.3.2) stays; only the sign changes
         const name = b.querySelector(".seg-name");
         b.innerHTML = edgeSymbol(edgeEnds(k, state));

@@ -10,8 +10,9 @@
 // Loaded before area-graph.js, which creates it (window.AREA_GRAPH_ADDRESS.create).
 (function () {
   "use strict";
-  // The segments of the kinds of edges: state.kinds holds exactly one kind, the one chosen last (todo B175), for the map, the
-  // area in focus, the circle and the matrix alike (area-zoom.js derives Z.edges from it). Default Statement → Statement
+  // The segments of the kinds of edges: state.kinds holds the kinds switched on in the order chosen, at least one (todo B175;
+  // several at once since todo B1392, decision 3 a): the lines between nodes of the map and of the area in focus show all of
+  // them (area-zoom.js derives Z.edges), the bands, the circle and the matrix the first (edgeKind). Default Statement → Statement
   // ("proof"). Whether its edges are drawn is "edges" in state.show (address show=…,edges): a click on a segment switches its
   // kind on, a click on the kind switched on switches it off (todo B985, which removed the button "Show all edges").
   const DEFAULT_EDGE_KIND = "proof";
@@ -50,9 +51,13 @@
   const edgeKind = () => [...state.kinds][0] || DEFAULT_EDGE_KIND;
   // the first kind of a list in the order of the chips (older addresses with several kinds: the first chosen holds)
   const firstKind = (list) => USED_KINDS.map((k) => k.key).find((k) => list.includes(k)) || null;
-  // the kind of an address: uses=<kind>; older addresses: uses= with several kinds, or only edges= of the area in focus
+  // the kinds of an address: uses=<kind>,<kind>… in the order chosen (todo B1392); older addresses: only edges= of the area in focus
   // (def, statement, proof, all); medges= is ignored (the method chip is a kind like the others); uses=none and edges=none
   // of older addresses give the default (todo B175)
+  function kindsFromAddress(q) {
+    if (q.has("uses")) { const known = USED_KINDS.map((k) => k.key), ks = [...new Set(q.get("uses").split(",").filter((k) => known.includes(k)))]; return ks.length ? ks : [DEFAULT_EDGE_KIND]; }
+    return [kindFromAddress(q)];
+  }
   function kindFromAddress(q) {
     if (q.has("uses")) return firstKind(q.get("uses").split(",")) || DEFAULT_EDGE_KIND;
     if (q.has("edges")) { const e = q.get("edges"); return (e === "all" ? firstKind(USED_KINDS.map((k) => k.key)) : firstKind(e.split(",").map((x) => (x === "statement" ? "stmt" : x)))) || DEFAULT_EDGE_KIND; }
@@ -95,7 +100,8 @@
     if (state.areasOff) parts.push("areas=0");
     else if (offByDefault) parts.push("areas=1");
     // the kind of edges only when different from the default (todo B152, B175)
-    if (edgeKind() !== DEFAULT_EDGE_KIND) parts.push("uses=" + edgeKind());
+    const ks = [...state.kinds];
+    if (ks.length > 1 || edgeKind() !== DEFAULT_EDGE_KIND) parts.push("uses=" + (ks.length ? ks.join(",") : edgeKind()));
     // the check box "external edges" (todo B143)
     if (state.ext) parts.push("ext=1");
     // the check box "Hide orphans" (todo B612): with a kind of edges on it is on unless switched off (ACTIONS.md, row orphans), so
@@ -352,7 +358,8 @@
       state.organic = q.get("borders") !== "hex";
       // without fontsize= the size kept in the browser (todo B1395)
       state.fontSize = Math.max(0.5, Math.min(2.5, +q.get("fontsize") || window.AREA_TOOLBAR_RULES.storedSize("fontSize") || 1));
-      state.kinds = new Set([kindFromAddress(q)]);
+      state.kinds = new Set(kindsFromAddress(q));
+      state.kindAdded = {};
       // since 9 November 2026 (todo B148) statements and conjectures are two buttons; "theorems" of older addresses stands
       // for both
       // keys of show= that the page does not know are left out: said aloud (todo B295, R7; "theorems" of older addresses is known)
