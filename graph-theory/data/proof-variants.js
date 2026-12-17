@@ -7,7 +7,7 @@ window.GR_PROOF_VARIANTS = {
     "2026-11-22 A wave-1-redo A1v3": {"way":"A","prompt":"A1 version 3 (2026-11-18); L1 version 3 (2026-11-19)","model":"pass 1 claude-opus-5-5; pass 2 claude-sonnet-5-5","date":"2026-11-22","run":"2026-11-22 A wave-1-redo A1v3"},
     "ref-v3-r3": {"way":"A","prompt":"A1 version 3 (2026-11-18); L1 version 3 (2026-11-19)","model":"pass 1 claude-opus-5-5; pass 2 claude-sonnet-5-5","date":"2026-11-22","run":"ref-v3-r3"},
     "2026-11-22 A redo-310 A1v3": {"way":"A","prompt":"A1 version 3 (2026-11-18); L1 version 3 (2026-11-19)","model":"pass 1 claude-opus-5-5; pass 2 claude-sonnet-5-5","date":"2026-11-22","run":"2026-11-22 A redo-310 A1v3"},
-    "2026-12-01 B gr-euler-polyhedron-formula": {"way":"B","prompt":"B.6: B1 version 7, B2 version 7 (prepared with B0)","model":"read: claude-opus-5-5; check: claude-sonnet-5-5","date":"2026-12-01","run":"2026-12-01 B gr-euler-polyhedron-formula"},
+    "2026-12-01 B gr-euler-polyhedron-formula": {"way":"B","prompt":"B.6: B1 version 7, B2 version 7 (prepared with B0)","model":"read: claude-opus-5-5; check: claude-sonnet-5-5","date":"2026-12-01","run":"2026-12-01 B gr-euler-polyhedron-formula","steps":[{"step":"B1","round":1,"model":"claude-opus-5-5"},{"step":"B2","round":1,"model":"claude-sonnet-5-5"},{"step":"B3","round":1,"model":"not recorded"},{"step":"B4","round":1,"model":"not recorded"},{"step":"L1","round":1,"model":"claude-sonnet-5-5"}]},
   },
   variants: {
     "babai-graph-isomorphism/local-certificates-and-johnson": {

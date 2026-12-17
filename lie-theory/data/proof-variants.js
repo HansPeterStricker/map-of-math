@@ -6,7 +6,7 @@ window.LIE_PROOF_VARIANTS = {
   runs: {
     "2026-11-22 A wave-2 A1v3": {"way":"A","prompt":"A1 version 3 (2026-11-18); L1 version 3 (2026-11-19)","model":"pass 1 claude-opus-5-5; pass 2 claude-sonnet-5-5","date":"2026-11-22","run":"2026-11-22 A wave-2 A1v3"},
     "2026-11-22 A redo-310 A1v3": {"way":"A","prompt":"A1 version 3 (2026-11-18); L1 version 3 (2026-11-19)","model":"pass 1 claude-opus-5-5; pass 2 claude-sonnet-5-5","date":"2026-11-22","run":"2026-11-22 A redo-310 A1v3"},
-    "2026-11-24 B lie-simple-lie-algebra-classification": {"way":"B","prompt":"B.6: B1 version 7, B2 version 7 (prepared with B0)","model":"claude-opus-5-5","date":"2026-11-24","run":"2026-11-24 B lie-simple-lie-algebra-classification"},
+    "2026-11-24 B lie-simple-lie-algebra-classification": {"way":"B","prompt":"B.6: B1 version 7, B2 version 7 (prepared with B0)","model":"claude-opus-5-5","date":"2026-11-24","run":"2026-11-24 B lie-simple-lie-algebra-classification","steps":[{"step":"B1","round":1,"model":"claude-opus-5-5"},{"step":"B2","round":1,"model":"claude-opus-5-5"},{"step":"B1c","round":1,"model":"claude-opus-5-5"},{"step":"B2","round":2,"model":"claude-opus-5-5"},{"step":"B1c","round":2,"model":"claude-opus-5-5"},{"step":"B2","round":3,"model":"claude-opus-5-5"},{"step":"B3","round":1,"model":"claude-opus-5-5"},{"step":"B4","round":1,"model":"claude-opus-5-5"},{"step":"L1","round":1,"model":"claude-sonnet-5-5"}]},
   },
   variants: {
     "ado-theorem/quotients-of-the-enveloping": {
