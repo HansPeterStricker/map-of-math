@@ -723,6 +723,8 @@
     }
     // the target under the mouse (the mouse over, also before its preview), for the context menu opened by the keyboard (todo B487, P9)
     const hovered = () => HV.t;
-    return { selected, previewed, shown, hovered, selClass, select, unselect, click, seaClick, preview, clearPreview, hoverEnter, hoverLeave, redraw, restore, open, showNode, showOnMap, returnTo, enterArea, showProof, boxOf, viewOfBox, revealSelected, hasHighlight, fitHighlight, centreView, centreSelected, info };
+    // cardOnly: the card of t as a new tab, the selection stays (todo B1379: "Show info card" of a partner of the selection)
+    const cardOnly = (t) => openCardOf({ kind: t.kind, key: t.key }, { from: "card" });
+    return { selected, previewed, shown, hovered, selClass, select, unselect, click, seaClick, preview, clearPreview, hoverEnter, hoverLeave, redraw, restore, open, cardOnly, showNode, showOnMap, returnTo, enterArea, showProof, boxOf, viewOfBox, revealSelected, hasHighlight, fitHighlight, centreView, centreSelected, info };
   } };
 })();

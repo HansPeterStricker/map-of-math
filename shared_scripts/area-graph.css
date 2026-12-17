@@ -858,6 +858,9 @@ header.leiste h1 .suche .sw-liste { left: auto; right: 0; }
 .kontextmenue .km-titel { cursor: move; touch-action: none; }
 /* no title: the menu of a name in the info card (todo B1158) and of an area, subarea or group */
 .kontextmenue .km-titel:empty { display: none; }
+/* without a title a small grip at the top right takes its place, to move the menu (todo B1379) */
+.kontextmenue .km-titel.km-griff:empty { display: block; width: 16px; height: 8px; margin: 0 4px 0 auto; padding: 0; border: 0;
+  background: radial-gradient(circle, #a89f92 1px, transparent 1.3px) 0 0 / 4px 4px; }
 .kontextmenue.km-knoten .km-abschnitt { padding-top: 3px; }
 .kontextmenue.km-knoten .km-eintrag { white-space: normal; padding-block: 2px; }
 .kontextmenue.km-knoten .km-haken { flex: 0 0 8px; }

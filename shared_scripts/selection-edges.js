@@ -29,12 +29,15 @@
   // the concepts of a definition carry the name of the kind def in the direction "in" (field in of KINDS, area-graph-build.js;
   // todo B1121, decision 5 a), read when a group is made
   const kindIn = (key) => { const W = typeof window !== "undefined" ? window : globalThis, B = W.AREA_GRAPH_BUILD, K = B && (B.KINDS || []).find((k) => k.key === key); return K ? K.in : key; };
-  const LABELS = { core: "Rests on (key steps)", premises: "Rests on (most important premises)", get definition() { return kindIn("def"); }, usedBy: "Used by" };
+  const kindOut = (key) => { const W = typeof window !== "undefined" ? window : globalThis, B = W.AREA_GRAPH_BUILD, K = B && (B.KINDS || []).find((k) => k.key === key); return K ? K.out || "Used in definitions" : "Used in definitions"; };
+  const LABELS = { core: "Rests on (key steps)", premises: "Rests on (most important premises)", get definition() { return kindIn("def"); }, usedBy: "Used by", theories: "Theories", get definedWith() { return kindOut("def"); } };
   // the tooltips of the entries of the line "Edges" (decision 3 c: the groups are told apart by colour, the line and the tooltip)
   const TIPS = {
     core: "The results of the key steps of its standard proof",
     premises: "The most important premises of its standard proof",
     definition: "The concepts its definition uses",
+    theories: "The theories and programs it belongs to or that name it",
+    definedWith: "The most important concepts whose definition uses it",
     usedBy: "The most important statements whose standard proof uses it",
     usedByConcept: "The most important statements that use the concept",
   };
@@ -135,13 +138,23 @@
       const ID = AD.entityIndex();
       const def = free([...new Set((ID.into.get(key) || []).filter((e) => e[2] === "def").map((e) => e[0]))]);
       if (def.length) add({ id: "definition", label: LABELS.definition, tip: TIPS.definition, kind: "def", ends: ["objekt", "objekt", "back"], way: "in", more: 0 }, def, "def", "in");
+      // the other direction: the concepts whose definition uses it (todo B1381: edges in all directions), at most CAPS.usedBy
+      const defBy = rank(free([...new Set((ID.outOf.get(key) || []).filter((e) => e[2] === "def").map((e) => e[1]))]));
+      const topDef = defBy.slice(0, CAPS.usedBy);
+      if (topDef.length) add({ id: "definedWith", label: LABELS.definedWith, tip: TIPS.definedWith, kind: "def", ends: ["objekt", "objekt"], way: "out", more: defBy.length - topDef.length }, topDef, "def", "out");
       const st = rank(free([...new Set((ID.outOf.get(key) || []).filter((e) => e[2] === "stmt").map((e) => e[1]))]));
       const top = st.slice(0, CAPS.usedBy);
       // the kind "stmt" has no arrow heads (ARROW_KINDS): towards stays undefined
       if (top.length) add({ id: "usedBy", label: LABELS.usedBy, tip: TIPS.usedByConcept, kind: "stmt", ends: ["objekt", "theorem"], way: "out", more: st.length - top.length }, top, "stmt", undefined);
     }
-    // the order of the line "Edges" (decision 4 b): "Rests on", "Used by", then the relations
-    const first = ["core", "premises", "definition", "usedBy"], pos = (g) => (first.includes(g.id) ? first.indexOf(g.id) : first.length);
+    // the theories and programs it belongs to or that name it (todo B1381; user, 17 December 2026: "Shtuka markiert zeigt keine
+    // Kante zu Langlands program. Warum nicht. Kanten sollen in alle Richtungen gezeigt werden für markierte Knoten"): all of
+    // them, ranked; the kind "theory" draws no arrow head
+    const TI = AD.theoryIndex && AD.theoryIndex();
+    const th = TI ? rank(free([...new Set((TI.partners(key) || []).map((p) => (Array.isArray(p) ? p[0] : p)).filter((k) => /^y\|/.test(k)))])) : [];
+    if (th.length) add({ id: "theories", label: LABELS.theories, tip: TIPS.theories, kind: "theory", ends: [endOf(key), "theory", "line"], more: 0 }, th, "theory", undefined);
+    // the order of the line "Edges" (decision 4 b): "Rests on", "Used by", then the theories and the relations
+    const first = ["core", "premises", "definition", "definedWith", "usedBy", "theories"], pos = (g) => (first.includes(g.id) ? first.indexOf(g.id) : first.length);
     const out = groups.filter((g) => g.keys.length).sort((x, y) => pos(x) - pos(y));
     return { groups: out, partners, moreRelations };
   }
