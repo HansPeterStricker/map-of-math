@@ -4,8 +4,9 @@
 //   - headHtml(info): the pill "About this reconstruction" with an info sign (todo B1310) with the count of the points of the groups A and B ("1 open question",
 //     "2 possible errors"; none when nothing is recorded); no line of the verdict below it (todo B1323; user, 15 December 2026, S576:
 //     "no known errors oder ähnliches hier WEG!!"), the verdict stands only on the card.
-//   - The card floats over the window (div.bf-about, 420 px wide), opened directly below the button "About this proof graph",
-//     its right edge under the right edge of the button (it covers the pill "Annotated proof graph as PDF"), and moves by its head like
+//   - The card floats over the window (div.bf-about), opened directly below the button "About this proof graph",
+//     its right edge under the right edge of the button, down to the lower edge of the window and left to 212 px from the left
+//     edge of the window, at least 420 px wide (todo B1362, S586) (it covers the pill "Annotated proof graph as PDF"), and moves by its head like
 //     every panel (AREA_FLOATING; todo B1271; user, 15 December 2026: "About proof graph panel direkt unter "About this proof
 //     graph" (verdeckt download pill) und verschiebbar wie alle Panels"); moved, it keeps its place until it is closed: the verdict with the line on
 //     the check, "Possible errors" (red "!"), "Open questions" (ochre "?"), "Notes" folded to one grey line (its points by sub:
@@ -198,13 +199,18 @@
     win.element.appendChild(card);
     const inner = card.querySelector(".ab-inhalt");
     const FL = window.AREA_FLOATING.attach({ box: card, head: card.querySelector(".ab-kopf"), host: win.element });
-    // at its opening the card stands directly below the button, its right edge under the right edge of the button
+    // at its opening the card stands directly below the button, its right edge under the right edge of the button; it reaches
+    // down to the lower edge of the window and to the left as far as LEFT, so that the column of the legend and the zoom buttons
+    // stays free (todo B1362, S586; user, 17 December 2026: "About-Panel an dieser Stelle und Größe öffnen"), at least 420 px wide
+    const LEFT = 212;
     function placeBelowButton() {
       const b = win.element.querySelector("[data-about]"), H = win.element.getBoundingClientRect();
       if (!b) { FL.place({ x: H.width - card.offsetWidth - 10, y: 8 }); FL.clamp(); return; }
-      const r = b.getBoundingClientRect(), y = r.bottom - H.top + 4;
-      card.style.maxHeight = Math.max(160, H.height - y - 10) + "px";
-      FL.place({ x: r.right - H.left - card.offsetWidth, y });
+      const r = b.getBoundingClientRect(), y = r.bottom - H.top + 4, right = r.right - H.left;
+      const h = Math.max(160, H.height - y - 10) + "px";
+      card.style.maxHeight = h; card.style.height = h;
+      card.style.width = Math.max(420, right - LEFT) + "px";
+      FL.place({ x: right - card.offsetWidth, y });
       FL.clamp();
     }
     ["pointerdown", "wheel", "dblclick"].forEach((t) => card.addEventListener(t, (ev) => ev.stopPropagation()));
