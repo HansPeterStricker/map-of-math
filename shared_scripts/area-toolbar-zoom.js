@@ -242,7 +242,7 @@
       const svgAll = document.querySelector("svg.area-graph");
       if (svgAll) {
         svgAll.classList.toggle("alle-knoten", !!Z.allNodes);
-        svgAll.classList.toggle("analogy-overview", SHOW_RULES.analogyOverview(state.show, SHOW_RULES.soleKind(state)) && SHOW_RULES.kindShown(state));
+        svgAll.classList.toggle("analogy-overview", SHOW_RULES.analogySubareas(state) && SHOW_RULES.kindShown(state));
       }
       // Areas and Subareas on beside entities stand only faint behind them (todo B184), the points of the areas also in focus
       // (todo B226, areasFaint): their button has the class blass (todo B175)

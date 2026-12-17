@@ -35,6 +35,11 @@
   // dictionaries join subareas and theories); besideKind takes the kind, beside the state
   const besideKind = (kind, g) => g === "theories" && kind === "analogy";
   const analogyOverview = (show, kind) => show.has("edges") && kind === "analogy";
+  // the overview of the dictionaries between subareas proper: the analogies alone, and none of the groups between whose nodes
+  // there are analogies shown (todo B1396, S599: with Theories shown their names were hidden). Only then the names of the
+  // nodes and the methods give way (class analogy-overview, area-map-nodes.js)
+  const ANALOGY_ENDS = ["statements", "concepts", "theories"];
+  const analogySubareas = (state) => analogyOverview(state.show, soleKind(state)) && !ANALOGY_ENDS.some((g) => state.show.has(g));
   const ANALOGY_GROUPS = [["subareas", "theories"], ["statements", "concepts"]];
   // the kind when exactly one is switched on, else null (todo B1392): the overview of the analogies and Theories beside
   // Subareas hold only for the analogies alone
@@ -125,8 +130,9 @@
     method: { shows: ["methods", "statements", "conjectures"], needs: [["methods"], ["statements"]] },
     // the kind at theories (todo B314): the theories and all kinds of their members
     theory: { shows: ["theories", "concepts", "statements", "conjectures", "methods"], needs: [["theories"], ["statements", "concepts", "conjectures", "methods"]] },
-    // the analogies (todo B377.7, B566, B935): Subareas is no group of entities, nothing is missing
-    analogy: { shows: ["subareas"], needs: [] },
+    // the analogies (todo B377.7, B566, B1396): without nodes between which there are analogies the theories; nothing is
+    // missing (the analogies of the nodes shown are drawn)
+    analogy: { shows: ["theories"], needs: [] },
     // the conditional premises (todo B610.4, B936): conjectures (or statements with only claimed proofs) assumed in a
     // conditional proof of a statement or conjecture
     conditional: { shows: ["statements", "conjectures"], needs: [["conjectures"]] },
@@ -235,7 +241,7 @@
     return new Set((nodes || []).filter((n) => !joined.has(n)));
   }
 
-  const RULES = { normKinds, beside, analogyOverview, soleKind, kindsKey, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, subareaNamesInside, namesAll, namesNear, NAMES_NEAR_ON, NAMES_NEAR_OFF, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
+  const RULES = { normKinds, beside, analogyOverview, analogySubareas, soleKind, kindsKey, ENTITY_GROUPS, SHOW_KEYS, entityGroupsOn, kindShown, areasOffByDefault, subareasChosen, areasChosen, areaPointsShown, subareaNodesShown, subareaNamesOnly, subareaNamesInside, namesAll, namesNear, NAMES_NEAR_ON, NAMES_NEAR_OFF, NAMES_ALL_ON, NAMES_ALL_OFF, areasFaint, setShow, EDGE_GROUPS, EDGE_NEEDS, edgeShows, missingFor, edgesHatched, setEdgeKind, toggleEdgeKind, kindOn, setExt, setOrphans, orphansActive, orphansOf };
   if (typeof window !== "undefined") window.AREA_SHOW_RULES = RULES;
   if (typeof module !== "undefined") module.exports = RULES;
 })();

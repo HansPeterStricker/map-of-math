@@ -104,6 +104,7 @@
     // forced: keys drawn whatever the buttons and filters (the theories at the ends of a dictionary, todo B486, P4)
     function placedEntries(forced) {
       const out = [], must = forced || new Set();
+      // with the kind Analogies alone the map shows no methods, they have no analogies (the button stays)
       const overview = window.AREA_SHOW_RULES.analogyOverview(state.show, window.AREA_SHOW_RULES.soleKind(state));
       const TYPES = window.AREA_DATA.TYPES, on = (t) => state.show.has(TYPES[t].group) && !(overview && TYPES[t].group === "methods"), types = Object.keys(TYPES).filter((t) => TYPES[t].placed && (on(t) || [...must].some((k) => k[0] === TYPES[t].letter)));
       if (!types.length) return out;
@@ -199,7 +200,7 @@
       const line = (a, b, rel) => {
         const A = end(a), B = end(b);
         if (A && B) {
-          const edge = window.AREA_EDGE_ENDS.link(edgePath(ge, edgeCurve(A, B, A.rad, B.rad, kind).d, { kind, cls: "em-kante", colour: "stroke" }), A.g, B.g);
+          const edge = window.AREA_EDGE_ENDS.link(edgePath(ge, edgeCurve(A, B, A.rad, B.rad, kind).d, { kind, cls: analogy ? "em-kante analogy" : "em-kante", colour: "stroke" }), A.g, B.g);
           if (TR) { const grp = rel || TR.edgeGroup(D0, a, b); edge.setAttribute("stroke", TR.groupColour(grp)); edge.setAttribute("data-group", grp); }
           if (analogy && ana()) { ana().wirePair(edge, a, b); return; }
           const tips = window.AREA_TIP;
@@ -556,7 +557,7 @@
       // B1146; user, 7 November 2026: "Beim Zoomen werden jederzeit so viele Knoten angezeigt wie gut Platz haben, bei
       // gewählter Knoten- und Schriftgröße"). Candidates are the nodes chosen; the methods shown always show and place their
       // names in the room the nodes leave. "Show all nodes" shows every node chosen.
-      const overview = window.AREA_SHOW_RULES.analogyOverview(state.show, window.AREA_SHOW_RULES.soleKind(state));
+      const overview = window.AREA_SHOW_RULES.analogySubareas(state);
       const GR = zoomGrowth(), cand = [], ctm = MN.g.getScreenCTM(), named = state.nodeNames && !overview;
       const links = roomLinks();
       const selected = state.selection && state.selection.kind === "node" ? state.selection.key : null;

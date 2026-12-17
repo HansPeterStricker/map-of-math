@@ -142,8 +142,9 @@
     groups.forEach((t) => { const r = t.getBoundingClientRect(); if (t.classList.contains("kreis")) { if (r.width) taken.push(r); } else if (r.width && free(r)) taken.push(r); else t.style.visibility = "hidden"; });
     // on the circle of the areas the names have their places from the rules of the circle (circleNames, todo B163)
     // the names of the groups on the world map stand while the names of the areas do not (AREA_GROUP_NAMES; todo B1262), not
-    // beside a highlight (todo B938; B1369: there the names of the areas are mostly out, the highlight stands alone)
-    if (state.level === "areas") { const all = state.mix > 0.5 ? placeAreaNames(names, taken) : undefined; groupNames.update(all === false && !svg.classList.contains("zoom-blass") && !svg.classList.contains("hover-solo")); return; }
+    // beside a highlight (todo B938; B1369: there the names of the areas are mostly out, the highlight stands alone), nor while
+    // only a part of the nodes stands (partOnly)
+    if (state.level === "areas") { const all = state.mix > 0.5 ? placeAreaNames(names, taken) : undefined; groupNames.update(all === false && !svg.classList.contains("zoom-blass") && !partOnly()); return; }
     groupNames.update(false);
     names.forEach(([u, t]) => {
       if (u.g.classList.contains("hell")) { taken.push(t.getBoundingClientRect()); return; } // marked points keep their names
@@ -199,6 +200,13 @@
   const SPOT_STEP = 18, SPOT_TRIES = 60, SPOT_ROOM = 4;
   // the last decision "all or none" of the names of the areas (todo B1246), kept for the margin between on and off
   let areaNamesAll = false, areaNamesNear = false;
+  // a choice of nodes with edges stands: a node, its preview or an analogy highlighted (hover-solo), or a kind of edges switched
+  // on. Then the names of the groups are out and those of the areas stand only with few areas in the picture (namesNear: an
+  // area or two in focus with all their nodes and edges keep their names); a part chosen by filters does not count (todo
+  // B1396, S600; user, 17 December 2026: "Wenn nur eine Auswahl von Knoten angezeigt wird (z.B. alle mit Kanten) werden
+  // Gebiets- und Gruppennamen (!) ausgeblendet … Nicht aber, wenn die Auswahl durch Filter erfolgt!", "Besseres Kriterium:
+  // Auswahl von Knoten + Kanten … wenn weniger als 10 sichtbar sind, das war das Kriterium - vielleicht genügt dieses")
+  const partOnly = () => svg.classList.contains("hover-solo") || state.show.has("edges");
   function placeAreaNames(names, taken) {
     const S = svg.getBoundingClientRect(), M = 2;
     const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -375,7 +383,7 @@
       areaNamesAll = window.AREA_SHOW_RULES.namesAll(pic.filter((x) => x.ok).length, pic.length, areaNamesAll);
       // beside a highlight only with few areas in the picture (todo B1369, AREA_SHOW_RULES.namesNear): counted are the areas
       // with a visible part of their region
-      if (svg.classList.contains("hover-solo")) {
+      if (partOnly()) {
         const seen = res.filter((x) => x.vis && x.vis.right > x.vis.left && x.vis.bottom > x.vis.top).length;
         areaNamesNear = window.AREA_SHOW_RULES.namesNear(seen, areaNamesNear);
         if (!areaNamesNear) areaNamesAll = false;

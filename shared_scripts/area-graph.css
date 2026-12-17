@@ -477,12 +477,11 @@ header.leiste #controls { min-width: max-content; }
    depends on the history of the zoom, so the same name was up to 11 % narrower or wider; the decision of the room measures
    every name once (NODE_DRAW.nameMetrics, todo B260) */
 .area-graph .mk-name, .area-graph .tg-name, .area-graph .zname { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
-/* the names of areas, groups and subareas in a serif (STYLEGUIDE.md K10; todo B1137, user, 10 December 2026: "Für Gebiets und
-   Subarea namen eine schöne Serifenschrift"): Source Serif 4, the serif of the title, shipped in vendor/; areas and groups
-   upright, subareas in italics as on printed maps; one optical size, so that a width measured once holds at every zoom
-   (NODE_DRAW.nameMetrics measures the subareas with their class). The names of the nodes stay sans-serif (todo B571) */
-.area-graph :is(.knoten > text:not(.symbol), text.gruppe-name, .multi-name, .tg-name, .zklasse-name) { font-family: var(--karten-schrift); font-optical-sizing: none; font-variation-settings: "opsz" 16; }
-.area-graph :is(.tg-name, .zklasse-name), .area-graph.klassen .knoten > text:not(.symbol) { font-style: italic; }
+/* the names of areas and groups in a serif (STYLEGUIDE.md K10; todo B1137, user, 10 December 2026: "Für Gebiets und
+   Subarea namen eine schöne Serifenschrift"): Source Serif 4, the serif of the title, shipped in vendor/, upright; one optical
+   size, so that a width measured once holds at every zoom. The names of the subareas and of the nodes stay upright and
+   sans-serif (todo B571; todo B1396, user, 17 December 2026, S598: "nicht kursiv und sans-serif") */
+.area-graph:not(.klassen) .knoten > text:not(.symbol), .area-graph :is(text.gruppe-name, .multi-name) { font-family: var(--karten-schrift); font-optical-sizing: none; font-variation-settings: "opsz" 16; }
 /* (until 7 November 2026 the points of the areas faded from 2.5 times the whole map: class karte-tief; removed, all points alike) */
 /* in focus the nodes of the other areas recede: pale, without names, no mouse (todo B819, showNeighbours; B938: --blass) */
 .area-graph.gezoomt .karten-knoten { opacity: var(--blass); pointer-events: none; }
@@ -606,7 +605,9 @@ header.leiste #controls .gruppen-knopf.aus { color: #9a9086; border-style: dashe
 /* edges between the entities on the map (S4, S6): a selected node strong, all others thin */
 .area-graph .karten-kanten .kk { stroke-width: 1.2px; stroke-opacity: .55; vector-effect: non-scaling-stroke; pointer-events: none; }
 /* the waves of single analogies stronger (todo B1249, S549); the wave of a dictionary keeps its own width (path.woerterbuch) */
-.area-graph .karten-kanten .kk.analogy:not(.woerterbuch) { stroke-width: 1.8px; stroke-opacity: .9; }
+/* every wave of an analogy alike, of a single pair as of a dictionary; only a dictionary has its book (todo B1396; user,
+   17 December 2026: "keine Unterscheidung fett und blass, alle Wellen gleich, nur manche mit Buch") */
+.area-graph .karten-kanten .kk.analogy, .area-graph g.em-kanten .em-kante.analogy { stroke-width: 1.8px; stroke-opacity: .9; }
 /* Names take no mouse, all of them in one rule (todo B275; user, 13 November 2026: "Label sollen doch nicht mehr maussensitiv
    sein … Ein ausreichend großer Hof um die Knoten genügt"; "Auch Namen der Gebeite durchlässig -> einheitlich!"): names of
    nodes, areas, subareas and groups on the map, in focus, side by side, in the neighbourhood and in the proof graph. A node takes the mouse through its hit area (path.treffer of node-draw.js), an area through its region and its
@@ -1413,7 +1414,7 @@ header.leiste h1 .suche .sw-liste { z-index: 60; }
    the layer of the waves paler under every highlight (todo B495, rule R10: the selection lays its highlight over the picture,
    below it nothing changes; user, 17 November 2026: "Wenn ich unter areas.html#level=areas&uses=analogy einen Knoten anklicke,
    verschwindet das Buch"), the table of the card (P9) */
-.area-graph path.woerterbuch { stroke-width: 2.6px; stroke-opacity: .85; vector-effect: non-scaling-stroke; pointer-events: none; }
+.area-graph path.woerterbuch { stroke-width: 1.8px; stroke-opacity: .9; vector-effect: non-scaling-stroke; pointer-events: none; }
 .area-graph path.ana-treffer { fill: none; stroke: transparent; stroke-width: 10px; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; }
 .area-graph g.nd-dictionary { cursor: pointer; }
 .area-graph .teilgebiet-knoten.ana-enden, .area-graph .of-teilgebiet-knoten.of-ana-enden { display: inline !important; }

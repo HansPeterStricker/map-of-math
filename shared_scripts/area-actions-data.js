@@ -617,7 +617,7 @@
   },
   {
    "id": "edges-analogy",
-   "label": "Kind switched on without nodes between which there are analogies: the subareas",
+   "label": "Kind switched on without nodes between which there are analogies: the theories",
    "start": [
     {
      "name": "analogyOverview",
@@ -667,13 +667,7 @@
    ],
    "sets": [
     {
-     "name": "show:subareas",
-     "value": "on",
-     "alt": null,
-     "where": []
-    },
-    {
-     "name": "subregions",
+     "name": "show:theories",
      "value": "on",
      "alt": null,
      "where": []
@@ -703,19 +697,13 @@
      "where": []
     },
     {
-     "name": "show:theories",
-     "value": "off",
-     "alt": null,
-     "where": []
-    },
-    {
      "name": "show:proofs",
      "value": "off",
      "alt": null,
      "where": []
     }
    ],
-   "source": "B935 (Nutzer, 4. Dezember 2026, S390: „Ich bin für Subareas“), B936, B1224 (Nutzer, 14. Dezember 2026: „Wenn keine passenden Knoten angezeigt werden und Analogies angezeigt werden sollen: nur subareas auswählen und Analogies anzeigen (Nicht auch Gebiete)“; Statements, Concepts, Theories und die Gebiete bleiben)"
+   "source": "B1396 (Nutzer, 17. Dezember 2026: „Wenn passende Entitäten angezeigt werden zeigt Show analogies Analogien zwischen diesen. Wenn nicht, werden Theorien und Analogien angezeigt“), B936, B1224 (Nutzer, 14. Dezember 2026: „Wenn keine passenden Knoten angezeigt werden und Analogies angezeigt werden sollen: nur subareas auswählen und Analogies anzeigen (Nicht auch Gebiete)“; Statements, Concepts, Theories und die Gebiete bleiben)"
   },
   {
    "id": "orphans",
