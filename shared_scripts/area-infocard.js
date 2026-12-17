@@ -312,9 +312,10 @@
     // the card of an analogy (todo B486, area-infocard-analogy.js)
     const subName = (folder, cls) => { const ci = ciOf(folder, cls); return ci >= 0 ? subTitle(folder + "|" + ci) : cls; };
     const ANC = window.AREA_INFOCARD_ANALOGY.create({ section, refsHtml, credits: (x) => lineHtml(textCredits(x.who, x.year)), nodeEntry, symbol, nameOf: (k) => nameOf(node(k)), subLink, subName, esc, richHtml });
-    // the line of the ratings under the line of the kind (todo B239, user, 12 November 2026: "die Verständlichkeit eines Satzes
-    // steht oben unter der Wichtigkeit"; "das x ist im Wege"): "★★★★☆ importance · ●●○○○ difficulty" (todo B697), flush left; a
-    // missing value drops its part, both missing drop the line
+    // the line of the ratings: "★★★★☆ importance · ●●○○○ difficulty" (todos B239, B697), flush left, the first line of the part
+    // that scrolls, not in the fixed head, at every kind of card (todo B1394; user, 17 December 2026: "Imp und Diff jetzt doch
+    // anzeigen, in der Infokarte aber nicht im fixierten Kopf, sondern wegscrollend"); a missing value drops its part, both
+    // missing drop the line
     function ratingRow(e) {
       const parts = [];
       if (e.importance) parts.push(`${starsHtml(e.importance, "ik-sterne")} <span class="ik-wort">importance</span>`);
@@ -328,11 +329,11 @@
       if (t.kind === "area" || t.kind === "subarea") { const m = /^(<svg[\s\S]*?<\/svg>)/.exec(targetEntry(t)); return m ? m[1] : ""; }
       return "";
     }
-    // the head: the tabs of the card (oldest left) and ×; then the name, below in italics what it is, below that the
-    // ratings (todo B239)
+    // the head: the tabs of the card (oldest left) and ×; then the name, below in italics what it is (the ratings below the
+    // head, todo B1394)
     // sub: a grey line of its own directly below the title (the subareas of an area, todo B553)
     const headSymbol = () => { const s = CARD.target ? tabSymbol(CARD.target) : ""; return s ? `<span class="ik-kopf-sym">${s}</span>` : ""; };
-    function head(title, line, rating, sub) {
+    function head(title, line, sub) {
       // the tabs of the card (area-infocard-tabs.js; todo B1132, STYLEGUIDE.md H6)
       const row = window.AREA_INFOCARD_TABS.rowHtml(CARD.tabs || [], CARD.target, { nameOf, symbolOf: tabSymbol, esc });
       // the head holds the tabs, the title and the line of the kind; × stands at its upper right corner, so that without a
@@ -341,7 +342,7 @@
       return `<div class="ik-kopf">${row ? `<div class="ik-reiterzeile" role="tablist">${row}</div>` : ""}` +
         // the symbol of the card's node, area or subarea before the title, the same drawer as in its tab (tabSymbol; todo
         // B1345; user, 16 December 2026: "Zeige Symbol (farbe, mit Kreis in der Mitte ggf.) im Kopf der Infokarte an")
-        `<div class="ik-titelzeile"><h3>${headSymbol()}${title}</h3></div>` + (sub ? `<div class="ik-meta ik-msc-zeile">${sub}</div>` : "") + (line ? `<div class="ik-art"><i>${line}</i></div>` : "") + (rating || "") +
+        `<div class="ik-titelzeile"><h3>${headSymbol()}${title}</h3></div>` + (sub ? `<div class="ik-meta ik-msc-zeile">${sub}</div>` : "") + (line ? `<div class="ik-art"><i>${line}</i></div>` : "") +
         // minimize left of × (todo B1225); while minimized the restore sign
         `<button type="button" class="ik-min bf-symbol" data-sym="${minimized ? "restore" : "min"}" title="${minimized ? "Restore" : "Minimize"}" aria-label="${minimized ? "Restore" : "Minimize"}">${minimized ? "❐" : "▁"}</button>` +
         `<button class="ik-zu zu-knopf">×</button></div>`;
@@ -412,9 +413,7 @@
       const word = e.formal ? "Formal system" : e.kind === "program" ? (st ? st.charAt(0).toUpperCase() + st.slice(1) + " program" : "Program") : window.AREA_DATA.drawKindOf(e, "theory") === "theory-claimed" ? "Theory with claimed central results" : "Theory";
       // a theory whose central statements are only claimed names it in the line of its kind (todo B1342, as B1347 for programs)
       const tk = (id) => keyOf(true, L.pre, id), ck = (id) => keyOf(false, L.pre, id), mk = (id) => D.placedKey("method", L.pre, id);
-      // no line of the ratings on the card of a theory or program for now (todo B1390; user, 17 December 2026: "für theorien
-      // stehen auf der Infokarte noch Imp und Diff. Wir wollten das erst mal weglassen")
-      let html = head(richHtml(e.name), `${word}${pl ? " in " + pl : ""}`, "");
+      let html = head(richHtml(e.name), `${word}${pl ? " in " + pl : ""}`) + ratingRow(e);
       html += aliasRow(e) + creditRows(e, "theory");
       if (e.kind === "program") html += section("Goal", (window.AREA_TIP.mathBox(mathText(e.goal)) || `<span class="ik-leise">none</span>`), true);
       html += section("Description", entityContent(e) || `<span class="ik-leise">none</span>`, true);
@@ -521,7 +520,7 @@
       if (!L) return null;
       const e = L.e, E =model.entityIndex(), out = E.outOf.get(CARD.key) || [];
       if (L.m) {
-        let html = head(richHtml(e.name), `Method${placeLink(CARD.key) ? " in " + placeLink(CARD.key) : ""}`, ratingRow(e));
+        let html = head(richHtml(e.name), `Method${placeLink(CARD.key) ? " in " + placeLink(CARD.key) : ""}`) + ratingRow(e);
         html += creditRows(e, "method");
         html += section("Description", entityContent(e) || `<span class="ik-leise">none</span>`, true);
         const uses = (e.uses || []).map((id) => keyOf(false, L.pre, id));
@@ -549,7 +548,7 @@
       // its own in the body (todo B1349; user, 16 December 2026, answers 1 a, 2 a)
       const refuted = e.kind === "conjecture" && window.AREA_DATA.get().conjectureState(CARD.key) === "refuted";
       const kindName = isAxiom ? "Axiom" : refuted ? "Refuted conjecture" : NKd && NKd.entity === "concept" ? (e.tentative === true ? "Concept with a definition not yet settled" : "Concept") : cap(KIND_SHORT[dk] || (NKd && NKd.one) || e.kind || ""), pl = placeLink(CARD.key);
-      let html = head(richHtml(e.name), `${esc(kindName)}${pl ? " in " + pl : ""}`, L.t ? "" : ratingRow(e));
+      let html = head(richHtml(e.name), `${esc(kindName)}${pl ? " in " + pl : ""}`) + ratingRow(e);
       html += aliasRow(e) + creditRows(e, L.t ? "theorem" : "concept");
       if (axioms.length) html += `<div class="ik-meta ik-axiom">Axiom of ${axioms.map(placedLink).join(" · ")}</div>`;
       // the reference works of the node: under "See also", "Encyclopedias" (todo B607.6)
@@ -579,7 +578,7 @@
       const u = areaUnit(CARD.target.key);
       if (!u || !u.folder) return null;
       const folder = u.folder.folder, msc = window.GRAPH_AREA_MSC_LINE(u.folder), cls = classesOf(folder) || [];
-      let html = head(esc(u.label), u.F ? `Area in "${link({ kind: "group", key: u.F.key })}"` : "Area", "", msc ? esc(msc) : "");
+      let html = head(esc(u.label), u.F ? `Area in "${link({ kind: "group", key: u.F.key })}"` : "Area", msc ? esc(msc) : "");
       if (u.note) html += `<div class="ik-meta">${esc(u.note)}</div>`;
       html += section(countTitle("Subareas", cls.length), targets(cls.map((c, ci) => ({ kind: "subarea", key: folder + "|" + ci }))), true, "", "Subareas");
       return html + listsOf(folder, null, true);

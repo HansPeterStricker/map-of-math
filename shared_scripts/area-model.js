@@ -257,12 +257,17 @@
       PLACED_LINKS.set(k, m);
       return m;
     }
+    // a method or theory shown on the map: an extra unit, placed after the candidates and always drawn while its group is on
+    const placedOn = (b) => { const t = DATA.typeOfKey(b), T = t && window.AREA_DATA.TYPES[t]; return !!T && !!T.placed && state.show.has(T.group); };
     function shownEnds(units) {
       if (!Z.allEdges || !edgesOn()) return null;
       const L = kindLinks([...state.kinds][0]);
       if (!L) return null;
       const keys = new Set(units.filter((u) => u.key != null && !u.hx && u.linkable !== false).map((u) => u.key)), pairs = [];
-      keys.forEach((a) => (L.get(a) || []).forEach((b) => { if (a < b && keys.has(b)) pairs.push([a, b]); }));
+      // an edge to a method or theory shown counts too: the units are the concepts and statements of one decision, the methods
+      // and theories come later as extras (todo B1392, S597: with "Members of theories" only 18 of the 37 partners of the
+      // Langlands program in Arithmetic geometry and Lie theory were drawn)
+      keys.forEach((a) => (L.get(a) || []).forEach((b) => { if ((a < b && keys.has(b)) || (!keys.has(b) && placedOn(b))) pairs.push([a, b]); }));
       const out = new Set();
       window.AREA_GRAPH_BUILD.capEdges(pairs, (p) => p, rankOfKey).forEach(([a, b]) => { out.add(a); out.add(b); });
       return out;
@@ -277,7 +282,6 @@
       const L = kindLinks([...state.kinds][0]);
       if (!L) return null;
       const keys = new Set(units.filter((u) => u.key != null && u.linkable !== false).map((u) => u.key)), out = new Set();
-      const placedOn = (b) => { const t = DATA.typeOfKey(b), T = t && window.AREA_DATA.TYPES[t]; return !!T && !!T.placed && state.show.has(T.group); };
       keys.forEach((a) => { for (const b of L.get(a) || []) if (b !== a && (keys.has(b) || placedOn(b))) { out.add(a); break; } });
       const t = state.selection;
       if (t && t.kind === "node") out.add(t.key);
