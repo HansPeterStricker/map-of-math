@@ -100,16 +100,11 @@
       selected: S.selected(),
     });
     // ------------------------------------------------------------ drawing
-    function render(E, title, compact, grip) {
+    function render(E, title, compact) {
       items = [];
       let html = "";
       box.classList.toggle("km-knoten", compact);
       heading.textContent = title;
-      // a menu without a title keeps a small grip at the top right to move it (todo B1379; user, 17 December 2026: "da wir in der
-      // Landkarte das Menü verschieben können wollen, muss der Titel doch wieder her. Oder Du fügst einen kleinen Anfasser oben
-      // rechts ein"); not on a menu of its own (own: the menu of a name in the info card, todo B1158)
-      heading.classList.toggle("km-griff", !title && !!grip);
-      heading.title = !title && grip ? "Drag to move" : "";
       E.forEach((sec) => {
         if (sec.section) html += `<div class="km-abschnitt">${esc(sec.section)}</div>`;
         sec.items.forEach((it) => {
@@ -176,9 +171,10 @@
       endPreview();
       mark = -1;
       const compact = target.kind === "node" || target.kind === "proof-node";
-      // no title for a node: its name stands beside the mouse, and the menu of the node and of its name are the same (todo
-      // B1379; user, 17 December 2026: "Ohne Wiederholung des Knotenlabels"); a menu of its own (proof graph) may name one
-      const title = name || "";
+      // a node: its name as the title, by which the menu is moved (todo B1379; user, 17 December 2026: "da wir in der Landkarte
+      // das Menü verschieben können wollen, muss der Titel doch wieder her"; the grip tried instead removed again: "Anfasser
+      // wieder weg"); the short menu of a partner of the selection has none (below)
+      const title = name || (target.kind === "node" && MD.lookupAny(target.key)?.e.name) || "";
       // a node joined to the selected node (a copy of the selection): only "Show info card", as a tab of the card, the selection
       // stays (todo B1379; user, 17 December 2026: "Show info card für mit-markierten Knoten öffnet nicht nur die Infokarte,
       // sondern macht ihn zum haupt-markierten. Ganz schlecht. … Kontextmenü für alle Knoten, die mit dem markierten verbunden
@@ -187,7 +183,7 @@
         !!document.querySelector('g.schwebe-praemissen .hv-knoten[data-key="' + String(target.key).replace(/"/g, '\\"') + '"]');
       const entries = own || (partner ? [{ section: "", items: [{ label: "Show info card", run: () => S.cardOnly(target) }] }] : R.entries(target, ctxOf()));
       if (!entries.length) { close(); return; }
-      render(entries, String(title).replace(/<[^>]+>/g, "").trim(), compact, !own);
+      render(entries, String(partner ? "" : title).replace(/<[^>]+>/g, "").trim(), compact);
       // the object of the menu, for the tests (tests/ui-helpers.js, rightOut)
       box.dataset.target = JSON.stringify(target);
       box.hidden = false;

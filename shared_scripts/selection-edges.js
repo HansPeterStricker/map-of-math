@@ -30,7 +30,7 @@
   // todo B1121, decision 5 a), read when a group is made
   const kindIn = (key) => { const W = typeof window !== "undefined" ? window : globalThis, B = W.AREA_GRAPH_BUILD, K = B && (B.KINDS || []).find((k) => k.key === key); return K ? K.in : key; };
   const kindOut = (key) => { const W = typeof window !== "undefined" ? window : globalThis, B = W.AREA_GRAPH_BUILD, K = B && (B.KINDS || []).find((k) => k.key === key); return K ? K.out || "Used in definitions" : "Used in definitions"; };
-  const LABELS = { core: "Rests on (key steps)", premises: "Rests on (most important premises)", get definition() { return kindIn("def"); }, usedBy: "Used by", theories: "Theories", get definedWith() { return kindOut("def"); } };
+  const LABELS = { core: "Rests on (key steps)", premises: "Rests on (most important premises)", get definition() { return kindIn("def"); }, usedBy: "Used by", theories: "Theories", get statementConcepts() { return kindIn("stmt"); }, get definedWith() { return kindOut("def"); } };
   // the tooltips of the entries of the line "Edges" (decision 3 c: the groups are told apart by colour, the line and the tooltip)
   const TIPS = {
     core: "The results of the key steps of its standard proof",
@@ -38,6 +38,7 @@
     definition: "The concepts its definition uses",
     theories: "The theories and programs it belongs to or that name it",
     definedWith: "The most important concepts whose definition uses it",
+    statementConcepts: "The concepts its statement names",
     usedBy: "The most important statements whose standard proof uses it",
     usedByConcept: "The most important statements that use the concept",
   };
@@ -131,6 +132,9 @@
       const restMore = premises.length - fill.length;
       if (core.length) add({ id: "core", label: LABELS.core, tip: TIPS.core, kind: "proof", ends: ["theorem", "theorem", "back"], way: "in", more: fill.length ? 0 : restMore }, core, "proof", "in");
       if (fill.length) add({ id: "premises", label: LABELS.premises, tip: TIPS.premises, kind: "proof", ends: ["theorem", "theorem", "back"], way: "in", more: restMore }, fill, "proof", "in");
+      // the concepts its statement names (field concepts; todo B1382; user, 17 December 2026: "ja" to showing them), all of them
+      const IDs = AD.entityIndex(), sc = rank(free([...new Set((IDs.into.get(key) || []).filter((e) => e[2] === "stmt").map((e) => e[0]))]));
+      if (sc.length) add({ id: "statementConcepts", label: LABELS.statementConcepts, tip: TIPS.statementConcepts, kind: "stmt", ends: ["theorem", "objekt"], way: "in", more: 0 }, sc, "stmt", undefined);
       const users = rank(free(AD.usersOf(key, true)));
       const top = users.slice(0, CAPS.usedBy);
       if (top.length) add({ id: "usedBy", label: LABELS.usedBy, tip: TIPS.usedBy, kind: "proof", ends: ["theorem", "theorem"], way: "out", more: users.length - top.length }, top, "proof", "out");
@@ -154,7 +158,7 @@
     const th = TI ? rank(free([...new Set((TI.partners(key) || []).map((p) => (Array.isArray(p) ? p[0] : p)).filter((k) => /^y\|/.test(k)))])) : [];
     if (th.length) add({ id: "theories", label: LABELS.theories, tip: TIPS.theories, kind: "theory", ends: [endOf(key), "theory", "line"], more: 0 }, th, "theory", undefined);
     // the order of the line "Edges" (decision 4 b): "Rests on", "Used by", then the theories and the relations
-    const first = ["core", "premises", "definition", "definedWith", "usedBy", "theories"], pos = (g) => (first.includes(g.id) ? first.indexOf(g.id) : first.length);
+    const first = ["core", "premises", "statementConcepts", "definition", "definedWith", "usedBy", "theories"], pos = (g) => (first.includes(g.id) ? first.indexOf(g.id) : first.length);
     const out = groups.filter((g) => g.keys.length).sort((x, y) => pos(x) - pos(y));
     return { groups: out, partners, moreRelations };
   }

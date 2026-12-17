@@ -150,7 +150,10 @@
     // radius, the ring of a selection) by the whole; equal places part in a direction by their order. At most ROUNDS rounds;
     // a copy moves at most MAX_MOVE px from its place, so that it stays by its own region. s: user units per pixel; changes the
     // copies in place.
-    const GAP = 2, ROUNDS = 40, MAX_MOVE = 40;
+    // A copy keeps at least LINE_GAP px from the selected node, so that its line can be seen (todo B1380; user, 17 December 2026,
+    // S592: "Kanten, die nicht vorkommen, sollen auch in der Legende nicht vorkommen": the line to a copy right beside the node
+    // had no visible length, its entry in the line "Edges" stood alone)
+    const GAP = 2, LINE_GAP = 24, ROUNDS = 40, MAX_MOVE = 40;
     function pushApart(list, T, rT, s) {
       if (!list.length) return;
       const home = list.map((P) => [P.x, P.y]);
@@ -158,7 +161,7 @@
         let moved = false;
         const all = [T].concat(list);
         for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
-          const A = all[i], B = all[j], ra = A === T ? rT : A.r, rb = B.r, need = (ra + rb + GAP) * s;
+          const A = all[i], B = all[j], ra = A === T ? rT : A.r, rb = B.r, need = (ra + rb + (A === T ? LINE_GAP : GAP)) * s;
           let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
           if (d >= need) continue;
           if (d < 1e-9) { const a = (2 * Math.PI * (j * 0.618)) % (2 * Math.PI); dx = Math.cos(a); dy = Math.sin(a); d = 1; }
@@ -313,7 +316,10 @@
         if (st) P.line = pinLine(gl, st.d, P.edge, s, { cls: "hv-stummel", attrs: Object.assign({ "data-group": P.group || P.edge }, groupColour.has(P.group) ? { stroke: groupColour.get(P.group) } : {}) });
       });
       // the line "Edges" while the node is selected (todo B1007, decision 8 a), not during the preview of the mouse over
-      if (selected && window.AREA_NODE_COUNT) window.AREA_NODE_COUNT.selectionEdges(edgeLine(prem, items, stubs.filter((P) => P.line), dir, T));
+      // the line "Edges" names only groups with a line that can be seen, at least 6 px long (todo B1380; user, 17 December 2026,
+      // S592: "Kanten, die nicht vorkommen, sollen auch in der Legende nicht vorkommen")
+      const seen = new Set([...gl.querySelectorAll(".hv-linie")].filter((l) => { try { return l.getTotalLength() >= 6 * s; } catch (e) { return true; } }).map((l) => l.getAttribute("data-group")));
+      if (selected && window.AREA_NODE_COUNT) window.AREA_NODE_COUNT.selectionEdges(edgeLine(prem, items.filter((P) => seen.has(P.group || P.edge)), stubs.filter((P) => P.line && seen.has(P.group || P.edge)), dir, T));
       // Nodes: the copies from the one drawer of all nodes (drawNode), with the shape, radius and colours of the original
       const all = [Object.assign({ root: true }, T)].concat(items);
       all.forEach((P) => {
