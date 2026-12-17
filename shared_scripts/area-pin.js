@@ -101,7 +101,9 @@
       const RK = window.RELATION_KINDS || {}, drawnIn = (id) => items.concat(stubs).filter((P) => (P.group || P.edge) === id).length;
       const C = prem.groups;
       let entries;
-      if (C) entries = C.groups.map((g) => ({ id: g.id, label: g.label, tip: g.tip, kind: g.kind, ends: g.ends })).filter((e) => drawnIn(e.id) > 0);
+      // a group cut by its upper bound names the rest: "Used by (3 of 41)" (todo B1383; user, 17 December 2026: "Grenze 3 lassen,
+      // Rest in der Zeile nennen")
+      if (C) entries = C.groups.map((g) => { const n = drawnIn(g.id); return { id: g.id, label: g.more > 0 && n > 0 ? g.label + " (" + n + " of " + (n + g.more) + ")" : g.label, tip: g.tip, kind: g.kind, ends: g.ends, n }; }).filter((e) => e.n > 0);
       else entries = [...new Set(items.concat(stubs).map((P) => P.edge))].map((k) => {
         const K = KIND_ROW(k), R = RK[k], P0 = items.concat(stubs).find((P) => P.edge === k), into = (P0.towards || dir) !== "out";
         // the selected node at the left: an edge into it (the node uses the partner) has its arrow head at the left ("back")
